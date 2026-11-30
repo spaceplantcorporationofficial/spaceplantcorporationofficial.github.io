@@ -3,8 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpacePlant Physics Academy — Interactive 60fps Physics Labs (Ballistics, Oscillators, Circuits & Relativity)</title>
-  <meta name="description" content="Try 4 interactive 60fps physics simulation labs right in your browser: Projectile Ballistics, Critical Damping Oscillators, Ohm's Circuit Bench & Special Relativity Time Dilation — 100% offline, zero accounts." />
+  <title>SpacePlant Physics Academy — Interactive 60fps Physics Labs &amp; 3-Min QR Study Jam</title>
+  <meta name="description" content="Try 4 interactive 60fps physics simulation labs and host zero-server 3-Minute Physics QR Study Jams right in your browser: Ballistics, Oscillators, Circuits &amp; Special Relativity — 100% offline, zero accounts." />
+  <meta property="og:title" content="SpacePlant Physics Academy — Live 60fps Labs &amp; 3-Min QR Study Jam" />
+  <meta property="og:description" content="Scan a Physics Room QR to race 5 synchronized Kinematics, Forces, Circuits, or Relativity questions in any browser, then explore 4 live 60fps physics labs." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/physics-academy/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "LearningResource"],
+    "name": "SpacePlant Physics Academy",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, iOS, iPadOS, macOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/physics-academy/"
+  }
+  </script>
   <style>
     :root { --bg:#050d16; --surface:#0c1928; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --violet:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
     * { box-sizing: border-box; }
@@ -39,6 +55,22 @@
       <span class="badge">SPACEPLANT STEM SUITE · iPHONE, iPAD &amp; MAC · 100% OFFLINE</span>
       <h1 style="margin:10px 0 8px;">Simulate Ballistics, Damped Oscillators, Circuits &amp; Relativity Live.</h1>
       <p class="muted" style="margin:0;">Pair with <a href="/math-academy/" style="color:var(--emerald);font-weight:800;">SpacePlant Math Academy</a> and <a href="/chemistry-academy/" style="color:var(--violet);font-weight:800;">SpacePlant Chemistry Academy</a> — zero cloud accounts, zero ads, official printable transcripts for AP Physics 1 &amp; C.</p>
+    </section>
+
+    <section class="card" id="phJamCard" style="border-color:rgba(52,211,153,0.4);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <span class="badge" id="phJamBadge">3-MIN ZERO-SERVER PHYSICS QR STUDY JAM · ROOM PH-DEMO</span>
+          <h2 id="phJamTitle" style="margin:8px 0 4px;">Kinematics &amp; Ballistics Sprint (5 Synced Qs)</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="cta ghost" onclick="setPhPack('kin')">Kinematics</button>
+          <button class="cta ghost" onclick="setPhPack('frc')">Forces</button>
+          <button class="cta ghost" onclick="setPhPack('cir')">Circuits</button>
+          <button class="cta ghost" onclick="setPhPack('rel')">Relativity</button>
+        </div>
+      </div>
+      <div id="phJamBody" style="margin-top:12px;"></div>
     </section>
 
     <div class="grid-2">
@@ -124,6 +156,105 @@
     [vSl, rSl].forEach(e => e.oninput = drawOhm);
     bSl.oninput = drawRel;
     drawBall(); drawOsc(); drawOhm(); drawRel();
+
+    // Zero-Server 3-Min Physics QR Study Jam Player (wire-compatible with PhysicsAcademy native app)
+    let phRoom = { r: "PH-240A", p: "kin", s: 240 };
+    try {
+      const jt = new URLSearchParams(location.search).get("j");
+      if (jt) {
+        let b64 = jt.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const parsed = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0))));
+        if (parsed && parsed.p) phRoom = { r: parsed.r || "PH-ROOM", p: parsed.p, s: Number(parsed.s || 240) };
+      }
+    } catch (_) {}
+    let phIdx = 0, phScore = 0, phNote = "";
+    function buildPhSprint(pack, seed) {
+      const k = (Math.abs(seed) % 4) + 1;
+      if (pack === "frc") {
+        const m = 2 + k, a = 3 + (Math.abs(seed) % 4), f = m * a, ke = (m * 16) / 2;
+        return {
+          title: "Newton's Laws & Energy",
+          qs: [
+            { p: "Net force required for Newton's 2nd Law:", f: `F = (${m} kg)(${a} m/s²)`, c: [`${f} N`, `${m+a} N`, `${f*2} N`, `${Math.max(1,f-m)} N`], a: `${f} N`, e: `F = m·a = ${m}×${a} = ${f} N.` },
+            { p: `Kinetic energy of a ${m} kg mass at 4 m/s:`, f: "KE = ½ m v²", c: [`${ke} J`, `${m*4} J`, `${ke*2} J`, `${m*8} J`], a: `${ke} J`, e: `KE = 0.5×${m}×16 = ${ke} J.` },
+            { p: "If speed doubles (2v), kinetic energy multiplies by:", f: "KE ∝ v²", c: ["4×", "2×", "8×", "1/2×"], a: "4×", e: "(2v)² = 4v²." },
+            { p: `Work lifting 10 N straight up by ${k+1} m:`, f: "W = F · d", c: [`${10*(k+1)} J`, `${10+k+1} J`, `${5*(k+1)} J`, "0 J"], a: `${10*(k+1)} J`, e: `W = 10×${k+1} = ${10*(k+1)} J.` },
+            { p: "Net force on a car cruising at constant 60 mph:", f: "a = 0 ⇒ ΣF = ?", c: ["0 N", "60 N", "Forward thrust", "Weight mg"], a: "0 N", e: "Zero acceleration means net force is 0 N." }
+          ]
+        };
+      }
+      if (pack === "cir") {
+        const r = 2 + k, i = 2 + (Math.abs(seed) % 4), v = i * r, pw = v * i;
+        return {
+          title: "Circuits & Ohm's Law",
+          qs: [
+            { p: "Voltage across resistor via Ohm's Law:", f: `V = (${i} A)(${r} Ω)`, c: [`${v} V`, `${i+r} V`, `${v*2} V`, `${Math.max(1,v-r)} V`], a: `${v} V`, e: `V = I·R = ${v} V.` },
+            { p: "Electrical power dissipated:", f: `P = (${v} V)(${i} A)`, c: [`${pw} W`, `${v+i} W`, `${pw/2} W`, `${r*i} W`], a: `${pw} W`, e: `P = V·I = ${pw} W.` },
+            { p: `Two ${r} Ω resistors in SERIES:`, f: "R_eq = R₁ + R₂", c: [`${2*r} Ω`, `${r} Ω`, `${r/2} Ω`, `${r*r} Ω`], a: `${2*r} Ω`, e: `Series resistances add: ${2*r} Ω.` },
+            { p: "Two identical 8 Ω resistors in PARALLEL:", f: "1/R_eq = 1/8 + 1/8", c: ["4 Ω", "16 Ω", "8 Ω", "2 Ω"], a: "4 Ω", e: "Two identical parallel paths halve resistance to 4 Ω." },
+            { p: "Double resistance at fixed voltage ⇒ current I:", f: "I = V / R", c: ["Halves", "Doubles", "Quadruples", "Stays equal"], a: "Halves", e: "Current is inversely proportional to resistance." }
+          ]
+        };
+      }
+      if (pack === "rel") {
+        const f = 2 * k, lam = 3 + (Math.abs(seed) % 3);
+        return {
+          title: "Waves & Relativity",
+          qs: [
+            { p: "Wave speed from frequency & wavelength:", f: `v = (${f} Hz)(${lam} m)`, c: [`${f*lam} m/s`, `${f+lam} m/s`, `${f*lam*2} m/s`, `${lam} m/s`], a: `${f*lam} m/s`, e: `v = f·λ = ${f*lam} m/s.` },
+            { p: "Lorentz factor γ at v = 0.60c:", f: "γ = 1 / √(1 − 0.36)", c: ["1.25", "1.60", "0.80", "2.00"], a: "1.25", e: "1 / 0.80 = 1.25." },
+            { p: "Critical damping ratio ζ for zero bounce:", f: "y'' + 2ζω₀y' + ω₀²y = 0", c: ["ζ = 1", "ζ = 0", "ζ < 1", "ζ = 10"], a: "ζ = 1", e: "ζ = 1 gives fastest non-oscillating return." },
+            { p: "Photon energy relation:", f: "E = ?", c: ["h · f", "m · v", "½ k x²", "I · R"], a: "h · f", e: "Planck-Einstein relation E = h·f." },
+            { p: "Speed of light c measured from a 0.8c rocket:", f: "Special Relativity", c: ["c", "1.8c", "0.2c", "0.8c"], a: "c", e: "c is invariant for all inertial observers." }
+          ]
+        };
+      }
+      const v0 = 10 * k, t = 2 + (Math.abs(seed) % 3), d = v0 * t;
+      return {
+        title: "Kinematics & Ballistics",
+        qs: [
+          { p: "Constant velocity distance covered:", f: `d = ${v0} m/s × ${t} s`, c: [`${d} m`, `${v0+t} m`, `${d/2} m`, `${d+10} m`], a: `${d} m`, e: `d = v·t = ${d} m.` },
+          { p: "Launch angle for max flat-ground range:", f: "R = v² sin(2θ) / g", c: ["45°", "30°", "60°", "90°"], a: "45°", e: "sin(2θ) peaks at 2θ = 90° ⇒ θ = 45°." },
+          { p: `Free-fall speed after ${t} s (g ≈ 10 m/s²):`, f: "v = g · t", c: [`${10*t} m/s`, `${5*t} m/s`, `${10+t} m/s`, `${20*t} m/s`], a: `${10*t} m/s`, e: `v = 10×${t} = ${10*t} m/s.` },
+          { p: "Vertical velocity at projectile peak:", f: "v_y(peak) = ?", c: ["0 m/s", "9.8 m/s", "-9.8 m/s", "v_0"], a: "0 m/s", e: "Vertical speed pauses at 0 m/s at the peak." },
+          { p: "Vertical acceleration at projectile peak:", f: "a_y = ?", c: ["-9.8 m/s²", "0 m/s²", "+9.8 m/s²", "Depends on mass"], a: "-9.8 m/s²", e: "Gravity acts downward (-9.8 m/s²) throughout flight." }
+        ]
+      };
+    }
+    function setPhPack(p) { phRoom = { ...phRoom, p }; phIdx = 0; phScore = 0; phNote = ""; renderPhJam(); }
+    function renderPhJam() {
+      const sp = buildPhSprint(phRoom.p, phRoom.s);
+      phJamBadge.textContent = `3-MIN ZERO-SERVER PHYSICS QR STUDY JAM · ROOM ${phRoom.r} · SEED #${phRoom.s}`;
+      phJamTitle.textContent = `${sp.title} (5 Synchronized Questions)`;
+      if (phIdx < sp.qs.length) {
+        const q = sp.qs[phIdx];
+        phJamBody.innerHTML = `<div class="muted" style="font-weight:800;">Q${phIdx+1}/5 · ${q.p}</div>
+          <div class="mono" style="color:var(--emerald);font-size:1.2rem;margin:8px 0 12px;">${q.f}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="phChoices"></div>
+          ${phNote ? `<p class="muted" style="margin-top:10px;color:#fde68a;">${phNote}</p>` : ""}`;
+        const box = document.getElementById("phChoices");
+        q.c.forEach(ch => {
+          const b = document.createElement("button");
+          b.className = "cta ghost"; b.style.cursor = "pointer"; b.style.textAlign = "center";
+          b.textContent = ch;
+          b.onclick = () => {
+            if (ch === q.a) { phScore++; phNote = "✓ Exact! " + q.e; }
+            else { phNote = "Slip check: " + q.e; }
+            phIdx++; renderPhJam();
+          };
+          box.appendChild(b);
+        });
+      } else {
+        phJamBody.innerHTML = `<div class="mono" style="color:var(--emerald);font-size:1.15rem;">Physics Jam Complete! Score: ${phScore} / 5</div>
+          <p class="muted">${phNote}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+            <button class="cta" style="border:none;cursor:pointer;" onclick="phRoom.s=((phRoom.s+37)%899)+100;phIdx=0;phScore=0;phNote='';renderPhJam();">Race Fresh 5Q Seed</button>
+            <a class="cta ghost" href="/math-academy/solid-lathe/">Practice Underlying Calculus in Math Academy →</a>
+          </div>`;
+      }
+    }
+    renderPhJam();
   </script>
 </body>
 </html>
