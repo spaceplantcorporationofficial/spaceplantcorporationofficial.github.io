@@ -898,7 +898,29 @@
         json = new TextDecoder().decode(bytes);
       }
       const raw = JSON.parse(json);
-      if (!raw || !Array.isArray(raw.q) || raw.q.length === 0) return null;
+      if (!raw) return null;
+      if (Array.isArray(raw.r) && raw.r.length > 0) {
+        return {
+          id: String(raw.id || "WS-KEY"),
+          t: String(raw.t || "SpacePlant Paper Worksheet Key"),
+          n: String(raw.n || "Learner"),
+          q: raw.r.map((row, idx) => {
+            const tid = String((row && row[0]) || "alg.linear_eq");
+            const p = String((row && row[1]) || `Problem ${idx + 1}`);
+            const a = String((row && row[2]) || "");
+            const m = tid.includes("calc") ? "pm.riemann_columns" : (tid.includes("geo") ? "pm.pythagorean_fluid" : (tid.includes("quad") ? "pm.quadratic_forge" : "pm.balance_beam"));
+            return {
+              i: idx + 1,
+              tid,
+              p,
+              a,
+              h: "Check each inverse operation carefully and inspect the matching 3D Visual Proof.",
+              m
+            };
+          })
+        };
+      }
+      if (!Array.isArray(raw.q) || raw.q.length === 0) return null;
       return {
         id: String(raw.id || "WS-KEY"),
         t: String(raw.t || "SpacePlant Paper Worksheet Key"),
