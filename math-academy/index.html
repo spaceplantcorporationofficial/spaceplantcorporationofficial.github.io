@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6839847702" />
-  <meta property="og:title" content="SpacePlant Math Academy — 60fps Visual Proof Cinema & Private Offline Math Mastery" />
-  <meta property="og:description" content="Scrub 8 interactive 60fps math proofs in your browser, host zero-server classroom quiz heatmaps, and download the FERPA/COPPA-clean ESA & School PO packet." />
+  <meta property="og:title" content="SpacePlant Math Academy v12.0 — Free 2-Min Math Grade X-Ray (IRT) & 60fps Visual Proof Cinema" />
+  <meta property="og:description" content="Take the free 2-minute Adaptive Math Grade-Level X-Ray (IRT), scrub 8 interactive 60fps math proofs in your browser, host zero-server classroom quiz heatmaps, and download the FERPA/COPPA-clean ESA & School PO packet." />
   <meta property="og:type" content="website" />
-  <title>SpacePlant Math Academy v10.0 — Interactive Visual Proof Cinema & Chromebook Classroom</title>
+  <title>SpacePlant Math Academy v12.0 — 2-Min Math Grade X-Ray (IRT), Visual Proof Cinema & Chromebook Classroom</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,9 +132,10 @@
   <header class="no-print">
     <div class="brand">
       <span>SpacePlant Math Academy</span>
-      <span class="badge">v10.0 Web & Chromebook</span>
+      <span class="badge">v12.0 Web & Chromebook</span>
     </div>
     <nav id="navTabs">
+      <button data-tab="xray">2m Grade X-Ray</button>
       <button data-tab="cinema" class="active">Visual Proof Cinema</button>
       <button data-tab="heatmap">Live Classroom Quiz</button>
       <button data-tab="autopilot">14m Autopilot</button>
@@ -173,11 +174,70 @@
       </div>
       <div class="row">
         <select id="syllabusSelect" aria-label="Global Exam Syllabus" style="width: auto; min-width: 220px;"></select>
+        <button class="cta gold" onclick="switchTab('xray')">Free 2m Grade X-Ray →</button>
         <button class="cta" onclick="switchTab('autopilot')">Start 14m Autopilot</button>
       </div>
     </section>
 
-    <!-- TAB 0 (FEATURED VIRAL DEMO): v10.0 VISUAL PROOF CINEMA -->
+    <!-- TAB -1 (FREE VIRAL LEAD MAGNET): v12.0 2-MIN ADAPTIVE MATH GRADE-LEVEL X-RAY (IRT) -->
+    <section id="tab-xray" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">FREE 2-MINUTE ADAPTIVE MATH GRADE-LEVEL X-RAY (IRT)</span>
+          <h2 style="margin-top: 8px;">Pinpoint Your True Grade Level &amp; Top-3 Hidden Math Blockers</h2>
+          <p class="muted">8 computer-adaptive Rasch IRT questions dynamically calibrate difficulty from Grade 3 through AP Calculus &amp; Linear Algebra — 100% client-side, zero sign-up.</p>
+        </div>
+        <div class="row">
+          <span class="pill" id="xrStepPill" style="color: var(--sky);">Question 1 / 8</span>
+          <span class="pill" id="xrDiffPill" style="color: var(--gold);">Live Target: Grade 8.4</span>
+          <button class="cta ghost" id="xrRestartBtn" style="padding: 7px 12px; font-size: 0.8rem;">Restart X-Ray</button>
+        </div>
+      </div>
+
+      <div style="margin: 14px 0;">
+        <div class="row" style="justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px;">
+          <span>Adaptive Calibration Meter (Grade 3 → College STEM)</span>
+          <strong id="xrThetaLabel" style="color: var(--emerald);">θ = +0.00</strong>
+        </div>
+        <div class="bar-track" style="height: 12px;">
+          <div id="xrMeterFill" class="bar-fill" style="width: 45%; background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24);"></div>
+        </div>
+      </div>
+
+      <div id="xrQuestionPane">
+        <div class="row" style="margin-bottom: 6px;">
+          <span class="pill" id="xrBranch" style="color: var(--emerald);">Geometry</span>
+          <span class="muted" id="xrPrompt">Hypotenuse with legs 6 and 8:</span>
+        </div>
+        <div class="eq-box" id="xrEquation">c = √(6² + 8²)</div>
+        <div class="choices" id="xrChoices"></div>
+      </div>
+
+      <div id="xrResultPane" class="hidden" style="margin-top: 14px;">
+        <div class="grid-2">
+          <div class="card" style="background: rgba(52,211,153,0.10); border-color: rgba(52,211,153,0.45); margin: 0;">
+            <span class="pill" style="color: var(--emerald);">CERTIFIED ADAPTIVE X-RAY REPORT</span>
+            <h2 id="xrGradeOut" style="font-size: 2rem; color: var(--emerald); margin-top: 10px;">Grade 10.5</h2>
+            <div class="row" style="margin: 10px 0;">
+              <span class="pill" id="xrSatOut" style="color: var(--gold);">Projected SAT Math: 650–690 / 800</span>
+              <span class="pill" id="xrPctOut" style="color: var(--sky);">78th Percentile</span>
+              <span class="pill" id="xrSealOut">Seal: SPXR-0000-0000</span>
+            </div>
+            <p class="muted" id="xrScoreDetail" style="margin-bottom: 12px;"></p>
+            <div class="row">
+              <button class="cta" id="xrCopyShareBtn">Copy Shareable Grade X-Ray</button>
+              <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Unlock Full 3D Desk AR &amp; Cognitive Brain (iOS Beta) →</a>
+            </div>
+          </div>
+          <div class="card" style="background: rgba(251,113,133,0.08); border-color: rgba(251,113,133,0.40); margin: 0;">
+            <span class="pill" style="color: var(--coral);">TOP-3 HIDDEN PREREQUISITE BLOCKERS</span>
+            <div id="xrBlockersList" style="display: grid; gap: 10px; margin-top: 12px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 0 (FEATURED VIRAL DEMO): v12.0 VISUAL PROOF CINEMA -->
     <section id="tab-cinema" class="card">
       <div class="row" style="justify-content: space-between;">
         <div>
@@ -441,6 +501,10 @@
       hmDeckIdx: 0,
       hmRoster: [],
       hmSelectedProofId: "quadratic",
+      xrTheta: 0.0,
+      xrResponses: [],
+      xrCurrentItem: null,
+      xrReport: null,
     };
 
     const AP_STAGES = [
@@ -458,13 +522,15 @@
       renderTranscript();
     }
 
-    const ALL_TABS = ["cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
+    const ALL_TABS = ["xray", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
     function switchTab(name) {
+      if (!ALL_TABS.includes(name)) name = "cinema";
       document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
       ALL_TABS.forEach((t) => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
       if (name === "studio9") plotWebGraph();
       if (name === "transcript") renderTranscript();
       if (name === "heatmap") renderHeatmap();
+      if (name === "xray" && !state.xrCurrentItem && !state.xrReport) startXRay();
     }
     window.switchTab = switchTab;
     document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -997,7 +1063,96 @@
       win.document.close(); win.print();
     };
 
-    // Deep-link hash support (#proof=euler, #tab=heatmap)
+    // --- v12.0 FREE 2-MINUTE ADAPTIVE MATH GRADE-LEVEL X-RAY (IRT) ---
+    function startXRay() {
+      state.xrTheta = 0.0;
+      state.xrResponses = [];
+      state.xrReport = null;
+      state.xrCurrentItem = S.selectNextCAT(state.xrTheta, []);
+      document.getElementById("xrQuestionPane").classList.remove("hidden");
+      document.getElementById("xrResultPane").classList.add("hidden");
+      renderXRayStep();
+    }
+    function renderXRayStep() {
+      const item = state.xrCurrentItem;
+      if (!item) return;
+      const stepNum = state.xrResponses.length + 1;
+      document.getElementById("xrStepPill").textContent = `Question ${stepNum} / 8`;
+      document.getElementById("xrDiffPill").textContent = `Live Target: Grade ${item.grade.toFixed(1)}`;
+      document.getElementById("xrThetaLabel").textContent = `θ = ${state.xrTheta >= 0 ? "+" : ""}${state.xrTheta.toFixed(2)}`;
+      const pct = Math.max(5, Math.min(100, Math.round(((state.xrTheta + 2.6) / 5.7) * 100)));
+      document.getElementById("xrMeterFill").style.width = `${pct}%`;
+      document.getElementById("xrBranch").textContent = `${item.branch} · Grade ${item.grade.toFixed(1)}`;
+      document.getElementById("xrPrompt").textContent = item.prompt;
+      document.getElementById("xrEquation").textContent = item.eq;
+      const box = document.getElementById("xrChoices");
+      box.innerHTML = "";
+      item.choices.forEach((ch) => {
+        const b = document.createElement("button");
+        b.className = "choice-btn";
+        b.textContent = ch;
+        b.onclick = () => {
+          const clean = ch.replace(/\$/g, "");
+          const ok = S.areEquivalent(clean, item.expected);
+          state.xrResponses.push({ id: item.id, answer: clean });
+          const decayStep = Math.max(0.38, 0.85 - (state.xrResponses.length - 1) * 0.06);
+          state.xrTheta = S.updateTheta(state.xrTheta, item.b, ok, decayStep);
+          if (state.xrResponses.length >= 8) {
+            finishXRay();
+          } else {
+            state.xrCurrentItem = S.selectNextCAT(state.xrTheta, state.xrResponses.map((r) => r.id));
+            renderXRayStep();
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+    function finishXRay() {
+      const rep = S.evaluateCAT(state.xrResponses);
+      state.xrReport = rep;
+      state.xrCurrentItem = null;
+      state.xp += 80;
+      saveState();
+      localStorage.setItem("spma_xray_latest", JSON.stringify(rep));
+      document.getElementById("xrStepPill").textContent = "X-Ray Complete (8 / 8)";
+      document.getElementById("xrDiffPill").textContent = rep.gradeLabel;
+      document.getElementById("xrThetaLabel").textContent = `Final θ = ${rep.theta >= 0 ? "+" : ""}${rep.theta.toFixed(2)}`;
+      const pct = Math.max(5, Math.min(100, Math.round(((rep.theta + 2.6) / 5.7) * 100)));
+      document.getElementById("xrMeterFill").style.width = `${pct}%`;
+      document.getElementById("xrQuestionPane").classList.add("hidden");
+      document.getElementById("xrResultPane").classList.remove("hidden");
+      document.getElementById("xrGradeOut").textContent = rep.gradeLabel;
+      document.getElementById("xrSatOut").textContent = `Projected SAT Math: ${rep.satBand}`;
+      document.getElementById("xrPctOut").textContent = `${rep.percentile}th Percentile`;
+      document.getElementById("xrSealOut").textContent = `Seal: ${rep.seal}`;
+      document.getElementById("xrScoreDetail").textContent = `Solved ${rep.correct}/${rep.total} dynamically adapted items (+80 XP). Share your X-Ray or jump straight into a 60fps Visual Proof to close each gap permanently.`;
+      const list = document.getElementById("xrBlockersList");
+      list.innerHTML = "";
+      rep.blockers.forEach((bk, idx) => {
+        const div = document.createElement("div");
+        div.style.cssText = "padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center; gap: 10px;";
+        div.innerHTML = `<div><strong style="color:#fecdd3">${idx + 1}. ${bk.branch}</strong><div class="muted" style="font-size:0.82rem">${bk.blocker}</div></div>`;
+        const btn = document.createElement("button");
+        btn.className = "cta gold";
+        btn.style.cssText = "padding: 6px 12px; font-size: 0.78rem; white-space: nowrap;";
+        btn.textContent = "Visual Proof →";
+        btn.onclick = () => { switchTab("cinema"); selectProof(bk.proofId); };
+        div.appendChild(btn);
+        list.appendChild(div);
+      });
+    }
+    document.getElementById("xrRestartBtn").onclick = startXRay;
+    document.getElementById("xrCopyShareBtn").onclick = () => {
+      const rep = state.xrReport;
+      if (!rep) return;
+      const topGap = rep.blockers[0] ? `${rep.blockers[0].branch} (${rep.blockers[0].blocker})` : "None";
+      const txt = `SpacePlant Math Academy — 2-Min Adaptive Grade X-Ray\n• Certified Level: ${rep.gradeLabel} (${rep.percentile}th %ile)\n• Projected SAT Math: ${rep.satBand}\n• #1 Priority Gap: ${topGap}\n• Seal: ${rep.seal}\nTry it free (zero login): https://spaceplantcorporationofficial.github.io/math-academy/#tab=xray`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      document.getElementById("xrCopyShareBtn").textContent = "Copied X-Ray!";
+      setTimeout(() => { document.getElementById("xrCopyShareBtn").textContent = "Copy Shareable Grade X-Ray"; }, 1600);
+    };
+
+    // Deep-link hash support (#proof=euler, #tab=xray, #tab=heatmap)
     const hash = location.hash || "";
     if (hash.startsWith("#proof=")) { selectProof(hash.slice(7)); switchTab("cinema"); }
     else if (hash.startsWith("#tab=")) { switchTab(hash.slice(5)); }

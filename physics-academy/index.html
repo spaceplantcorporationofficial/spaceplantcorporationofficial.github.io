@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacePlant Physics Academy — Interactive 60fps Physics Labs (Ballistics, Oscillators, Circuits & Relativity)</title>
+  <meta name="description" content="Try 4 interactive 60fps physics simulation labs right in your browser: Projectile Ballistics, Critical Damping Oscillators, Ohm's Circuit Bench & Special Relativity Time Dilation — 100% offline, zero accounts." />
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --violet:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#0e2438 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.9); position:sticky; top:0; z-index:20; }
+    main { max-width:1080px; margin:0 auto; padding:24px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:18px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .badge { font-size:0.74rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--emerald); border:1px solid rgba(52,211,153,0.35); }
+    .cta { background:var(--emerald); color:#041019; padding:10px 18px; border-radius:999px; font-weight:900; text-decoration:none; display:inline-block; font-size:0.88rem; }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    canvas { width:100%; height:170px; background:#040a12; border-radius:14px; border:1px solid var(--border); display:block; margin:10px 0; }
+    input[type="range"] { width:100%; accent-color:var(--emerald); }
+    .muted { color:var(--muted); font-size:0.9rem; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:900;">
+      <span>SpacePlant Physics Academy</span>
+      <span class="badge">12 Branches · 72 Topics · 4 Live Labs</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="cta ghost" href="/math-academy/">Math Academy Lab</a>
+      <a class="cta ghost" href="/chemistry-academy/">Chemistry Academy Lab</a>
+      <a class="cta" href="https://apps.apple.com/app/id6839847702" target="_blank" rel="noopener">SpacePlant STEM Suite →</a>
+    </div>
+  </header>
+  <main>
+    <section class="card" style="background:linear-gradient(135deg,rgba(52,211,153,0.14),rgba(56,189,248,0.10));">
+      <span class="badge">SPACEPLANT STEM SUITE · iPHONE, iPAD &amp; MAC · 100% OFFLINE</span>
+      <h1 style="margin:10px 0 8px;">Simulate Ballistics, Damped Oscillators, Circuits &amp; Relativity Live.</h1>
+      <p class="muted" style="margin:0;">Pair with <a href="/math-academy/" style="color:var(--emerald);font-weight:800;">SpacePlant Math Academy</a> and <a href="/chemistry-academy/" style="color:var(--violet);font-weight:800;">SpacePlant Chemistry Academy</a> — zero cloud accounts, zero ads, official printable transcripts for AP Physics 1 &amp; C.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <span class="badge">LAB 1 · PROJECTILE BALLISTICS</span>
+        <p class="mono" id="ballOut" style="color:var(--emerald);margin:10px 0 4px;"></p>
+        <canvas id="ballCanvas" width="460" height="170"></canvas>
+        <label class="muted">Launch Angle θ: <strong id="angVal">45°</strong></label>
+        <input id="angSl" type="range" min="10" max="80" value="45" />
+        <label class="muted">Launch Speed v: <strong id="spdVal">28 m/s</strong></label>
+        <input id="spdSl" type="range" min="10" max="60" value="28" />
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);">LAB 2 · CRITICAL DAMPING OSCILLATOR</span>
+        <p class="mono" id="oscOut" style="color:var(--sky);margin:10px 0 4px;"></p>
+        <canvas id="oscCanvas" width="460" height="170"></canvas>
+        <label class="muted">Damping c (y'' + c·y' + 9y = 0): <strong id="dampVal">6.0</strong></label>
+        <input id="dampSl" type="range" min="1" max="12" step="0.5" value="6" />
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.4);">LAB 3 · OHM'S &amp; POWER CIRCUIT BENCH</span>
+        <p class="mono" id="ohmOut" style="color:var(--gold);font-size:1.05rem;margin:14px 0;"></p>
+        <label class="muted">Voltage V: <strong id="vVal">24 V</strong></label>
+        <input id="vSl" type="range" min="3" max="48" step="3" value="24" />
+        <label class="muted">Resistance R: <strong id="rVal">6 Ω</strong></label>
+        <input id="rSl" type="range" min="2" max="24" step="1" value="6" />
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--violet);border-color:rgba(192,132,252,0.4);">LAB 4 · SPECIAL RELATIVITY TIME DILATION</span>
+        <p class="mono" id="relOut" style="color:var(--violet);font-size:1.05rem;margin:14px 0;"></p>
+        <label class="muted">Spacecraft Speed β = v/c: <strong id="bVal">0.60c</strong></label>
+        <input id="bSl" type="range" min="5" max="98" value="60" />
+        <p class="muted" style="margin-top:10px;">Formula: <code>γ = 1 / √(1 − v²/c²)</code> — approach light speed and watch Earth clocks accelerate dramatically relative to ship time.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    function drawBall() {
+      const a = Number(angSl.value), v = Number(spdSl.value), g = 9.81, rad = a * Math.PI / 180;
+      const R = (v * v * Math.sin(2 * rad)) / g, H = (v * Math.sin(rad)) ** 2 / (2 * g);
+      angVal.textContent = a + "°"; spdVal.textContent = v + " m/s";
+      ballOut.textContent = `Range R = ${R.toFixed(1)} m  ·  Peak Altitude = ${H.toFixed(1)} m`;
+      const c = ballCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      const maxR = Math.max(R, 20), maxH = Math.max(H * 1.2, 10), vx = Math.max(0.1, v * Math.cos(rad));
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const x = maxR * i / 80, t = x / vx, y = Math.max(0, v * Math.sin(rad) * t - 0.5 * g * t * t);
+        const px = 16 + (x / maxR) * (c.width - 32), py = c.height - 16 - (y / maxH) * (c.height - 32);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    function drawOsc() {
+      const d = Number(dampSl.value), w0 = 3, zeta = d / (2 * w0);
+      dampVal.textContent = d.toFixed(1);
+      oscOut.textContent = Math.abs(d - 6) < 0.35 ? "c = 6.0 · Critically Damped ✓ (Zero Bounce)" : (d < 6 ? "Underdamped Oscillation" : "Overdamped Sluggish Return");
+      const c = oscCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.beginPath(); ctx.moveTo(0, c.height/2); ctx.lineTo(c.width, c.height/2); ctx.stroke();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const t = i * 0.05;
+        const y = zeta < 1 ? Math.exp(-zeta * w0 * t) * Math.cos(w0 * Math.sqrt(1 - zeta * zeta) * t) : Math.exp(-w0 * t) * (1 + w0 * t);
+        const px = (i / 100) * c.width, py = c.height / 2 - y * (c.height * 0.38);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    function drawOhm() {
+      const V = Number(vSl.value), R = Number(rSl.value), I = V / R, P = V * I;
+      vVal.textContent = V + " V"; rVal.textContent = R + " Ω";
+      ohmOut.textContent = `Current I = ${I.toFixed(2)} A   ·   Power P = ${P.toFixed(1)} W`;
+    }
+    function drawRel() {
+      const b = Number(bSl.value) / 100, g = 1 / Math.sqrt(1 - b * b);
+      bVal.textContent = b.toFixed(2) + "c";
+      relOut.textContent = `Lorentz γ = ${g.toFixed(2)}×   ·   1 Ship Year = ${g.toFixed(2)} Earth Years`;
+    }
+    [angSl, spdSl].forEach(e => e.oninput = drawBall);
+    dampSl.oninput = drawOsc;
+    [vSl, rSl].forEach(e => e.oninput = drawOhm);
+    bSl.oninput = drawRel;
+    drawBall(); drawOsc(); drawOhm(); drawRel();
+  </script>
+</body>
+</html>

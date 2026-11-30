@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacePlant Chemistry Academy — Interactive Ideal Gas, Acid-Base pH Titration &amp; Half-Life Labs</title>
+  <meta name="description" content="Try 4 interactive 60fps chemistry labs right in your browser: Ideal Gas Piston (PV=nRT), Acid-Base Titration pH Curve, Stoichiometry Limiting Reactant &amp; Radioactive Half-Life Decay." />
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --violet:#c084fc; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#161836 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.9); position:sticky; top:0; z-index:20; }
+    main { max-width:1080px; margin:0 auto; padding:24px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:18px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .badge { font-size:0.74rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(192,132,252,0.16); color:var(--violet); border:1px solid rgba(192,132,252,0.38); }
+    .cta { background:var(--emerald); color:#041019; padding:10px 18px; border-radius:999px; font-weight:900; text-decoration:none; display:inline-block; font-size:0.88rem; }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    canvas { width:100%; height:170px; background:#040a12; border-radius:14px; border:1px solid var(--border); display:block; margin:10px 0; }
+    input[type="range"] { width:100%; accent-color:var(--violet); }
+    .muted { color:var(--muted); font-size:0.9rem; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:900;">
+      <span>SpacePlant Chemistry Academy</span>
+      <span class="badge">12 Branches · 72 Topics · 4 Live Labs</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="cta ghost" href="/math-academy/">Math Academy Lab</a>
+      <a class="cta ghost" href="/physics-academy/">Physics Academy Lab</a>
+      <a class="cta" href="https://apps.apple.com/app/id6839847702" target="_blank" rel="noopener">SpacePlant STEM Suite →</a>
+    </div>
+  </header>
+  <main>
+    <section class="card" style="background:linear-gradient(135deg,rgba(192,132,252,0.15),rgba(52,211,153,0.10));">
+      <span class="badge">SPACEPLANT STEM SUITE · iPHONE, iPAD &amp; MAC · 100% OFFLINE</span>
+      <h1 style="margin:10px 0 8px;">Interactive Gas Laws, Titration pH Curves, Stoichiometry &amp; Half-Life Decay.</h1>
+      <p class="muted" style="margin:0;">Pair with <a href="/math-academy/" style="color:var(--emerald);font-weight:800;">SpacePlant Math Academy</a> and <a href="/physics-academy/" style="color:var(--sky);font-weight:800;">SpacePlant Physics Academy</a> — zero cloud accounts, zero ads, AP Chemistry &amp; IB HL aligned.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);">LAB 1 · IDEAL GAS LAW PISTON (PV = nRT)</span>
+        <p class="mono" id="gasOut" style="color:var(--sky);font-size:1.05rem;margin:14px 0;"></p>
+        <label class="muted">Moles n: <strong id="nVal">2.0 mol</strong></label>
+        <input id="nSl" type="range" min="0.5" max="5" step="0.5" value="2" />
+        <label class="muted">Temperature T: <strong id="tVal">300 K</strong></label>
+        <input id="tSl" type="range" min="150" max="600" step="10" value="300" />
+        <label class="muted">Volume V: <strong id="volVal">10.0 L</strong></label>
+        <input id="volSl" type="range" min="2" max="25" step="0.5" value="10" />
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--emerald);border-color:rgba(52,211,153,0.4);">LAB 2 · ACID-BASE TITRATION &amp; pH CURVE</span>
+        <p class="mono" id="phOut" style="color:var(--emerald);margin:10px 0 4px;"></p>
+        <canvas id="phCanvas" width="460" height="170"></canvas>
+        <label class="muted">0.10 M NaOH Added to 25 mL 0.10 M HCl: <strong id="mlVal">22.0 mL</strong></label>
+        <input id="mlSl" type="range" min="0" max="50" step="0.5" value="22" />
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.4);">LAB 3 · STOICHIOMETRY (2H₂ + O₂ → 2H₂O)</span>
+        <p class="mono" id="stOut" style="color:var(--gold);font-size:1.02rem;margin:14px 0;"></p>
+        <label class="muted">Moles H₂: <strong id="h2Val">6 mol</strong></label>
+        <input id="h2Sl" type="range" min="1" max="12" value="6" />
+        <label class="muted">Moles O₂: <strong id="o2Val">2 mol</strong></label>
+        <input id="o2Sl" type="range" min="1" max="8" value="2" />
+      </section>
+
+      <section class="card">
+        <span class="badge">LAB 4 · NUCLEAR HALF-LIFE DECAY</span>
+        <p class="mono" id="hlOut" style="color:var(--violet);margin:10px 0 4px;"></p>
+        <canvas id="hlCanvas" width="460" height="170"></canvas>
+        <label class="muted">Elapsed Time (T½ = 8 days): <strong id="elVal">16 days</strong></label>
+        <input id="elSl" type="range" min="0" max="48" value="16" />
+      </section>
+    </div>
+  </main>
+  <script>
+    function calcPH(ml) {
+      const diff = (25 - ml) * 0.10, vol = 25 + ml;
+      if (Math.abs(diff) < 1e-4) return 7.0;
+      if (diff > 0) return Math.max(0.5, Math.min(6.95, -Math.log10(Math.max(1e-7, diff / vol))));
+      return 14 - Math.max(0.5, Math.min(6.95, -Math.log10(Math.max(1e-7, (-diff) / vol))));
+    }
+    function drawGas() {
+      const n = Number(nSl.value), T = Number(tSl.value), V = Number(volSl.value);
+      const P = (n * 0.08206 * T) / V;
+      nVal.textContent = n.toFixed(1) + " mol"; tVal.textContent = T + " K"; volVal.textContent = V.toFixed(1) + " L";
+      gasOut.textContent = `Pressure P = ${P.toFixed(2)} atm`;
+    }
+    function drawPH() {
+      const ml = Number(mlSl.value), ph = calcPH(ml);
+      mlVal.textContent = ml.toFixed(1) + " mL";
+      phOut.textContent = `pH = ${ph.toFixed(2)}  ·  ${Math.abs(ph - 7) < 0.4 ? "Equivalence Point ✓" : (ph < 7 ? "Acidic" : "Basic")}`;
+      const c = phCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const px = (i / 50) * c.width, py = c.height - (calcPH(i) / 14) * c.height;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      const dotX = (ml / 50) * c.width, dotY = c.height - (ph / 14) * c.height;
+      ctx.fillStyle = ph < 6 ? "#fb7185" : (ph > 8 ? "#c084fc" : "#34d399");
+      ctx.beginPath(); ctx.arc(dotX, dotY, 7, 0, Math.PI * 2); ctx.fill();
+    }
+    function drawStoich() {
+      const h2 = Number(h2Sl.value), o2 = Number(o2Sl.value);
+      h2Val.textContent = h2 + " mol"; o2Val.textContent = o2 + " mol";
+      const yieldH2O = Math.min(h2, o2 * 2);
+      const lim = h2 === o2 * 2 ? "Exact Stoichiometric Match!" : (h2 < o2 * 2 ? `H₂ Limiting · ${(o2 - h2/2).toFixed(1)} mol O₂ excess` : `O₂ Limiting · ${(h2 - o2*2).toFixed(1)} mol H₂ excess`);
+      stOut.textContent = `Yield: ${yieldH2O.toFixed(1)} mol H₂O  (${lim})`;
+    }
+    function drawHL() {
+      const t = Number(elSl.value), rem = 100 * Math.pow(0.5, t / 8);
+      elVal.textContent = t + " days";
+      hlOut.textContent = `Remaining Mass = ${rem.toFixed(1)}%  (After ${(t/8).toFixed(2)} half-lives)`;
+      const c = hlCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const ti = i * 0.8, frac = Math.pow(0.5, ti / 8);
+        const px = (i / 60) * c.width, py = c.height - frac * (c.height - 16) - 8;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      const dx = (t / 48) * c.width, dy = c.height - (rem / 100) * (c.height - 16) - 8;
+      ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(dx, dy, 7, 0, Math.PI * 2); ctx.fill();
+    }
+    [nSl, tSl, volSl].forEach(e => e.oninput = drawGas);
+    mlSl.oninput = drawPH;
+    [h2Sl, o2Sl].forEach(e => e.oninput = drawStoich);
+    elSl.oninput = drawHL;
+    drawGas(); drawPH(); drawStoich(); drawHL();
+  </script>
+</body>
+</html>

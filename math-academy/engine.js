@@ -444,9 +444,106 @@
     return val === null ? NaN : val;
   }
 
+  const CAT_ITEMS = [
+    { id: "cat01", grade: 3.0, b: -2.4, branch: "Arithmetic", blocker: "Place-Value Multiplication", proofId: "fractions", prompt: "Mental product:", eq: "7 × 8 = ?", expected: "56", choices: ["54", "56", "58", "64"] },
+    { id: "cat02", grade: 4.5, b: -1.8, branch: "Fractions", blocker: "Common Denominator Equivalence", proofId: "fractions", prompt: "Exact simplified sum:", eq: "1/3 + 1/4 = ?", expected: "7/12", choices: ["2/7", "7/12", "5/12", "7/7"] },
+    { id: "cat03", grade: 5.5, b: -1.3, branch: "Ratios & Percents", blocker: "Proportional Scaling", proofId: "fractions", prompt: "25% discount off $80 leaves:", eq: "80 × (1 − 0.25) = ?", expected: "60", choices: ["$55", "$60", "$64", "$20"] },
+    { id: "cat04", grade: 6.5, b: -0.9, branch: "Pre-Algebra", blocker: "Signed Integer Distribution", proofId: "quadratic", prompt: "Evaluate carefully:", eq: "−2(3 − 8) = ?", expected: "10", choices: ["−10", "10", "−14", "22"] },
+    { id: "cat05", grade: 7.5, b: -0.5, branch: "Linear Equations", blocker: "Two-Step Equation Balancing", proofId: "quadratic", prompt: "Solve for x:", eq: "3x − 7 = 14", expected: "7", choices: ["7/3", "5", "7", "9"] },
+    { id: "cat06", grade: 8.2, b: -0.1, branch: "Geometry", blocker: "Pythagorean Distance Invariant", proofId: "pythagoras", prompt: "Hypotenuse with legs 6 and 8:", eq: "c = √(6² + 8²)", expected: "10", choices: ["10", "12", "14", "48"] },
+    { id: "cat07", grade: 8.8, b: 0.25, branch: "Exponents", blocker: "Power-of-a-Product Scaling", proofId: "determinant", prompt: "Simplify completely:", eq: "(2x³)² = ?", expected: "4x^6", choices: ["2x⁵", "2x⁶", "4x⁵", "4x⁶"] },
+    { id: "cat08", grade: 9.4, b: 0.55, branch: "Algebra I", blocker: "Binomial Cross-Term (Freshman's Dream)", proofId: "quadratic", prompt: "Expand completely:", eq: "(x + 3)² = ?", expected: "x^2+6x+9", choices: ["x² + 9", "x² + 3x + 9", "x² + 6x + 9", "2x + 6"] },
+    { id: "cat09", grade: 10.0, b: 0.85, branch: "Quadratics", blocker: "Vertex & Discriminant Structure", proofId: "quadratic", prompt: "Positive root of:", eq: "x² − 5x − 14 = 0", expected: "7", choices: ["2", "5", "7", "14"] },
+    { id: "cat10", grade: 10.8, b: 1.15, branch: "Trigonometry", blocker: "Unit Circle & Pythagorean Identity", proofId: "euler", prompt: "Exact value for all real x:", eq: "sin²(x) + cos²(x) = ?", expected: "1", choices: ["0", "1/2", "1", "2"] },
+    { id: "cat11", grade: 11.4, b: 1.45, branch: "Logarithms", blocker: "Exponential–Log Inverse Laws", proofId: "euler", prompt: "Solve for x:", eq: "log₂(x) + log₂(4) = 5", expected: "8", choices: ["4", "6", "8", "16"] },
+    { id: "cat12", grade: 12.0, b: 1.75, branch: "Pre-Calculus / Probability", blocker: "Combinatorial & Binomial Symmetry", proofId: "galton", prompt: "Ways to choose 2 out of 6:", eq: "C(6, 2) = ?", expected: "15", choices: ["12", "15", "30", "36"] },
+    { id: "cat13", grade: 12.6, b: 2.05, branch: "AP Calculus (Derivatives)", blocker: "Chain Rule Inner Derivative Factor", proofId: "derivative", prompt: "Differentiate with respect to x:", eq: "d/dx [sin(3x)] = ?", expected: "3*cos(3x)", choices: ["cos(3x)", "3cos(3x)", "−3cos(3x)", "3sin(3x)"] },
+    { id: "cat14", grade: 13.1, b: 2.35, branch: "AP Calculus (Integrals)", blocker: "Exact Antiderivative Area Accumulation", proofId: "integral", prompt: "Exact definite integral:", eq: "∫₀² x² dx = ?", expected: "8/3", choices: ["2", "8/3", "4", "8"] },
+    { id: "cat15", grade: 13.6, b: 2.65, branch: "Linear Algebra", blocker: "Determinant Area Scaling Factor", proofId: "determinant", prompt: "Determinant of 2×2 matrix:", eq: "det([[4, 1], [2, 3]]) = ?", expected: "10", choices: ["8", "10", "12", "14"] },
+    { id: "cat16", grade: 14.2, b: 2.95, branch: "Complex Analysis", blocker: "Complex Plane Phase Rotation", proofId: "euler", prompt: "Evaluate exact value:", eq: "e^(iπ) + 1 = ?", expected: "0", choices: ["−1", "0", "1", "2"] },
+  ];
+
+  function raschProb(theta, b, a = 1.35) {
+    return 1 / (1 + Math.exp(-a * (theta - b)));
+  }
+
+  function updateTheta(theta, b, isCorrect, step = 0.72) {
+    const p = raschProb(theta, b);
+    const next = theta + step * ((isCorrect ? 1 : 0) - p);
+    return Math.max(-2.6, Math.min(3.1, Math.round(next * 1000) / 1000));
+  }
+
+  function selectNextCAT(theta, answeredIds) {
+    const seen = new Set(answeredIds || []);
+    let best = null;
+    let bestDist = Infinity;
+    for (const item of CAT_ITEMS) {
+      if (seen.has(item.id)) continue;
+      const dist = Math.abs(item.b - theta);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = item;
+      }
+    }
+    return best;
+  }
+
+  function evaluateCAT(responses) {
+    let theta = 0.0;
+    const misses = [];
+    let correct = 0;
+    for (let i = 0; i < responses.length; i++) {
+      const r = responses[i];
+      const item = CAT_ITEMS.find((x) => x.id === r.id);
+      if (!item) continue;
+      const ok = areEquivalent(r.answer || "", item.expected);
+      if (ok) correct++;
+      else misses.push(item);
+      const decayStep = Math.max(0.38, 0.85 - i * 0.06);
+      theta = updateTheta(theta, item.b, ok, decayStep);
+    }
+    const clampedTheta = Math.max(-2.5, Math.min(3.0, theta));
+    const grade = Math.round((8.4 + clampedTheta * 2.05) * 10) / 10;
+    const clampedGrade = Math.max(2.5, Math.min(14.5, grade));
+    const satLow = Math.max(320, Math.min(770, Math.round((560 + clampedTheta * 82) / 10) * 10));
+    const satHigh = Math.min(800, satLow + 40);
+    const percentile = Math.min(99, Math.max(8, Math.round(50 + clampedTheta * 17)));
+    const blockers = misses
+      .sort((a, b) => a.b - b.b)
+      .slice(0, 3)
+      .map((m) => ({
+        branch: m.branch,
+        blocker: m.blocker,
+        grade: m.grade,
+        proofId: m.proofId,
+      }));
+    if (blockers.length === 0) {
+      blockers.push({
+        branch: "Frontier Honors Stretch",
+        blocker: "Zero Core Gaps — Ready for Olympiad, AP BC & Formal Proof Tracks",
+        grade: clampedGrade,
+        proofId: "euler",
+      });
+    }
+    const seal = computeSeal("SPXR", `${correct}|${responses.length}|${clampedGrade}|${satLow}`);
+    return {
+      correct,
+      total: responses.length,
+      theta: clampedTheta,
+      grade: clampedGrade,
+      gradeLabel: clampedGrade >= 13.0 ? `College STEM (Gr ${clampedGrade.toFixed(1)})` : `Grade ${clampedGrade.toFixed(1)}`,
+      satBand: `${satLow}–${satHigh} / 800`,
+      percentile,
+      blockers,
+      seal,
+      date: new Date().toISOString().slice(0, 10),
+    };
+  }
+
   function searchCommands(query) {
     const q = String(query || "").trim().toLowerCase();
     const studios = [
+      { id: "tab:xray", title: "2-Min Adaptive Math Grade-Level X-Ray (IRT)", sub: "Pinpoint exact Grade Level, Projected SAT /800 & Top-3 Hidden Blockers", action: { type: "tab", tab: "xray" } },
       { id: "tab:cinema", title: "Visual Proof Cinema (8 60fps Animations)", sub: "Scrub Pythagorean, Derivative, Integral, Euler & more", action: { type: "tab", tab: "cinema" } },
       { id: "tab:heatmap", title: "Zero-Server Live Classroom Quiz Heatmap", sub: "Detect class misconceptions + 1-tap board counterexample", action: { type: "tab", tab: "heatmap" } },
       { id: "tab:autopilot", title: "14-Minute Mastery Autopilot", sub: "4-stage daily session with live visual counterexamples", action: { type: "tab", tab: "autopilot" } },
@@ -465,7 +562,11 @@
     }));
     const all = [...studios, ...proofItems];
     if (!q) return all;
-    return all.filter((item) => item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q));
+    const qNorm = q.replace(/[-\s]+/g, "");
+    return all.filter((item) => {
+      const hay = `${item.id} ${item.title} ${item.sub}`.toLowerCase();
+      return hay.includes(q) || hay.replace(/[-\s]+/g, "").includes(qNorm);
+    });
   }
 
   const api = {
@@ -475,6 +576,11 @@
     scoreBenchmark,
     computeClassroomHeatmap,
     searchCommands,
+    raschProb,
+    updateTheta,
+    selectNextCAT,
+    evaluateCAT,
+    CAT_ITEMS,
     SYLLABI,
     VISUAL_PROOF_EPISODES,
     CLASSROOM_LIVE_DECKS,
