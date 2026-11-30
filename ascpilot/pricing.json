@@ -24,9 +24,12 @@
     {
       "id": "pro",
       "price_usd": 49,
+      "holiday_promo_code": "HOLIDAY2026",
+      "holiday_price_usd": 19,
+      "holiday_valid_through": "2027-01-06",
       "billing": "one-time",
       "seats": "1 developer, all their machines",
-      "checkout_url": "https://buy.stripe.com/eVq7sMcjE8Se4CU3wE7ok28",
+      "checkout_url": "https://buy.stripe.com/eVq7sMcjE8Se4CU3wE7ok28?prefilled_promo_code=HOLIDAY2026",
       "features": [
         "Every leak with step-by-step fixes",
         "Money view from Apple's Sales API",
@@ -39,9 +42,12 @@
     {
       "id": "studio",
       "price_usd": 149,
+      "holiday_promo_code": "HOLIDAY2026",
+      "holiday_price_usd": 119,
+      "holiday_valid_through": "2027-01-06",
       "billing": "one-time",
       "seats": "unlimited within one company",
-      "checkout_url": "https://buy.stripe.com/3cI8wQgzU4BYedu9V27ok29",
+      "checkout_url": "https://buy.stripe.com/3cI8wQgzU4BYedu9V27ok29?prefilled_promo_code=HOLIDAY2026",
       "features": [
         "Everything in Pro",
         "Unlimited seats in one company",
@@ -57,5 +63,5 @@
     "mcp_codex": "codex mcp add ascpilot -- ascpilot mcp",
     "mcp_registry_name": "io.github.spaceplantcorporationofficial/ascpilot"
   },
-  "updated": "2026-11-27"
+  "updated": "2026-11-30"
 }

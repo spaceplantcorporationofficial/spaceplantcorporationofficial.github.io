@@ -82,7 +82,7 @@
       <div class="cta">
         <a class="btn primary" href="#install">Run a free scan</a>
         <a class="btn ghost" href="demo/">See a Pro report →</a>
-        <a class="btn ghost" href="#pricing">Get Pro — $49</a>
+        <a class="btn ghost" href="#pricing">Holiday Launch: Pro $19 <s style="opacity:.6;font-weight:500">$49</s></a>
       </div>
       <div class="install" id="install"><code>pipx install git+https://github.com/spaceplantcorporationofficial/ascpilot &amp;&amp; ascpilot setup &amp;&amp; ascpilot leaks</code><button onclick="navigator.clipboard.writeText('pipx install git+https://github.com/spaceplantcorporationofficial/ascpilot && ascpilot setup && ascpilot leaks');this.textContent='copied'">copy</button></div>
     </div>
@@ -163,15 +163,15 @@ $ codex  mcp add ascpilot -- ascpilot mcp
         <a class="btn ghost" href="#install" style="justify-content:center">Install free</a>
       </div>
       <div class="price best">
-        <h3>Pro <span class="sev crit" style="margin-left:6px">FOUNDING PRICE</span></h3><div class="amt">$49 <small>one-time</small></div><span class="t-dim">1 developer · all your Macs</span>
+        <h3>Pro <span class="sev crit" style="margin-left:6px">HOLIDAY $30 OFF</span></h3><div class="amt">$19 <s style="font-size:20px;color:var(--muted);font-weight:600">$49</s> <small>one-time</small></div><span class="t-dim">1 developer · all your Macs · code <code>HOLIDAY2026</code> auto-applied through Jan 6</span>
         <ul><li><b>Every</b> leak, with step-by-step fixes</li><li>Money: installs, payers &amp; proceeds (Sales API)</li><li>Installs-but-no-payers detection</li><li>Markdown Cash-Flow report</li><li>All 5 MCP tools, full detail</li><li>All 1.x updates</li></ul>
-        <a class="btn primary buy" data-plan="pro" href="#" style="justify-content:center">Get Pro</a>
-        <div class="note">Offline license key · never phones home</div>
+        <a class="btn primary buy" data-plan="pro" href="#" style="justify-content:center">Buy Pro — $19 ($30 off)</a>
+        <div class="note">Offline license key · never phones home · 14-day refund</div>
       </div>
       <div class="price">
-        <h3>Studio</h3><div class="amt">$149 <small>one-time</small></div><span class="t-dim">your whole team</span>
+        <h3>Studio <span class="sev high" style="margin-left:6px">$30 OFF</span></h3><div class="amt">$119 <s style="font-size:20px;color:var(--muted);font-weight:600">$149</s> <small>one-time</small></div><span class="t-dim">your whole team · code <code>HOLIDAY2026</code> auto-applied</span>
         <ul><li>Everything in Pro</li><li>Unlimited seats in one company</li><li>Multiple App Store Connect accounts</li><li>Priority fixes &amp; rule requests</li></ul>
-        <a class="btn ghost buy" data-plan="studio" href="#" style="justify-content:center">Get Studio</a>
+        <a class="btn ghost buy" data-plan="studio" href="#" style="justify-content:center">Buy Studio — $119 ($30 off)</a>
       </div>
     </div>
   </section>
@@ -195,7 +195,7 @@ $ codex  mcp add ascpilot -- ascpilot mcp
   function wire(links){
     document.querySelectorAll(".buy").forEach(a => {
       const plan = a.dataset.plan, url = links[plan];
-      if (url) { a.href = url; a.textContent = plan === "pro" ? "Buy Pro — $49" : "Buy Studio — $149"; a.removeAttribute("target"); }
+      if (url) { a.href = url; a.textContent = plan === "pro" ? "Buy Pro — $19 ($30 off)" : "Buy Studio — $119 ($30 off)"; a.removeAttribute("target"); }
       else { a.href = RESERVE(plan); a.textContent = plan === "pro" ? "Reserve Pro at $49" : "Reserve Studio"; a.target = "_blank"; a.rel = "noopener"; }
     });
   }
