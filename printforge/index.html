@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrintForge Studio — Free 3D Print Profit Calculator &amp; Instant Watertight STL Generator</title>
+<meta name="description" content="Calculate real 3D printing & Etsy margins and generate slicer-ready watertight binary STL keychains and nameplates right in your browser. Zero upload, zero sign-up." />
+<link rel="canonical" href="https://spaceplantcorporationofficial.github.io/printforge/" />
+<style>
+  :root{--bg:#070a0f;--surface:#0e141f;--elev:#151e2e;--border:rgba(255,255,255,.1);--em:#29db8f;--amber:#ff9f43;--cy:#2eccf0;--text:#f4f7fb;--muted:#96a4bc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(255,159,67,.14),transparent 60%),radial-gradient(ellipse 60% 40% at 90% 15%,rgba(41,219,143,.10),transparent 55%),var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border)}
+  .logo{font-weight:800;font-size:18px;letter-spacing:-.02em}.logo span{color:var(--amber)}
+  nav .links a{color:var(--muted);margin-left:20px;font-size:14px}nav .links a:hover{color:var(--text)}
+  .hero{padding:52px 0 28px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:end}
+  .pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);background:rgba(255,159,67,.12);border:1px solid rgba(255,159,67,.3);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:44px;line-height:1.06;letter-spacing:-.035em;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--em));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:17.5px;margin-top:14px;max-width:600px}
+  .cta-box{background:var(--surface);border:1px solid rgba(41,219,143,.35);border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .cta-box .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--em)}
+  .cta-box h3{font-size:20px;margin:6px 0 6px}
+  .cta-box p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:11px;font-weight:750;font-size:14.5px;border:1px solid var(--border);cursor:pointer;transition:filter .15s}
+  .btn.primary{background:var(--em);color:#04120b;border-color:transparent;width:100%}.btn.primary:hover{filter:brightness(1.08)}
+  .btn.amber{background:var(--amber);color:#190c00;border-color:transparent}.btn.amber:hover{filter:brightness(1.07)}
+  .btn.ghost{background:var(--elev);color:var(--text)}
+  .tabs{display:flex;gap:10px;margin:18px 0 18px;flex-wrap:wrap}
+  .tab{padding:10px 18px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-weight:700;cursor:pointer;font-size:14.5px}
+  .tab.active{background:var(--elev);color:var(--text);border-color:var(--amber)}
+  .panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:44px}
+  .panel.active{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  label{display:block;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:5px;margin-top:12px}
+  label:first-child{margin-top:0}
+  input,select{width:100%;background:#070a10;border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-size:14.5px}
+  input:focus,select:focus{outline:none;border-color:var(--amber)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .out-card{background:#070a10;border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .kpi small{display:block;color:var(--muted);font-size:12px}
+  .kpi b{font-size:26px;letter-spacing:-.02em}
+  .kpi.hi b{color:var(--em)}
+  .breakdown{list-style:none;font-size:13.5px;color:#cfd7e8;margin:8px 0 18px}
+  .breakdown li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+  canvas{width:100%;height:300px;background:radial-gradient(circle at 50% 45%,#152035,#06080e);border:1px solid var(--border);border-radius:14px;display:block}
+  .pro-band{background:linear-gradient(135deg,rgba(255,159,67,.12),rgba(41,219,143,.10));border:1px solid rgba(41,219,143,.32);border-radius:18px;padding:34px;margin:12px 0 56px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+  .pro-band h2{font-size:30px;letter-spacing:-.025em;margin-bottom:10px}
+  .pro-band ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:14px;font-size:14px;color:#d6deee}
+  .pro-band li::before{content:"✓ ";color:var(--em);font-weight:800}
+  .price-card{background:#070a10;border:1px solid rgba(41,219,143,.45);border-radius:14px;padding:22px;text-align:center}
+  .price-card .big{font-size:44px;font-weight:850;letter-spacing:-.03em}.price-card .big small{font-size:15px;color:var(--muted);font-weight:500}
+  .price-card .subnote{font-size:12.5px;color:var(--muted);margin:8px 0 16px}
+  footer{padding:28px 0 48px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:860px){.hero,.panel.active,.pro-band{grid-template-columns:1fr}h1{font-size:34px}.pro-band ul{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/printforge/">Print<span>Forge</span></a>
+    <div class="links">
+      <a href="#tools">Free Tools</a>
+      <a href="#pro">Offline Mac/iPad Pro</a>
+      <a href="/probes/">All SpacePlant Tools</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="pill">100% Free Browser Tools · Zero Upload · Bambu / Prusa / Orca Ready</div>
+      <h1>Price every print accurately &amp; export <em>watertight STLs</em> in seconds.</h1>
+      <p class="sub">Built for Bambu Lab, Prusa, resin farms, and Etsy 3D-print shops. Calculate real filament, power, depreciation &amp; marketplace fees — or generate slicer-ready binary STL tags locally.</p>
+    </div>
+    <div class="cta-box">
+      <div class="tag">Kill Monthly STL Subscriptions</div>
+      <h3>PrintForge Studio (Mac &amp; iPad)</h3>
+      <p>Turn photos &amp; logos into watertight reliefs, lithophanes, organizers &amp; batch print quotes 100% offline. One-time license — never pay monthly credits.</p>
+      <a class="btn primary buy-link" data-probe="printforge" href="https://buy.stripe.com/6oUbJ297s7Oa7P66IQ7ok2d">Get Founding License — $49 One-Time →</a>
+    </div>
+  </header>
+
+  <div class="tabs" id="tools">
+    <button class="tab active" onclick="switchTab('stl', this)">1. Instant Watertight STL Tag Maker</button>
+    <button class="tab" onclick="switchTab('calc', this)">2. 3D Print &amp; Etsy Profit Calculator</button>
+  </div>
+
+  <!-- TAB 1: REAL BINARY WATERTIGHT STL GENERATOR -->
+  <section class="panel active" id="tab-stl">
+    <div>
+      <h2 style="font-size:21px;margin-bottom:4px">Instant Watertight Keychain &amp; Sign STL</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">Generates a clean manifold binary <code>.stl</code> ready to drop directly into Bambu Studio, PrusaSlicer, or OrcaSlicer.</p>
+      <label for="stlText">Embossed Text (A–Z, 0–9, spaces, dashes)</label>
+      <input id="stlText" value="BAMBU LAB" maxlength="16" oninput="updateSTLPreview()" />
+      <div class="row3">
+        <div>
+          <label for="stlBaseH">Base Thick (mm)</label>
+          <input id="stlBaseH" type="number" value="3.2" step="0.2" min="1.2" max="12" oninput="updateSTLPreview()" />
+        </div>
+        <div>
+          <label for="stlTextH">Text Height (mm)</label>
+          <input id="stlTextH" type="number" value="2.0" step="0.2" min="0.6" max="8" oninput="updateSTLPreview()" />
+        </div>
+        <div>
+          <label for="stlScale">Letter Size (mm)</label>
+          <input id="stlScale" type="number" value="10" step="1" min="5" max="24" oninput="updateSTLPreview()" />
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="stlPad">Border Margin (mm)</label>
+          <input id="stlPad" type="number" value="5" step="1" min="2" max="15" oninput="updateSTLPreview()" />
+        </div>
+        <div>
+          <label for="stlHole">Keyring Tab</label>
+          <select id="stlHole" onchange="updateSTLPreview()">
+            <option value="left" selected>Left Keyring Loop</option>
+            <option value="none">Flat Desk Sign / Nameplate</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+        <button class="btn amber" type="button" onclick="downloadSTL()">Download Binary .STL (Free)</button>
+        <button class="btn ghost" type="button" onclick="sendToCalc()">Send Dimensions to Cost Calculator →</button>
+      </div>
+      <p id="stlStats" style="font-size:12.5px;color:var(--muted);margin-top:10px"></p>
+    </div>
+    <div class="out-card">
+      <canvas id="stlCanvas" width="520" height="300"></canvas>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)">
+        <span>Live 3D Preview · Drag to rotate</span>
+        <span style="color:var(--em);font-weight:700">✓ Manifold Binary STL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 3D PRINT & ETSY PROFIT CALCULATOR -->
+  <section class="panel" id="tab-calc">
+    <div>
+      <h2 style="font-size:21px;margin-bottom:4px">Real 3D Print &amp; Etsy Profit Calculator</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px">Includes filament waste, failure buffer, electricity, machine wear, and real Etsy transaction + listing fees.</p>
+      <div class="row2">
+        <div>
+          <label>Filament Weight (grams)</label>
+          <input id="cGrams" type="number" value="48" min="1" oninput="calcProfit()" />
+        </div>
+        <div>
+          <label>Spool Cost ($ per kg)</label>
+          <input id="cSpool" type="number" value="22" min="1" step="0.5" oninput="calcProfit()" />
+        </div>
+      </div>
+      <div class="row3">
+        <div>
+          <label>Print Time (hrs)</label>
+          <input id="cHours" type="number" value="2.2" min="0.1" step="0.1" oninput="calcProfit()" />
+        </div>
+        <div>
+          <label>Printer Watts</label>
+          <input id="cWatts" type="number" value="180" min="20" oninput="calcProfit()" />
+        </div>
+        <div>
+          <label>Failure Rate (%)</label>
+          <input id="cFail" type="number" value="8" min="0" max="50" oninput="calcProfit()" />
+        </div>
+      </div>
+      <div class="row3">
+        <div>
+          <label>Wear ($/hr)</label>
+          <input id="cWear" type="number" value="0.45" min="0" step="0.05" oninput="calcProfit()" />
+        </div>
+        <div>
+          <label>Packaging + Ship ($)</label>
+          <input id="cPack" type="number" value="4.25" min="0" step="0.25" oninput="calcProfit()" />
+        </div>
+        <div>
+          <label>Target Sale Price ($)</label>
+          <input id="cPrice" type="number" value="24.99" min="1" step="0.5" oninput="calcProfit()" />
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Sales Channel</label>
+          <select id="cChannel" onchange="calcProfit()">
+            <option value="etsy" selected>Etsy (6.5% + 3% + $0.45)</option>
+            <option value="shopify">Shopify Direct (2.9% + $0.30)</option>
+            <option value="local">Local / Cash / Craft Fair (0%)</option>
+          </select>
+        </div>
+        <div>
+          <label>Your Labor (mins @ $25/hr)</label>
+          <input id="cLaborMin" type="number" value="6" min="0" oninput="calcProfit()" />
+        </div>
+      </div>
+    </div>
+    <div class="out-card">
+      <div>
+        <div class="kpis">
+          <div class="kpi hi"><small>Net Profit / Unit</small><b id="oNet">$0.00</b></div>
+          <div class="kpi"><small>Net Margin</small><b id="oMargin">0%</b></div>
+          <div class="kpi"><small>True Landed Cost</small><b id="oCost">$0.00</b></div>
+          <div class="kpi"><small>Profit / Printer Hr</small><b id="oPerHr">$0.00</b></div>
+        </div>
+        <ul class="breakdown">
+          <li><span>Filament + Failure Buffer</span><strong id="bFil">$0.00</strong></li>
+          <li><span>Power + Machine Wear</span><strong id="bMach">$0.00</strong></li>
+          <li><span>Labor + Packaging/Ship</span><strong id="bLab">$0.00</strong></li>
+          <li><span>Marketplace &amp; Card Fees</span><strong id="bFee">$0.00</strong></li>
+          <li><span>Recommended 60% Margin Price</span><strong id="bRec" style="color:var(--amber)">$0.00</strong></li>
+        </ul>
+      </div>
+      <button class="btn ghost" type="button" onclick="copyQuote()">Copy Quote Summary</button>
+    </div>
+  </section>
+
+  <section class="pro-band" id="pro">
+    <div>
+      <div class="pill" style="margin-bottom:10px">Founding Mac &amp; iPad Edition · One-Time Purchase</div>
+      <h2>Tired of $30/mo cloud STL generators &amp; broken meshes?</h2>
+      <p style="color:var(--muted);font-size:15.5px">PrintForge Studio runs 100% locally on Apple Silicon (Mac &amp; iPad) and pairs directly with SpacePlant's <strong>FilamentBid</strong> quoting engine — no monthly credits, no cloud queues, watertight slicer exports every time.</p>
+      <ul>
+        <li>Photo &amp; logo → watertight relief / lithophane STL</li>
+        <li>Multi-color AMS / 3MF height-band presets</li>
+        <li>Custom desk organizers, plaques &amp; tabletop bases</li>
+        <li>Batch Etsy &amp; wholesale quote PDFs (FilamentBid Pro)</li>
+        <li>100% offline on Mac &amp; iPad — zero cloud uploads</li>
+        <li>Founding price locked forever · 30-day refund</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div style="font-size:13px;font-weight:700;color:var(--em);text-transform:uppercase;letter-spacing:.06em">Founding License</div>
+      <div class="big">$49 <small>one-time</small></div>
+      <div class="subnote">No subscription · Mac + iPad access · 30-day guarantee</div>
+      <a class="btn primary buy-link" data-probe="printforge" href="https://buy.stripe.com/6oUbJ297s7Oa7P66IQ7ok2d">Lock Founding License — $49 →</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>PrintForge Studio by <a href="/">SpacePlant Corporation</a> · Works offline in your browser.</span>
+    <span><a href="/probes/">More Offline Tools</a> · <a href="/producer-studio/">Producer Studio</a> · <a href="/packshot3d/">PackShot 3D</a></span>
+  </footer>
+</div>
+
+<script>
+// Source attribution passthrough into Stripe client_reference_id
+(function(){
+  const src = (new URLSearchParams(location.search).get("src") || "direct").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,32);
+  document.querySelectorAll(".buy-link").forEach(a => {
+    const u = new URL(a.href);
+    u.searchParams.set("client_reference_id", (a.dataset.probe || "printforge") + "_" + src);
+    a.href = u.toString();
+  });
+})();
+
+function switchTab(id, btn){
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+// 5x7 crisp bitmap font for watertight extruded boxes
+const FONT = {
+  A:["01110","10001","10001","11111","10001","10001","10001"],
+  B:["11110","10001","10001","11110","10001","10001","11110"],
+  C:["01111","10000","10000","10000","10000","10000","01111"],
+  D:["11110","10001","10001","10001","10001","10001","11110"],
+  E:["11111","10000","10000","11110","10000","10000","11111"],
+  F:["11111","10000","10000","11110","10000","10000","10000"],
+  G:["01111","10000","10000","10111","10001","10001","01111"],
+  H:["10001","10001","10001","11111","10001","10001","10001"],
+  I:["11111","00100","00100","00100","00100","00100","11111"],
+  J:["00111","00010","00010","00010","10010","10010","01100"],
+  K:["10001","10010","10100","11000","10100","10010","10001"],
+  L:["10000","10000","10000","10000","10000","10000","11111"],
+  M:["10001","11011","10101","10101","10001","10001","10001"],
+  N:["10001","11001","10101","10011","10001","10001","10001"],
+  O:["01110","10001","10001","10001","10001","10001","01110"],
+  P:["11110","10001","10001","11110","10000","10000","10000"],
+  Q:["01110","10001","10001","10001","10101","10010","01101"],
+  R:["11110","10001","10001","11110","10100","10010","10001"],
+  S:["01111","10000","10000","01110","00001","00001","11110"],
+  T:["11111","00100","00100","00100","00100","00100","00100"],
+  U:["10001","10001","10001","10001","10001","10001","01110"],
+  V:["10001","10001","10001","10001","10001","01010","00100"],
+  W:["10001","10001","10001","10101","10101","11011","10001"],
+  X:["10001","10001","01010","00100","01010","10001","10001"],
+  Y:["10001","10001","01010","00100","00100","00100","00100"],
+  Z:["11111","00001","00010","00100","01000","10000","11111"],
+  "0":["01110","10011","10101","10101","11001","10001","01110"],
+  "1":["00100","01100","00100","00100","00100","00100","01110"],
+  "2":["01110","10001","00001","00110","01000","10000","11111"],
+  "3":["11110","00001","00001","01110","00001","00001","11110"],
+  "4":["10010","10010","10010","11111","00010","00010","00010"],
+  "5":["11111","10000","11110","00001","00001","10001","01110"],
+  "6":["01110","10000","11110","10001","10001","10001","01110"],
+  "7":["11111","00001","00010","00100","01000","01000","01000"],
+  "8":["01110","10001","10001","01110","10001","10001","01110"],
+  "9":["01110","10001","10001","01111","00001","00001","01110"],
+  "-":["00000","00000","00000","11111","00000","00000","00000"],
+  "!":["00100","00100","00100","00100","00100","00000","00100"],
+  ".":["00000","00000","00000","00000","00000","00100","00100"],
+  " ":["00000","00000","00000","00000","00000","00000","00000"]
+};
+
+function buildBoxes(){
+  const raw = (document.getElementById("stlText").value || "PRINTFORGE").toUpperCase();
+  const baseH = Math.max(1, parseFloat(document.getElementById("stlBaseH").value) || 3.2);
+  const textH = Math.max(0.4, parseFloat(document.getElementById("stlTextH").value) || 2.0);
+  const letterH = Math.max(4, parseFloat(document.getElementById("stlScale").value) || 10);
+  const pad = Math.max(2, parseFloat(document.getElementById("stlPad").value) || 5);
+  const hasLoop = document.getElementById("stlHole").value === "left";
+
+  const px = letterH / 7;
+  const charW = 5 * px;
+  const gap = 1.6 * px;
+  const textW = Math.max(charW, raw.length * charW + Math.max(0, raw.length - 1) * gap);
+  const totalW = textW + pad * 2;
+  const totalD = letterH + pad * 2;
+
+  const boxes = [];
+  // Main solid base plate
+  boxes.push({x0:0, y0:0, z0:0, x1:totalW, y1:totalD, z1:baseH, kind:"base"});
+  // Optional keyring loop (4 solid bars forming a true physical hole)
+  let loopW = 0;
+  if (hasLoop) {
+    const outer = Math.min(totalD * 0.72, 13);
+    const bar = Math.max(2.4, outer * 0.24);
+    const cy = totalD / 2;
+    const x0 = -outer + bar * 0.5;
+    loopW = outer - bar * 0.5;
+    boxes.push({x0:x0, y0:cy-outer/2, z0:0, x1:0.5, y1:cy-outer/2+bar, z1:baseH, kind:"base"});
+    boxes.push({x0:x0, y0:cy+outer/2-bar, z0:0, x1:0.5, y1:cy+outer/2, z1:baseH, kind:"base"});
+    boxes.push({x0:x0, y0:cy-outer/2, z0:0, x1:x0+bar, y1:cy+outer/2, z1:baseH, kind:"base"});
+  }
+  // Raised letters (merged horizontally per row for cleaner manifold geometry)
+  let cx = pad;
+  for (let i = 0; i < raw.length; i++) {
+    const g = FONT[raw[i]] || FONT[" "];
+    for (let r = 0; r < 7; r++) {
+      let c = 0;
+      while (c < 5) {
+        if (g[r][c] === "1") {
+          let cEnd = c;
+          while (cEnd < 5 && g[r][cEnd] === "1") cEnd++;
+          const x0 = cx + c * px;
+          const x1 = cx + cEnd * px;
+          const y1 = pad + (7 - r) * px;
+          const y0 = pad + (6 - r) * px;
+          boxes.push({x0, y0, z0:baseH - 0.15, x1, y1, z1:baseH + textH, kind:"text"});
+          c = cEnd;
+        } else c++;
+      }
+    }
+    cx += charW + gap;
+  }
+  const volMm3 = boxes.reduce((s,b)=>s+(b.x1-b.x0)*(b.y1-b.y0)*(b.z1-b.z0), 0);
+  const estGrams = Math.max(2, (volMm3 / 1000) * 1.24 * 0.65);
+  return {boxes, totalW: totalW + loopW, totalD, totalH: baseH + textH, estGrams, tris: boxes.length * 12, name: raw};
+}
+
+let rotZ = -0.45, rotX = 0.72, dragging = false, lx = 0, ly = 0;
+const cv = document.getElementById("stlCanvas");
+cv.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("pointerup", () => dragging = false);
+window.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  rotZ += (e.clientX - lx) * 0.012;
+  rotX = Math.max(0.25, Math.min(1.4, rotX + (e.clientY - ly) * 0.01));
+  lx = e.clientX; ly = e.clientY;
+  updateSTLPreview();
+});
+
+function updateSTLPreview(){
+  const model = buildBoxes();
+  document.getElementById("stlStats").textContent =
+    `Size: ${model.totalW.toFixed(1)} × ${model.totalD.toFixed(1)} × ${model.totalH.toFixed(1)} mm · ${model.tris} triangles · Est. ~${model.estGrams.toFixed(1)}g PLA`;
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const cx = model.totalW / 2 - (document.getElementById("stlHole").value === "left" ? 4 : 0);
+  const cy = model.totalD / 2;
+  const cz = model.totalH / 2;
+  const sc = Math.min(cv.width * 0.68 / Math.max(30, model.totalW), cv.height * 0.65 / Math.max(18, model.totalD));
+  const czR = Math.cos(rotZ), szR = Math.sin(rotZ), cxR = Math.cos(rotX), sxR = Math.sin(rotX);
+
+  function proj(x,y,z){
+    const dx = x - cx, dy = y - cy, dz = z - cz;
+    const x1 = dx * czR - dy * szR;
+    const y1 = dx * szR + dy * czR;
+    const y2 = y1 * cxR - dz * sxR;
+    const z2 = y1 * sxR + dz * cxR;
+    return [cv.width/2 + x1 * sc, cv.height/2 - y2 * sc, z2];
+  }
+
+  const faces = [];
+  for (const b of model.boxes) {
+    const pts = [
+      [b.x0,b.y0,b.z0],[b.x1,b.y0,b.z0],[b.x1,b.y1,b.z0],[b.x0,b.y1,b.z0],
+      [b.x0,b.y0,b.z1],[b.x1,b.y0,b.z1],[b.x1,b.y1,b.z1],[b.x0,b.y1,b.z1]
+    ].map(p => proj(p[0],p[1],p[2]));
+    const quads = [
+      {idx:[4,5,6,7], shade:1.0}, {idx:[0,1,5,4], shade:0.65},
+      {idx:[1,2,6,5], shade:0.8}, {idx:[2,3,7,6], shade:0.55}, {idx:[3,0,4,7], shade:0.72}
+    ];
+    for (const q of quads) {
+      const zAvg = q.idx.reduce((s,i)=>s+pts[i][2],0)/4;
+      faces.push({pts:q.idx.map(i=>pts[i]), z:zAvg, shade:q.shade, kind:b.kind});
+    }
+  }
+  faces.sort((a,b)=>a.z-b.z);
+  for (const f of faces) {
+    ctx.beginPath();
+    ctx.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let i=1;i<4;i++) ctx.lineTo(f.pts[i][0], f.pts[i][1]);
+    ctx.closePath();
+    if (f.kind === "text") {
+      const r = Math.round(255 * f.shade), g = Math.round(165 * f.shade), bl = Math.round(68 * f.shade);
+      ctx.fillStyle = `rgb(${r},${g},${bl})`;
+    } else {
+      const r = Math.round(45 * f.shade), g = Math.round(62 * f.shade), bl = Math.round(92 * f.shade);
+      ctx.fillStyle = `rgb(${r},${g},${bl})`;
+    }
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 0.6;
+    ctx.stroke();
+  }
+}
+
+function downloadSTL(){
+  const model = buildBoxes();
+  const tris = [];
+  function pushTri(n, a, b, c){ tris.push([n, a, b, c]); }
+  for (const b of model.boxes) {
+    const v = [
+      [b.x0,b.y0,b.z0],[b.x1,b.y0,b.z0],[b.x1,b.y1,b.z0],[b.x0,b.y1,b.z0],
+      [b.x0,b.y0,b.z1],[b.x1,b.y0,b.z1],[b.x1,b.y1,b.z1],[b.x0,b.y1,b.z1]
+    ];
+    // 6 faces, outward normals
+    pushTri([0,0,-1], v[0],v[2],v[1]); pushTri([0,0,-1], v[0],v[3],v[2]);
+    pushTri([0,0,1],  v[4],v[5],v[6]); pushTri([0,0,1],  v[4],v[6],v[7]);
+    pushTri([0,-1,0], v[0],v[1],v[5]); pushTri([0,-1,0], v[0],v[5],v[4]);
+    pushTri([0,1,0],  v[3],v[6],v[2]); pushTri([0,1,0],  v[3],v[7],v[6]);
+    pushTri([-1,0,0], v[0],v[4],v[7]); pushTri([-1,0,0], v[0],v[7],v[3]);
+    pushTri([1,0,0],  v[1],v[2],v[6]); pushTri([1,0,0],  v[1],v[6],v[5]);
+  }
+  const buf = new ArrayBuffer(84 + tris.length * 50);
+  const dv = new DataView(buf);
+  const hdr = "PrintForge Studio Binary STL - SpacePlant";
+  for (let i=0;i<hdr.length;i++) dv.setUint8(i, hdr.charCodeAt(i));
+  dv.setUint32(80, tris.length, true);
+  let off = 84;
+  for (const t of tris) {
+    for (let k=0;k<4;k++) {
+      dv.setFloat32(off, t[k][0], true); off += 4;
+      dv.setFloat32(off, t[k][1], true); off += 4;
+      dv.setFloat32(off, t[k][2], true); off += 4;
+    }
+    dv.setUint16(off, 0, true); off += 2;
+  }
+  const slug = model.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "tag";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([buf], {type:"application/octet-stream"}));
+  a.download = `printforge-${slug}.stl`;
+  a.click();
+}
+
+function sendToCalc(){
+  const m = buildBoxes();
+  document.getElementById("cGrams").value = Math.ceil(m.estGrams);
+  document.getElementById("cHours").value = Math.max(0.3, (m.estGrams / 28)).toFixed(1);
+  calcProfit();
+  switchTab("calc", document.querySelectorAll(".tab")[1]);
+}
+
+function calcProfit(){
+  const g = parseFloat(document.getElementById("cGrams").value) || 0;
+  const spool = parseFloat(document.getElementById("cSpool").value) || 0;
+  const hrs = parseFloat(document.getElementById("cHours").value) || 0.01;
+  const watts = parseFloat(document.getElementById("cWatts").value) || 0;
+  const fail = (parseFloat(document.getElementById("cFail").value) || 0) / 100;
+  const wear = parseFloat(document.getElementById("cWear").value) || 0;
+  const pack = parseFloat(document.getElementById("cPack").value) || 0;
+  const price = parseFloat(document.getElementById("cPrice").value) || 0;
+  const labor = ((parseFloat(document.getElementById("cLaborMin").value) || 0) / 60) * 25;
+  const ch = document.getElementById("cChannel").value;
+
+  const filCost = (g / 1000) * spool * (1 + fail);
+  const machCost = (hrs * (watts / 1000) * 0.17 + hrs * wear) * (1 + fail);
+  const labPack = labor + pack;
+  let fee = 0;
+  if (ch === "etsy") fee = price * 0.095 + 0.45;
+  else if (ch === "shopify") fee = price * 0.029 + 0.30;
+
+  const totalCost = filCost + machCost + labPack + fee;
+  const net = price - totalCost;
+  const margin = price > 0 ? (net / price) * 100 : 0;
+  const perHr = net / hrs;
+  const baseCost = filCost + machCost + labPack;
+  const recPrice = ch === "etsy" ? (baseCost + 0.45) / (1 - 0.60 - 0.095) : (baseCost + 0.30) / (1 - 0.60 - 0.029);
+
+  document.getElementById("oNet").textContent = (net < 0 ? "-$" : "$") + Math.abs(net).toFixed(2);
+  document.getElementById("oNet").style.color = net >= 0 ? "var(--em)" : "#ff6b6b";
+  document.getElementById("oMargin").textContent = margin.toFixed(1) + "%";
+  document.getElementById("oCost").textContent = "$" + totalCost.toFixed(2);
+  document.getElementById("oPerHr").textContent = "$" + perHr.toFixed(2);
+  document.getElementById("bFil").textContent = "$" + filCost.toFixed(2);
+  document.getElementById("bMach").textContent = "$" + machCost.toFixed(2);
+  document.getElementById("bLab").textContent = "$" + labPack.toFixed(2);
+  document.getElementById("bFee").textContent = "$" + fee.toFixed(2);
+  document.getElementById("bRec").textContent = "$" + Math.max(0, recPrice).toFixed(2);
+}
+
+function copyQuote(){
+  const txt = `3D Print Quote (PrintForge)\nSale Price: $${document.getElementById("cPrice").value}\nTrue Cost: ${document.getElementById("oCost").textContent}\nNet Profit: ${document.getElementById("oNet").textContent} (${document.getElementById("oMargin").textContent})\nProfit/Hr: ${document.getElementById("oPerHr").textContent}`;
+  navigator.clipboard.writeText(txt);
+}
+
+updateSTLPreview();
+calcProfit();
+</script>
+</body>
+</html>

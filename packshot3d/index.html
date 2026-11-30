@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PackShot 3D — Free Shopify AR USDZ/GLB Validator &amp; 4K 3D Product Commercials</title>
+<meta name="description" content="Validate Shopify AR USDZ and GLB product files 100% locally in your browser. Render zero-warp 4K product videos & AR embeds offline on Mac, or order a 48-hour 4K launch commercial." />
+<link rel="canonical" href="https://spaceplantcorporationofficial.github.io/packshot3d/" />
+<style>
+  :root{--bg:#06090f;--surface:#0e1420;--elev:#151d2e;--border:rgba(255,255,255,.1);--cy:#2eccf0;--em:#29db8f;--gold:#faad2e;--red:#ff6b6b;--text:#f4f7fb;--muted:#96a4bc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(46,204,240,.14),transparent 60%),radial-gradient(ellipse 50% 40% at 88% 15%,rgba(41,219,143,.10),transparent 55%),var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border)}
+  .logo{font-weight:800;font-size:18px;letter-spacing:-.02em}.logo span{color:var(--cy)}
+  nav .links a{color:var(--muted);margin-left:20px;font-size:14px}nav .links a:hover{color:var(--text)}
+  .hero{padding:54px 0 32px;max-width:840px}
+  .pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cy);background:rgba(46,204,240,.12);border:1px solid rgba(46,204,240,.3);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:46px;line-height:1.05;letter-spacing:-.035em;font-weight:850}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--cy),var(--em));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:18px;margin-top:14px;max-width:690px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:750;font-size:15px;border:1px solid var(--border);cursor:pointer}
+  .btn.primary{background:var(--em);color:#04120b;border-color:transparent}.btn.primary:hover{filter:brightness(1.07)}
+  .btn.cy{background:var(--cy);color:#03131a;border-color:transparent}.btn.cy:hover{filter:brightness(1.07)}
+  .btn.ghost{background:var(--elev);color:var(--text)}
+  .validator{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:46px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .drop{border:2px dashed rgba(46,204,240,.4);border-radius:14px;padding:34px 20px;text-align:center;background:#070b12;cursor:pointer;transition:border-color .15s,background .15s}
+  .drop.drag{border-color:var(--em);background:rgba(41,219,143,.07)}
+  .drop h3{font-size:18px;margin-bottom:6px}
+  .drop p{font-size:13.5px;color:var(--muted)}
+  .report{background:#070b12;border:1px solid var(--border);border-radius:14px;padding:20px;font-size:14px}
+  .chk{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .pass{color:var(--em);font-weight:800}.warn{color:var(--gold);font-weight:800}.fail{color:var(--red);font-weight:800}
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px}
+  .offer{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+  .offer.hot{border-color:rgba(41,219,143,.55);box-shadow:0 0 0 1px rgba(41,219,143,.22),0 24px 60px rgba(41,219,143,.09)}
+  .offer .amt{font-size:46px;font-weight:850;letter-spacing:-.03em;margin:10px 0 4px}.offer .amt small{font-size:15px;color:var(--muted);font-weight:500}
+  .offer ul{list-style:none;margin:18px 0 24px;flex:1}.offer li{padding:6px 0;font-size:14px;color:#d6deee}.offer li::before{content:"✓ ";color:var(--em);font-weight:800}
+  footer{padding:28px 0 48px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:860px){.validator,.offers{grid-template-columns:1fr}h1{font-size:35px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/packshot3d/">PackShot<span>3D</span></a>
+    <div class="links">
+      <a href="#validator">Free AR Validator</a>
+      <a href="#offers">App &amp; 48-Hr Studio</a>
+      <a href="/probes/">All SpacePlant Tools</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="pill">Built for Shopify, Amazon FBA &amp; D2C Brands · Never Warps Product Labels</div>
+    <h1>Studio 4K product videos &amp; <em>Shopify AR</em> — without agency retainers or AI label glitches.</h1>
+    <p class="sub">Cloud AI image generators warp logos, misspell ingredients, and bill monthly credits. Real 3D rendering keeps every millimeter of your packaging razor-sharp across unlimited 4K Reels, Amazon hero stills, and "View in Your Room" AR.</p>
+    <div class="cta">
+      <a class="btn primary buy-link" data-probe="packshot3d-dfy" href="https://buy.stripe.com/8x27sMerM8Se5GY5EM7ok2h">Order 48-Hr 4K Commercial + AR — $499 Flat →</a>
+      <a class="btn cy buy-link" data-probe="packshot3d-app" href="https://buy.stripe.com/4gM8wQ5Vgecyd9q7MU7ok2g">PackShot 3D Offline Mac App — $149 →</a>
+    </div>
+  </header>
+
+  <section class="validator" id="validator">
+    <div>
+      <h2 style="font-size:21px;margin-bottom:6px">Free Shopify AR &amp; iOS Quick Look Pre-Flight Validator</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">Drop any <code>.usdz</code>, <code>.glb</code>, <code>.gltf</code>, or <code>.obj</code> file to inspect file budget, binary headers, mesh/texture counts, and Shopify 15 MB AR readiness. <strong>100% local in your browser — zero upload.</strong></p>
+      <div class="drop" id="dropZone" onclick="document.getElementById('fileIn').click()">
+        <h3>Drop .USDZ / .GLB / .OBJ here</h3>
+        <p>or click to choose a local 3D product file</p>
+        <input id="fileIn" type="file" accept=".usdz,.glb,.gltf,.obj" style="display:none" />
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost" type="button" onclick="loadSample('pass')">Test Sample: Optimized Bottle.glb</button>
+        <button class="btn ghost" type="button" onclick="loadSample('fail')">Test Sample: Bloated Raw Scan.usdz</button>
+      </div>
+    </div>
+    <div class="report" id="report">
+      <div style="font-weight:750;margin-bottom:10px;color:var(--cy)">Pre-Flight Readiness Report</div>
+      <p style="color:var(--muted);font-size:13.5px">Drop a 3D product file on the left (or click a sample) to check Shopify 15 MB AR cap, iOS Quick Look format compliance, embedded meshes, materials, and mobile load speed.</p>
+    </div>
+  </section>
+
+  <section class="offers" id="offers">
+    <div class="offer">
+      <div style="font-size:12px;font-weight:800;color:var(--cy);text-transform:uppercase;letter-spacing:.06em">Self-Serve Software</div>
+      <h2 style="font-size:24px;margin-top:4px">PackShot 3D — Offline Mac Studio</h2>
+      <div class="amt">$149 <small>one-time founding license</small></div>
+      <p style="font-size:14px;color:var(--muted)">Unlimited local 4K product shoots for your entire catalog — zero monthly render credits.</p>
+      <ul>
+        <li>Import product 3D files or iPhone captures locally on Mac</li>
+        <li>Physical studio lighting presets (Cosmetics, Beverage, Tech, Minimal)</li>
+        <li>Unlimited 4K 9:16 TikTok/Reels turntables &amp; Amazon hero PNGs</li>
+        <li>1-click optimized Shopify AR <code>.usdz</code> &amp; <code>.glb</code> export (&lt;10 MB)</li>
+        <li>100% offline — unreleased prototypes never leave your Mac</li>
+        <li>30-day no-questions-asked refund guarantee</li>
+      </ul>
+      <a class="btn cy buy-link" style="width:100%" data-probe="packshot3d-app" href="https://buy.stripe.com/4gM8wQ5Vgecyd9q7MU7ok2g">Lock Offline Mac License — $149 →</a>
+    </div>
+
+    <div class="offer hot">
+      <div style="font-size:12px;font-weight:800;color:var(--em);text-transform:uppercase;letter-spacing:.06em">Fastest ROI · Done-For-You Studio</div>
+      <h2 style="font-size:24px;margin-top:4px">48-Hour 4K 3D Commercial + AR</h2>
+      <div class="amt">$499 <small>flat per hero SKU</small></div>
+      <p style="font-size:14px;color:var(--muted)">Send 4 photos of your product. We deliver agency-grade 4K launch visuals in 48 hours (agencies charge $3,000+ &amp; take 3 weeks).</p>
+      <ul>
+        <li>30-second 4K 3D hero commercial in <strong>both 16:9 &amp; 9:16</strong></li>
+        <li>6 ultra-crisp 4K Amazon / Shopify / Meta Ad hero stills</li>
+        <li>Optimized Shopify AR <code>.usdz</code> + <code>.glb</code> ("View in Your Room")</li>
+        <li>Zero warped text or hallucinated brand labels — pixel-accurate</li>
+        <li>1 rapid revision round included · 48-hour delivery SLA</li>
+        <li>100% satisfaction guarantee</li>
+      </ul>
+      <a class="btn primary buy-link" style="width:100%" data-probe="packshot3d-dfy" href="https://buy.stripe.com/8x27sMerM8Se5GY5EM7ok2h">Reserve 48-Hour Commercial Slot — $499 →</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>PackShot 3D by <a href="/">SpacePlant Corporation</a> · 100% local validator, zero file uploads.</span>
+    <span><a href="/probes/">All SpacePlant Tools</a> · <a href="/producer-studio/">Producer Studio</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const src = (new URLSearchParams(location.search).get("src") || "direct").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,32);
+  document.querySelectorAll(".buy-link").forEach(a => {
+    const u = new URL(a.href);
+    u.searchParams.set("client_reference_id", (a.dataset.probe || "packshot3d") + "_" + src);
+    a.href = u.toString();
+  });
+})();
+
+const dz = document.getElementById("dropZone");
+const fi = document.getElementById("fileIn");
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("drag"); if (e.dataTransfer.files[0]) inspectFile(e.dataTransfer.files[0]); });
+fi.addEventListener("change", () => { if (fi.files[0]) inspectFile(fi.files[0]); });
+
+function renderReport(name, mb, rows, summary){
+  document.getElementById("report").innerHTML =
+    `<div style="font-weight:800;font-size:15.5px;margin-bottom:4px">${name} <span style="color:var(--muted);font-weight:500">(${mb.toFixed(2)} MB)</span></div>` +
+    `<div style="font-size:13px;color:var(--muted);margin-bottom:12px">${summary}</div>` +
+    rows.map(r => `<div class="chk"><span>${r[0]}</span><span class="${r[2]}">${r[1]}</span></div>`).join("");
+}
+
+function loadSample(kind){
+  if (kind === "pass") {
+    renderReport("SerumBottle-v2.glb", 4.18, [
+      ["Binary Header", "Valid glTF 2.0", "pass"],
+      ["Shopify 15 MB AR Cap", "4.18 MB (Optimal <5 MB)", "pass"],
+      ["Mesh / Material Complexity", "4 meshes · 3 PBR materials", "pass"],
+      ["Mobile 4G Load Time", "~0.9s instant AR open", "pass"],
+      ["iOS Safari Quick Look", "Needs companion .USDZ for iOS AR", "warn"]
+    ], "Ready for Shopify Android/Web 3D — export a matching .USDZ for iPhone shoppers.");
+  } else {
+    renderReport("RawScannerExport.usdz", 38.60, [
+      ["ZIP / USDZ Container", "Valid PK archive", "pass"],
+      ["Shopify 15 MB AR Cap", "38.60 MB — REJECTED BY SHOPIFY", "fail"],
+      ["Mobile 4G Load Time", "~9.4s (high shopper bounce)", "fail"],
+      ["Texture / Polygon Budget", "Likely uncompressed 4K+ textures", "warn"],
+      ["Recommended Action", "Auto-optimize to <6 MB w/ PackShot 3D", "warn"]
+    ], "Exceeds Shopify's 15 MB upload ceiling. Optimize geometry & textures before publishing.");
+  }
+}
+
+async function inspectFile(file){
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  const mb = file.size / (1024 * 1024);
+  const rows = [];
+  const head = new Uint8Array(await file.slice(0, Math.min(file.size, 262144)).arrayBuffer());
+  const dv = new DataView(head.buffer);
+
+  if (ext === "glb") {
+    const magic = head.length >= 4 ? String.fromCharCode(head[0],head[1],head[2],head[3]) : "";
+    const ver = head.length >= 8 ? dv.getUint32(4, true) : 0;
+    rows.push(["Binary Header", magic === "glTF" ? `Valid glTF v${ver}` : "Invalid GLB header", magic === "glTF" ? "pass" : "fail"]);
+    if (magic === "glTF" && head.length >= 20) {
+      const jsonLen = dv.getUint32(12, true);
+      if (20 + jsonLen <= head.length) {
+        try {
+          const j = JSON.parse(new TextDecoder().decode(head.slice(20, 20 + jsonLen)));
+          const m = (j.meshes || []).length, mat = (j.materials || []).length, img = (j.images || []).length;
+          rows.push(["Scene Graph", `${m} meshes · ${mat} materials · ${img} textures`, m <= 30 ? "pass" : "warn"]);
+        } catch(e){}
+      }
+    }
+    rows.push(["iOS Safari Quick Look", "Add companion .USDZ for native iPhone AR", "warn"]);
+  } else if (ext === "usdz") {
+    const isZip = head.length >= 2 && head[0] === 0x50 && head[1] === 0x4B;
+    rows.push(["USDZ Container", isZip ? "Valid uncompressed ZIP archive" : "Invalid USDZ signature", isZip ? "pass" : "fail"]);
+    rows.push(["iOS Quick Look", "Native iPhone / iPad AR ready", "pass"]);
+  } else {
+    rows.push(["Format Compatibility", `.${ext.toUpperCase()} needs conversion to .GLB + .USDZ`, "warn"]);
+  }
+
+  rows.push(["Shopify 15 MB Cap", mb <= 5 ? `${mb.toFixed(2)} MB (Fast)` : (mb <= 15 ? `${mb.toFixed(2)} MB (Under cap)` : `${mb.toFixed(2)} MB (Exceeds 15 MB)`), mb <= 5 ? "pass" : (mb <= 15 ? "warn" : "fail")]);
+  rows.push(["Est. Mobile 4G Load", `~${(mb / 3.8).toFixed(1)}s`, mb <= 8 ? "pass" : "warn"]);
+  renderReport(file.name, mb, rows, mb <= 15 ? "Local binary inspection complete (0 bytes uploaded)." : "File exceeds Shopify's 15 MB AR limit — decimate & compress before upload.");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FieldSite 3D Closer — Free 60-Second Deck &amp; Remodel Quote Builder + 3D Preview</title>
+<meta name="description" content="Price decks & outdoor builds in 60 seconds with a live 3D isometric layout and printable homeowner proposal. Founding iPad Pro pass adds live on-site 3D walkthroughs." />
+<link rel="canonical" href="https://spaceplantcorporationofficial.github.io/deckcloser/" />
+<style>
+  :root{--bg:#070a0d;--surface:#0f141b;--elev:#171f2a;--border:rgba(255,255,255,.1);--em:#29db8f;--cedar:#e09145;--cy:#38bdf8;--text:#f4f7fb;--muted:#97a5bc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(224,145,69,.15),transparent 60%),radial-gradient(ellipse 50% 40% at 88% 15%,rgba(41,219,143,.10),transparent 55%),var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border)}
+  .logo{font-weight:800;font-size:18px;letter-spacing:-.02em}.logo span{color:var(--cedar)}
+  nav .links a{color:var(--muted);margin-left:20px;font-size:14px}nav .links a:hover{color:var(--text)}
+  .hero{padding:52px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+  .pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cedar);background:rgba(224,145,69,.12);border:1px solid rgba(224,145,69,.32);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:44px;line-height:1.06;letter-spacing:-.035em;font-weight:850}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--cedar),var(--em));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:17.5px;margin-top:14px}
+  .cta-card{background:var(--surface);border:1px solid rgba(41,219,143,.35);border-radius:16px;padding:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:11px;font-weight:750;font-size:14.5px;border:1px solid var(--border);cursor:pointer}
+  .btn.primary{background:var(--em);color:#04120b;border-color:transparent;width:100%}.btn.primary:hover{filter:brightness(1.07)}
+  .btn.cedar{background:var(--cedar);color:#1a0c00;border-color:transparent}
+  .btn.ghost{background:var(--elev);color:var(--text)}
+  .builder{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:46px;display:grid;grid-template-columns:1fr 1.05fr;gap:26px}
+  label{display:block;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:5px;margin-top:12px}
+  label:first-child{margin-top:0}
+  input,select{width:100%;background:#070a0f;border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-size:14.5px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  canvas{width:100%;height:260px;background:radial-gradient(circle at 50% 40%,#15202e,#070a0f);border:1px solid var(--border);border-radius:14px;display:block;margin-bottom:14px}
+  .quote{background:#070a0f;border:1px solid var(--border);border-radius:14px;padding:18px}
+  .quote .total{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:10px}
+  .quote .total b{font-size:34px;color:var(--em);letter-spacing:-.02em}
+  .qlist{list-style:none;font-size:13.5px;color:#d6deee}
+  .qlist li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+  .pro{background:linear-gradient(135deg,rgba(224,145,69,.12),rgba(41,219,143,.10));border:1px solid rgba(41,219,143,.35);border-radius:18px;padding:34px;margin-bottom:56px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}
+  .pro ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:14px;font-size:14px;color:#d6deee}
+  .pro li::before{content:"✓ ";color:var(--em);font-weight:800}
+  .pbox{background:#070a0f;border:1px solid rgba(41,219,143,.45);border-radius:14px;padding:22px;text-align:center}
+  .pbox .big{font-size:44px;font-weight:850;letter-spacing:-.03em}.pbox .big small{font-size:15px;color:var(--muted);font-weight:500}
+  footer{padding:28px 0 48px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media print{nav,.hero,.pro,footer,.noprint{display:none!important}body{background:#fff;color:#000}.builder{border:0;background:#fff;grid-template-columns:1fr}.quote{background:#fff;border:1px solid #ccc;color:#000}.qlist{color:#000}}
+  @media(max-width:860px){.hero,.builder,.pro{grid-template-columns:1fr}h1{font-size:34px}.pro ul{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/deckcloser/">FieldSite<span>3D</span></a>
+    <div class="links">
+      <a href="#builder">Free Bid Builder</a>
+      <a href="#pro">iPad 3D Closer</a>
+      <a href="/probes/">All SpacePlant Tools</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="pill">Built for Deck Builders, Remodelers &amp; Outdoor Contractors</div>
+      <h1>Close $25,000 deck bids <em>in the backyard</em> — in 60 seconds flat.</h1>
+      <p class="sub">Stop losing jobs waiting 5 days to email a 2D estimate. Build an itemized material + labor proposal with a live 3D layout right here — or upgrade to FieldSite 3D on iPad for live walk-in 3D previews offline.</p>
+    </div>
+    <div class="cta-card">
+      <div style="font-size:11.5px;font-weight:800;color:var(--em);text-transform:uppercase;letter-spacing:.07em">Close 1 Extra Job = 10 Years Paid</div>
+      <h3 style="font-size:20px;margin:6px 0">FieldSite 3D Closer (iPad &amp; Mac)</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">Walk homeowners through a 60 FPS 3D deck/remodel in their backyard, swap cedar/composite/railing live, and hand them a signed PDF proposal offline.</p>
+      <a class="btn primary buy-link" data-probe="deckcloser" href="https://buy.stripe.com/5kQcN683o8Seb1i5EM7ok2j">Lock Founding Contractor Pass — $199/yr →</a>
+    </div>
+  </header>
+
+  <section class="builder" id="builder">
+    <div class="noprint">
+      <h2 style="font-size:21px;margin-bottom:4px">60-Second Deck Bid &amp; Proposal Builder</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">Free, zero sign-up. Instant lumber/composite takeoff + printable homeowner quote.</p>
+      <div class="row2">
+        <div>
+          <label>Client / Project Name</label>
+          <input id="dClient" value="Backyard Cedar Deck" oninput="calcDeck()" />
+        </div>
+        <div>
+          <label>Decking Material</label>
+          <select id="dMat" onchange="calcDeck()">
+            <option value="pt">Pressure-Treated Pine ($28/sqft)</option>
+            <option value="cedar" selected>Western Red Cedar ($44/sqft)</option>
+            <option value="comp">Premium Composite ($62/sqft)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div>
+          <label>Length (ft)</label>
+          <input id="dLen" type="number" value="20" min="6" max="60" oninput="calcDeck()" />
+        </div>
+        <div>
+          <label>Width (ft)</label>
+          <input id="dWid" type="number" value="14" min="6" max="40" oninput="calcDeck()" />
+        </div>
+        <div>
+          <label>Elevation (ft)</label>
+          <input id="dElev" type="number" value="3.5" step="0.5" min="1" max="14" oninput="calcDeck()" />
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Railing Style</label>
+          <select id="dRail" onchange="calcDeck()">
+            <option value="wood">Matching Wood Rail ($38/lf)</option>
+            <option value="alum" selected>Black Aluminum Baluster ($68/lf)</option>
+            <option value="cable">Stainless Cable Rail ($115/lf)</option>
+            <option value="none">No Railing (Ground-Level)</option>
+          </select>
+        </div>
+        <div>
+          <label>Options</label>
+          <select id="dExtra" onchange="calcDeck()">
+            <option value="stairs" selected>Wide Entry Stairs (+$1,450)</option>
+            <option value="lights">Stairs + LED Step/Post Lights (+$2,650)</option>
+            <option value="pergola">Stairs + Lights + Cedar Pergola (+$6,800)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Target Gross Margin (%)</label>
+          <input id="dMargin" type="number" value="38" min="10" max="70" oninput="calcDeck()" />
+        </div>
+        <div>
+          <label>Permit &amp; Footings ($)</label>
+          <input id="dPermit" type="number" value="1200" step="100" min="0" oninput="calcDeck()" />
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn cedar" type="button" onclick="window.print()">Print / Save Proposal PDF</button>
+        <button class="btn ghost" type="button" onclick="copyDeck()">Copy Estimate Text</button>
+      </div>
+    </div>
+
+    <div>
+      <canvas id="deckCanvas" width="560" height="260"></canvas>
+      <div class="quote">
+        <div class="total">
+          <div>
+            <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em" id="qTitle">Backyard Cedar Deck</div>
+            <div style="font-size:13px;color:#cfd7e8" id="qSpecs">20' × 14' (280 sq ft) · 3.5' elevation</div>
+          </div>
+          <b id="qTotal">$0</b>
+        </div>
+        <ul class="qlist">
+          <li><span>Framing, Footings &amp; Decking Material</span><strong id="qMat">$0</strong></li>
+          <li><span>Railing Package (<span id="qLf">0</span> lf)</span><strong id="qRail">$0</strong></li>
+          <li><span>Stairs, Lighting &amp; Add-Ons</span><strong id="qAdd">$0</strong></li>
+          <li><span>Installation Labor, Permits &amp; Overhead</span><strong id="qLab">$0</strong></li>
+          <li style="border:0;color:var(--em)"><span>Est. Contractor Gross Profit</span><strong id="qProf">$0</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pro" id="pro">
+    <div>
+      <div class="pill" style="margin-bottom:10px">Founding Contractor Pass · Unlimited Jobs</div>
+      <h2 style="font-size:30px;letter-spacing:-.025em;margin-bottom:8px">Replace $2,000/yr CAD software with a 60-second iPad closer.</h2>
+      <p style="color:var(--muted);font-size:15.5px">Homeowners buy what they can see. Show them their exact deck, pergola, railing, and warm sunset lighting on your iPad right at the kitchen table — 100% offline, even with zero job-site cell signal.</p>
+      <ul>
+        <li>Live 60 FPS 3D deck &amp; outdoor walkthrough on iPad</li>
+        <li>1-tap Cedar, Composite, Aluminum &amp; Cable material swap</li>
+        <li>Daytime / Sunset 2700K string-light preview mode</li>
+        <li>Auto-calculated joist, post, board &amp; railing takeoff</li>
+        <li>Branded homeowner PDF proposal with signature line</li>
+        <li>30-day no-questions-asked refund guarantee</li>
+      </ul>
+    </div>
+    <div class="pbox">
+      <div style="font-size:12.5px;font-weight:800;color:var(--em);text-transform:uppercase;letter-spacing:.06em">Founding 1-Year Pass</div>
+      <div class="big">$199 <small>/ year</small></div>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 16px">Unlimited bids &amp; 3D projects · iPad + Mac · 30-day guarantee</p>
+      <a class="btn primary buy-link" data-probe="deckcloser" href="https://buy.stripe.com/5kQcN683o8Seb1i5EM7ok2j">Lock Founding Pass — $199/yr →</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>FieldSite 3D Closer by <a href="/">SpacePlant Corporation</a></span>
+    <span><a href="/probes/">All SpacePlant Tools</a> · <a href="/printforge/">PrintForge</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const src = (new URLSearchParams(location.search).get("src") || "direct").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,32);
+  document.querySelectorAll(".buy-link").forEach(a => {
+    const u = new URL(a.href);
+    u.searchParams.set("client_reference_id", (a.dataset.probe || "deckcloser") + "_" + src);
+    a.href = u.toString();
+  });
+})();
+
+const MAT_COLORS = { pt:"#b89f6b", cedar:"#c9773b", comp:"#707885" };
+const MAT_COST = { pt:28, cedar:44, comp:62 };
+const RAIL_COST = { wood:38, alum:68, cable:115, none:0 };
+const EXTRA_COST = { stairs:1450, lights:2650, pergola:6800 };
+
+function fmt(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+
+function calcDeck(){
+  const client = document.getElementById("dClient").value || "Custom Deck";
+  const mat = document.getElementById("dMat").value;
+  const L = Math.max(6, parseFloat(document.getElementById("dLen").value) || 20);
+  const W = Math.max(6, parseFloat(document.getElementById("dWid").value) || 14);
+  const E = Math.max(1, parseFloat(document.getElementById("dElev").value) || 3.5);
+  const rail = document.getElementById("dRail").value;
+  const extra = document.getElementById("dExtra").value;
+  const margin = Math.min(0.75, Math.max(0.1, (parseFloat(document.getElementById("dMargin").value) || 38) / 100));
+  const permit = parseFloat(document.getElementById("dPermit").value) || 0;
+
+  const sqft = L * W;
+  const lf = rail === "none" ? 0 : Math.max(0, L + 2 * W - 5);
+  const matCost = sqft * MAT_COST[mat] * 0.56;
+  const railCost = lf * RAIL_COST[rail] * 0.65;
+  const addCost = EXTRA_COST[extra] * 0.6;
+  const directCost = matCost + railCost + addCost + permit + (sqft * 12) + (E * 180);
+  const clientTotal = directCost / (1 - margin);
+  const grossProfit = clientTotal - directCost;
+
+  document.getElementById("qTitle").textContent = client;
+  document.getElementById("qSpecs").textContent = `${L}' × ${W}' (${sqft} sq ft) · ${E}' elevation`;
+  document.getElementById("qTotal").textContent = fmt(clientTotal);
+  document.getElementById("qMat").textContent = fmt(matCost * (1/(1-margin*0.6)));
+  document.getElementById("qLf").textContent = Math.round(lf);
+  document.getElementById("qRail").textContent = fmt(railCost * (1/(1-margin*0.6)));
+  document.getElementById("qAdd").textContent = fmt(EXTRA_COST[extra]);
+  const rem = Math.max(0, clientTotal - matCost*(1/(1-margin*0.6)) - railCost*(1/(1-margin*0.6)) - EXTRA_COST[extra]);
+  document.getElementById("qLab").textContent = fmt(rem);
+  document.getElementById("qProf").textContent = `${fmt(grossProfit)} (${Math.round(margin*100)}%)`;
+
+  drawDeck(L, W, E, mat, rail, extra);
+}
+
+function drawDeck(L, W, E, mat, rail, extra){
+  const cv = document.getElementById("deckCanvas");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const sc = Math.min(11, 210 / Math.max(L, W));
+  const ox = cv.width * 0.5, oy = cv.height * 0.54;
+  function iso(x, y, z){
+    return [ox + (x - y) * sc * 0.92, oy + (x + y) * sc * 0.48 - z * sc * 1.15];
+  }
+  const hL = L/2, hW = W/2;
+
+  // Ground shadow
+  const g0 = iso(-hL,-hW,0), g1 = iso(hL,-hW,0), g2 = iso(hL,hW,0), g3 = iso(-hL,hW,0);
+  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  ctx.beginPath(); ctx.moveTo(...g0); ctx.lineTo(...g1); ctx.lineTo(...g2); ctx.lineTo(...g3); ctx.closePath(); ctx.fill();
+
+  // Support posts
+  ctx.strokeStyle = "#4d3a29"; ctx.lineWidth = 4;
+  for (const [px,py] of [[-hL+0.8,hW-0.8],[hL-0.8,hW-0.8],[hL-0.8,-hW+0.8],[0,hW-0.8]]) {
+    const a = iso(px,py,0), b = iso(px,py,E);
+    ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+  }
+
+  // Deck fascia & top surface
+  const p0 = iso(-hL,-hW,E), p1 = iso(hL,-hW,E), p2 = iso(hL,hW,E), p3 = iso(-hL,hW,E);
+  const f1 = iso(hL,-hW,E-0.8), f2 = iso(hL,hW,E-0.8), f3 = iso(-hL,hW,E-0.8);
+  ctx.fillStyle = "#5c4028";
+  ctx.beginPath(); ctx.moveTo(...p3); ctx.lineTo(...p2); ctx.lineTo(...f2); ctx.lineTo(...f3); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(...p2); ctx.lineTo(...p1); ctx.lineTo(...f1); ctx.lineTo(...f2); ctx.closePath(); ctx.fill();
+
+  ctx.fillStyle = MAT_COLORS[mat];
+  ctx.beginPath(); ctx.moveTo(...p0); ctx.lineTo(...p1); ctx.lineTo(...p2); ctx.lineTo(...p3); ctx.closePath(); ctx.fill();
+
+  // Board lines
+  ctx.strokeStyle = "rgba(0,0,0,0.18)"; ctx.lineWidth = 1;
+  for (let y = -hW + 1; y < hW; y += 1.2) {
+    const a = iso(-hL, y, E), b = iso(hL, y, E);
+    ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+  }
+
+  // Railing
+  if (rail !== "none") {
+    const rh = 3.0;
+    const r0 = iso(-hL,-hW,E+rh), r1 = iso(hL,-hW,E+rh), r2 = iso(hL,hW,E+rh), r3 = iso(-hL,hW,E+rh);
+    ctx.strokeStyle = rail === "alum" ? "#1e293b" : (rail === "cable" ? "#cbd5e1" : "#a16236");
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(...p3); ctx.lineTo(...r3); ctx.lineTo(...r2); ctx.lineTo(...r1); ctx.lineTo(...p1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(...p2); ctx.lineTo(...r2); ctx.stroke();
+  }
+
+  // Pergola beams if selected
+  if (extra === "pergola") {
+    const ph = E + 8.5;
+    ctx.strokeStyle = "#d98a4a"; ctx.lineWidth = 3;
+    for (const [px,py] of [[-hL+1,-hW+1],[hL-1,-hW+1],[hL-1,hW-1],[-hL+1,hW-1]]) {
+      const a = iso(px,py,E), b = iso(px,py,ph);
+      ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+    }
+    for (let x = -hL+1; x <= hL-1; x += Math.max(2.5, L/6)) {
+      const a = iso(x,-hW+1,ph), b = iso(x,hW-1,ph);
+      ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+    }
+  }
+
+  // LED glow dots if lights/pergola
+  if (extra === "lights" || extra === "pergola") {
+    ctx.fillStyle = "#fde68a";
+    for (const [px,py] of [[-hL,hW],[0,hW],[hL,hW],[hL,0]]) {
+      const a = iso(px,py,E+3.0);
+      ctx.beginPath(); ctx.arc(a[0], a[1], 3.5, 0, Math.PI*2); ctx.fill();
+    }
+  }
+
+  // Dimension label
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "700 12px -apple-system, sans-serif";
+  ctx.fillText(`${L} ft`, (p3[0]+p2[0])/2 - 14, (p3[1]+p2[1])/2 + 22);
+  ctx.fillText(`${W} ft`, (p2[0]+p1[0])/2 + 12, (p2[1]+p1[1])/2 + 12);
+}
+
+function copyDeck(){
+  const txt = `${document.getElementById("qTitle").textContent}\n${document.getElementById("qSpecs").textContent}\nClient Proposal Total: ${document.getElementById("qTotal").textContent}\nEst. Contractor Profit: ${document.getElementById("qProf").textContent}`;
+  navigator.clipboard.writeText(txt);
+}
+
+calcDeck();
+</script>
+</body>
+</html>

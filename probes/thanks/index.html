@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Order Confirmed — SpacePlant Direct</title>
+<style>
+  :root{--bg:#07090f;--surface:#0f131e;--elev:#151b2b;--border:rgba(255,255,255,.1);--em:#29db8f;--cy:#2eccf0;--gold:#faad2e;--text:#f4f7fb;--muted:#97a3ba}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(41,219,143,.16),transparent 60%),var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:740px;margin:0 auto;padding:64px 24px}
+  .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#04120b;background:var(--em);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:40px;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+  p{color:var(--muted);margin-bottom:16px;font-size:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin:22px 0}
+  .card h2{font-size:18px;margin-bottom:10px;color:var(--text)}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;background:#05070c;border:1px solid var(--border);border-radius:10px;padding:12px 14px;word-break:break-all;color:#dffef0;margin:10px 0}
+  ol{margin:10px 0 0 20px;color:#d2daea} li{margin:8px 0}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:11px;font-weight:700;font-size:14.5px;border:1px solid var(--border);cursor:pointer;text-decoration:none}
+  .btn.primary{background:var(--em);color:#04120b;border-color:transparent}
+  .btn.ghost{background:var(--elev);color:var(--text)}
+  .note{font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge">Payment Confirmed</div>
+  <h1 id="title">Welcome to SpacePlant Founding Access.</h1>
+  <p id="subtitle">Your Stripe receipt has been emailed automatically, and your Founding order is now locked in our priority delivery queue.</p>
+
+  <div class="card">
+    <h2>Your Order Receipt Reference</h2>
+    <div class="mono" id="sidBox">Checking Stripe session…</div>
+    <div class="row">
+      <button class="btn primary" id="copyBtn" type="button">Copy Receipt Reference</button>
+      <a class="btn ghost" id="ticketBtn" href="https://github.com/spaceplantcorporationofficial/ascpilot/issues/new" target="_blank" rel="noopener">Submit Delivery / Brief Details →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What Happens Next</h2>
+    <ol id="steps">
+      <li>Check your inbox for your official Stripe payment receipt.</li>
+      <li>We deliver your private download link, TestFlight / Mac installer, or 48-hour commercial brief confirmation directly to your checkout email within 24 hours (typically same day).</li>
+      <li>Covered by our <strong>30-day, no-questions-asked refund guarantee</strong> — reply to your receipt or use the button above anytime.</li>
+    </ol>
+  </div>
+
+  <p class="note">Bookmark this page for your records. <a href="/probes/" style="color:var(--em)">← Back to SpacePlant Direct</a></p>
+</div>
+<script>
+const p = new URLSearchParams(location.search);
+const probe = p.get("probe") || "spaceplant";
+const tier = p.get("tier") || "founding";
+const sid = p.get("session_id") || "Direct Checkout";
+
+const META = {
+  "printforge": {
+    title: "PrintForge Studio — Founding License Confirmed",
+    sub: "You're locked into PrintForge Studio at the $49 one-time founding rate (no monthly subscription ever).",
+    steps: [
+      "Keep this receipt reference and check your email for your official Stripe invoice.",
+      "Your Mac & iPad Founding build link + FilamentBid Pro companion access is dispatched to your Stripe checkout email within 24 hours.",
+      "Need priority access right now or a specific printer/filament profile added? Click 'Submit Delivery / Brief Details' above."
+    ]
+  },
+  "producer-studio": {
+    title: "SpacePlant Producer Studio — License Confirmed",
+    sub: "Your offline Apple Silicon 3D cinema studio license is locked in with zero cloud GPU credits.",
+    steps: [
+      "Your notarized Mac installer + iPad Founding access instructions are sent straight to your Stripe checkout email within 24 hours.",
+      "Studio Lifetime buyers also receive every new downloadable 3D Soundstage Pack automatically at $0 extra cost.",
+      "Want your Mac build prioritized immediately? Click 'Submit Delivery / Brief Details' above with your receipt reference."
+    ]
+  },
+  "packshot3d": {
+    title: tier === "dfy_499" ? "48-Hour 4K 3D Commercial — Production Slot Reserved" : "PackShot 3D — Founding License Confirmed",
+    sub: tier === "dfy_499"
+      ? "Your dedicated 48-hour 4K product commercial + Shopify AR USDZ slot is locked in."
+      : "Your offline PackShot 3D Mac Founding License is locked in with zero monthly render credits.",
+    steps: tier === "dfy_499" ? [
+      "Click 'Submit Delivery / Brief Details' above to share your product URL, 3–6 clear product photos (or existing 3D file), and brand mood.",
+      "Within 48 hours of receiving your brief, we deliver your 4K 16:9 + 9:16 commercial masters, 6 hero stills, and Shopify-ready AR .usdz file.",
+      "Includes 1 rapid revision round + our 100% satisfaction guarantee."
+    ] : [
+      "Your offline Mac Founding build link is dispatched to your Stripe checkout email within 24 hours.",
+      "Includes unlimited 4K product turntables, hero stills, and Shopify AR Quick Look exports locally on Apple Silicon.",
+      "Covered by our 30-day no-questions-asked refund guarantee."
+    ]
+  },
+  "airgap-vault": {
+    title: "AirGap Vault Pro — Founding 1-Year Pass Confirmed",
+    sub: "Your 100% offline Apple Silicon Legal & CPA Document AI license is locked in.",
+    steps: [
+      "Your private Mac + iPad offline build link and setup guide are dispatched to your Stripe checkout email within 24 hours.",
+      "Runs 100% in Airplane Mode — zero documents or queries ever leave your Apple devices.",
+      "Covered by our 30-day no-questions-asked refund guarantee."
+    ]
+  },
+  "deckcloser": {
+    title: "FieldSite 3D Closer — Founding Contractor Pass Confirmed",
+    sub: "Your 1-year unlimited on-site iPad 3D Deck & Remodel closer license is locked in.",
+    steps: [
+      "Your iPad & Mac Founding build link + material library pack is dispatched to your Stripe checkout email within 24 hours.",
+      "Keep using the live browser bid calculator anytime — your founding rate is locked for the full year.",
+      "Covered by our 30-day no-questions-asked refund guarantee."
+    ]
+  }
+};
+
+const info = META[probe] || { title: "Welcome to SpacePlant Founding Access.", sub: "Your order is confirmed.", steps: [] };
+document.getElementById("title").textContent = info.title;
+document.getElementById("subtitle").textContent = info.sub;
+if (info.steps.length) {
+  document.getElementById("steps").innerHTML = info.steps.map(s => "<li>" + s + "</li>").join("");
+}
+const ref = `product=${probe} | tier=${tier} | session=${sid}`;
+document.getElementById("sidBox").textContent = ref;
+document.getElementById("copyBtn").onclick = () => {
+  navigator.clipboard.writeText(ref);
+  document.getElementById("copyBtn").textContent = "Copied!";
+};
+document.getElementById("ticketBtn").href =
+  "https://github.com/spaceplantcorporationofficial/spaceplantcorporationofficial.github.io/issues/new?title=" +
+  encodeURIComponent("Founding Order Delivery: " + probe + " (" + tier + ")") +
+  "&body=" +
+  encodeURIComponent("Order Reference:\n" + ref + "\n\nCheckout Email:\n\nDevice (Mac / iPad) or Project Brief:\n");
+</script>
+</body>
+</html>
