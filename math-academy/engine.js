@@ -1,5 +1,6 @@
-// SpacePlant Math Academy — Web & Chromebook Classroom Edition (v15.0)
+// SpacePlant Math Academy — Web & Chromebook Classroom Edition (v16.0)
 // 100% Client-Side Symbolic CAS Grader, 8 Scrubbable Visual Proof Animations,
+// 2D-Sketch-to-3D Solid-of-Revolution Lathe, Zero-Server Stump-a-Friend Challenge QR Player,
 // Interactive 3D Surface Sculptor (z = f(x,y)), Live Multi-Line Step Checker,
 // Zero-Server Classroom Live Quiz Heatmap, Autopilot, Benchmarks, Missions & Transcript Engine
 // Zero Cloud Servers · Zero Student Accounts · COPPA / FERPA Clean
@@ -646,10 +647,115 @@
     return { lines, allStepsValid, firstSlipLine, summary, proofId };
   }
 
+  const LATHE_PRESETS = [
+    { id: "goblet", title: "Harmonic Goblet", formula: "0.42*sin(x*1.65) + 0.85", xMin: 0.0, xMax: 3.6 },
+    { id: "paraboloid", title: "Paraboloid Nosecone", formula: "sqrt(x + 0.15)", xMin: 0.0, xMax: 3.2 },
+    { id: "horn", title: "Gabriel's Trumpet", formula: "1.45 / (x + 0.75)", xMin: 0.0, xMax: 3.4 },
+    { id: "hourglass", title: "Hyperbolic Hourglass", formula: "0.26*(x - 1.7)^2 + 0.42", xMin: 0.0, xMax: 3.4 },
+    { id: "bell", title: "Acoustic Bell", formula: "0.22*exp(x*0.58) + 0.28", xMin: 0.0, xMax: 3.2 },
+  ];
+
+  function sampleLatheRadii(expr, xMin = 0.0, xMax = 3.4, count = 44) {
+    const n = Math.max(8, count);
+    const span = Math.max(0.25, xMax - xMin);
+    const out = [];
+    let valid = 0;
+    for (let i = 0; i < n; i++) {
+      const x = xMin + (span * i) / (n - 1);
+      const v = evalSurface2D(expr, x, 0, false);
+      if (v !== null && Number.isFinite(v)) {
+        valid++;
+        out.push(Math.max(0.05, Math.min(2.4, Math.abs(v))));
+      } else {
+        out.push(0.4);
+      }
+    }
+    return valid >= n / 2 ? out : null;
+  }
+
+  function analyzeSolidOfRevolution(radii, xMin = 0.0, xMax = 3.4, sliceNorm = 0.5) {
+    const n = Math.max(2, radii.length);
+    const span = Math.max(0.25, xMax - xMin);
+    const dx = span / (n - 1);
+    let volume = 0, area = 0, maxR = 0;
+    for (let i = 0; i < n - 1; i++) {
+      const r0 = Math.max(0, radii[i]), r1 = Math.max(0, radii[i + 1]);
+      const rMid = 0.5 * (r0 + r1), drdx = (r1 - r0) / dx;
+      volume += (Math.PI * dx / 3) * (r0 * r0 + r0 * r1 + r1 * r1);
+      area += 2 * Math.PI * rMid * Math.sqrt(1 + drdx * drdx) * dx;
+      maxR = Math.max(maxR, r0, r1);
+    }
+    const cSlice = Math.max(0, Math.min(1, sliceNorm));
+    const fIdx = cSlice * (n - 1), lo = Math.floor(fIdx), hi = Math.min(n - 1, lo + 1), frac = fIdx - lo;
+    const sliceR = radii[lo] * (1 - frac) + radii[hi] * frac;
+    return { volume, surfaceArea: area, maxRadius: maxR, sliceX: xMin + cSlice * span, sliceRadius: sliceR, sliceDiskArea: Math.PI * sliceR * sliceR };
+  }
+
+  function encodeChallengeToken(payload) {
+    const json = JSON.stringify(payload);
+    let b64 = "";
+    if (typeof Buffer !== "undefined") {
+      b64 = Buffer.from(json, "utf8").toString("base64");
+    } else {
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      for (const b of bytes) bin += String.fromCharCode(b);
+      b64 = btoa(bin);
+    }
+    return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function decodeChallengeToken(token) {
+    try {
+      let b64 = String(token || "").trim().replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4 !== 0) b64 += "=";
+      let json = "";
+      if (typeof Buffer !== "undefined") {
+        json = Buffer.from(b64, "base64").toString("utf8");
+      } else {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        json = new TextDecoder().decode(bytes);
+      }
+      const obj = JSON.parse(json);
+      if (!obj || typeof obj.t !== "string" || typeof obj.a !== "number") return null;
+      return {
+        creatorName: obj.n || "SpacePlant Scholar",
+        kind: obj.k || "solid",
+        title: obj.t,
+        formula: obj.f || "",
+        prompt: obj.p || "Solve this custom SpacePlant challenge!",
+        targetNumericAnswer: Number(obj.a),
+        tolerance: Math.max(0.01, Number(obj.tol || 0.25)),
+        creatorScoreSeconds: Math.max(5, Number(obj.s || 30)),
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function verifyChallengeAttempt(challenge, rawAnswer) {
+    const trimmed = String(rawAnswer || "").trim();
+    if (!trimmed) return { passed: false, feedback: `Enter your numeric value to challenge ${challenge.creatorName}!` };
+    let val = Number(trimmed);
+    if (!Number.isFinite(val)) val = evalSurface2D(trimmed, 0, 0, false);
+    if (val === null || !Number.isFinite(val)) {
+      return { passed: false, feedback: `Could not evaluate '${trimmed}' — enter a clean number.` };
+    }
+    if (Math.abs(val - challenge.targetNumericAnswer) <= challenge.tolerance) {
+      return { passed: true, feedback: `NAILED IT! You matched ${challenge.creatorName}'s target (${challenge.targetNumericAnswer.toFixed(2)}) within ±${challenge.tolerance.toFixed(2)}!` };
+    }
+    const dir = val < challenge.targetNumericAnswer ? "higher" : "lower";
+    return { passed: false, feedback: `Close! Aim slightly ${dir} than ${val.toFixed(2)} and re-check your steps.` };
+  }
+
   function searchCommands(query) {
     const q = String(query || "").trim().toLowerCase();
     const studios = [
       { id: "tab:xray", title: "2-Min Adaptive Math Grade-Level X-Ray (IRT)", sub: "Pinpoint exact Grade Level, Projected SAT /800 & Top-3 Hidden Blockers", action: { type: "tab", tab: "xray" } },
+      { id: "tab:lathe", title: "2D Curve → 360° 3D Solid-of-Revolution Lathe", sub: "Draw or type r(x), spin into 3D solid & compute π∫r(x)² dx live", action: { type: "tab", tab: "lathe" } },
+      { id: "tab:challenge", title: "Stump-a-Friend Challenge QR Player & Builder", sub: "Play or mint zero-server encoded 3D & proof challenges", action: { type: "tab", tab: "challenge" } },
       { id: "tab:surface3d", title: "Custom z = f(x, y) 3D Surface & Tangent-Plane Lab", sub: "Type any 2-variable equation, orbit live 3D mesh & inspect ∇f", action: { type: "tab", tab: "surface3d" } },
       { id: "tab:steps", title: "Live Multi-Line Step-by-Step Algebra Checker", sub: "Write or paste steps line-by-line — pinpoint exact sign & cross-term slips", action: { type: "tab", tab: "steps" } },
       { id: "tab:lab3d", title: "Interactive 3D Conic Slicer & Trophy Pedestal", sub: "Drag-orbit live 3D double-cone laser plane & 20-branch pedestal", action: { type: "tab", tab: "lab3d" } },
@@ -684,6 +790,12 @@
     analyzeSurfaceProbe,
     gradeMultiLineWork,
     SURFACE_PRESETS,
+    LATHE_PRESETS,
+    sampleLatheRadii,
+    analyzeSolidOfRevolution,
+    encodeChallengeToken,
+    decodeChallengeToken,
+    verifyChallengeAttempt,
     areEquivalent,
     computeSeal,
     scoreBenchmark,

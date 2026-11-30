@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6839847702" />
-  <meta property="og:title" content="SpacePlant Math Academy v15.0 — Free 3D Surface Sculptor, Live Step Checker & 2-Min Math Grade X-Ray" />
-  <meta property="og:description" content="Sculpt any z = f(x, y) 3D surface with live tangent planes, check multi-line algebra steps live, take the free 2-minute Adaptive Math Grade-Level X-Ray, and spin 60fps interactive math proofs in any browser." />
+  <meta property="og:title" content="SpacePlant Math Academy v16.0 — 3D Solid-of-Revolution Lathe, Stump-a-Friend Challenge QR & 3D Surface Sculptor" />
+  <meta property="og:description" content="Spin any 2D sketch into a 3D Solid of Revolution with live π∫r(x)² dx volume integrals, play zero-server Stump-a-Friend QR challenges, sculpt z = f(x, y) surfaces, check algebra steps live, and take the free 2-Min Math Grade X-Ray." />
   <meta property="og:type" content="website" />
-  <title>SpacePlant Math Academy v15.0 — 3D Surface Sculptor, Live Step Checker, Grade X-Ray & Visual Proof Cinema</title>
+  <title>SpacePlant Math Academy v16.0 — 3D Solid Lathe, Challenge QR, 3D Surface Lab & Grade X-Ray</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,10 +132,12 @@
   <header class="no-print">
     <div class="brand">
       <span>SpacePlant Math Academy</span>
-      <span class="badge">v15.0 Web & Chromebook</span>
+      <span class="badge">v16.0 Web & Chromebook</span>
     </div>
     <nav id="navTabs">
       <button data-tab="xray">2m Grade X-Ray</button>
+      <button data-tab="lathe">3D Solid Lathe</button>
+      <button data-tab="challenge">Play Challenge</button>
       <button data-tab="surface3d">3D Surface Lab</button>
       <button data-tab="steps">Step Checker</button>
       <button data-tab="lab3d">3D Desk Lab</button>
@@ -237,6 +239,85 @@
             <div id="xrBlockersList" style="display: grid; gap: 10px; margin-top: 12px;"></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB -0.9: v16.0 2D-CURVE-TO-3D SOLID-OF-REVOLUTION LATHE -->
+    <section id="tab-lathe" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVE 60FPS 2D → 360° 3D SOLID-OF-REVOLUTION LATHE</span>
+          <h2 style="margin-top: 8px;">Draw or Type r(x) — Spin a 3D Solid &amp; Compute V = π∫r(x)² dx Live</h2>
+          <p class="muted">Draw your own 2D curve on the sketch pad below (or type any formula), drag the 3D viewport to orbit 360°, and mint a zero-server Challenge link to stump friends.</p>
+        </div>
+        <div class="row">
+          <button class="cta sky" id="ltChallengeBtn">Mint Challenge Link</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Place Spun Solid on Desk in AR (iOS Beta) →</a>
+        </div>
+      </div>
+
+      <div id="ltPresets" class="proof-pills"></div>
+
+      <div class="row" style="margin-bottom: 10px;">
+        <strong style="font-family: ui-monospace, monospace; color: var(--gold);">r(x) =</strong>
+        <input id="ltFormula" type="text" value="0.42*sin(x*1.65) + 0.85" style="flex: 1; min-width: 220px;" aria-label="Solid of revolution radius formula" />
+        <button class="cta ghost" id="ltClearDrawBtn" style="padding: 8px 13px; font-size: 0.8rem;">Use Formula</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="muted" style="font-size: 0.78rem; margin-bottom: 6px; font-weight: 800;">DRAW 2D CURVE PROFILE (MOUSE OR TOUCH)</div>
+          <canvas id="ltDrawCanvas" class="cinema-canvas" width="460" height="220" style="height: 220px; cursor: crosshair;"></canvas>
+        </div>
+        <div>
+          <div class="muted" style="font-size: 0.78rem; margin-bottom: 6px; font-weight: 800;">LIVE 3D REVOLVED SOLID (DRAG TO ORBIT)</div>
+          <canvas id="lt3DCanvas" class="cinema-canvas" width="460" height="220" style="height: 220px; cursor: grab;"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="row">
+          <strong style="font-size: 0.84rem; min-width: 112px;">Spin: <span id="ltSweepOut" style="color: var(--emerald);">315°</span></strong>
+          <input id="ltSweep" type="range" min="20" max="360" step="5" value="315" style="flex: 1;" aria-label="Lathe sweep angle" />
+        </div>
+        <div class="row">
+          <strong style="font-size: 0.84rem; min-width: 112px;">Disk Slice: <span id="ltSliceOut" style="color: var(--gold);">50%</span></strong>
+          <input id="ltSlice" type="range" min="5" max="95" step="1" value="50" style="flex: 1;" aria-label="Disk slice position" />
+        </div>
+      </div>
+
+      <div class="feedback ok" id="ltReadout" style="font-family: ui-monospace, monospace;">
+        V = π ∫[0.0 → 3.6] [r(x)]² dx = 10.42 u³  ·  Surface Area S = 22.15 u²
+      </div>
+    </section>
+
+    <!-- TAB -0.8: v16.0 ZERO-SERVER STUMP-A-FRIEND CHALLENGE QR PLAYER -->
+    <section id="tab-challenge" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold" id="chFromBadge">STUMP A FRIEND · ZERO-SERVER CHALLENGE QR</span>
+          <h2 id="chTitle" style="margin-top: 8px;">Paraboloid Nosecone Volume</h2>
+          <p class="muted" id="chPrompt">Spin r(x) = sqrt(x + 0.15) on [0, 3.2] around the x-axis. Compute exact Disk Volume V = π∫r(x)² dx:</p>
+        </div>
+        <div class="row">
+          <span class="pill" id="chTimerPill" style="color: var(--emerald);">⏱ 0s / Goal 32s</span>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Get Full 3D iOS/Mac App →</a>
+        </div>
+      </div>
+
+      <div class="eq-box" id="chFormula">sqrt(x + 0.15)</div>
+
+      <div class="row">
+        <input id="chAnswerInput" type="text" placeholder="Enter your numeric answer (e.g. 17.59)…" style="flex: 1; min-width: 220px;" />
+        <button class="cta" id="chCheckBtn">Verify &amp; Beat Time</button>
+        <button class="cta ghost" id="chCopyLinkBtn">Copy Challenge Link</button>
+      </div>
+      <div id="chFeedback" class="feedback ok hidden"></div>
+
+      <div class="row" style="margin-top: 14px;">
+        <button class="cta sky" onclick="switchTab('lathe')">Mint a Spun-Solid Counter-Challenge →</button>
+        <button class="cta ghost" onclick="switchTab('surface3d')">Open 3D Surface Lab</button>
+        <button class="cta ghost" onclick="switchTab('steps')">Open Live Step Checker</button>
       </div>
     </section>
 
@@ -621,7 +702,7 @@
       renderTranscript();
     }
 
-    const ALL_TABS = ["xray", "surface3d", "steps", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
+    const ALL_TABS = ["xray", "lathe", "challenge", "surface3d", "steps", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
     function switchTab(name) {
       if (!ALL_TABS.includes(name)) name = "cinema";
       document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
@@ -631,6 +712,8 @@
       if (name === "heatmap") renderHeatmap();
       if (name === "xray" && !state.xrCurrentItem && !state.xrReport) startXRay();
       if (name === "lab3d") drawLab3D();
+      if (name === "lathe") drawLatheBoth();
+      if (name === "challenge") renderChallengePlayer();
       if (name === "surface3d") drawSurface3D();
       if (name === "steps") renderStepChecker();
     }
@@ -1596,7 +1679,222 @@
       renderStepChecker();
     }
 
-    // Deep-link hash support (#proof=euler, #tab=xray, #tab=surface3d&f=..., #tab=steps, #tab=lab3d, #tab=heatmap)
+    // --- v16.0 2D-CURVE-TO-3D SOLID-OF-REVOLUTION LATHE ---
+    const lt = { yaw: 0.52, pitch: 0.34, dragging3d: false, lastX: 0, lastY: 0, drawing2d: false, customRadii: null, xMin: 0.0, xMax: 3.6 };
+    const ltDrawCanvas = document.getElementById("ltDrawCanvas");
+    const lt3DCanvas = document.getElementById("lt3DCanvas");
+    const ltFormulaEl = document.getElementById("ltFormula");
+    const ltSweepEl = document.getElementById("ltSweep");
+    const ltSliceEl = document.getElementById("ltSlice");
+
+    function activeLatheRadii() {
+      if (lt.customRadii && lt.customRadii.length >= 8) return lt.customRadii;
+      return S.sampleLatheRadii(ltFormulaEl.value.trim(), lt.xMin, lt.xMax, 44) || new Array(44).fill(0.75);
+    }
+    function renderLathePresets() {
+      const wrap = document.getElementById("ltPresets");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      S.LATHE_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = !lt.customRadii && ltFormulaEl.value.trim() === p.formula ? "active" : "";
+        b.textContent = p.title;
+        b.onclick = () => {
+          lt.customRadii = null;
+          lt.xMin = p.xMin; lt.xMax = p.xMax;
+          ltFormulaEl.value = p.formula;
+          renderLathePresets();
+          drawLatheBoth();
+        };
+        wrap.appendChild(b);
+      });
+    }
+    function drawLatheBoth() {
+      if (!ltDrawCanvas || !lt3DCanvas) return;
+      const radii = activeLatheRadii();
+      const sweep = Number(ltSweepEl.value);
+      const sliceNorm = Number(ltSliceEl.value) / 100.0;
+      document.getElementById("ltSweepOut").textContent = `${sweep}°`;
+      document.getElementById("ltSliceOut").textContent = `${Math.round(sliceNorm * 100)}%`;
+      const m = S.analyzeSolidOfRevolution(radii, lt.xMin, lt.xMax, sliceNorm);
+      document.getElementById("ltReadout").textContent = `V = π ∫[${lt.xMin.toFixed(1)} → ${lt.xMax.toFixed(1)}] [r(x)]² dx = ${m.volume.toFixed(2)} u³   ·   Surface Area S = ${m.surfaceArea.toFixed(2)} u²   ·   Slice Disk A = ${m.sliceDiskArea.toFixed(2)} u²`;
+
+      // 2D Sketch Pad
+      const dCtx = ltDrawCanvas.getContext("2d"), dw = ltDrawCanvas.width, dh = ltDrawCanvas.height;
+      dCtx.clearRect(0, 0, dw, dh);
+      const axisY = dh * 0.88;
+      dCtx.strokeStyle = "rgba(251,191,36,0.65)"; dCtx.lineWidth = 2; dCtx.setLineDash([6, 4]);
+      dCtx.beginPath(); dCtx.moveTo(14, axisY); dCtx.lineTo(dw - 14, axisY); dCtx.stroke(); dCtx.setLineDash([]);
+      dCtx.beginPath();
+      radii.forEach((r, idx) => {
+        const px = 14 + (idx / (radii.length - 1)) * (dw - 28);
+        const py = axisY - Math.min(1, r / 1.9) * (dh * 0.76);
+        if (idx === 0) dCtx.moveTo(px, py); else dCtx.lineTo(px, py);
+      });
+      dCtx.strokeStyle = "#38bdf8"; dCtx.lineWidth = 3.2; dCtx.stroke();
+      const sx = 14 + sliceNorm * (dw - 28), sr = Math.min(1, m.sliceRadius / 1.9) * (dh * 0.76);
+      dCtx.strokeStyle = "#fbbf24"; dCtx.lineWidth = 3.5;
+      dCtx.beginPath(); dCtx.moveTo(sx, axisY); dCtx.lineTo(sx, axisY - sr); dCtx.stroke();
+
+      // 3D Lathe Canvas
+      const ctx = lt3DCanvas.getContext("2d"), w = lt3DCanvas.width, h = lt3DCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const proj = (x, y, z) => {
+        const cy = Math.cos(lt.yaw), sy = Math.sin(lt.yaw);
+        const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+        const cp = Math.cos(lt.pitch), sp = Math.sin(lt.pitch);
+        const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        const sc = (Math.min(w, h) * 0.96) / Math.max(0.85, 3.5 - z2);
+        return [w * 0.5 + x1 * sc, h * 0.52 - y2 * sc, z2];
+      };
+      const rings = 18, segs = Math.max(6, Math.round((sweep / 360) * 22)), sweepRad = (sweep * Math.PI) / 180;
+      const maxR = Math.max(0.6, ...radii), grid = [];
+      for (let ir = 0; ir < rings; ir++) {
+        const u = ir / (rings - 1), x3 = -1.15 + u * 2.3;
+        const fIdx = u * (radii.length - 1), lo = Math.floor(fIdx), hi = Math.min(radii.length - 1, lo + 1);
+        const r = (radii[lo] * (1 - (fIdx - lo)) + radii[hi] * (fIdx - lo)) * (0.72 / maxR);
+        const row = [];
+        for (let s = 0; s <= segs; s++) {
+          const th = (s / segs) * sweepRad;
+          row.push({ p: proj(x3, r * Math.cos(th), r * Math.sin(th)), r });
+        }
+        grid.push(row);
+      }
+      const quads = [];
+      for (let ir = 0; ir < rings - 1; ir++) {
+        for (let s = 0; s < segs; s++) {
+          const a = grid[ir][s], b = grid[ir][s + 1], c = grid[ir + 1][s + 1], d = grid[ir + 1][s];
+          quads.push({ depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) * 0.25, a: a.p, b: b.p, c: c.p, d: d.p, rn: Math.min(1, (a.r + c.r) * 0.7) });
+        }
+      }
+      quads.sort((u, v) => u.depth - v.depth);
+      for (const q of quads) {
+        ctx.beginPath(); ctx.moveTo(q.a[0], q.a[1]); ctx.lineTo(q.b[0], q.b[1]); ctx.lineTo(q.c[0], q.c[1]); ctx.lineTo(q.d[0], q.d[1]); ctx.closePath();
+        ctx.fillStyle = `rgba(${Math.round((0.1 + q.rn * 0.25) * 255)},${Math.round((0.55 + q.rn * 0.33) * 255)},${Math.round((0.86 - q.rn * 0.28) * 255)},0.62)`;
+        ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 0.8; ctx.stroke();
+      }
+      // Gold disk cross-section
+      const sX3 = -1.15 + sliceNorm * 2.3, sR = m.sliceRadius * (0.72 / maxR);
+      ctx.beginPath();
+      for (let k = 0; k <= 32; k++) {
+        const th = (k / 32) * sweepRad, pt = proj(sX3, sR * Math.cos(th), sR * Math.sin(th));
+        if (k === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+      }
+      if (sweep >= 355) ctx.closePath();
+      ctx.fillStyle = "rgba(251,191,36,0.28)"; ctx.fill(); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.8; ctx.stroke();
+    }
+    if (ltDrawCanvas) {
+      const paintProfile = (clientX, clientY) => {
+        const rect = ltDrawCanvas.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        const ny = Math.max(0.06, Math.min(0.92, (clientY - rect.top) / Math.max(1, rect.height)));
+        if (!lt.customRadii) lt.customRadii = activeLatheRadii().slice();
+        const center = Math.round(nx * (lt.customRadii.length - 1));
+        const newR = Math.max(0.08, Math.min(1.85, ((0.88 - ny) / 0.78) * 1.85));
+        for (let d = -3; d <= 3; d++) {
+          const i = center + d;
+          if (i >= 0 && i < lt.customRadii.length) {
+            const w = Math.exp(-(d * d) / 4.5);
+            lt.customRadii[i] = lt.customRadii[i] * (1 - w) + newR * w;
+          }
+        }
+        renderLathePresets();
+        drawLatheBoth();
+      };
+      ltDrawCanvas.addEventListener("mousedown", (e) => { lt.drawing2d = true; paintProfile(e.clientX, e.clientY); });
+      window.addEventListener("mousemove", (e) => { if (lt.drawing2d) paintProfile(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", () => { lt.drawing2d = false; });
+      ltDrawCanvas.addEventListener("touchstart", (e) => { lt.drawing2d = true; paintProfile(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      ltDrawCanvas.addEventListener("touchmove", (e) => { if (lt.drawing2d) paintProfile(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      ltDrawCanvas.addEventListener("touchend", () => { lt.drawing2d = false; });
+
+      lt3DCanvas.addEventListener("mousedown", (e) => { lt.dragging3d = true; lt.lastX = e.clientX; lt.lastY = e.clientY; });
+      window.addEventListener("mousemove", (e) => {
+        if (!lt.dragging3d) return;
+        lt.yaw += (e.clientX - lt.lastX) * 0.01;
+        lt.pitch = Math.max(-0.85, Math.min(1.05, lt.pitch + (e.clientY - lt.lastY) * 0.008));
+        lt.lastX = e.clientX; lt.lastY = e.clientY;
+        drawLatheBoth();
+      });
+      window.addEventListener("mouseup", () => { lt.dragging3d = false; });
+      ltFormulaEl.addEventListener("input", () => { lt.customRadii = null; renderLathePresets(); drawLatheBoth(); });
+      ltSweepEl.addEventListener("input", drawLatheBoth);
+      ltSliceEl.addEventListener("input", drawLatheBoth);
+      document.getElementById("ltClearDrawBtn").onclick = () => { lt.customRadii = null; renderLathePresets(); drawLatheBoth(); };
+      document.getElementById("ltChallengeBtn").onclick = () => {
+        const radii = activeLatheRadii();
+        const m = S.analyzeSolidOfRevolution(radii, lt.xMin, lt.xMax, 0.5);
+        const f = ltFormulaEl.value.trim() || "0.42*sin(x*1.65) + 0.85";
+        const tok = S.encodeChallengeToken({
+          n: "Web Scholar",
+          k: "solid",
+          t: "Match My Spun 3D Solid Volume",
+          f,
+          p: `Spin r(x) = ${f} on [${lt.xMin.toFixed(1)}, ${lt.xMax.toFixed(1)}]. Compute exact Disk Volume V = π∫r(x)² dx:`,
+          a: Number(m.volume.toFixed(2)),
+          tol: Math.max(0.35, Number((m.volume * 0.06).toFixed(2))),
+          s: 35,
+        });
+        const link = `${location.origin}${location.pathname}#tab=challenge&c=${tok}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+        activeWebChallenge = S.decodeChallengeToken(tok);
+        document.getElementById("ltChallengeBtn").textContent = "Copied Challenge Link ✓";
+        setTimeout(() => { document.getElementById("ltChallengeBtn").textContent = "Mint Challenge Link"; }, 1800);
+      };
+      renderLathePresets();
+    }
+
+    // --- v16.0 ZERO-SERVER STUMP-A-FRIEND CHALLENGE QR PLAYER ---
+    let activeWebChallenge = {
+      creatorName: "SpacePlant Scholar",
+      kind: "solid",
+      title: "Paraboloid Nosecone Volume",
+      formula: "sqrt(x + 0.15)",
+      prompt: "Spin r(x) = sqrt(x + 0.15) on [0, 3.2] around the x-axis. Compute exact Disk Volume V = π∫r(x)² dx:",
+      targetNumericAnswer: 17.59,
+      tolerance: 0.45,
+      creatorScoreSeconds: 32,
+    };
+    let chElapsed = 0, chSolved = false;
+    function renderChallengePlayer() {
+      const c = activeWebChallenge;
+      document.getElementById("chFromBadge").textContent = `CHALLENGE FROM ${c.creatorName.toUpperCase()} · ZERO-SERVER QR`;
+      document.getElementById("chTitle").textContent = c.title;
+      document.getElementById("chPrompt").textContent = c.prompt;
+      document.getElementById("chFormula").textContent = c.formula;
+      document.getElementById("chTimerPill").textContent = `⏱ ${chElapsed}s / Goal ${c.creatorScoreSeconds}s`;
+    }
+    setInterval(() => {
+      if (!document.getElementById("tab-challenge").classList.contains("hidden") && !chSolved) {
+        chElapsed++;
+        document.getElementById("chTimerPill").textContent = `⏱ ${chElapsed}s / Goal ${activeWebChallenge.creatorScoreSeconds}s`;
+      }
+    }, 1000);
+    document.getElementById("chCheckBtn").onclick = () => {
+      const res = S.verifyChallengeAttempt(activeWebChallenge, document.getElementById("chAnswerInput").value);
+      const fb = document.getElementById("chFeedback");
+      fb.classList.remove("hidden");
+      fb.className = res.passed ? "feedback ok" : "feedback warn";
+      if (res.passed) {
+        chSolved = true;
+        const beat = chElapsed <= activeWebChallenge.creatorScoreSeconds;
+        fb.textContent = res.feedback + (beat ? ` 🏆 BEAT ${activeWebChallenge.creatorName}'s ${activeWebChallenge.creatorScoreSeconds}s TIME!` : ` Solved in ${chElapsed}s!`);
+        state.xp += beat ? 60 : 40;
+        saveState();
+      } else {
+        fb.textContent = res.feedback;
+      }
+    };
+    document.getElementById("chCopyLinkBtn").onclick = () => {
+      const c = activeWebChallenge;
+      const tok = S.encodeChallengeToken({ n: c.creatorName, k: c.kind, t: c.title, f: c.formula, p: c.prompt, a: c.targetNumericAnswer, tol: c.tolerance, s: c.creatorScoreSeconds });
+      const link = `${location.origin}${location.pathname}#tab=challenge&c=${tok}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      document.getElementById("chCopyLinkBtn").textContent = "Copied Link ✓";
+      setTimeout(() => { document.getElementById("chCopyLinkBtn").textContent = "Copy Challenge Link"; }, 1600);
+    };
+
+    // Deep-link hash support (#proof=euler, #tab=xray, #tab=lathe, #tab=challenge&c=..., #tab=surface3d&f=..., #tab=steps, #tab=lab3d)
     const hash = location.hash || "";
     if (hash.startsWith("#proof=")) { selectProof(hash.slice(7)); switchTab("cinema"); }
     else if (hash.startsWith("#tab=")) {
@@ -1605,6 +1903,9 @@
       for (let i = 1; i < parts.length; i++) {
         if (parts[i].startsWith("f=") && s3dFormulaEl) {
           try { s3dFormulaEl.value = decodeURIComponent(parts[i].slice(2)); renderSurfacePresets(); } catch (_) {}
+        } else if (parts[i].startsWith("c=")) {
+          const decoded = S.decodeChallengeToken(parts[i].slice(2));
+          if (decoded) { activeWebChallenge = decoded; chElapsed = 0; chSolved = false; }
         }
       }
       switchTab(targetTab);
