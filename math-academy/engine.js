@@ -853,11 +853,88 @@
     ];
   }
 
+  const SAMPLE_WORKSHEET_KEY = {
+    id: "WS-18042",
+    t: "Algebra & Calculus Mastery Sheet",
+    n: "Demo Learner",
+    q: [
+      { i: 1, tid: "alg.linear_eq", p: "3x + 7 = 22", a: "5", h: "Subtract 7 from both sides, then divide by 3.", m: "pm.balance_beam" },
+      { i: 2, tid: "alg.quadratics", p: "(x + 4)² = ?", a: "x^2+8x+16", h: "Keep the middle 2ab cross-term (+8x).", m: "pm.quadratic_forge" },
+      { i: 3, tid: "calc.derivatives", p: "d/dx (x³ − 4x)", a: "3x^2-4", h: "Apply Power Rule term-by-term: n·x^(n−1).", m: "pm.riemann_columns" },
+      { i: 4, tid: "geo.pythagorean", p: "c = √(6² + 8²)", a: "10", h: "Sum the leg squares (36 + 64 = 100), then take √.", m: "pm.pythagorean_fluid" },
+      { i: 5, tid: "calc.integrals", p: "∫₀² 3x² dx", a: "8", h: "Antiderivative is x³; evaluate 2³ − 0³.", m: "pm.riemann_columns" }
+    ]
+  };
+
+  function encodeWorksheetKeyToken(payload) {
+    try {
+      const json = JSON.stringify(payload);
+      let b64 = "";
+      if (typeof Buffer !== "undefined") {
+        b64 = Buffer.from(json, "utf8").toString("base64");
+      } else {
+        const bytes = new TextEncoder().encode(json);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        b64 = btoa(bin);
+      }
+      return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function decodeWorksheetKeyToken(token) {
+    try {
+      let b64 = String(token || "").trim().replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4 !== 0) b64 += "=";
+      let json = "";
+      if (typeof Buffer !== "undefined") {
+        json = Buffer.from(b64, "base64").toString("utf8");
+      } else {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        json = new TextDecoder().decode(bytes);
+      }
+      const raw = JSON.parse(json);
+      if (!raw || !Array.isArray(raw.q) || raw.q.length === 0) return null;
+      return {
+        id: String(raw.id || "WS-KEY"),
+        t: String(raw.t || "SpacePlant Paper Worksheet Key"),
+        n: String(raw.n || "Learner"),
+        q: raw.q.map((item, idx) => ({
+          i: Number(item.i || idx + 1),
+          tid: String(item.tid || "alg.linear_eq"),
+          p: String(item.p || `Problem ${idx + 1}`),
+          a: String(item.a || ""),
+          h: String(item.h || "Check each inverse operation step-by-step."),
+          m: String(item.m || "pm.conic_slicer")
+        }))
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function proofIdForMachine(machineId) {
+    const m = String(machineId || "").toLowerCase();
+    if (m.includes("pythag")) return "pythagoras";
+    if (m.includes("riemann") || m.includes("integral")) return "integral";
+    if (m.includes("deriv") || m.includes("tangent")) return "derivative";
+    if (m.includes("quad") || m.includes("balance")) return "quadratic";
+    if (m.includes("complex") || m.includes("euler")) return "euler";
+    if (m.includes("eigen")) return "eigen";
+    if (m.includes("harmonic") || m.includes("fourier")) return "fourier";
+    return "pythagoras";
+  }
+
   function searchCommands(query) {
     const q = String(query || "").trim().toLowerCase();
     const studios = [
       { id: "tab:xray", title: "2-Min Adaptive Math Grade-Level X-Ray (IRT)", sub: "Pinpoint exact Grade Level, Projected SAT /800 & Top-3 Hidden Blockers", action: { type: "tab", tab: "xray" } },
       { id: "tab:jam", title: "3-Minute Zero-Server QR Study Jam", sub: "Race the exact same seeded 5-question sprint with classmates or friends", action: { type: "tab", tab: "jam" } },
+      { id: "tab:worksheet", title: "Paper Worksheet Answer Key & 3D Proof Explainer", sub: "Decode any printed SpacePlant worksheet QR for interactive hints & 3D proofs", action: { type: "tab", tab: "worksheet" } },
       { id: "tab:lathe", title: "2D Curve → 360° 3D Solid-of-Revolution Lathe", sub: "Draw or type r(x), spin into 3D solid & compute π∫r(x)² dx live", action: { type: "tab", tab: "lathe" } },
       { id: "tab:challenge", title: "Stump-a-Friend Challenge QR Player & Builder", sub: "Play or mint zero-server encoded 3D & proof challenges", action: { type: "tab", tab: "challenge" } },
       { id: "tab:surface3d", title: "Custom z = f(x, y) 3D Surface & Tangent-Plane Lab", sub: "Type any 2-variable equation, orbit live 3D mesh & inspect ∇f", action: { type: "tab", tab: "surface3d" } },
@@ -903,6 +980,10 @@
     JAM_PACKS,
     decodeJamToken,
     generateJamSprint,
+    SAMPLE_WORKSHEET_KEY,
+    encodeWorksheetKeyToken,
+    decodeWorksheetKeyToken,
+    proofIdForMachine,
     areEquivalent,
     computeSeal,
     scoreBenchmark,

@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6839847702" />
-  <meta property="og:title" content="SpacePlant Math Academy v17.0 — 3-Min QR Study Jam, 3D Solid Lathe, Challenge QR & Live Step Checker" />
-  <meta property="og:description" content="Host or join a 3-minute zero-server QR Study Jam, spin 2D sketches into 3D Solids of Revolution, play Stump-a-Friend QR challenges, check algebra steps live, and take the free 2-Min Math Grade X-Ray." />
+  <meta property="og:title" content="SpacePlant Math Academy v18.0 — 3D Solid Lathe, 3m QR Study Jam, Paper Worksheet Key & 3D Surface Lab" />
+  <meta property="og:description" content="Spin 2D sketches into 3D Solids of Revolution, host 3-minute zero-server QR Study Jams, scan printed math worksheets for instant Answer Keys & 3D Proofs, and take the free 2-Min Math Grade X-Ray." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/math-academy/og/og-math-academy.png" />
   <meta property="og:type" content="website" />
-  <title>SpacePlant Math Academy v17.0 — 3-Min QR Study Jam, 3D Solid Lathe, Challenge QR & Grade X-Ray</title>
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/math-academy/" />
+  <title>SpacePlant Math Academy v18.0 — 3D Solid Lathe, 3m QR Study Jam, Worksheet Key & Grade X-Ray</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,12 +135,13 @@
   <header class="no-print">
     <div class="brand">
       <span>SpacePlant Math Academy</span>
-      <span class="badge">v17.0 Web & Chromebook</span>
+      <span class="badge">v18.0 Web & Chromebook</span>
     </div>
     <nav id="navTabs">
       <button data-tab="xray">2m Grade X-Ray</button>
       <button data-tab="jam">3m QR Jam</button>
       <button data-tab="lathe">3D Solid Lathe</button>
+      <button data-tab="worksheet">Paper Key QR</button>
       <button data-tab="challenge">Play Challenge</button>
       <button data-tab="surface3d">3D Surface Lab</button>
       <button data-tab="steps">Step Checker</button>
@@ -278,6 +282,24 @@
           <button class="cta gold hidden" id="jmProofRevealBtn">Watch Live Visual Proof Reveal →</button>
         </div>
       </div>
+    </section>
+
+    <!-- TAB -0.92: v18.0 ZERO-SERVER PRINTED WORKSHEET ANSWER KEY & 3D EXPLAINER -->
+    <section id="tab-worksheet" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold" id="wkSheetBadge">PAPER WORKSHEET KEY · SHEET WS-18042</span>
+          <h2 id="wkTitle" style="margin-top: 8px;">Interactive Answer Key &amp; 3D Visual Proof Explainer</h2>
+          <p class="muted" id="wkSub">Scanned straight from a printed SpacePlant paper worksheet — reveal official answers, inspect Socratic hints, or launch the live 3D Visual Proof for any missed question with zero accounts.</p>
+        </div>
+        <div class="row">
+          <button class="cta sky" id="wkToggleAnswersBtn">Hide Answers</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Print Custom Sheets on iPad/iPhone →</a>
+        </div>
+      </div>
+
+      <div id="wkScoreStrip" class="feedback ok" style="margin-bottom: 12px;">Tap any missed question below to unlock its Socratic hint &amp; 1-tap 3D Visual Proof repair.</div>
+      <div id="wkItemsList" style="display: grid; gap: 10px;"></div>
     </section>
 
     <!-- TAB -0.9: v16.0 2D-CURVE-TO-3D SOLID-OF-REVOLUTION LATHE -->
@@ -2018,8 +2040,124 @@
     };
     renderJamPacks();
 
-    // Deep-link hash support (#proof=euler, #tab=xray, #tab=jam&j=..., #tab=lathe, #tab=challenge&c=..., #tab=surface3d&f=..., #tab=steps, #tab=lab3d)
+    // v18.0 Zero-Server Paper Worksheet Answer Key & 3D Proof Explainer
+    let activeWorksheetKey = S.SAMPLE_WORKSHEET_KEY;
+    let wkShowAnswers = true;
+    let wkMissedSet = new Set();
+
+    function renderWorksheetKey() {
+      const badge = document.getElementById("wkSheetBadge");
+      const title = document.getElementById("wkTitle");
+      const sub = document.getElementById("wkSub");
+      const strip = document.getElementById("wkScoreStrip");
+      const list = document.getElementById("wkItemsList");
+      const toggleBtn = document.getElementById("wkToggleAnswersBtn");
+      if (!badge || !list) return;
+      badge.textContent = `PAPER WORKSHEET KEY · SHEET ${activeWorksheetKey.id} · ${activeWorksheetKey.n.toUpperCase()}`;
+      title.textContent = activeWorksheetKey.t;
+      toggleBtn.textContent = wkShowAnswers ? "Hide Answers" : "Reveal Answers";
+
+      const total = activeWorksheetKey.q.length;
+      const correct = Math.max(0, total - wkMissedSet.size);
+      strip.textContent = wkMissedSet.size === 0
+        ? `Paper Score: ${correct}/${total} — Tap any problem you missed on paper to inspect its Socratic hint & jump straight into its 3D Visual Proof.`
+        : `Paper Score: ${correct}/${total} (${wkMissedSet.size} flagged for 3D repair) — Tap "Launch 3D Proof" on any flagged problem below.`;
+      strip.className = wkMissedSet.size === 0 ? "feedback ok" : "feedback warn";
+
+      list.innerHTML = "";
+      activeWorksheetKey.q.forEach((item) => {
+        const missed = wkMissedSet.has(item.i);
+        const row = document.createElement("div");
+        row.className = "card";
+        row.style.margin = "0";
+        row.style.padding = "14px";
+        row.style.borderColor = missed ? "rgba(251,113,133,0.55)" : "rgba(52,211,153,0.28)";
+        row.style.background = missed ? "rgba(251,113,133,0.09)" : "rgba(255,255,255,0.03)";
+
+        const top = document.createElement("div");
+        top.className = "row";
+        top.style.justifyContent = "space-between";
+        const left = document.createElement("div");
+        left.innerHTML = `<strong style="color:${missed ? "#fb7185" : "#34d399"}; font-family: ui-monospace, monospace;">Q${item.i}</strong> <span style="font-weight:800; margin-left:6px;"></span>`;
+        left.querySelector("span").textContent = item.p;
+
+        const right = document.createElement("div");
+        right.className = "row";
+        if (wkShowAnswers) {
+          const ansPill = document.createElement("span");
+          ansPill.className = "pill";
+          ansPill.style.color = "#fbbf24";
+          ansPill.style.fontFamily = "ui-monospace, monospace";
+          ansPill.textContent = `Ans: ${item.a}`;
+          right.appendChild(ansPill);
+        }
+        const flagBtn = document.createElement("button");
+        flagBtn.className = missed ? "cta coral" : "cta ghost";
+        flagBtn.style.padding = "6px 12px";
+        flagBtn.style.fontSize = "0.78rem";
+        flagBtn.textContent = missed ? "Missed ✓" : "Mark Missed";
+        flagBtn.onclick = () => {
+          if (wkMissedSet.has(item.i)) wkMissedSet.delete(item.i);
+          else wkMissedSet.add(item.i);
+          renderWorksheetKey();
+        };
+        right.appendChild(flagBtn);
+
+        const proofBtn = document.createElement("button");
+        proofBtn.className = "cta gold";
+        proofBtn.style.padding = "6px 12px";
+        proofBtn.style.fontSize = "0.78rem";
+        proofBtn.textContent = "Launch 3D Proof →";
+        proofBtn.onclick = () => {
+          selectProof(S.proofIdForMachine(item.m));
+          switchTab("cinema");
+        };
+        right.appendChild(proofBtn);
+
+        top.appendChild(left);
+        top.appendChild(right);
+        row.appendChild(top);
+
+        const hintP = document.createElement("div");
+        hintP.className = "muted";
+        hintP.style.fontSize = "0.84rem";
+        hintP.style.marginTop = "8px";
+        hintP.textContent = `Socratic Hint: ${item.h}`;
+        row.appendChild(hintP);
+
+        list.appendChild(row);
+      });
+    }
+    const wkToggleBtn = document.getElementById("wkToggleAnswersBtn");
+    if (wkToggleBtn) {
+      wkToggleBtn.onclick = () => { wkShowAnswers = !wkShowAnswers; renderWorksheetKey(); };
+    }
+    renderWorksheetKey();
+
+    // Deep-link query + hash + SEO page default-tab support
+    const searchParams = new URLSearchParams(location.search || "");
     const hash = location.hash || "";
+    let resolvedInitialTab = typeof window.SP_DEFAULT_TAB === "string" ? window.SP_DEFAULT_TAB : null;
+
+    if (searchParams.has("f") && s3dFormulaEl) {
+      try { s3dFormulaEl.value = searchParams.get("f"); renderSurfacePresets(); } catch (_) {}
+    }
+    if (searchParams.has("c")) {
+      const decoded = S.decodeChallengeToken(searchParams.get("c"));
+      if (decoded) { activeWebChallenge = decoded; chElapsed = 0; chSolved = false; resolvedInitialTab = "challenge"; }
+    }
+    if (searchParams.has("j")) {
+      const decodedJam = S.decodeJamToken(searchParams.get("j"));
+      if (decodedJam) { loadJamRoom(decodedJam); resolvedInitialTab = "jam"; }
+    }
+    if (searchParams.has("w")) {
+      const decodedWk = S.decodeWorksheetKeyToken(searchParams.get("w"));
+      if (decodedWk) { activeWorksheetKey = decodedWk; wkMissedSet = new Set(); renderWorksheetKey(); resolvedInitialTab = "worksheet"; }
+    }
+    if (searchParams.has("tab")) {
+      resolvedInitialTab = searchParams.get("tab");
+    }
+
     if (hash.startsWith("#proof=")) { selectProof(hash.slice(7)); switchTab("cinema"); }
     else if (hash.startsWith("#tab=")) {
       const parts = hash.slice(5).split("&");
@@ -2033,11 +2171,18 @@
         } else if (parts[i].startsWith("j=")) {
           const decodedJam = S.decodeJamToken(parts[i].slice(2));
           if (decodedJam) loadJamRoom(decodedJam);
+        } else if (parts[i].startsWith("w=")) {
+          const decodedWk = S.decodeWorksheetKeyToken(parts[i].slice(2));
+          if (decodedWk) { activeWorksheetKey = decodedWk; wkMissedSet = new Set(); renderWorksheetKey(); }
         }
       }
       switchTab(targetTab);
+    } else if (resolvedInitialTab) {
+      selectProof("pythagoras");
+      switchTab(resolvedInitialTab);
+    } else {
+      selectProof("pythagoras");
     }
-    else { selectProof("pythagoras"); }
 
     renderAutopilot();
     renderMissionTabs();
