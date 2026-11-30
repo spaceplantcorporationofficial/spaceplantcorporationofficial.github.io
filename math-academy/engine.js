@@ -1,8 +1,8 @@
-// SpacePlant Math Academy — Web & Chromebook Classroom Edition (v16.0)
+// SpacePlant Math Academy — Web & Chromebook Classroom Edition (v17.0)
 // 100% Client-Side Symbolic CAS Grader, 8 Scrubbable Visual Proof Animations,
-// 2D-Sketch-to-3D Solid-of-Revolution Lathe, Zero-Server Stump-a-Friend Challenge QR Player,
-// Interactive 3D Surface Sculptor (z = f(x,y)), Live Multi-Line Step Checker,
-// Zero-Server Classroom Live Quiz Heatmap, Autopilot, Benchmarks, Missions & Transcript Engine
+// 3-Min Zero-Server QR Study Jam, 2D-Sketch-to-3D Solid-of-Revolution Lathe,
+// Zero-Server Stump-a-Friend Challenge QR Player, 3D Surface Sculptor (z = f(x,y)),
+// Live Multi-Line Step Checker, Live Classroom Quiz Heatmap, Autopilot & Transcripts
 // Zero Cloud Servers · Zero Student Accounts · COPPA / FERPA Clean
 
 (function (global) {
@@ -750,10 +750,114 @@
     return { passed: false, feedback: `Close! Aim slightly ${dir} than ${val.toFixed(2)} and re-check your steps.` };
   }
 
+  const JAM_PACKS = [
+    { id: "alg", title: "Algebra & SAT Sprint", proofId: "quadratic" },
+    { id: "quad", title: "Quadratics & Vertex", proofId: "quadratic" },
+    { id: "calc", title: "Derivatives & Slopes", proofId: "derivative" },
+    { id: "geo", title: "3D Conics & Geometry", proofId: "pythagoras" },
+    { id: "frac", title: "Fractions & Foundations", proofId: "fractions" },
+    { id: "lin", title: "Matrices & Eigenvalues", proofId: "determinant" },
+  ];
+
+  function decodeJamToken(token) {
+    try {
+      let b64 = String(token || "").trim().replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4 !== 0) b64 += "=";
+      let json = "";
+      if (typeof Buffer !== "undefined") {
+        json = Buffer.from(b64, "base64").toString("utf8");
+      } else {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        json = new TextDecoder().decode(bytes);
+      }
+      const o = JSON.parse(json);
+      if (!o || typeof o.r !== "string") return null;
+      return {
+        roomCode: o.r,
+        hostName: o.h || "Host",
+        pack: o.p || "alg",
+        seed: Math.max(1, Number(o.s || 240)),
+        durationSeconds: Math.max(60, Number(o.d || 180)),
+        hostScore: Number(o.sc || 5),
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function generateJamSprint(room) {
+    const s = Math.max(1, Number(room.seed || 240));
+    const k = (s % 4) + 1;
+    const p = room.pack || "alg";
+    if (p === "quad") {
+      const r1 = 1 + (s % 3), r2 = r1 + 2, h = 2 + (s % 4), v = 3 + k;
+      return [
+        { idx: 1, prompt: "Factor & find both positive roots:", eq: `x² − ${r1 + r2}x + ${r1 * r2} = 0`, choices: [`${r1} and ${r2}`, `−${r1} and −${r2}`, `${r1} and ${r1 * r2}`, `1 and ${r1 + r2}`], correct: `${r1} and ${r2}`, slip: `(x − ${r1})(x − ${r2}) = 0 flips signs when setting each factor to 0!`, proofId: "quadratic" },
+        { idx: 2, prompt: "Identify the vertex (h, k):", eq: `y = (x − ${h})² + ${v}`, choices: [`(${h}, ${v})`, `(−${h}, ${v})`, `(${v}, ${h})`, `(${h}, −${v})`], correct: `(${h}, ${v})`, slip: `(x − h)² shifts RIGHT by +h, placing the vertex at (+${h}, ${v}).`, proofId: "quadratic" },
+        { idx: 3, prompt: "What tile completes the square?", eq: `x² + ${2 * h}x + □ = (x + ${h})²`, choices: [`${h * h}`, `${2 * h}`, `${h}`, `${4 * h}`], correct: `${h * h}`, slip: `Take half of ${2 * h} (${h}) and SQUARE it to get ${h * h}!`, proofId: "quadratic" },
+        { idx: 4, prompt: "How many real x-intercepts when Δ < 0?", eq: "Discriminant Δ = b² − 4ac < 0", choices: ["0 real roots", "1 real root", "2 real roots", "Infinitely many"], correct: "0 real roots", slip: "When Δ < 0, the parabola never crosses the x-axis.", proofId: "quadratic" },
+        { idx: 5, prompt: `Expand (x − ${r2})² completely:`, eq: `(x − ${r2})² = ?`, choices: [`x² − ${2 * r2}x + ${r2 * r2}`, `x² − ${r2 * r2}`, `x² + ${r2 * r2}`, `x² − ${r2}x + ${r2 * r2}`], correct: `x² − ${2 * r2}x + ${r2 * r2}`, slip: `(−${r2})² = +${r2 * r2} AND the middle cross-term is −${2 * r2}x!`, proofId: "quadratic" },
+      ];
+    }
+    if (p === "calc") {
+      const c1 = 2 + (s % 4), x0 = 2 + (s % 3), k2 = 2 + k;
+      return [
+        { idx: 1, prompt: "Differentiate using Power Rule:", eq: `d/dx [${c1}x³] = ?`, choices: [`${3 * c1}x²`, `${c1}x²`, `${3 * c1}x³`, `${2 * c1}x²`], correct: `${3 * c1}x²`, slip: `Multiply exponent 3 down (${3 * c1}) AND drop power to x².`, proofId: "derivative" },
+        { idx: 2, prompt: `Instantaneous tangent slope at x = ${x0}:`, eq: `f(x) = x² ⇒ f'(${x0}) = ?`, choices: [`${2 * x0}`, `${x0 * x0}`, `${x0}`, `${2 * x0 + 1}`], correct: `${2 * x0}`, slip: `f'(x) = 2x gives slope ${2 * x0}, whereas f(${x0}) = ${x0 * x0} is height.`, proofId: "derivative" },
+        { idx: 3, prompt: "Apply the Chain Rule cleanly:", eq: `d/dx [sin(${k2}x)] = ?`, choices: [`${k2}cos(${k2}x)`, `cos(${k2}x)`, `−${k2}cos(${k2}x)`, `sin(${k2})`], correct: `${k2}cos(${k2}x)`, slip: `Chain Rule multiplies outer derivative cos(${k2}x) by inner derivative ${k2}!`, proofId: "derivative" },
+        { idx: 4, prompt: "Exact area under y = 3x² on [0, 2]:", eq: "∫₀² 3x² dx = ?", choices: ["8", "12", "6", "4"], correct: "8", slip: "Antiderivative is x³; evaluate 2³ − 0³ = 8.", proofId: "integral" },
+        { idx: 5, prompt: "At a smooth local peak, what equals f'(x*)?", eq: "Horizontal Peak Tangent", choices: ["0", "1", "Undefined", "Negative"], correct: "0", slip: "At a smooth maximum, the tangent line goes horizontal: f'(x*) = 0.", proofId: "derivative" },
+      ];
+    }
+    if (p === "geo") {
+      const legA = 3 * k, legB = 4 * k, hyp = 5 * k;
+      return [
+        { idx: 1, prompt: "Find the hypotenuse of the right triangle:", eq: `c = √(${legA}² + ${legB}²)`, choices: [`${hyp}`, `${legA + legB}`, `${hyp + k}`, `${legB}`], correct: `${hyp}`, slip: `Add squared areas ${legA * legA} + ${legB * legB} = ${hyp * hyp} before taking square root!`, proofId: "pythagoras" },
+        { idx: 2, prompt: "Slice a 45° double-cone at exactly 45°:", eq: "Tilt θ = 45° · e = 1", choices: ["Parabola", "Ellipse", "Circle", "Hyperbola"], correct: "Parabola", slip: "Parallel to the cone edge (45°) creates an open Parabola.", proofId: "pythagoras" },
+        { idx: 3, prompt: "Slice STEEPER than 45° (cutting both cones):", eq: "Tilt θ = 62° · e > 1", choices: ["Hyperbola", "Ellipse", "Parabola", "Point"], correct: "Hyperbola", slip: "Cutting both upper & lower cones creates a two-branch Hyperbola!", proofId: "pythagoras" },
+        { idx: 4, prompt: `Disk area with radius r = ${k + 1}:`, eq: "A = π r²", choices: [`${(k + 1) * (k + 1)}π`, `${2 * (k + 1)}π`, `${k + 1}π`, `${(k + 1) * (k + 1)}`], correct: `${(k + 1) * (k + 1)}π`, slip: "Disk area uses πr², circumference uses 2πr.", proofId: "pythagoras" },
+        { idx: 5, prompt: "Sum of interior angles inside ANY flat triangle:", eq: "α + β + γ = ?", choices: ["180°", "360°", "90°", "270°"], correct: "180°", slip: "A triangle's three angles always fold into a straight 180° line.", proofId: "pythagoras" },
+      ];
+    }
+    if (p === "frac") {
+      return [
+        { idx: 1, prompt: "Add cleanly using a common 12-tile grid:", eq: "1/3 + 1/4 = ?", choices: ["7/12", "2/7", "1/7", "5/12"], correct: "7/12", slip: "4/12 + 3/12 = 7/12 — never add denominators across!", proofId: "fractions" },
+        { idx: 2, prompt: "Which fraction equals 3/4?", eq: "3/4 = ? / 12", choices: ["9/12", "6/12", "7/12", "11/12"], correct: "9/12", slip: "Multiply top & bottom by 3: 9/12.", proofId: "fractions" },
+        { idx: 3, prompt: "Combine on a 10-tile grid:", eq: "1/2 + 1/5 = ?", choices: ["7/10", "2/7", "3/10", "6/10"], correct: "7/10", slip: "5/10 + 2/10 = 7/10.", proofId: "fractions" },
+        { idx: 4, prompt: "How many 1/4 slices fit inside 2 wholes?", eq: "2 ÷ (1/4) = ?", choices: ["8", "1/2", "2/4", "4"], correct: "8", slip: "2 wholes × 4 quarters = 8 slices!", proofId: "fractions" },
+        { idx: 5, prompt: "Subtract cleanly:", eq: "5/6 − 1/3 = ?", choices: ["1/2", "4/3", "4/6", "2/3"], correct: "1/2", slip: "5/6 − 2/6 = 3/6 = 1/2.", proofId: "fractions" },
+      ];
+    }
+    if (p === "lin") {
+      const a = 2 + (s % 3), d = 3 + (s % 2);
+      return [
+        { idx: 1, prompt: "Compute 2×2 area scaling factor det(A):", eq: `det([[ ${a}, 0 ], [ 0, ${d} ]]) = ?`, choices: [`${a * d}`, `${a + d}`, `${d - a}`, "1"], correct: `${a * d}`, slip: `Determinant multiplies orthogonal stretches: ${a} × ${d} = ${a * d}.`, proofId: "determinant" },
+        { idx: 2, prompt: "When det(A) = 0, what happens to 3D space?", eq: "det(A) = 0", choices: ["Flattens to 0 volume", "Rotates 90°", "Doubles volume", "Identity map"], correct: "Flattens to 0 volume", slip: "Zero determinant collapses volume flat onto a plane or line.", proofId: "determinant" },
+        { idx: 3, prompt: "Dot product of orthogonal vectors (3, 0) · (0, 5):", eq: "(3, 0) · (0, 5) = ?", choices: ["0", "15", "8", "35"], correct: "0", slip: "Perpendicular vectors always have dot product 0.", proofId: "determinant" },
+        { idx: 4, prompt: "What stays on its own span under A·v = λv?", eq: "A v = λ v", choices: ["Eigenvector", "Determinant", "Transpose", "Zero matrix"], correct: "Eigenvector", slip: "Eigenvectors only scale by λ without rotating.", proofId: "determinant" },
+        { idx: 5, prompt: "Compute det([[3, 1], [2, 4]]):", eq: "ad − bc = ?", choices: ["10", "14", "12", "5"], correct: "10", slip: "(3)(4) − (1)(2) = 12 − 2 = 10.", proofId: "determinant" },
+      ];
+    }
+    // Default: Algebra & SAT Sprint
+    const a1 = 2 + (s % 3), x1 = 3 + k, b1 = 4 + (s % 5), rhs1 = a1 * x1 + b1;
+    const d2 = 2 + (s % 3), sub2 = 2 + k, x2 = 4 + (s % 4), rhs2 = d2 * (x2 - sub2);
+    const c3 = 2 + k, p4 = 2 + (s % 4), s5 = 3 + (s % 3);
+    return [
+      { idx: 1, prompt: "Solve cleanly for x:", eq: `${a1}x + ${b1} = ${rhs1}`, choices: [`${x1}`, `${x1 + 2}`, `${x1 - 1}`, `${rhs1 - b1}`], correct: `${x1}`, slip: `Subtract ${b1} first, then divide by ${a1}.`, proofId: "quadratic" },
+      { idx: 2, prompt: "Distribute across parentheses to find x:", eq: `${d2}(x − ${sub2}) = ${rhs2}`, choices: [`${x2}`, `${x2 - sub2}`, `${rhs2 / d2}`, `${x2 + sub2}`], correct: `${x2}`, slip: `Multiply ${d2} by BOTH x and −${sub2}!`, proofId: "quadratic" },
+      { idx: 3, prompt: "Expand the binomial square completely:", eq: `(x + ${c3})² = ?`, choices: [`x² + ${2 * c3}x + ${c3 * c3}`, `x² + ${c3 * c3}`, `x² + ${c3}x + ${c3 * c3}`, `2x + ${2 * c3}`], correct: `x² + ${2 * c3}x + ${c3 * c3}`, slip: `Keep the middle 2ab cross-term (+${2 * c3}x)!`, proofId: "quadratic" },
+      { idx: 4, prompt: `Slope through (0, 2) and (3, ${2 + 3 * p4}):`, eq: "m = Δy / Δx", choices: [`${p4}`, `${p4 + 1}`, `1/${p4}`, `${3 * p4}`], correct: `${p4}`, slip: `Divide rise (${3 * p4}) by run (3) = ${p4}.`, proofId: "derivative" },
+      { idx: 5, prompt: "Distribute the negative sign cleanly:", eq: `−${s5}(x − 4) = ?`, choices: [`−${s5}x + ${4 * s5}`, `−${s5}x − ${4 * s5}`, `−${s5}x − 4`, `${s5}x − ${4 * s5}`], correct: `−${s5}x + ${4 * s5}`, slip: `Negative × negative turns (−${s5})(−4) into +${4 * s5}!`, proofId: "quadratic" },
+    ];
+  }
+
   function searchCommands(query) {
     const q = String(query || "").trim().toLowerCase();
     const studios = [
       { id: "tab:xray", title: "2-Min Adaptive Math Grade-Level X-Ray (IRT)", sub: "Pinpoint exact Grade Level, Projected SAT /800 & Top-3 Hidden Blockers", action: { type: "tab", tab: "xray" } },
+      { id: "tab:jam", title: "3-Minute Zero-Server QR Study Jam", sub: "Race the exact same seeded 5-question sprint with classmates or friends", action: { type: "tab", tab: "jam" } },
       { id: "tab:lathe", title: "2D Curve → 360° 3D Solid-of-Revolution Lathe", sub: "Draw or type r(x), spin into 3D solid & compute π∫r(x)² dx live", action: { type: "tab", tab: "lathe" } },
       { id: "tab:challenge", title: "Stump-a-Friend Challenge QR Player & Builder", sub: "Play or mint zero-server encoded 3D & proof challenges", action: { type: "tab", tab: "challenge" } },
       { id: "tab:surface3d", title: "Custom z = f(x, y) 3D Surface & Tangent-Plane Lab", sub: "Type any 2-variable equation, orbit live 3D mesh & inspect ∇f", action: { type: "tab", tab: "surface3d" } },
@@ -796,6 +900,9 @@
     encodeChallengeToken,
     decodeChallengeToken,
     verifyChallengeAttempt,
+    JAM_PACKS,
+    decodeJamToken,
+    generateJamSprint,
     areEquivalent,
     computeSeal,
     scoreBenchmark,

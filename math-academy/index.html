@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6839847702" />
-  <meta property="og:title" content="SpacePlant Math Academy v16.0 — 3D Solid-of-Revolution Lathe, Stump-a-Friend Challenge QR & 3D Surface Sculptor" />
-  <meta property="og:description" content="Spin any 2D sketch into a 3D Solid of Revolution with live π∫r(x)² dx volume integrals, play zero-server Stump-a-Friend QR challenges, sculpt z = f(x, y) surfaces, check algebra steps live, and take the free 2-Min Math Grade X-Ray." />
+  <meta property="og:title" content="SpacePlant Math Academy v17.0 — 3-Min QR Study Jam, 3D Solid Lathe, Challenge QR & Live Step Checker" />
+  <meta property="og:description" content="Host or join a 3-minute zero-server QR Study Jam, spin 2D sketches into 3D Solids of Revolution, play Stump-a-Friend QR challenges, check algebra steps live, and take the free 2-Min Math Grade X-Ray." />
   <meta property="og:type" content="website" />
-  <title>SpacePlant Math Academy v16.0 — 3D Solid Lathe, Challenge QR, 3D Surface Lab & Grade X-Ray</title>
+  <title>SpacePlant Math Academy v17.0 — 3-Min QR Study Jam, 3D Solid Lathe, Challenge QR & Grade X-Ray</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,10 +132,11 @@
   <header class="no-print">
     <div class="brand">
       <span>SpacePlant Math Academy</span>
-      <span class="badge">v16.0 Web & Chromebook</span>
+      <span class="badge">v17.0 Web & Chromebook</span>
     </div>
     <nav id="navTabs">
       <button data-tab="xray">2m Grade X-Ray</button>
+      <button data-tab="jam">3m QR Jam</button>
       <button data-tab="lathe">3D Solid Lathe</button>
       <button data-tab="challenge">Play Challenge</button>
       <button data-tab="surface3d">3D Surface Lab</button>
@@ -238,6 +239,43 @@
             <span class="pill" style="color: var(--coral);">TOP-3 HIDDEN PREREQUISITE BLOCKERS</span>
             <div id="xrBlockersList" style="display: grid; gap: 10px; margin-top: 12px;"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB -0.95: v17.0 ZERO-SERVER 3-MINUTE QR STUDY JAM -->
+    <section id="tab-jam" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold" id="jmRoomBadge">3-MINUTE ZERO-SERVER QR STUDY JAM · ROOM SP-7K2M</span>
+          <h2 id="jmTitle" style="margin-top: 8px;">Algebra &amp; SAT Sprint — 5 Synchronized Questions</h2>
+          <p class="muted" id="jmSub">Everyone who scans the Jam QR or opens this room link races the exact same 5 seeded problems simultaneously — zero accounts, zero servers.</p>
+        </div>
+        <div class="row">
+          <span class="pill" id="jmClock" style="color: var(--gold);">⏱ 3:00</span>
+          <button class="cta sky" id="jmCopyBtn">Copy Jam Room Link</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Host With Live QR on iPad/iPhone →</a>
+        </div>
+      </div>
+
+      <div id="jmPackPills" class="proof-pills"></div>
+
+      <div id="jmQuestionPane">
+        <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
+          <span class="pill" id="jmStepPill" style="color: var(--emerald);">Question 1 / 5</span>
+          <span class="pill" id="jmScorePill" style="color: var(--sky);">Score: 0 / 5</span>
+        </div>
+        <div class="muted" id="jmPrompt" style="font-weight: 700;">Solve cleanly for x:</div>
+        <div class="eq-box" id="jmEq">3x + 7 = 22</div>
+        <div class="choices" id="jmChoices"></div>
+      </div>
+
+      <div id="jmDonePane" class="hidden" style="margin-top: 12px;">
+        <div class="feedback ok" id="jmFinalBanner">Jam Complete!</div>
+        <div id="jmSlipReveal" class="feedback warn hidden" style="margin-top: 10px;"></div>
+        <div class="row" style="margin-top: 12px;">
+          <button class="cta" id="jmRestartBtn">Race Fresh 5Q Seed</button>
+          <button class="cta gold hidden" id="jmProofRevealBtn">Watch Live Visual Proof Reveal →</button>
         </div>
       </div>
     </section>
@@ -702,7 +740,7 @@
       renderTranscript();
     }
 
-    const ALL_TABS = ["xray", "lathe", "challenge", "surface3d", "steps", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
+    const ALL_TABS = ["xray", "jam", "lathe", "challenge", "surface3d", "steps", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
     function switchTab(name) {
       if (!ALL_TABS.includes(name)) name = "cinema";
       document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
@@ -711,6 +749,7 @@
       if (name === "transcript") renderTranscript();
       if (name === "heatmap") renderHeatmap();
       if (name === "xray" && !state.xrCurrentItem && !state.xrReport) startXRay();
+      if (name === "jam") renderJam();
       if (name === "lab3d") drawLab3D();
       if (name === "lathe") drawLatheBoth();
       if (name === "challenge") renderChallengePlayer();
@@ -1894,7 +1933,92 @@
       setTimeout(() => { document.getElementById("chCopyLinkBtn").textContent = "Copy Challenge Link"; }, 1600);
     };
 
-    // Deep-link hash support (#proof=euler, #tab=xray, #tab=lathe, #tab=challenge&c=..., #tab=surface3d&f=..., #tab=steps, #tab=lab3d)
+    // --- v17.0 ZERO-SERVER 3-MINUTE QR STUDY JAM ---
+    let activeJamRoom = { roomCode: "SP-7K2M", hostName: "SpacePlant Scholar", pack: "alg", seed: 247, durationSeconds: 180, hostScore: 5 };
+    let jmQuestions = S.generateJamSprint(activeJamRoom);
+    let jmIdx = 0, jmCorrect = 0, jmMissed = [], jmRemain = 180, jmDone = false;
+
+    function loadJamRoom(room) {
+      activeJamRoom = room;
+      jmQuestions = S.generateJamSprint(room);
+      jmIdx = 0; jmCorrect = 0; jmMissed = []; jmRemain = room.durationSeconds || 180; jmDone = false;
+      renderJamPacks();
+      renderJam();
+    }
+    function renderJamPacks() {
+      const wrap = document.getElementById("jmPackPills");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      S.JAM_PACKS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = activeJamRoom.pack === p.id ? "active" : "";
+        b.textContent = p.title;
+        b.onclick = () => loadJamRoom({ ...activeJamRoom, pack: p.id, seed: ((activeJamRoom.seed + 19) % 899) + 100 });
+        wrap.appendChild(b);
+      });
+    }
+    function renderJam() {
+      const packObj = S.JAM_PACKS.find((x) => x.id === activeJamRoom.pack) || S.JAM_PACKS[0];
+      document.getElementById("jmRoomBadge").textContent = `3-MINUTE ZERO-SERVER QR STUDY JAM · ROOM ${activeJamRoom.roomCode} · HOST: ${activeJamRoom.hostName.toUpperCase()}`;
+      document.getElementById("jmTitle").textContent = `${packObj.title} — 5 Synchronized Questions`;
+      const m = Math.floor(jmRemain / 60), s = jmRemain % 60;
+      document.getElementById("jmClock").textContent = `⏱ ${m}:${String(s).padStart(2, "0")}`;
+      document.getElementById("jmScorePill").textContent = `Score: ${jmCorrect} / ${jmQuestions.length}`;
+      const qPane = document.getElementById("jmQuestionPane"), dPane = document.getElementById("jmDonePane");
+      if (!jmDone && jmIdx < jmQuestions.length) {
+        qPane.classList.remove("hidden"); dPane.classList.add("hidden");
+        const q = jmQuestions[jmIdx];
+        document.getElementById("jmStepPill").textContent = `Question ${q.idx} / ${jmQuestions.length}`;
+        document.getElementById("jmPrompt").textContent = q.prompt;
+        document.getElementById("jmEq").textContent = q.eq;
+        const wrap = document.getElementById("jmChoices");
+        wrap.innerHTML = "";
+        q.choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.textContent = ch;
+          btn.onclick = () => {
+            if (ch === q.correct) jmCorrect++; else jmMissed.push(q);
+            if (jmIdx + 1 < jmQuestions.length) jmIdx++;
+            else { jmDone = true; state.xp += jmCorrect * 20; saveState(); }
+            renderJam();
+          };
+          wrap.appendChild(btn);
+        });
+      } else {
+        qPane.classList.add("hidden"); dPane.classList.remove("hidden");
+        document.getElementById("jmFinalBanner").textContent = `Jam Complete (Room ${activeJamRoom.roomCode})! You scored ${jmCorrect} / ${jmQuestions.length} (+${jmCorrect * 20} XP) against ${activeJamRoom.hostName}.`;
+        const slipEl = document.getElementById("jmSlipReveal"), revBtn = document.getElementById("jmProofRevealBtn");
+        if (jmMissed.length > 0) {
+          const top = jmMissed[0];
+          slipEl.classList.remove("hidden"); revBtn.classList.remove("hidden");
+          slipEl.textContent = `Top Slip Reveal (${top.eq}): ${top.slip}`;
+          revBtn.onclick = () => { selectProof(top.proofId); switchTab("cinema"); };
+        } else {
+          slipEl.classList.add("hidden"); revBtn.classList.add("hidden");
+        }
+      }
+    }
+    setInterval(() => {
+      if (!document.getElementById("tab-jam").classList.contains("hidden") && !jmDone && jmRemain > 0) {
+        jmRemain--;
+        if (jmRemain === 0) jmDone = true;
+        renderJam();
+      }
+    }, 1000);
+    document.getElementById("jmRestartBtn").onclick = () => {
+      loadJamRoom({ ...activeJamRoom, seed: ((activeJamRoom.seed + 37) % 899) + 100 });
+    };
+    document.getElementById("jmCopyBtn").onclick = () => {
+      const tok = S.encodeChallengeToken({ r: activeJamRoom.roomCode, h: activeJamRoom.hostName, p: activeJamRoom.pack, s: activeJamRoom.seed, d: activeJamRoom.durationSeconds, sc: Math.max(jmCorrect, 4) });
+      const link = `${location.origin}${location.pathname}#tab=jam&j=${tok}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      document.getElementById("jmCopyBtn").textContent = "Copied Jam Link ✓";
+      setTimeout(() => { document.getElementById("jmCopyBtn").textContent = "Copy Jam Room Link"; }, 1600);
+    };
+    renderJamPacks();
+
+    // Deep-link hash support (#proof=euler, #tab=xray, #tab=jam&j=..., #tab=lathe, #tab=challenge&c=..., #tab=surface3d&f=..., #tab=steps, #tab=lab3d)
     const hash = location.hash || "";
     if (hash.startsWith("#proof=")) { selectProof(hash.slice(7)); switchTab("cinema"); }
     else if (hash.startsWith("#tab=")) {
@@ -1906,6 +2030,9 @@
         } else if (parts[i].startsWith("c=")) {
           const decoded = S.decodeChallengeToken(parts[i].slice(2));
           if (decoded) { activeWebChallenge = decoded; chElapsed = 0; chSolved = false; }
+        } else if (parts[i].startsWith("j=")) {
+          const decodedJam = S.decodeJamToken(parts[i].slice(2));
+          if (decodedJam) loadJamRoom(decodedJam);
         }
       }
       switchTab(targetTab);
