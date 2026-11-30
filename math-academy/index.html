@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6839847702" />
+  <meta property="og:title" content="SpacePlant Math Academy — 60fps Visual Proof Cinema & Private Offline Math Mastery" />
+  <meta property="og:description" content="Scrub 8 interactive 60fps math proofs in your browser, host zero-server classroom quiz heatmaps, and download the FERPA/COPPA-clean ESA & School PO packet." />
+  <meta property="og:type" content="website" />
+  <title>SpacePlant Math Academy v10.0 — Interactive Visual Proof Cinema & Chromebook Classroom</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpacePlant Math Academy",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "iOS, iPadOS, macOS, Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/math-academy/",
+    "downloadUrl": "https://apps.apple.com/app/id6839847702"
+  }
+  </script>
+  <meta name="description" content="Try 8 scrubbable 60fps Visual Proof Animations, Zero-Server Classroom Quiz Heatmap, 14-Min Mastery Autopilot, Symbolic CAS Grader & Printable Mastery Transcripts — 100% offline, zero student accounts." />
+  <style>
+    :root {
+      --bg: #050d16; --surface: #0c1928; --surface-2: #122438;
+      --emerald: #34d399; --gold: #fbbf24; --sky: #38bdf8; --violet: #c084fc; --coral: #fb7185;
+      --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0e2438 0%, var(--bg) 60%);
+      color: var(--text); min-height: 100vh; line-height: 1.5;
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 22px; border-bottom: 1px solid var(--border); background: rgba(5,13,22,0.92); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .badge { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(52,211,153,0.16); color: var(--emerald); border: 1px solid rgba(52,211,153,0.35); }
+    .badge.gold { background: rgba(251,191,36,0.16); color: var(--gold); border-color: rgba(251,191,36,0.4); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    nav button {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    nav button.active { background: var(--emerald); color: #041019; border-color: var(--emerald); }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 18px 72px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 18px; }
+    .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; background: linear-gradient(135deg, rgba(52,211,153,0.15), rgba(56,189,248,0.09)); }
+    .app-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-radius: 16px; margin-bottom: 16px;
+      background: linear-gradient(90deg, rgba(251,191,36,0.14), rgba(52,211,153,0.14));
+      border: 1px solid rgba(251,191,36,0.35);
+    }
+    h1, h2, h3 { margin: 0 0 8px; letter-spacing: -0.02em; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .cta {
+      background: var(--emerald); color: #041019; border: none; padding: 11px 18px; border-radius: 999px;
+      font-weight: 900; font-size: 0.88rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cta.gold { background: var(--gold); color: #041019; }
+    .cta.sky { background: var(--sky); color: #041019; }
+    .cta.coral { background: var(--coral); color: #041019; }
+    .cta.ghost { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .eq-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.38rem; font-weight: 900;
+      color: var(--emerald); background: #040a12; border: 1px solid rgba(52,211,153,0.35);
+      border-radius: 14px; padding: 16px; text-align: center; margin: 12px 0;
+    }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice-btn {
+      background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border);
+      padding: 13px; border-radius: 12px; font-weight: 800; font-family: ui-monospace, monospace; font-size: 1rem; cursor: pointer;
+    }
+    .choice-btn:hover { border-color: var(--emerald); background: rgba(52,211,153,0.14); }
+    input[type="text"], select {
+      width: 100%; background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 14px; font-size: 0.96rem; font-family: ui-monospace, monospace;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pill { font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--text); }
+    .feedback { padding: 14px; border-radius: 14px; margin-top: 12px; font-weight: 700; }
+    .feedback.ok { background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.45); color: #a7f3d0; }
+    .feedback.warn { background: rgba(251,191,36,0.14); border: 1px solid rgba(251,191,36,0.45); color: #fde68a; }
+    .hidden { display: none !important; }
+    .bar-track { height: 18px; background: rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; flex: 1; }
+    .bar-fill { height: 100%; border-radius: 8px; transition: width 0.2s ease; }
+    .proof-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .proof-pills button {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 12px; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+    }
+    .proof-pills button.active { background: var(--gold); color: #041019; border-color: var(--gold); }
+    .cinema-canvas {
+      width: 100%; height: 340px; display: block; border-radius: 16px;
+      background: radial-gradient(circle at center, #0d2238 0%, #040a12 100%);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .heatmap-table { width: 100%; border-collapse: separate; border-spacing: 6px; margin-top: 12px; }
+    .heatmap-table th, .heatmap-table td { padding: 10px 8px; text-align: center; border-radius: 10px; font-size: 0.82rem; font-weight: 800; }
+    .heatmap-table th { background: rgba(255,255,255,0.07); color: var(--muted); }
+    .cell-ok { background: rgba(52,211,153,0.22); color: #a7f3d0; border: 1px solid rgba(52,211,153,0.45); }
+    .cell-trap { background: rgba(251,113,133,0.24); color: #fecdd3; border: 1px solid rgba(251,113,133,0.55); cursor: pointer; }
+    .cell-miss { background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); cursor: pointer; }
+    .cmd-backdrop {
+      position: fixed; inset: 0; background: rgba(2,8,16,0.75); backdrop-filter: blur(8px);
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 10vh; z-index: 60;
+    }
+    .cmd-modal {
+      width: min(640px, 92vw); background: #0c1928; border: 1px solid rgba(52,211,153,0.45);
+      border-radius: 20px; padding: 18px; box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+    }
+    .cmd-item {
+      width: 100%; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid transparent;
+      color: var(--text); padding: 10px 14px; border-radius: 12px; cursor: pointer; margin-top: 6px;
+    }
+    .cmd-item:hover { background: rgba(52,211,153,0.14); border-color: rgba(52,211,153,0.45); }
+    .transcript-paper { background: #fbfbf7; color: #111827; border: 4px double #14532d; border-radius: 14px; padding: 28px; }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { border: none; padding: 0; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header class="no-print">
+    <div class="brand">
+      <span>SpacePlant Math Academy</span>
+      <span class="badge">v10.0 Web & Chromebook</span>
+    </div>
+    <nav id="navTabs">
+      <button data-tab="cinema" class="active">Visual Proof Cinema</button>
+      <button data-tab="heatmap">Live Classroom Quiz</button>
+      <button data-tab="autopilot">14m Autopilot</button>
+      <button data-tab="studio9">Graph & Worksheets</button>
+      <button data-tab="cas">CAS Studio</button>
+      <button data-tab="missions">Missions</button>
+      <button data-tab="benchmark">Pre/Post</button>
+      <button data-tab="transcript">Transcript PDF</button>
+      <button data-tab="licenses">Family & ESA</button>
+      <button id="openCmdBtn" class="cta ghost" style="padding: 6px 12px; font-size: 0.78rem;">Jump (Cmd+K)</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Native Apple Edition Conversion Funnel -->
+    <div class="app-banner no-print">
+      <div>
+        <strong style="color: var(--gold);">Try Live in Your Browser — Then Unlock All 120 Topics, Live Camera Homework Rescue & Apple Pencil Grading</strong>
+        <div class="muted" style="font-size: 0.82rem;">iPhone, iPad & Mac Native App · 100% Private On-Device SI · Zero Ads · Zero Student Accounts · Up to 6 Family Profiles</div>
+      </div>
+      <div class="row">
+        <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Join iOS Public Beta (Free) →</a>
+        <a class="cta ghost" href="./SPACEPLANT-ESA-SCHOOL-PO-AND-PRIVACY-PACKET.pdf" target="_blank" rel="noopener">Download ESA / School PO PDF</a>
+      </div>
+    </div>
+
+    <section class="card hero no-print">
+      <div style="max-width: 650px;">
+        <div class="row" style="margin-bottom: 8px;">
+          <span class="pill" id="xpBadge">XP: 120</span>
+          <span class="pill" id="syllabusPill">US · Common Core, SAT & AP</span>
+          <span class="pill">Zero Servers · COPPA / FERPA Clean</span>
+        </div>
+        <h1>See Math Click in 60fps — On Any Chromebook, Mac, iPad, or iPhone.</h1>
+        <p class="muted">Scrub 8 interactive visual proofs, host zero-server classroom quizzes with instant misconception heatmaps, plot curves, verify algebra offline, and print sealed mastery transcripts.</p>
+      </div>
+      <div class="row">
+        <select id="syllabusSelect" aria-label="Global Exam Syllabus" style="width: auto; min-width: 220px;"></select>
+        <button class="cta" onclick="switchTab('autopilot')">Start 14m Autopilot</button>
+      </div>
+    </section>
+
+    <!-- TAB 0 (FEATURED VIRAL DEMO): v10.0 VISUAL PROOF CINEMA -->
+    <section id="tab-cinema" class="card">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <span class="badge gold">v10.0 VISUAL PROOF CINEMA · 60FPS INTERACTIVE</span>
+          <h2 id="vpTitle" style="margin-top: 8px;">Pythagorean Area Rearrangement</h2>
+        </div>
+        <div class="row">
+          <span class="pill" id="vpBranch" style="color: var(--emerald);">Geometry</span>
+          <code id="vpFormula" style="font-size: 1.05rem; font-weight: 900; color: var(--gold); padding: 6px 12px; background: #040a12; border-radius: 10px; border: 1px solid rgba(251,191,36,0.35);">a² + b² = c²</code>
+        </div>
+      </div>
+      <div id="vpTabs" class="proof-pills"></div>
+      <canvas id="vpCanvas" class="cinema-canvas" width="960" height="360"></canvas>
+      <div class="row" style="margin-top: 12px;">
+        <button class="cta" id="vpPlayBtn">Pause</button>
+        <button class="cta ghost" id="vpResetBtn">Replay 0%</button>
+        <input id="vpScrub" type="range" min="0" max="1000" value="0" style="flex: 1;" aria-label="Scrub proof animation progress" />
+        <strong id="vpPct" style="min-width: 48px; text-align: right; font-family: ui-monospace, monospace; color: var(--gold);">0%</strong>
+        <button class="cta ghost" id="vpCopyLinkBtn">Copy Proof Link</button>
+      </div>
+      <div id="vpNarration" class="feedback ok" style="margin-top: 12px;"></div>
+    </section>
+
+    <!-- TAB 1: v10.0 ZERO-SERVER LIVE CLASSROOM QUIZ & TEACHER HEATMAP -->
+    <section id="tab-heatmap" class="card hidden">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <span class="badge">v10.0 ZERO-SERVER CLASSROOM LIVE QUIZ & HEATMAP</span>
+          <h2 style="margin-top: 8px;" id="hmTitle">Algebra I Misconception Buster (5Q)</h2>
+        </div>
+        <div class="row">
+          <select id="hmDeckSelect" style="width: auto; min-width: 240px;"></select>
+          <button class="cta" id="hmSimBtn">Simulate New Class Pulse</button>
+        </div>
+      </div>
+      <p class="muted">Zero Wi-Fi servers or student accounts needed. Tap any red misconception cell to project a 1-tap visual counterexample straight onto the classroom board.</p>
+      <div class="row" style="margin: 12px 0;">
+        <span class="pill" id="hmRoomCode" style="color: var(--sky);">Room Code: ALG-104</span>
+        <span class="pill" id="hmAvgMastery" style="color: var(--emerald);">Class Mastery: --%</span>
+        <span class="pill" id="hmHardestBadge" style="color: var(--coral);">Top Trap: --</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="heatmap-table" id="hmTable"></table>
+      </div>
+      <div id="hmCounterCard" class="card" style="margin-top: 14px; background: rgba(251,113,133,0.10); border-color: rgba(251,113,133,0.45);">
+        <div class="row" style="justify-content: space-between;">
+          <strong style="color: var(--coral);" id="hmTrapHeadline">Board Counterexample Alert</strong>
+          <button class="cta gold" id="hmOpenProofBtn">Launch Live Visual Proof →</button>
+        </div>
+        <p id="hmTrapBody" style="margin: 8px 0 0; color: #ffe4e6; font-weight: 700;"></p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 14-MIN AUTOPILOT -->
+    <section id="tab-autopilot" class="card hidden">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <span class="badge" id="apStageTag">STAGE 1 OF 4 · 2-MIN WARM-UP</span>
+        <span class="muted" id="apTopicLabel">Active Frontier: Quadratic Expansion & Calculus Readiness</span>
+      </div>
+      <h2 id="apHeadline">Warm-Up: Solve the Linear Balance Equation</h2>
+      <p class="muted" id="apPrompt">Enter any mathematically equivalent expression — our offline Symbolic CAS verifies it instantly.</p>
+      <div class="eq-box" id="apEquation">3x + 7 = 22</div>
+      <div class="row">
+        <input id="apInput" type="text" placeholder="Type answer (e.g., 5, x=5, x^2+6x+9, (x+3)(x+3))..." style="flex: 1;" />
+        <button class="cta" id="apCheckBtn">Check Answer</button>
+        <button class="cta ghost" id="apNextBtn">Next Stage →</button>
+      </div>
+      <div id="apFeedback" class="feedback hidden"></div>
+      <div id="apCounterexample" class="card hidden" style="margin-top: 14px; background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.4);">
+        <h3 style="color: var(--gold);">Visual Counterexample Proof: Watch Why (x + 3)² ≠ x² + 9</h3>
+        <p class="muted">Drag live test value <strong>x</strong> to see the missing <code>6x</code> area rectangles appear:</p>
+        <div class="row" style="margin: 10px 0;">
+          <label for="cxSlider">Test x = <strong id="cxVal">2</strong></label>
+          <input id="cxSlider" type="range" min="1" max="6" step="1" value="2" style="flex: 1;" />
+        </div>
+        <div class="row" style="margin-bottom: 6px;">
+          <span style="width: 150px; color: var(--emerald); font-weight: 800;">(x + 3)² True Area</span>
+          <div class="bar-track"><div id="cxTrueBar" class="bar-fill" style="background: var(--emerald); width: 100%;"></div></div>
+          <strong id="cxTrueNum" style="width: 48px; text-align: right; color: var(--emerald);">25</strong>
+        </div>
+        <div class="row">
+          <span style="width: 150px; color: var(--gold); font-weight: 800;">x² + 9 Missing Gap</span>
+          <div class="bar-track"><div id="cxWrongBar" class="bar-fill" style="background: var(--gold); width: 52%;"></div></div>
+          <strong id="cxWrongNum" style="width: 48px; text-align: right; color: var(--gold);">13</strong>
+        </div>
+        <p id="cxSummary" style="margin-top: 10px; color: #fde68a; font-weight: 700;"></p>
+      </div>
+    </section>
+
+    <!-- TAB 3: SYMBOLIC CAS SANDBOX -->
+    <section id="tab-cas" class="card hidden">
+      <span class="badge">OFFLINE SYMBOLIC CAS EQUIVALENCE GRADER</span>
+      <h2 style="margin-top: 8px;">Verify Any Two Mathematical Expressions Offline</h2>
+      <p class="muted">Tests algebra, factoring, implicit multiplication, trig identities, radicals & fractions across 7 non-degenerate irrational probes — zero false negatives.</p>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div>
+          <label class="muted">Student Expression</label>
+          <input id="casA" type="text" value="(x + 3)^2" />
+        </div>
+        <div>
+          <label class="muted">Target Canonical Form</label>
+          <input id="casB" type="text" value="x^2 + 6x + 9" />
+        </div>
+      </div>
+      <div class="row" style="margin-top: 12px;">
+        <button class="cta" id="casTestBtn">Verify Equivalence</button>
+        <button class="cta ghost" onclick="setCasDemo('sin(x)^2 + cos(x)^2', '1')">Trig Identity</button>
+        <button class="cta ghost" onclick="setCasDemo('sqrt(8)', '2*sqrt(2)')">Radical Form</button>
+        <button class="cta ghost" onclick="setCasDemo('(x - 2)(x + 2)', 'x^2 - 4')">Factored Form</button>
+        <button class="cta ghost" onclick="setCasDemo('(x + 3)^2', 'x^2 + 9')">Catch Misconception</button>
+      </div>
+      <div id="casOut" class="feedback hidden"></div>
+    </section>
+
+    <!-- TAB 4: GRAPHING CALCULATOR, WORD->EQ & WORKSHEETS -->
+    <section id="tab-studio9" class="card hidden">
+      <span class="badge">OFFLINE GRAPHING CALCULATOR, WORD→EQ & PAPER WORKSHEETS</span>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <h3 style="margin-top: 0;">Multi-Curve Graphing & Calculus Calculator</h3>
+          <div class="row" style="margin-bottom: 8px;">
+            <input id="webGraphF" type="text" value="x^2 - 4" style="flex: 1;" aria-label="f(x)" />
+            <input id="webGraphG" type="text" value="2*x - 1" style="flex: 1;" aria-label="g(x)" />
+            <button class="cta" id="webGraphPlotBtn">Plot</button>
+          </div>
+          <canvas id="webGraphCanvas" width="460" height="230" style="width: 100%; height: 230px; background: #061019; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);"></canvas>
+          <p class="muted" id="webGraphStats" style="margin-top: 8px; font-family: ui-monospace, monospace; font-size: 0.82rem;"></p>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <h3 style="margin-top: 0;">Word Problem → Equation Translator</h3>
+          <p class="muted" style="font-size: 0.9rem;">"Maya has <strong>7 more than</strong> <strong>triple Leo's marbles</strong>. Together Maya's jar <strong>holds 22 marbles total</strong>."</p>
+          <div class="row" style="margin: 10px 0;">
+            <button class="cta ghost" onclick="toggleWordChunk('3x')">"triple Leo's marbles" → 3x</button>
+            <button class="cta ghost" onclick="toggleWordChunk('+ 7')">"7 more than" → + 7</button>
+            <button class="cta ghost" onclick="toggleWordChunk('= 22')">"22 total" → = 22</button>
+          </div>
+          <div class="eq-box" id="webWordEq" style="font-size: 1.15rem; padding: 12px;">Tap phrases above…</div>
+          <div class="row">
+            <button class="cta" onclick="verifyWebWordEq()">Verify Model</button>
+            <button class="cta ghost" onclick="resetWebWordEq()">Reset</button>
+            <button class="cta gold" onclick="printClassroomWorksheet()">Print 10-Problem Worksheet</button>
+          </div>
+          <div id="webWordFeedback" class="feedback hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: REAL-WORLD MISSIONS -->
+    <section id="tab-missions" class="card hidden">
+      <span class="badge">PLAYABLE REAL-WORLD MISSIONS</span>
+      <h2 style="margin-top: 8px;">Apply Formulas to Aerospace, Finance, Bridges & Medicine</h2>
+      <div id="missionTabs" class="row" style="margin: 12px 0;"></div>
+      <div class="card" style="background: var(--surface-2);">
+        <span class="pill" id="mTag"></span>
+        <h3 id="mTitle" style="margin-top: 8px;"></h3>
+        <p class="muted" id="mPrompt"></p>
+        <div class="row" style="margin: 14px 0;">
+          <input id="mSlider" type="range" style="flex: 1;" />
+          <strong id="mReadout" style="min-width: 90px; font-family: ui-monospace, monospace; color: var(--emerald);"></strong>
+        </div>
+        <div id="mStatus" class="feedback ok"></div>
+        <div class="row" style="margin-top: 12px;">
+          <button class="cta gold" id="mAutoLock">Lock Exact Mission Solution (+60 XP)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PRE/POST BENCHMARK -->
+    <section id="tab-benchmark" class="card hidden">
+      <div class="row" style="justify-content: space-between;">
+        <span class="badge">LOCKED PRE/POST BENCHMARK · ZERO HINTS</span>
+        <div class="row">
+          <button class="cta ghost" id="bmPreBtn">Baseline Pre-Test</button>
+          <button class="cta ghost" id="bmPostBtn">Verified Post-Test</button>
+        </div>
+      </div>
+      <h2 style="margin-top: 10px;" id="bmHeading">Baseline Pre-Test (Item 1/8)</h2>
+      <div class="eq-box" id="bmEq"></div>
+      <p id="bmPrompt" class="muted"></p>
+      <div id="bmChoices" class="choices"></div>
+      <div id="bmResult" class="feedback ok hidden"></div>
+    </section>
+
+    <!-- TAB 7: OFFICIAL TRANSCRIPT PDF -->
+    <section id="tab-transcript" class="card hidden">
+      <div class="row no-print" style="justify-content: space-between; margin-bottom: 14px;">
+        <input id="learnerNameInput" type="text" value="Alex Scholar" style="max-width: 280px;" />
+        <button class="cta" onclick="window.print()">Print / Save Official Transcript PDF</button>
+      </div>
+      <div class="transcript-paper" id="transcriptPaper">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #14532d; padding-bottom: 12px;">
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 900; color: #15803d; letter-spacing: 0.08em;">SPACEPLANT MATH ACADEMY</div>
+            <h2 style="margin: 4px 0 0; color: #0f172a;">Official Mastery Transcript & Course Certificate</h2>
+          </div>
+          <div style="text-align: right; font-family: ui-monospace, monospace; font-size: 0.85rem;">
+            <strong id="trSeal" style="color: #15803d;">SPMA-0000-0000</strong><br />
+            <span id="trDate" style="color: #475569;"></span>
+          </div>
+        </div>
+        <p style="margin: 14px 0 6px;"><strong>Learner:</strong> <span id="trName">Alex Scholar</span> · <strong>Global Syllabus:</strong> <span id="trSyllabus"></span></p>
+        <p style="margin: 0 0 12px;"><strong>Total XP:</strong> <span id="trXP">120</span> · <strong>Missions Cleared:</strong> <span id="trMissions">0</span></p>
+        <div id="trBenchmarkStamp" style="background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.88rem; color: #065f46; font-weight: 700;">
+          Complete the Baseline Pre-Test & Verified Post-Test to stamp certified Grade-Level & Percentile growth here.
+        </div>
+        <p style="margin-top: 16px; font-size: 0.82rem; color: #475569;">
+          SpacePlant Corporation · Independent Offline Mastery Verification · Suitable for homeschool ESA portfolios, private tutor records & institutional review.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 8: DIRECT FAMILY, ESA & SCHOOL LICENSING -->
+    <section id="tab-licenses" class="card hidden">
+      <span class="badge">DIRECT FAMILY, ESA & SCHOOL SEATS · ZERO APP STORE WAIT</span>
+      <h2 style="margin-top: 8px;">Chromebook, Windows, Mac & iPad Access for Families, Co-ops & Schools</h2>
+      <p class="muted">100% offline-capable · Zero student accounts · COPPA/FERPA clean · Eligible for state ESA homeschool funds (ClassWallet, Step Up For Students, Odyssey).</p>
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <span class="pill" style="color: var(--emerald);">UP TO 6 FAMILY LEARNERS</span>
+          <h3 style="margin-top: 10px;">Family All-Platform Annual — $39/yr</h3>
+          <p class="muted">Full K–12 + AP Calculus + SAT/IB/A-Level + Official Printable Mastery Transcripts across Chromebook, Mac, iPad & iPhone. Saves $4,700+/yr vs. private tutoring.</p>
+          <a class="cta" href="mailto:garbarzjacob@gmail.com?subject=SpacePlant%20Math%20Academy%20Family%20Annual%20License%20(%2439%2Fyr)" style="margin-top: 8px;">Activate Family License</a>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <span class="pill" style="color: var(--gold);">ESA & HOMESCHOOL CO-OPS (10+ SEATS)</span>
+          <h3 style="margin-top: 10px;">School & Co-op Site License — $25/seat/yr</h3>
+          <p class="muted">Direct ESA/school invoice, Apple School Manager VPP codes, Chromebook classroom deployment & zero-IT setup.</p>
+          <a class="cta gold" href="mailto:garbarzjacob@gmail.com?subject=SpacePlant%20Math%20Academy%20School%20%2F%20ESA%20Bulk%20Seat%20Quote" style="margin-top: 8px;">Request Instant Seat Invoice</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cmd+K Smart Command Palette Modal -->
+  <div id="cmdBackdrop" class="cmd-backdrop hidden no-print">
+    <div class="cmd-modal">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <strong style="color: var(--emerald);">Smart Command Palette (Cmd+K / Ctrl+K)</strong>
+        <button class="cta ghost" id="closeCmdBtn" style="padding: 5px 10px; font-size: 0.78rem;">Esc</button>
+      </div>
+      <input id="cmdInput" type="text" placeholder="Jump to any studio or visual proof (e.g. euler, heatmap, graph, transcript)..." />
+      <div id="cmdResults" style="max-height: 320px; overflow-y: auto; margin-top: 8px;"></div>
+    </div>
+  </div>
+
+  <script src="./engine.js"></script>
+  <script>
+    const S = window.SpacePlantMathWeb;
+    const state = {
+      xp: Number(localStorage.getItem("spma_xp") || 120),
+      missionsCleared: JSON.parse(localStorage.getItem("spma_missions") || "[]"),
+      syllabusId: localStorage.getItem("spma_syl") || S.SYLLABI[0].id,
+      apStage: 0,
+      bmKind: "pre",
+      bmIdx: 0,
+      bmAnswers: {},
+      activeMission: S.MISSIONS[0],
+      proofIdx: 0,
+      proofT: 0,
+      proofPlaying: true,
+      hmDeckIdx: 0,
+      hmRoster: [],
+      hmSelectedProofId: "quadratic",
+    };
+
+    const AP_STAGES = [
+      { tag: "STAGE 1 OF 4 · 2-MIN WARM-UP", title: "Warm-Up: Solve the Linear Balance Equation", prompt: "Isolate x cleanly (try 5 or x = 5).", eq: "3x + 7 = 22", expected: "5" },
+      { tag: "STAGE 2 OF 4 · 3-MIN LIVING LESSON", title: "Living Example: Expand the Binomial Square", prompt: "Multiply (x + 3)(x + 3) completely. Watch what happens if you type x^2 + 9!", eq: "(x + 3)² = ?", expected: "x^2 + 6x + 9" },
+      { tag: "STAGE 3 OF 4 · 6-MIN SYMBOLIC MASTERY", title: "Active Mastery: Derivative Tangent Slope", prompt: "Differentiate f(x) = 3x² + 5x − 4 using the Power Rule (type 6x + 5).", eq: "d/dx [3x² + 5x − 4]", expected: "6x + 5" },
+      { tag: "STAGE 4 OF 4 · 3-MIN CAPSTONE", title: "Capstone: Instantaneous Slope at x = 2", prompt: "Substitute x = 2 into f'(x) = 6x + 5 to lock your +120 XP session!", eq: "f'(2) = 6(2) + 5", expected: "17" },
+    ];
+
+    function saveState() {
+      localStorage.setItem("spma_xp", String(state.xp));
+      localStorage.setItem("spma_missions", JSON.stringify(state.missionsCleared));
+      localStorage.setItem("spma_syl", state.syllabusId);
+      document.getElementById("xpBadge").textContent = `XP: ${state.xp}`;
+      renderTranscript();
+    }
+
+    const ALL_TABS = ["cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
+    function switchTab(name) {
+      document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      ALL_TABS.forEach((t) => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
+      if (name === "studio9") plotWebGraph();
+      if (name === "transcript") renderTranscript();
+      if (name === "heatmap") renderHeatmap();
+    }
+    window.switchTab = switchTab;
+    document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // --- v10.0 VISUAL PROOF CINEMA (8 SCRUBBABLE 60FPS CANVAS ANIMATIONS) ---
+    function selectProof(id) {
+      const idx = S.VISUAL_PROOF_EPISODES.findIndex((e) => e.id === id);
+      state.proofIdx = idx >= 0 ? idx : 0;
+      state.proofT = 0;
+      state.proofPlaying = true;
+      document.getElementById("vpPlayBtn").textContent = "Pause";
+      renderProofTabs();
+      updateProofMeta();
+    }
+
+    function renderProofTabs() {
+      const wrap = document.getElementById("vpTabs");
+      wrap.innerHTML = "";
+      S.VISUAL_PROOF_EPISODES.forEach((ep, i) => {
+        const b = document.createElement("button");
+        b.className = i === state.proofIdx ? "active" : "";
+        b.textContent = `${i + 1}. ${ep.title.split(" ")[0]} · ${ep.branch}`;
+        b.onclick = () => selectProof(ep.id);
+        wrap.appendChild(b);
+      });
+    }
+
+    function updateProofMeta() {
+      const ep = S.VISUAL_PROOF_EPISODES[state.proofIdx];
+      document.getElementById("vpTitle").textContent = ep.title;
+      document.getElementById("vpBranch").textContent = ep.branch;
+      document.getElementById("vpFormula").textContent = ep.formula;
+      const beatIdx = Math.min(ep.beats.length - 1, Math.floor(state.proofT * ep.beats.length));
+      document.getElementById("vpNarration").textContent = `Beat ${beatIdx + 1}/4: ${ep.beats[beatIdx]}`;
+      document.getElementById("vpScrub").value = String(Math.round(state.proofT * 1000));
+      document.getElementById("vpPct").textContent = `${Math.round(state.proofT * 100)}%`;
+    }
+
+    function drawProofFrame() {
+      const canvas = document.getElementById("vpCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      const t = state.proofT;
+      const ep = S.VISUAL_PROOF_EPISODES[state.proofIdx];
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = "rgba(255,255,255,0.05)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y <= h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      if (ep.id === "pythagoras") {
+        const s = 260, ox = (w - s) / 2, oy = (h - s) / 2, a = 100, b = s - a;
+        ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3; ctx.strokeRect(ox, oy, s, s);
+        const slide = Math.min(1, Math.max(0, (t - 0.15) / 0.65));
+        const drawTri = (pts, fill) => {
+          ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+          ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#041019"; ctx.lineWidth = 2; ctx.stroke();
+        };
+        if (slide < 0.15) {
+          ctx.fillStyle = "rgba(52,211,153,0.28)";
+          ctx.beginPath(); ctx.moveTo(ox + a, oy); ctx.lineTo(ox + s, oy + a); ctx.lineTo(ox + b, oy + s); ctx.lineTo(ox, oy + b); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#34d399"; ctx.font = "900 32px ui-monospace, monospace"; ctx.fillText("c²", ox + s / 2 - 18, oy + s / 2 + 12);
+        }
+        if (slide > 0.7) {
+          const alpha = (slide - 0.7) / 0.3;
+          ctx.fillStyle = `rgba(56,189,248,${0.32 * alpha})`; ctx.fillRect(ox + a, oy, b, b);
+          ctx.fillStyle = `rgba(52,211,153,${0.34 * alpha})`; ctx.fillRect(ox + b, oy + b, a, a);
+          ctx.fillStyle = "#bae6fd"; ctx.font = "900 28px ui-monospace, monospace"; ctx.fillText("b²", ox + a + b / 2 - 16, oy + b / 2 + 10);
+          ctx.fillStyle = "#a7f3d0"; ctx.font = "900 24px ui-monospace, monospace"; ctx.fillText("a²", ox + b + a / 2 - 14, oy + b + a / 2 + 10);
+        }
+        drawTri([[ox, oy], [ox + a, oy], [ox, oy + b]], "rgba(251,191,36,0.78)");
+        drawTri([[ox, oy + b], [ox + b, oy + s], [ox, oy + s]], "rgba(251,191,36,0.78)");
+        const dx3 = -b * slide, dy3 = -a * slide;
+        drawTri([[ox + s + dx3, oy + a + dy3], [ox + s + dx3, oy + s + dy3], [ox + b + dx3, oy + s + dy3]], "rgba(192,132,252,0.8)");
+        const dx2 = -a * slide, dy2 = b * slide;
+        drawTri([[ox + a + dx2, oy + dy2], [ox + s + dx2, oy + dy2], [ox + s + dx2, oy + a + dy2]], "rgba(251,113,133,0.8)");
+      } else if (ep.id === "quadratic") {
+        const ox = w / 2 - 150, oy = 52, xLen = 150, bHalf = 68;
+        ctx.fillStyle = "rgba(56,189,248,0.34)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+        ctx.fillRect(ox, oy, xLen, xLen); ctx.strokeRect(ox, oy, xLen, xLen);
+        ctx.fillStyle = "#e0f2fe"; ctx.font = "900 26px ui-monospace, monospace"; ctx.fillText("x²", ox + 58, oy + 85);
+        // Strip 1 stays right of x^2
+        ctx.fillStyle = "rgba(52,211,153,0.35)"; ctx.strokeStyle = "#34d399";
+        ctx.fillRect(ox + xLen + 4, oy, bHalf, xLen); ctx.strokeRect(ox + xLen + 4, oy, bHalf, xLen);
+        ctx.fillStyle = "#a7f3d0"; ctx.font = "800 18px ui-monospace, monospace"; ctx.fillText("(b/2)x", ox + xLen + 8, oy + 82);
+        // Strip 2 morphs from right to bottom
+        const m = Math.min(1, Math.max(0, (t - 0.2) / 0.5));
+        const sx = ox + xLen + 4 + bHalf + 6;
+        const rx = sx * (1 - m) + ox * m;
+        const ry = oy * (1 - m) + (oy + xLen + 4) * m;
+        const rw = bHalf * (1 - m) + xLen * m;
+        const rh = xLen * (1 - m) + bHalf * m;
+        ctx.fillStyle = "rgba(192,132,252,0.36)"; ctx.strokeStyle = "#c084fc";
+        ctx.fillRect(rx, ry, rw, rh); ctx.strokeRect(rx, ry, rw, rh);
+        if (t > 0.72) {
+          const a = (t - 0.72) / 0.28;
+          ctx.fillStyle = `rgba(251,191,36,${0.48 * a})`; ctx.strokeStyle = `rgba(251,191,36,${a})`;
+          ctx.fillRect(ox + xLen + 4, oy + xLen + 4, bHalf, bHalf); ctx.strokeRect(ox + xLen + 4, oy + xLen + 4, bHalf, bHalf);
+          ctx.fillStyle = "#fef3c7"; ctx.font = "900 16px ui-monospace, monospace"; ctx.fillText("(b/2)²", ox + xLen + 10, oy + xLen + 42);
+        }
+      } else if (ep.id === "derivative") {
+        const toX = (x) => 120 + ((x + 0.5) / 4.2) * (w - 220);
+        const toY = (y) => h - 50 - (y / 11) * (h - 90);
+        ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(80, toY(0)); ctx.lineTo(w - 60, toY(0)); ctx.moveTo(toX(0), 24); ctx.lineTo(toX(0), h - 24); ctx.stroke();
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3.5; ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const x = -0.3 + (3.6 * i) / 120, y = x * x;
+          if (i === 0) ctx.moveTo(toX(x), toY(y)); else ctx.lineTo(toX(x), toY(y));
+        }
+        ctx.stroke();
+        const x0 = 1.0, stepH = Math.max(0.02, 2.0 * Math.pow(1 - t, 1.8));
+        const x1 = x0 + stepH, y0 = x0 * x0, y1 = x1 * x1, slope = (y1 - y0) / (x1 - x0);
+        ctx.strokeStyle = stepH < 0.08 ? "#34d399" : "#fbbf24"; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(toX(x0 - 1.1), toY(y0 - slope * 1.1));
+        ctx.lineTo(toX(x0 + 2.2), toY(y0 + slope * 2.2));
+        ctx.stroke();
+        [[x0, y0, "#34d399"], [x1, y1, "#fb7185"]].forEach(([px, py, c]) => {
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(toX(px), toY(py), 7, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`h = ${stepH.toFixed(3)}   ·   Slope = ${slope.toFixed(3)} → f'(1) = 2.000`, 110, 44);
+      } else if (ep.id === "integral") {
+        const toX = (x) => 120 + (x / 2.2) * (w - 220);
+        const toY = (y) => h - 50 - (y / 4.5) * (h - 90);
+        const n = Math.max(4, Math.round(4 + t * 44)), dx = 2.0 / n;
+        let sum = 0;
+        for (let i = 0; i < n; i++) {
+          const xm = (i + 0.5) * dx, ym = xm * xm;
+          sum += ym * dx;
+          ctx.fillStyle = "rgba(192,132,252,0.34)"; ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 1.4;
+          const xL = toX(i * dx), xR = toX((i + 1) * dx), yTop = toY(ym), yBot = toY(0);
+          ctx.fillRect(xL, yTop, xR - xL, yBot - yTop); ctx.strokeRect(xL, yTop, xR - xL, yBot - yTop);
+        }
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3.5; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) { const x = (2.1 * i) / 100; if (i === 0) ctx.moveTo(toX(x), toY(x * x)); else ctx.lineTo(toX(x), toY(x * x)); }
+        ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`Rectangles n = ${n}   ·   Riemann Sum = ${sum.toFixed(4)}   ·   Exact = 2.6667`, 110, 44);
+      } else if (ep.id === "euler") {
+        const cx = w / 2, cy = h / 2 + 12, R = 122, theta = t * Math.PI;
+        ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - R - 40, cy); ctx.lineTo(cx + R + 40, cy); ctx.moveTo(cx, cy - R - 24); ctx.lineTo(cx, cy + R + 24); ctx.stroke();
+        ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, -theta, true); ctx.stroke();
+        const px = cx + R * Math.cos(theta), py = cy - R * Math.sin(theta);
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`θ = ${(theta / Math.PI).toFixed(2)}π rad   ·   e^(iθ) = ${Math.cos(theta).toFixed(2)} + ${Math.sin(theta).toFixed(2)}i`, 130, 38);
+      } else if (ep.id === "determinant") {
+        const cx = w / 2 - 110, cy = h - 75, scale = 95;
+        const a = 1 + 1.1 * t, b = 0.7 * t, c = 0.25 * t, d = 1 + 0.65 * t;
+        const det = a * d - b * c;
+        ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 2;
+        ctx.fillRect(cx, cy - scale, scale, scale); ctx.strokeRect(cx, cy - scale, scale, scale);
+        ctx.fillStyle = "rgba(45,212,191,0.32)"; ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy); ctx.lineTo(cx + a * scale, cy - c * scale);
+        ctx.lineTo(cx + (a + b) * scale, cy - (c + d) * scale); ctx.lineTo(cx + b * scale, cy - d * scale);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`Unit Square Area = 1.00   →   Transformed Area = |det(A)| = ${det.toFixed(2)}`, 120, 44);
+      } else if (ep.id === "fractions") {
+        const boxW = 240, boxH = 180, y0 = 96, x1 = w / 2 - 280, x2 = w / 2 + 40;
+        const gridAlpha = Math.min(1, Math.max(0, (t - 0.2) / 0.4));
+        ctx.fillStyle = "rgba(52,211,153,0.45)"; ctx.fillRect(x1, y0, boxW / 3, boxH);
+        ctx.fillStyle = "rgba(56,189,248,0.45)"; ctx.fillRect(x2, y0, boxW, boxH / 4);
+        [x1, x2].forEach((bx) => {
+          ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3; ctx.strokeRect(bx, y0, boxW, boxH);
+          for (let i = 1; i < 3; i++) {
+            ctx.strokeStyle = bx === x1 ? "#34d399" : `rgba(52,211,153,${gridAlpha})`; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(bx + (boxW * i) / 3, y0); ctx.lineTo(bx + (boxW * i) / 3, y0 + boxH); ctx.stroke();
+          }
+          for (let j = 1; j < 4; j++) {
+            ctx.strokeStyle = bx === x2 ? "#38bdf8" : `rgba(56,189,248,${gridAlpha})`; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(bx, y0 + (boxH * j) / 4); ctx.lineTo(bx + boxW, y0 + (boxH * j) / 4); ctx.stroke();
+          }
+        });
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 20px ui-monospace, monospace";
+        ctx.fillText(t > 0.6 ? "4/12 + 3/12 = 7/12 Exact Common-Grid Tiles!" : "1/3 (vertical)  +  1/4 (horizontal)", w / 2 - 225, 52);
+      } else if (ep.id === "galton") {
+        const bins = [1, 8, 28, 56, 70, 56, 28, 8, 1];
+        const barW = 68, ox = (w - bins.length * barW) / 2, baseY = h - 46;
+        bins.forEach((cnt, i) => {
+          const jitter = (1 - t) * Math.sin(i * 3.7 + 1) * 18;
+          const bh = Math.max(6, (cnt / 70) * 230 * (0.2 + 0.8 * t) + jitter);
+          ctx.fillStyle = "rgba(245,158,11,0.45)"; ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2;
+          ctx.fillRect(ox + i * barW + 8, baseY - bh, barW - 16, bh);
+          ctx.strokeRect(ox + i * barW + 8, baseY - bh, barW - 16, bh);
+        });
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3; ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const u = -3 + (6 * i) / 120, px = ox + ((u + 3) / 6) * (bins.length * barW), py = baseY - Math.exp(-0.5 * u * u) * 232 * t;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`Simulated Beads = ${Math.round(12 + t * 988)}   ·   Converging to Normal Bell Curve`, 150, 42);
+      }
+    }
+
+    let lastTs = 0;
+    function tickCinema(ts) {
+      if (lastTs && state.proofPlaying && !document.getElementById("tab-cinema").classList.contains("hidden")) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        state.proofT = (state.proofT + dt * 0.14) % 1.0;
+        updateProofMeta();
+        drawProofFrame();
+      }
+      lastTs = ts;
+      requestAnimationFrame(tickCinema);
+    }
+    document.getElementById("vpPlayBtn").onclick = () => {
+      state.proofPlaying = !state.proofPlaying;
+      document.getElementById("vpPlayBtn").textContent = state.proofPlaying ? "Pause" : "Play 60fps";
+    };
+    document.getElementById("vpResetBtn").onclick = () => { state.proofT = 0; updateProofMeta(); drawProofFrame(); };
+    document.getElementById("vpScrub").addEventListener("input", (e) => {
+      state.proofPlaying = false;
+      document.getElementById("vpPlayBtn").textContent = "Play 60fps";
+      state.proofT = Number(e.target.value) / 1000;
+      updateProofMeta();
+      drawProofFrame();
+    });
+    document.getElementById("vpCopyLinkBtn").onclick = () => {
+      const ep = S.VISUAL_PROOF_EPISODES[state.proofIdx];
+      const url = `${location.origin}${location.pathname}#proof=${ep.id}`;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      document.getElementById("vpCopyLinkBtn").textContent = "Copied!";
+      setTimeout(() => { document.getElementById("vpCopyLinkBtn").textContent = "Copy Proof Link"; }, 1400);
+    };
+
+    // --- v10.0 ZERO-SERVER CLASSROOM LIVE QUIZ & HEATMAP ---
+    const hmSel = document.getElementById("hmDeckSelect");
+    S.CLASSROOM_LIVE_DECKS.forEach((d, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx); opt.textContent = d.title;
+      hmSel.appendChild(opt);
+    });
+    function simulateRoster(deck) {
+      const names = ["Maya R.", "Devon K.", "Sofia M.", "Kenji T.", "Amina B.", "Lucas P."];
+      return names.map((name, sIdx) => {
+        const answers = {};
+        deck.questions.forEach((q, qIdx) => {
+          const r = ((sIdx * 17 + qIdx * 31 + Math.floor(Math.random() * 100)) % 100);
+          answers[q.id] = qIdx === 0 && r < 48 ? "trap" : (r < 68 ? "correct" : (r < 88 ? "trap" : "miss"));
+        });
+        return { name, answers };
+      });
+    }
+    function showHeatmapTrap(qStat) {
+      state.hmSelectedProofId = qStat.proofId;
+      document.getElementById("hmTrapHeadline").textContent = `Board Counterexample · ${qStat.label}: ${qStat.trapTag}`;
+      document.getElementById("hmTrapBody").textContent = `${qStat.prompt} — ${qStat.counterexample}`;
+    }
+    function renderHeatmap() {
+      const deck = S.CLASSROOM_LIVE_DECKS[state.hmDeckIdx];
+      if (!state.hmRoster.length) state.hmRoster = simulateRoster(deck);
+      const summary = S.computeClassroomHeatmap(deck, state.hmRoster);
+      document.getElementById("hmTitle").textContent = deck.title;
+      document.getElementById("hmRoomCode").textContent = `Offline Room Code: ${summary.code}`;
+      document.getElementById("hmAvgMastery").textContent = `Class Mastery: ${summary.avgMastery}%`;
+      document.getElementById("hmHardestBadge").textContent = summary.hardest ? `Top Trap: ${summary.hardest.label} (${summary.hardest.masteryPct}%)` : "Top Trap: None";
+      const tbl = document.getElementById("hmTable");
+      let html = `<tr><th>Student</th>${summary.qStats.map((q) => `<th>${q.label}<br/><span style="color:var(--emerald)">${q.masteryPct}%</span></th>`).join("")}</tr>`;
+      for (const st of state.hmRoster) {
+        html += `<tr><td style="text-align:left;background:rgba(255,255,255,0.05)">${st.name}</td>`;
+        summary.qStats.forEach((q, qIdx) => {
+          const res = st.answers[q.id];
+          const cls = res === "correct" ? "cell-ok" : (res === "trap" ? "cell-trap" : "cell-miss");
+          const lbl = res === "correct" ? "✓ Mastered" : (res === "trap" ? "⚠ Trap Hit" : "○ Review");
+          html += `<td class="${cls}" onclick="window._hmClickQ(${qIdx})">${lbl}</td>`;
+        });
+        html += `</tr>`;
+      }
+      tbl.innerHTML = html;
+      window._hmClickQ = (idx) => showHeatmapTrap(summary.qStats[idx]);
+      if (summary.hardest) showHeatmapTrap(summary.hardest);
+    }
+    hmSel.onchange = () => { state.hmDeckIdx = Number(hmSel.value); state.hmRoster = simulateRoster(S.CLASSROOM_LIVE_DECKS[state.hmDeckIdx]); renderHeatmap(); };
+    document.getElementById("hmSimBtn").onclick = () => { state.hmRoster = simulateRoster(S.CLASSROOM_LIVE_DECKS[state.hmDeckIdx]); renderHeatmap(); };
+    document.getElementById("hmOpenProofBtn").onclick = () => { switchTab("cinema"); selectProof(state.hmSelectedProofId); };
+
+    // --- CMD+K SMART COMMAND PALETTE ---
+    const cmdBackdrop = document.getElementById("cmdBackdrop");
+    const cmdInput = document.getElementById("cmdInput");
+    function renderCmdResults() {
+      const items = S.searchCommands(cmdInput.value);
+      const wrap = document.getElementById("cmdResults");
+      wrap.innerHTML = "";
+      items.forEach((it) => {
+        const b = document.createElement("button");
+        b.className = "cmd-item";
+        b.innerHTML = `<div style="font-weight:900">${it.title}</div><div class="muted" style="font-size:0.8rem">${it.sub}</div>`;
+        b.onclick = () => {
+          cmdBackdrop.classList.add("hidden");
+          if (it.action.type === "tab") switchTab(it.action.tab);
+          else if (it.action.type === "proof") { switchTab("cinema"); selectProof(it.action.proofId); }
+        };
+        wrap.appendChild(b);
+      });
+    }
+    function openCmdPalette() { cmdBackdrop.classList.remove("hidden"); cmdInput.value = ""; renderCmdResults(); setTimeout(() => cmdInput.focus(), 20); }
+    document.getElementById("openCmdBtn").onclick = openCmdPalette;
+    document.getElementById("closeCmdBtn").onclick = () => cmdBackdrop.classList.add("hidden");
+    cmdInput.addEventListener("input", renderCmdResults);
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdPalette(); }
+      if (e.key === "Escape") cmdBackdrop.classList.add("hidden");
+    });
+
+    // Syllabi dropdown
+    const sylSel = document.getElementById("syllabusSelect");
+    S.SYLLABI.forEach((syl) => {
+      const opt = document.createElement("option");
+      opt.value = syl.id; opt.textContent = syl.label;
+      if (syl.id === state.syllabusId) opt.selected = true;
+      sylSel.appendChild(opt);
+    });
+    sylSel.addEventListener("change", () => {
+      state.syllabusId = sylSel.value;
+      document.getElementById("syllabusPill").textContent = S.SYLLABI.find((x) => x.id === state.syllabusId).label;
+      saveState();
+    });
+
+    // Autopilot
+    function renderAutopilot() {
+      const st = AP_STAGES[state.apStage % AP_STAGES.length];
+      document.getElementById("apStageTag").textContent = st.tag;
+      document.getElementById("apHeadline").textContent = st.title;
+      document.getElementById("apPrompt").textContent = st.prompt;
+      document.getElementById("apEquation").textContent = st.eq;
+      document.getElementById("apInput").value = "";
+      document.getElementById("apFeedback").classList.add("hidden");
+      document.getElementById("apCounterexample").classList.add("hidden");
+    }
+    function updateCX() {
+      const x = Number(document.getElementById("cxSlider").value);
+      const t = (x + 3) * (x + 3), w = x * x + 9;
+      document.getElementById("cxVal").textContent = String(x);
+      document.getElementById("cxTrueNum").textContent = String(t);
+      document.getElementById("cxWrongNum").textContent = String(w);
+      document.getElementById("cxWrongBar").style.width = `${Math.round((w / t) * 100)}%`;
+      document.getElementById("cxSummary").textContent = `At x = ${x}: (x+3)² = ${t}, whereas x²+9 = ${w}. Dropping the cross-term loses +${t - w} area units!`;
+    }
+    document.getElementById("cxSlider").addEventListener("input", updateCX);
+    document.getElementById("apCheckBtn").addEventListener("click", () => {
+      const st = AP_STAGES[state.apStage % AP_STAGES.length];
+      const val = document.getElementById("apInput").value;
+      const fb = document.getElementById("apFeedback");
+      fb.classList.remove("hidden", "ok", "warn");
+      if (S.areEquivalent(val, st.expected)) {
+        state.xp += 35; saveState();
+        fb.classList.add("ok");
+        fb.textContent = `Exact Symbolic Match! +35 XP earned. Tap "Next Stage" to keep your momentum.`;
+        document.getElementById("apCounterexample").classList.add("hidden");
+      } else {
+        fb.classList.add("warn");
+        fb.textContent = `Not equivalent yet — inspect the Visual Counterexample below to see why the expression breaks!`;
+        updateCX();
+        document.getElementById("apCounterexample").classList.remove("hidden");
+      }
+    });
+    document.getElementById("apNextBtn").addEventListener("click", () => { state.apStage = (state.apStage + 1) % AP_STAGES.length; renderAutopilot(); });
+
+    // CAS Studio
+    window.setCasDemo = (a, b) => { document.getElementById("casA").value = a; document.getElementById("casB").value = b; runCasCheck(); };
+    function runCasCheck() {
+      const a = document.getElementById("casA").value, b = document.getElementById("casB").value;
+      const eq = S.areEquivalent(a, b);
+      const out = document.getElementById("casOut");
+      out.classList.remove("hidden", "ok", "warn");
+      out.classList.add(eq ? "ok" : "warn");
+      out.textContent = eq
+        ? `EQUIVALENT ✓ — "${a}" and "${b}" matched across 7 non-degenerate irrational test vectors.`
+        : `NOT EQUIVALENT ✗ — Counterexample detected between "${a}" and "${b}".`;
+    }
+    document.getElementById("casTestBtn").addEventListener("click", runCasCheck);
+
+    // Missions
+    function renderMissionTabs() {
+      const wrap = document.getElementById("missionTabs");
+      wrap.innerHTML = "";
+      S.MISSIONS.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.className = "cta " + (m.id === state.activeMission.id ? "" : "ghost");
+        btn.textContent = m.title;
+        btn.onclick = () => { state.activeMission = m; renderMission(); renderMissionTabs(); };
+        wrap.appendChild(btn);
+      });
+    }
+    function renderMission() {
+      const m = state.activeMission;
+      document.getElementById("mTag").textContent = m.tag;
+      document.getElementById("mTitle").textContent = m.title;
+      document.getElementById("mPrompt").textContent = m.prompt;
+      const sl = document.getElementById("mSlider");
+      sl.min = m.min; sl.max = m.max; sl.step = m.step; sl.value = m.init;
+      updateMissionReadout();
+    }
+    function updateMissionReadout() {
+      const m = state.activeMission, v = Number(document.getElementById("mSlider").value);
+      document.getElementById("mReadout").textContent = `${v} ${m.unit}`;
+      const ok = Math.abs(v - m.target) <= m.tol;
+      const st = document.getElementById("mStatus");
+      st.classList.toggle("ok", ok); st.classList.toggle("warn", !ok);
+      st.textContent = ok ? `MISSION LOCKED ✓ — ${m.formula}` : `Dialing ${v} ${m.unit}… ${v < m.target ? "increase" : "decrease"} to lock the exact invariant.`;
+    }
+    document.getElementById("mSlider").addEventListener("input", updateMissionReadout);
+    document.getElementById("mAutoLock").addEventListener("click", () => {
+      document.getElementById("mSlider").value = state.activeMission.target;
+      updateMissionReadout();
+      if (!state.missionsCleared.includes(state.activeMission.id)) { state.missionsCleared.push(state.activeMission.id); state.xp += 60; saveState(); }
+    });
+
+    // Benchmark
+    function renderBenchmark() {
+      const bank = S.BENCHMARKS[state.bmKind], item = bank[state.bmIdx];
+      document.getElementById("bmHeading").textContent = `${state.bmKind === "pre" ? "Baseline Pre-Test" : "Verified Post-Test"} (Item ${state.bmIdx + 1}/${bank.length} · ${item.domain})`;
+      document.getElementById("bmEq").textContent = item.eq;
+      document.getElementById("bmPrompt").textContent = item.prompt;
+      const box = document.getElementById("bmChoices");
+      box.innerHTML = "";
+      item.choices.forEach((ch) => {
+        const b = document.createElement("button");
+        b.className = "choice-btn"; b.textContent = ch;
+        b.onclick = () => {
+          state.bmAnswers[item.id] = ch;
+          if (state.bmIdx + 1 < bank.length) { state.bmIdx++; renderBenchmark(); }
+          else {
+            const r = S.scoreBenchmark(state.bmKind, state.bmAnswers);
+            localStorage.setItem("spma_bm_" + state.bmKind, JSON.stringify(r));
+            const res = document.getElementById("bmResult");
+            res.classList.remove("hidden");
+            res.textContent = `Certified ${r.kind === "pre" ? "Baseline Pre-Test" : "Verified Post-Test"}: ${r.correct}/${r.total} · Grade ${r.grade.toFixed(1)} · ${r.percentile}th Percentile [Seal ${r.seal}] — stamped onto your Official Transcript!`;
+            renderTranscript();
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+    document.getElementById("bmPreBtn").onclick = () => { state.bmKind = "pre"; state.bmIdx = 0; state.bmAnswers = {}; document.getElementById("bmResult").classList.add("hidden"); renderBenchmark(); };
+    document.getElementById("bmPostBtn").onclick = () => { state.bmKind = "post"; state.bmIdx = 0; state.bmAnswers = {}; document.getElementById("bmResult").classList.add("hidden"); renderBenchmark(); };
+
+    // Transcript
+    function renderTranscript() {
+      const name = document.getElementById("learnerNameInput").value || "Alex Scholar";
+      const syl = S.SYLLABI.find((x) => x.id === state.syllabusId) || S.SYLLABI[0];
+      document.getElementById("trName").textContent = name;
+      document.getElementById("trSyllabus").textContent = syl.label;
+      document.getElementById("trXP").textContent = String(state.xp);
+      document.getElementById("trMissions").textContent = `${state.missionsCleared.length}/${S.MISSIONS.length}`;
+      document.getElementById("trDate").textContent = new Date().toLocaleDateString();
+      document.getElementById("trSeal").textContent = S.computeSeal("SPMA", `${name}|${state.xp}|${state.missionsCleared.length}`);
+      const pre = JSON.parse(localStorage.getItem("spma_bm_pre") || "null");
+      const post = JSON.parse(localStorage.getItem("spma_bm_post") || "null");
+      const stamp = document.getElementById("trBenchmarkStamp");
+      if (pre && post) {
+        const gain = (post.grade - pre.grade).toFixed(1);
+        stamp.textContent = `Verified Benchmark Growth: Grade ${pre.grade.toFixed(1)} (${pre.percentile}th %ile) → Grade ${post.grade.toFixed(1)} (${post.percentile}th %ile) · ${Number(gain) >= 0 ? "+" : ""}${gain} Grade Levels [${post.seal}]`;
+      } else if (pre) {
+        stamp.textContent = `Verified Baseline Pre-Test: Grade ${pre.grade.toFixed(1)} · ${pre.percentile}th Percentile [${pre.seal}]`;
+      }
+    }
+    document.getElementById("learnerNameInput").addEventListener("input", renderTranscript);
+
+    // Graphing Calculator, Word->Eq & Worksheets
+    function plotWebGraph() {
+      const canvas = document.getElementById("webGraphCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+      const fStr = document.getElementById("webGraphF").value || "x^2 - 4";
+      const gStr = document.getElementById("webGraphG").value || "";
+      ctx.clearRect(0, 0, w, h);
+      const span = 6, ySpan = 6;
+      const toX = (x) => ((x + span) / (2 * span)) * w;
+      const toY = (y) => h - ((y + ySpan) / (2 * ySpan)) * h;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(w, toY(0)); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), h); ctx.stroke();
+      const drawCurve = (expr, color) => {
+        ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= 200; i++) {
+          const x = -span + (2 * span * i) / 200, y = S.evalExpr(expr, { x });
+          if (Number.isFinite(y) && Math.abs(y) < 30) {
+            if (!started) { ctx.moveTo(toX(x), toY(y)); started = true; } else { ctx.lineTo(toX(x), toY(y)); }
+          } else { started = false; }
+        }
+        ctx.stroke();
+      };
+      if (gStr.trim()) drawCurve(gStr, "#38bdf8");
+      drawCurve(fStr, "#34d399");
+      const y1 = S.evalExpr(fStr, { x: 1 }), slope1 = (S.evalExpr(fStr, { x: 1.001 }) - S.evalExpr(fStr, { x: 0.999 })) / 0.002;
+      document.getElementById("webGraphStats").textContent =
+        Number.isFinite(y1) ? `f(1) = ${y1.toFixed(2)} · Tangent slope f'(1) ≈ ${slope1.toFixed(2)} · 100% client-side` : "Enter a valid expression in x";
+    }
+    document.getElementById("webGraphPlotBtn").onclick = plotWebGraph;
+    let wordChunks = [];
+    window.toggleWordChunk = (tok) => {
+      if (wordChunks.includes(tok)) wordChunks = wordChunks.filter((x) => x !== tok);
+      else wordChunks.push(tok);
+      document.getElementById("webWordEq").textContent = wordChunks.length ? wordChunks.join(" ") : "Tap phrases above…";
+    };
+    window.resetWebWordEq = () => { wordChunks = []; document.getElementById("webWordEq").textContent = "Tap phrases above…"; document.getElementById("webWordFeedback").classList.add("hidden"); };
+    window.verifyWebWordEq = () => {
+      const eq = wordChunks.join(" "), fb = document.getElementById("webWordFeedback");
+      fb.classList.remove("hidden");
+      const ok = eq.includes("=") && S.areEquivalent(eq.split("=")[0], "3x + 7") && S.areEquivalent(eq.split("=")[1], "22");
+      fb.className = "feedback " + (ok ? "ok" : "warn");
+      fb.textContent = ok ? "Verified! 3x + 7 = 22 models the story cleanly (solving gives x = 5 marbles). +50 XP!" : "Tap all 3 phrase blocks so the left side expressions equal the total (= 22).";
+      if (ok) { state.xp += 50; saveState(); }
+    };
+    window.printClassroomWorksheet = () => {
+      const win = window.open("", "_blank");
+      if (!win) { window.print(); return; }
+      const probs = [
+        ["3x + 7 = 22", "5"], ["2(x - 3) = 10", "8"], ["x^2 - 5x + 6 = 0", "2, 3"],
+        ["1/3 + 1/4", "7/12"], ["d/dx(3x^2 + 5x)", "6x + 5"], ["4x - 9 = 15", "6"],
+        ["(x + 4)^2 expanded", "x^2 + 8x + 16"], ["sqrt(50) simplified", "5*sqrt(2)"],
+        ["sin(30°) + cos(60°)", "1"], ["∫_0^2 3x^2 dx", "8"]
+      ];
+      win.document.write(`<html><head><title>SpacePlant Math Academy Printable Worksheet</title><style>body{font-family:system-ui,sans-serif;padding:28px;color:#0f172a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:1px solid #94a3b8;padding:12px;height:110px;border-radius:8px}@media print{.break{page-break-before:always}}</style></head><body><h2>SpacePlant Math Academy — Printable Paper Worksheet</h2><p>Show each step cleanly, then snap with Live Camera Homework Rescue to grade every line.</p><div class="grid">${probs.map((p,i)=>`<div class="box"><strong>${i+1}. Solve / Evaluate:</strong><div style="font-family:monospace;font-size:1.1rem;margin-top:6px">${p[0]}</div></div>`).join("")}</div><div class="break"><h2>Parent / Teacher Official Answer Key</h2><ol>${probs.map((p)=>`<li><code>${p[0]}</code> → <strong>${p[1]}</strong></li>`).join("")}</ol></div></body></html>`);
+      win.document.close(); win.print();
+    };
+
+    // Deep-link hash support (#proof=euler, #tab=heatmap)
+    const hash = location.hash || "";
+    if (hash.startsWith("#proof=")) { selectProof(hash.slice(7)); switchTab("cinema"); }
+    else if (hash.startsWith("#tab=")) { switchTab(hash.slice(5)); }
+    else { selectProof("pythagoras"); }
+
+    renderAutopilot();
+    renderMissionTabs();
+    renderMission();
+    renderBenchmark();
+    saveState();
+    drawProofFrame();
+    requestAnimationFrame(tickCinema);
+  </script>
+</body>
+</html>

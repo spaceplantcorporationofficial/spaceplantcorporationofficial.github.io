@@ -1,0 +1,486 @@
+// SpacePlant Math Academy — Web & Chromebook Classroom Edition (v10.0)
+// 100% Client-Side Symbolic CAS Grader, 8 Scrubbable Visual Proof Animations,
+// Zero-Server Classroom Live Quiz Heatmap, Autopilot, Benchmarks, Missions & Transcript Engine
+// Zero Cloud Servers · Zero Student Accounts · COPPA / FERPA Clean
+
+(function (global) {
+  "use strict";
+
+  const KNOWN_FUNCS = new Set(["sin", "cos", "tan", "sqrt", "abs", "ln", "log", "exp"]);
+
+  const SAMPLE_ENVS = [
+    { x: 1.3729, y: 2.1843, t: 0.8317, n: 3.4121, a: 1.7183, b: 2.618, k: 1.9142, u: 1.2732, z: 2.3025 },
+    { x: 2.7183, y: 1.4142, t: 1.618, n: 2.2361, a: 2.4495, b: 1.3247, k: 2.8284, u: 1.7321, z: 1.5708 },
+    { x: -1.2345, y: 3.1416, t: 2.0944, n: 4.1231, a: 3.3166, b: 1.8519, k: 0.9182, u: 2.5198, z: 1.1981 },
+    { x: 0.618, y: -0.7854, t: 1.9021, n: 1.7321, a: 0.866, b: 2.1718, k: 3.0192, u: 0.7071, z: 2.9123 },
+    { x: 3.8729, y: 0.5772, t: 2.5029, n: 5.099, a: 1.4142, b: 3.1623, k: 1.2599, u: 3.4641, z: 0.6931 },
+    { x: 1.9318, y: 2.6458, t: 0.5176, n: 2.8284, a: 2.2361, b: 0.7654, k: 2.4142, u: 1.9659, z: 1.8477 },
+    { x: 4.2426, y: 1.7321, t: 1.2247, n: 3.6056, a: 1.9129, b: 2.357, k: 1.6818, u: 2.1213, z: 3.2145 },
+  ];
+
+  function normalizeExpr(raw) {
+    let s = String(raw || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[−–]/g, "-")
+      .replace(/[×·]/g, "*")
+      .replace(/÷/g, "/")
+      .replace(/π/g, "pi")
+      .replace(/²/g, "^2")
+      .replace(/³/g, "^3")
+      .replace(/⁴/g, "^4")
+      .replace(/⁵/g, "^5")
+      .replace(/√\(/g, "sqrt(")
+      .replace(/√([0-9]+(?:\.[0-9]+)?|[a-z])/g, "sqrt($1)")
+      .replace(/\s+/g, "");
+    for (const p of ["f'(x)=", "f(x)=", "dy/dx="]) {
+      if (s.startsWith(p)) s = s.slice(p.length);
+    }
+    return s;
+  }
+
+  function stripVarPrefix(s) {
+    const idx = s.indexOf("=");
+    if (idx === -1) return s;
+    const lhs = s.slice(0, idx);
+    const rhs = s.slice(idx + 1);
+    if (lhs.length === 1 && /^[a-z]$/.test(lhs)) return rhs;
+    return `(${lhs})-(${rhs})`;
+  }
+
+  function tokenize(s) {
+    const raw = [];
+    let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if ((c >= "0" && c <= "9") || c === ".") {
+        let num = "";
+        while (i < s.length && ((s[i] >= "0" && s[i] <= "9") || s[i] === ".")) num += s[i++];
+        const val = Number(num);
+        if (!Number.isFinite(val)) return null;
+        raw.push({ type: "num", val });
+      } else if (c >= "a" && c <= "z") {
+        let word = "";
+        while (i < s.length && s[i] >= "a" && s[i] <= "z") word += s[i++];
+        if (word === "pi") raw.push({ type: "num", val: Math.PI });
+        else if (word === "e") raw.push({ type: "num", val: Math.E });
+        else if (KNOWN_FUNCS.has(word)) raw.push({ type: "fn", val: word });
+        else {
+          let matchedFn = false;
+          for (const fn of KNOWN_FUNCS) {
+            if (word.endsWith(fn) && word.length > fn.length) {
+              const pref = word.slice(0, word.length - fn.length);
+              for (const ch of pref) raw.push(ch === "e" ? { type: "num", val: Math.E } : { type: "var", val: ch });
+              raw.push({ type: "fn", val: fn });
+              matchedFn = true;
+              break;
+            }
+          }
+          if (!matchedFn) {
+            for (const ch of word) raw.push(ch === "e" ? { type: "num", val: Math.E } : { type: "var", val: ch });
+          }
+        }
+      } else if ("+-*/^()".includes(c)) {
+        raw.push({ type: "op", val: c });
+        i++;
+      } else {
+        return null;
+      }
+    }
+    const out = [];
+    for (const tok of raw) {
+      const prev = out[out.length - 1];
+      if (prev) {
+        const prevVal = prev.type === "num" || prev.type === "var" || (prev.type === "op" && prev.val === ")");
+        const nextVal = tok.type === "num" || tok.type === "var" || tok.type === "fn" || (tok.type === "op" && tok.val === "(");
+        if (prevVal && nextVal) out.push({ type: "op", val: "*" });
+      }
+      out.push(tok);
+    }
+    return out;
+  }
+
+  function evalTokens(tokens, env) {
+    let idx = 0;
+    const peek = () => tokens[idx];
+    function parseExpr() {
+      let lhs = parseTerm();
+      if (lhs === null) return null;
+      while (peek() && peek().type === "op" && (peek().val === "+" || peek().val === "-")) {
+        const op = tokens[idx++].val;
+        const rhs = parseTerm();
+        if (rhs === null) return null;
+        lhs = op === "+" ? lhs + rhs : lhs - rhs;
+      }
+      return lhs;
+    }
+    function parseTerm() {
+      let lhs = parseUnary();
+      if (lhs === null) return null;
+      while (peek() && peek().type === "op" && (peek().val === "*" || peek().val === "/")) {
+        const op = tokens[idx++].val;
+        const rhs = parseUnary();
+        if (rhs === null) return null;
+        if (op === "/" && Math.abs(rhs) < 1e-12) return null;
+        lhs = op === "*" ? lhs * rhs : lhs / rhs;
+      }
+      return lhs;
+    }
+    function parseUnary() {
+      if (peek() && peek().type === "op" && peek().val === "-") {
+        idx++;
+        const v = parseUnary();
+        return v === null ? null : -v;
+      }
+      if (peek() && peek().type === "op" && peek().val === "+") {
+        idx++;
+        return parseUnary();
+      }
+      return parsePow();
+    }
+    function parsePow() {
+      const base = parsePrimary();
+      if (base === null) return null;
+      if (peek() && peek().type === "op" && peek().val === "^") {
+        idx++;
+        const exp = parseUnary();
+        if (exp === null) return null;
+        if (base < 0 && Math.abs(exp - Math.round(exp)) > 1e-9) return null;
+        return Math.pow(base, exp);
+      }
+      return base;
+    }
+    function parsePrimary() {
+      const tok = peek();
+      if (!tok) return null;
+      if (tok.type === "num") { idx++; return tok.val; }
+      if (tok.type === "var") { idx++; return Object.prototype.hasOwnProperty.call(env, tok.val) ? env[tok.val] : null; }
+      if (tok.type === "fn") {
+        idx++;
+        if (!peek() || peek().val !== "(") return null;
+        idx++;
+        const arg = parseExpr();
+        if (arg === null || !peek() || peek().val !== ")") return null;
+        idx++;
+        switch (tok.val) {
+          case "sin": return Math.sin(arg);
+          case "cos": return Math.cos(arg);
+          case "tan": return Math.tan(arg);
+          case "sqrt": return arg >= 0 ? Math.sqrt(arg) : null;
+          case "abs": return Math.abs(arg);
+          case "ln": return arg > 0 ? Math.log(arg) : null;
+          case "log": return arg > 0 ? Math.log10(arg) : null;
+          case "exp": return Math.exp(arg);
+          default: return null;
+        }
+      }
+      if (tok.type === "op" && tok.val === "(") {
+        idx++;
+        const v = parseExpr();
+        if (v === null || !peek() || peek().val !== ")") return null;
+        idx++;
+        return v;
+      }
+      return null;
+    }
+    const res = parseExpr();
+    if (res === null || idx !== tokens.length || !Number.isFinite(res)) return null;
+    return res;
+  }
+
+  function areEquivalent(lhs, rhs, tol = 1e-4) {
+    const nL = stripVarPrefix(normalizeExpr(lhs));
+    const nR = stripVarPrefix(normalizeExpr(rhs));
+    if (!nL || !nR) return false;
+    if (nL === nR) return true;
+    const tL = tokenize(nL);
+    const tR = tokenize(nR);
+    if (!tL || !tR || !tL.length || !tR.length) return false;
+    let valid = 0;
+    for (const env of SAMPLE_ENVS) {
+      const vL = evalTokens(tL, env);
+      const vR = evalTokens(tR, env);
+      if (vL === null || vR === null) continue;
+      valid++;
+      const scale = Math.max(1, Math.abs(vL), Math.abs(vR));
+      if (Math.abs(vL - vR) > tol * scale) return false;
+    }
+    return valid >= 3;
+  }
+
+  function computeSeal(prefix, seed) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    const hex = h.toString(16).toUpperCase().padStart(8, "0");
+    return `${prefix}-${hex.slice(0, 4)}-${hex.slice(4, 8)}`;
+  }
+
+  const SYLLABI = [
+    { id: "us-sat-ap", label: "US · Common Core, SAT & AP", detail: "Digital SAT 800 · AP Calc AB/BC · AP Precalculus & Stats" },
+    { id: "us-amc", label: "US · AMC 8/10/12 & AIME", detail: "Competition Algebra, Counting, Number Theory & Geometry" },
+    { id: "uk-alevel", label: "UK · GCSE & A-Level Further", detail: "GCSE Higher · A-Level Pure, Mechanics & Further Maths" },
+    { id: "ib-aahl", label: "Global · IB Math AA HL", detail: "Paper 1 (No-Calc), Paper 2 & Paper 3 Formal Proof" },
+    { id: "india-jee", label: "India · JEE Main & Advanced", detail: "Algebra, Coordinate Geometry, Calculus, Vectors & Matrices" },
+    { id: "east-asia", label: "East Asia · CSAT / Kyōtsū", detail: "Korean CSAT (Suneung) & Japan Common Test Mastery" },
+  ];
+
+  const VISUAL_PROOF_EPISODES = [
+    {
+      id: "pythagoras",
+      title: "Pythagorean Area Rearrangement",
+      formula: "a² + b² = c²",
+      branch: "Geometry",
+      accent: "#34d399",
+      beats: [
+        "Start with four identical right triangles arranged around a tilted square of side c (area c²).",
+        "Slide two triangles smoothly across the frame without changing their total area.",
+        "Because the outer box area never changed, the remaining empty space MUST keep exact area c².",
+        "The empty space splits cleanly into two squares of exact area a² and b² — proving a² + b² = c²!",
+      ],
+    },
+    {
+      id: "quadratic",
+      title: "Completing the Square",
+      formula: "x² + bx + (b/2)² = (x + b/2)²",
+      branch: "Algebra",
+      accent: "#38bdf8",
+      beats: [
+        "Visualize x² as a square of side x, plus a rectangle of width b and height x (area bx).",
+        "Slice the bx rectangle cleanly down the middle into two equal strips of width b/2.",
+        "Rotate one strip onto the bottom edge of the x² square — almost a complete square!",
+        "Drop in the glowing (b/2)² corner tile to seal the square of side (x + b/2) — the geometric heart of the Quadratic Formula!",
+      ],
+    },
+    {
+      id: "derivative",
+      title: "Secant → Tangent Limit Collapse",
+      formula: "f'(x) = lim(h→0) [f(x+h) − f(x)] / h",
+      branch: "Calculus",
+      accent: "#fbbf24",
+      beats: [
+        "Pick two points on f(x) = x² separated by step h = 2.0 and draw the average-rate secant chord.",
+        "Shrink step h toward 1.0 — watch the second point glide smoothly down the parabola.",
+        "Shrink h to 0.25 — the secant line tilts tightly against the curve's instantaneous direction.",
+        "At h → 0, the chord snaps into the exact emerald tangent line with slope f'(x) = 2x!",
+      ],
+    },
+    {
+      id: "integral",
+      title: "Riemann Rectangles → Exact Integral",
+      formula: "∫₀² x² dx = 8/3 ≈ 2.667",
+      branch: "Calculus",
+      accent: "#c084fc",
+      beats: [
+        "Approximate the curved area under y = x² using just 4 chunky Riemann rectangles.",
+        "Double to 12 thinner rectangles — watch the jagged stair-step error shrink rapidly.",
+        "Increase to 32 fine slices — the rectangles hug the parabola almost seamlessly.",
+        "In the limit of infinitely thin slices, the sum converges to the exact integral 8/3 ≈ 2.667!",
+      ],
+    },
+    {
+      id: "euler",
+      title: "Euler's Identity Rotation",
+      formula: "e^(iπ) + 1 = 0",
+      branch: "Complex Analysis",
+      accent: "#fb7185",
+      beats: [
+        "Begin at 1 + 0i on the complex plane — multiplication by i rotates vectors by 90°.",
+        "Trace e^(iθ) as θ sweeps from 0 to π/2 radians (90°), landing cleanly on +i.",
+        "Keep sweeping through Quadrant II as cosine turns negative and sine falls toward zero.",
+        "At θ = π radians (180°), e^(iπ) lands dead-on −1, proving e^(iπ) + 1 = 0!",
+      ],
+    },
+    {
+      id: "determinant",
+      title: "Determinant = Signed Area Scaling",
+      formula: "Area(A · S) = |det(A)| · Area(S)",
+      branch: "Linear Algebra",
+      accent: "#2dd4bf",
+      beats: [
+        "Start with the 1×1 unit square spanned by basis vectors e₁ = (1, 0) and e₂ = (0, 1).",
+        "Apply a shear and stretch matrix A — the unit square morphs into a glowing parallelogram.",
+        "Watch the cross-product area expand smoothly to exact magnitude |ad − bc|.",
+        "When columns collapse onto one line, area vanishes to 0 — showing why det(A) = 0 is non-invertible!",
+      ],
+    },
+    {
+      id: "fractions",
+      title: "Common Denominator Area Grid",
+      formula: "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
+      branch: "Foundations",
+      accent: "#34d399",
+      beats: [
+        "Cut the first bar vertically into thirds (1/3 shaded) and the second horizontally into fourths (1/4 shaded).",
+        "Overlay both grids simultaneously to slice every unit into 3 × 4 = 12 equal tiles.",
+        "Now 1/3 visibly equals 4 twelfth-tiles and 1/4 visibly equals 3 twelfth-tiles.",
+        "Combine identical tiles: 4 + 3 = 7 out of 12 tiles — never add denominators straight across!",
+      ],
+    },
+    {
+      id: "galton",
+      title: "Law of Large Numbers & Bell Curve",
+      formula: "Binomial(n, 0.5) → Normal(μ, σ²)",
+      branch: "Probability",
+      accent: "#f59e0b",
+      beats: [
+        "Drop beads through symmetric binary pegs — each bead bounces left or right with 50/50 chance.",
+        "Early drops look noisy and uneven across the central bins.",
+        "As dozens of independent paths combine, central combinations vastly outnumber extreme edges.",
+        "The histogram locks smoothly into the iconic Gaussian Normal bell curve!",
+      ],
+    },
+  ];
+
+  const CLASSROOM_LIVE_DECKS = [
+    {
+      id: "alg1-traps",
+      title: "Algebra I Misconception Buster (5Q)",
+      code: "ALG-104",
+      questions: [
+        { id: "q1", label: "Q1 · Binomial Square", prompt: "Expand (x + 3)²", expected: "x^2 + 6x + 9", trapChoice: "x² + 9", trapTag: "Freshman's Dream (Dropped 2ab Cross-Term)", counterexample: "Plug x = 2: (2 + 3)² = 25, while 2² + 9 = 13. The missing 6x = 12 area is the two 3×x side rectangles!", proofId: "quadratic" },
+        { id: "q2", label: "Q2 · Sign Distribution", prompt: "Simplify −2(x − 5)", expected: "-2x + 10", trapChoice: "−2x − 10", trapTag: "Dropped Negative × Negative = Positive", counterexample: "Plug x = 5: −2(5 − 5) = 0. With −2x − 10 you get −20 ≠ 0! Distributing −2 across −5 yields +10.", proofId: "quadratic" },
+        { id: "q3", label: "Q3 · Fraction Sum", prompt: "Evaluate 1/3 + 1/4", expected: "7/12", trapChoice: "2/7", trapTag: "Added Denominators Straight Across", counterexample: "1/3 alone is 0.333, and 2/7 ≈ 0.286 is SMALLER than 1/3! Slice into 12ths: 4/12 + 3/12 = 7/12.", proofId: "fractions" },
+        { id: "q4", label: "Q4 · Linear Balance", prompt: "Solve 3x − 7 = 14", expected: "7", trapChoice: "7/3", trapTag: "Subtracted 7 Instead of Adding 7", counterexample: "Plug x = 7/3: 3(7/3) − 7 = 0 ≠ 14. Add 7 to both sides first: 3x = 21 ⇒ x = 7.", proofId: "quadratic" },
+        { id: "q5", label: "Q5 · Exponent Power", prompt: "Simplify (2x³)²", expected: "4x^6", trapChoice: "2x^5", trapTag: "Added Exponents & Forgot Coefficient Square", counterexample: "(2x³)(2x³) = (2·2)(x³·x³) = 4x⁶. At x = 2, (16)² = 256, whereas 2·2⁵ = 64!", proofId: "determinant" },
+      ],
+    },
+    {
+      id: "ap-calc-launch",
+      title: "AP Calculus Limit & Derivative Pulse (5Q)",
+      code: "CAL-208",
+      questions: [
+        { id: "c1", label: "Q1 · Power Rule", prompt: "Differentiate 3x⁴ − 2x", expected: "12x^3 - 2", trapChoice: "12x³ − 2x", trapTag: "Kept x on Linear Derivative", counterexample: "The slope of −2x is constant −2 everywhere, not −2x (which changes with x).", proofId: "derivative" },
+        { id: "c2", label: "Q2 · Chain Rule", prompt: "d/dx [sin(3x)]", expected: "3*cos(3x)", trapChoice: "cos(3x)", trapTag: "Forgot Inner Derivative Factor (×3)", counterexample: "sin(3x) oscillates 3× faster horizontally, so its peak slope at x = 0 MUST be 3, not 1!", proofId: "derivative" },
+        { id: "c3", label: "Q3 · Exact Integral", prompt: "∫₀² x² dx", expected: "8/3", trapChoice: "4", trapTag: "Used Rectangle / Endpoint Instead of x³/3", counterexample: "A triangle of base 2 and height 4 has area 4, and y = x² curves BELOW that diagonal — exact area is 8/3 ≈ 2.67!", proofId: "integral" },
+        { id: "c4", label: "Q4 · Product Rule", prompt: "d/dx [x · e^x]", expected: "(x+1)*exp(x)", trapChoice: "e^x", trapTag: "Differentiated Factors Separately", counterexample: "At x = 1, x·eˣ rises steeper than eˣ alone: f'(1) = 1·e + 1·e = 2e, not e!", proofId: "derivative" },
+        { id: "c5", label: "Q5 · Euler Rotation", prompt: "Evaluate e^(iπ) + 1", expected: "0", trapChoice: "2", trapTag: "Reversed Rotation Sign at π Radians", counterexample: "Rotating 1 by π radians (180°) lands at −1 on the real axis, so −1 + 1 = 0.", proofId: "euler" },
+      ],
+    },
+  ];
+
+  function computeClassroomHeatmap(deck, rosterResponses) {
+    const qStats = deck.questions.map((q) => {
+      let correct = 0;
+      let trapHits = 0;
+      const total = rosterResponses.length;
+      for (const student of rosterResponses) {
+        const ans = student.answers[q.id];
+        if (ans === "correct") correct++;
+        else if (ans === "trap") trapHits++;
+      }
+      const masteryPct = total ? Math.round((correct / total) * 100) : 0;
+      return {
+        id: q.id,
+        label: q.label,
+        prompt: q.prompt,
+        masteryPct,
+        correct,
+        trapHits,
+        total,
+        trapTag: q.trapTag,
+        counterexample: q.counterexample,
+        proofId: q.proofId,
+      };
+    });
+    const avgMastery = qStats.length ? Math.round(qStats.reduce((a, b) => a + b.masteryPct, 0) / qStats.length) : 0;
+    const hardest = [...qStats].sort((a, b) => a.masteryPct - b.masteryPct)[0] || null;
+    return { deckId: deck.id, code: deck.code, avgMastery, qStats, hardest };
+  }
+
+  const BENCHMARKS = {
+    pre: [
+      { id: "pre1", domain: "Fractions", prompt: "Exact simplified sum:", eq: "1/3 + 1/4 = ?", expected: "7/12", choices: ["2/7", "7/12", "5/12", "7/7"] },
+      { id: "pre2", domain: "Ratios", prompt: "If 3 cups make 12 rolls, how many cups for 20 rolls?", eq: "3/12 = c/20", expected: "5", choices: ["4", "5", "6", "8"] },
+      { id: "pre3", domain: "Algebra I", prompt: "Solve for x:", eq: "4x − 9 = 19", expected: "7", choices: ["5", "6", "7", "8"] },
+      { id: "pre4", domain: "Quadratics", prompt: "Expand completely:", eq: "(x + 3)² = ?", expected: "x^2+6x+9", choices: ["x² + 9", "x² + 3x + 9", "x² + 6x + 9", "2x + 6"] },
+      { id: "pre5", domain: "Geometry", prompt: "Hypotenuse with legs 6 and 8:", eq: "c = √(6² + 8²)", expected: "10", choices: ["10", "12", "14", "48"] },
+      { id: "pre6", domain: "Trigonometry", prompt: "Exact value of sin²(x) + cos²(x):", eq: "sin²(x) + cos²(x)", expected: "1", choices: ["0", "1/2", "1", "2"] },
+      { id: "pre7", domain: "AP Calculus", prompt: "Tangent slope f'(2) for f(x) = 3x² + 5x − 4:", eq: "f'(2) = ?", expected: "17", choices: ["12", "17", "18", "22"] },
+      { id: "pre8", domain: "Linear Algebra", prompt: "Determinant area scale:", eq: "det([[4, 1], [2, 3]])", expected: "10", choices: ["8", "10", "12", "14"] },
+    ],
+    post: [
+      { id: "post1", domain: "Fractions", prompt: "Exact simplified sum:", eq: "1/2 + 1/5 = ?", expected: "7/10", choices: ["2/7", "7/10", "3/10", "5/7"] },
+      { id: "post2", domain: "Ratios", prompt: "If 4 L travel 60 km, how many L for 90 km?", eq: "4/60 = L/90", expected: "6", choices: ["5", "6", "7", "8"] },
+      { id: "post3", domain: "Algebra I", prompt: "Solve for x:", eq: "5x − 7 = 28", expected: "7", choices: ["5", "6", "7", "8"] },
+      { id: "post4", domain: "Quadratics", prompt: "Expand completely:", eq: "(x + 4)² = ?", expected: "x^2+8x+16", choices: ["x² + 16", "x² + 4x + 16", "x² + 8x + 16", "2x + 8"] },
+      { id: "post5", domain: "Geometry", prompt: "Hypotenuse with legs 5 and 12:", eq: "c = √(5² + 12²)", expected: "13", choices: ["13", "15", "17", "19"] },
+      { id: "post6", domain: "Trigonometry", prompt: "Simplify √8 to exact radical form:", eq: "√8 = ?", expected: "2*sqrt(2)", choices: ["2√2", "4√2", "2√4", "4"] },
+      { id: "post7", domain: "AP Calculus", prompt: "Tangent slope f'(3) for f(x) = 2x² + 4x + 1:", eq: "f'(3) = ?", expected: "16", choices: ["12", "14", "16", "19"] },
+      { id: "post8", domain: "Linear Algebra", prompt: "Determinant area scale:", eq: "det([[5, 2], [1, 4]])", expected: "18", choices: ["14", "18", "20", "22"] },
+    ],
+  };
+
+  const MISSIONS = [
+    { id: "fuel", tag: "AEROSPACE · RATIOS", title: "Rocket Fuel Ratio Mixer", prompt: "Mix oxidizer & fuel in exact 3:2 ratio for 12 tons fuel.", formula: "Oxidizer / 12 = 3/2 ⇒ 18 tons", unit: "tons", min: 6, max: 30, step: 1, init: 10, target: 18, tol: 0.5 },
+    { id: "breakeven", tag: "FINANCE · ALGEBRA", title: "Startup Break-Even Pricing", prompt: "Fixed costs $600, unit cost $10, 50 units/mo. Set price p for $0 break-even.", formula: "50(p − 10) = 600 ⇒ p = $22", unit: "$", min: 12, max: 40, step: 1, init: 15, target: 22, tol: 0.5 },
+    { id: "lander", tag: "ORBITAL · CALCULUS", title: "Lunar Lander Zero-Velocity Peak", prompt: "Altitude h(t) = −5t² + 40t + 20. Set cutoff t where h'(t) = 0.", formula: "−10t + 40 = 0 ⇒ t = 4.0 s", unit: "sec", min: 0, max: 8, step: 0.5, init: 1.5, target: 4.0, tol: 0.25 },
+    { id: "camera", tag: "3D GRAPHICS · LINEAR ALGEBRA", title: "3D Camera Viewport Scale", prompt: "Dial horizontal scale s so det([[s, 2], [0, 4]]) = 12×.", formula: "4s = 12 ⇒ s = 3.0×", unit: "×", min: 0.5, max: 6, step: 0.5, init: 1, target: 3, tol: 0.25 },
+    { id: "bridge", tag: "CIVIL ENG · DIFF EQ", title: "Suspension Bridge Critical Damping", prompt: "For y'' + c·y' + 9y = 0, set damping c = 2√9 for zero bounce.", formula: "c² − 36 = 0 ⇒ c = 6.0", unit: "N·s/m", min: 1, max: 12, step: 0.5, init: 2, target: 6, tol: 0.3 },
+    { id: "bayes", tag: "BIOMEDICAL · PROBABILITY", title: "Medical Diagnostic Bayes Triage", prompt: "90% sensitivity, 10% false positive, 50% ward prevalence. Set P(D|+).", formula: "(0.9·0.5) / (0.9·0.5 + 0.1·0.5) = 90%", unit: "%", min: 10, max: 100, step: 5, init: 50, target: 90, tol: 3 },
+  ];
+
+  function scoreBenchmark(kind, answers) {
+    const bank = BENCHMARKS[kind] || BENCHMARKS.pre;
+    let correct = 0;
+    for (const item of bank) {
+      if (areEquivalent(answers[item.id] || "", item.expected)) correct++;
+    }
+    const ratio = correct / bank.length;
+    const grade = Math.round((3.5 + ratio * 10.0) * 10) / 10;
+    const percentile = Math.min(99, Math.max(12, Math.round(15 + ratio * 84)));
+    const seal = computeSeal("SPBM", `${kind}|${correct}|${grade}|${percentile}`);
+    return { kind, correct, total: bank.length, grade, percentile, seal, date: new Date().toISOString().slice(0, 10) };
+  }
+
+  function evalExpr(raw, env = { x: 0 }) {
+    const n = stripVarPrefix(normalizeExpr(raw));
+    if (!n) return NaN;
+    const t = tokenize(n);
+    if (!t || !t.length) return NaN;
+    const val = evalTokens(t, env);
+    return val === null ? NaN : val;
+  }
+
+  function searchCommands(query) {
+    const q = String(query || "").trim().toLowerCase();
+    const studios = [
+      { id: "tab:cinema", title: "Visual Proof Cinema (8 60fps Animations)", sub: "Scrub Pythagorean, Derivative, Integral, Euler & more", action: { type: "tab", tab: "cinema" } },
+      { id: "tab:heatmap", title: "Zero-Server Live Classroom Quiz Heatmap", sub: "Detect class misconceptions + 1-tap board counterexample", action: { type: "tab", tab: "heatmap" } },
+      { id: "tab:autopilot", title: "14-Minute Mastery Autopilot", sub: "4-stage daily session with live visual counterexamples", action: { type: "tab", tab: "autopilot" } },
+      { id: "tab:studio9", title: "Graphing Calculator, Word→Eq & Worksheets", sub: "Plot f(x)/g(x), translate word stories & print 2-page PDFs", action: { type: "tab", tab: "studio9" } },
+      { id: "tab:cas", title: "Symbolic CAS Equivalence Studio", sub: "Verify any algebraic, trig or radical expression offline", action: { type: "tab", tab: "cas" } },
+      { id: "tab:missions", title: "Real-World Engineering Missions", sub: "Rockets, finance break-even, lunar lander & Bayes triage", action: { type: "tab", tab: "missions" } },
+      { id: "tab:benchmark", title: "Locked Pre/Post Grade-Level Benchmark", sub: "Certify verified grade-level & percentile growth", action: { type: "tab", tab: "benchmark" } },
+      { id: "tab:transcript", title: "Official Printable Mastery Transcript PDF", sub: "Sealed homeschool & ESA portfolio certificate", action: { type: "tab", tab: "transcript" } },
+      { id: "tab:licenses", title: "Family, ESA & School Licensing", sub: "$39/yr 6-learner family pass · $25/seat school & ESA POs", action: { type: "tab", tab: "licenses" } },
+    ];
+    const proofItems = VISUAL_PROOF_EPISODES.map((ep) => ({
+      id: "proof:" + ep.id,
+      title: `Proof: ${ep.title}`,
+      sub: `${ep.branch} · ${ep.formula}`,
+      action: { type: "proof", proofId: ep.id },
+    }));
+    const all = [...studios, ...proofItems];
+    if (!q) return all;
+    return all.filter((item) => item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q));
+  }
+
+  const api = {
+    evalExpr,
+    areEquivalent,
+    computeSeal,
+    scoreBenchmark,
+    computeClassroomHeatmap,
+    searchCommands,
+    SYLLABI,
+    VISUAL_PROOF_EPISODES,
+    CLASSROOM_LIVE_DECKS,
+    BENCHMARKS,
+    MISSIONS,
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else global.SpacePlantMathWeb = api;
+})(typeof window !== "undefined" ? window : globalThis);
