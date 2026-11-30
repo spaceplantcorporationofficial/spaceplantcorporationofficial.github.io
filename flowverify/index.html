@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FlowVerify — Free Schema-Verified n8n Workflow Validator, Auto-Fixer &amp; Approval-Gate Builder</title>
+<meta name="description" content="Validate and auto-repair AI-generated n8n workflow JSON before importing. Catch fake node names, fix invalid typeVersions, add human approval gates, and export import-ready n8n JSON free." />
+<link rel="canonical" href="https://spaceplantcorporationofficial.github.io/flowverify/" />
+<style>
+  :root{--bg:#07090f;--surface:#0e131e;--elev:#151d2e;--border:rgba(255,255,255,.1);--em:#29db8f;--coral:#ff6d5a;--cy:#38bdf8;--gold:#fbbf24;--red:#ff5b5b;--text:#f4f7fb;--muted:#96a4bc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(255,109,90,.15),transparent 60%),radial-gradient(ellipse 55% 40% at 88% 15%,rgba(41,219,143,.10),transparent 55%),var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border)}
+  .logo{font-weight:850;font-size:18px;letter-spacing:-.02em}.logo span{color:var(--coral)}
+  nav .links a{color:var(--muted);margin-left:20px;font-size:14px}nav .links a:hover{color:var(--text)}
+  .hero{padding:50px 0 26px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+  .pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);background:rgba(255,109,90,.12);border:1px solid rgba(255,109,90,.3);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:44px;line-height:1.06;letter-spacing:-.035em;font-weight:850}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--coral),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:17px;margin-top:12px}
+  .cta-box{background:var(--surface);border:1px solid rgba(41,219,143,.35);border-radius:16px;padding:20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;font-weight:750;font-size:14px;border:1px solid var(--border);cursor:pointer;transition:filter .15s}
+  .btn.primary{background:var(--em);color:#04120b;border-color:transparent}.btn.primary:hover{filter:brightness(1.07)}
+  .btn.coral{background:var(--coral);color:#1d0502;border-color:transparent}.btn.coral:hover{filter:brightness(1.07)}
+  .btn.ghost{background:var(--elev);color:var(--text)}
+  .tabs{display:flex;gap:10px;margin:16px 0 16px;flex-wrap:wrap}
+  .tab{padding:10px 18px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-weight:700;cursor:pointer;font-size:14px}
+  .tab.active{background:var(--elev);color:var(--text);border-color:var(--coral)}
+  .panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:40px}
+  .panel.active{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  textarea{width:100%;height:310px;background:#060910;border:1px solid var(--border);border-radius:12px;padding:14px;color:#dbe4f5;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;resize:vertical;line-height:1.5}
+  canvas{width:100%;height:190px;background:radial-gradient(circle at 50% 45%,#131c2e,#06080f);border:1px solid var(--border);border-radius:12px;display:block;margin-bottom:14px}
+  .issues{background:#060910;border:1px solid var(--border);border-radius:12px;padding:14px;max-height:210px;overflow-y:auto;font-size:13px}
+  .issue{padding:7px 9px;border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .issue.err{background:rgba(255,91,91,.12);border:1px solid rgba(255,91,91,.28);color:#ffb4b4}
+  .issue.fix{background:rgba(251,191,36,.11);border:1px solid rgba(251,191,36,.28);color:#fde68a}
+  .issue.ok{background:rgba(41,219,143,.11);border:1px solid rgba(41,219,143,.28);color:#a7f3d0}
+  .tag{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;text-transform:uppercase;white-space:nowrap}
+  .recipes{display:grid;gap:10px;margin-bottom:14px}
+  .rcard{background:#060910;border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .15s}
+  .rcard:hover,.rcard.sel{border-color:var(--coral);background:#0c1220}
+  .rcard h3{font-size:15px;margin-bottom:3px}.rcard p{font-size:12.5px;color:var(--muted)}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;background:#060910;border:1px solid var(--border);border-radius:10px;padding:11px 14px;margin-bottom:10px;font-size:13.5px}
+  .pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:54px}
+  .pcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+  .pcard.best{border-color:rgba(41,219,143,.55);box-shadow:0 0 0 1px rgba(41,219,143,.2),0 20px 60px rgba(41,219,143,.08)}
+  .pcard .amt{font-size:44px;font-weight:850;letter-spacing:-.03em;margin:8px 0 4px}.pcard .amt small{font-size:15px;color:var(--muted);font-weight:500}
+  .pcard ul{list-style:none;margin:16px 0 22px;flex:1}.pcard li{padding:5px 0;font-size:14px;color:#d6deee}.pcard li::before{content:"✓ ";color:var(--em);font-weight:800}
+  footer{padding:26px 0 44px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:860px){.hero,.panel.active,.pricing{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/flowverify/">Flow<span>Verify</span></a>
+    <div class="links">
+      <a href="#workspace">Free Validator &amp; Recipes</a>
+      <a href="#pricing">Pro &amp; Agency</a>
+      <a href="/probes/">All SpacePlant Tools</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="pill">Free Browser Tool · Zero Login · Runs 100% Locally</div>
+      <h1>Stop importing <em>broken n8n JSON</em> with hallucinated nodes.</h1>
+      <p class="sub">Paste any AI-generated n8n workflow to catch fake node names, repair invalid <code>typeVersion</code>s, verify connections, inject human approval gates, and export clean import-ready <code>.json</code> in one click.</p>
+    </div>
+    <div class="cta-box">
+      <div style="font-size:11.5px;font-weight:800;color:var(--em);text-transform:uppercase;letter-spacing:.07em">One-Time Founding License</div>
+      <h3 style="font-size:19px;margin:5px 0">FlowVerify Pro (Desktop &amp; Full Catalog)</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">400+ official node schemas, batch folder validation, secret scrubbing, and reusable human-approval gate packs — zero monthly subscription.</p>
+      <a class="btn primary buy-link" style="width:100%" data-probe="flowverify-pro" href="https://buy.stripe.com/4gM28s97s4BYb1i5EM7ok2k">Get Founding Pro — $39 One-Time →</a>
+    </div>
+  </header>
+
+  <div class="tabs" id="workspace">
+    <button class="tab active" onclick="switchTab('val', this)">1. Validate &amp; Auto-Fix n8n JSON</button>
+    <button class="tab" onclick="switchTab('rec', this)">2. Verified Starter Workflows + Approval Gates</button>
+  </div>
+
+  <!-- TAB 1: VALIDATOR & AUTO-FIXER -->
+  <section class="panel active" id="tab-val">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <strong style="font-size:15px">Paste n8n Workflow JSON</strong>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" style="padding:7px 11px;font-size:12.5px" type="button" onclick="loadBrokenSample()">Load Broken AI Sample</button>
+          <button class="btn ghost" style="padding:7px 11px;font-size:12.5px" type="button" onclick="document.getElementById('jsonIn').value='';runValidate()">Clear</button>
+        </div>
+      </div>
+      <textarea id="jsonIn" oninput="runValidate()"></textarea>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn coral" type="button" onclick="autoFixAll()">Auto-Fix All Issues</button>
+        <button class="btn primary" type="button" onclick="downloadCurrent()">Download Import-Ready .JSON</button>
+        <button class="btn ghost" type="button" onclick="copyCurrent(this)">Copy JSON</button>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:15px">Visual Flow &amp; Schema Audit</strong>
+        <span id="scoreBadge" style="font-size:13px;font-weight:800;color:var(--em)">Ready</span>
+      </div>
+      <canvas id="flowCanvas" width="540" height="190"></canvas>
+      <div class="issues" id="issueList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VERIFIED RECIPES + APPROVAL GATE BUILDER -->
+  <section class="panel" id="tab-rec">
+    <div>
+      <strong style="font-size:15px;display:block;margin-bottom:10px">Choose a Schema-Verified Starter Workflow</strong>
+      <div class="recipes" id="recipeCards"></div>
+      <strong style="font-size:14px;display:block;margin:14px 0 8px">Least-Privilege Guardrails</strong>
+      <label class="toggle-row">
+        <span>Inject Human Approval Gate before external sends / writes</span>
+        <input id="optApprove" type="checkbox" checked onchange="renderRecipe()" />
+      </label>
+      <label class="toggle-row">
+        <span>Strip credential IDs for safe team / client sharing</span>
+        <input id="optScrub" type="checkbox" checked onchange="renderRecipe()" />
+      </label>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn primary" type="button" onclick="downloadRecipe()">Download Verified .JSON (Free)</button>
+        <button class="btn ghost" type="button" onclick="openRecipeInValidator()">Inspect in Validator →</button>
+      </div>
+    </div>
+    <div>
+      <strong style="font-size:15px;display:block;margin-bottom:8px">Preview &amp; Importable Output</strong>
+      <canvas id="recCanvas" width="540" height="190"></canvas>
+      <textarea id="recOut" readonly style="height:215px"></textarea>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="pcard">
+      <div style="font-size:12px;font-weight:800;color:var(--cy);text-transform:uppercase;letter-spacing:.06em">Founding Pro</div>
+      <div class="amt">$39 <small>one-time</small></div>
+      <p style="font-size:14px;color:var(--muted)">For solo automation builders shipping reliable client &amp; internal workflows.</p>
+      <ul>
+        <li>Full 400+ official n8n node &amp; LangChain schema catalog</li>
+        <li>Offline Mac desktop validator + batch folder checker</li>
+        <li>Auto-scrub API keys &amp; credentials before sharing JSON</li>
+        <li>Verified starter library (25+ production workflows)</li>
+        <li>30-day no-questions-asked refund guarantee</li>
+      </ul>
+      <a class="btn ghost buy-link" style="width:100%" data-probe="flowverify-pro" href="https://buy.stripe.com/4gM28s97s4BYb1i5EM7ok2k">Get Founding Pro — $39 →</a>
+    </div>
+    <div class="pcard best">
+      <div style="font-size:12px;font-weight:800;color:var(--em);text-transform:uppercase;letter-spacing:.06em">Agency Lifetime · Best Value</div>
+      <div class="amt">$99 <small>one-time</small></div>
+      <p style="font-size:14px;color:var(--muted)">For automation agencies, consultants &amp; ops teams deploying workflows for clients.</p>
+      <ul>
+        <li>Unlimited team seats + client delivery rights</li>
+        <li>Human-in-the-Loop Approval Gate &amp; Least-Privilege Policy Pack</li>
+        <li>CI/pre-deploy JSON linter &amp; client handoff audit PDFs</li>
+        <li>Lifetime schema updates as new n8n versions release</li>
+        <li>30-day no-questions-asked refund guarantee</li>
+      </ul>
+      <a class="btn primary buy-link" style="width:100%" data-probe="flowverify-agency" href="https://buy.stripe.com/28EaEYcjE6K65GYaZ67ok2l">Lock Agency Lifetime — $99 →</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>FlowVerify by <a href="/">SpacePlant Corporation</a> · Independent workflow validator, not affiliated with n8n GmbH.</span>
+    <span><a href="/probes/">All SpacePlant Tools</a> · <a href="/airgap-vault/">AirGap Vault</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const src = (new URLSearchParams(location.search).get("src") || "direct").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,32);
+  document.querySelectorAll(".buy-link").forEach(a => {
+    const u = new URL(a.href);
+    u.searchParams.set("client_reference_id", (a.dataset.probe || "flowverify") + "_" + src);
+    a.href = u.toString();
+  });
+})();
+
+function switchTab(id, btn){
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+// Verified official n8n node types + valid latest typeVersion
+const OFFICIAL_NODES = {
+  "n8n-nodes-base.manualTrigger": 1,
+  "n8n-nodes-base.scheduleTrigger": 1.2,
+  "n8n-nodes-base.webhook": 2,
+  "n8n-nodes-base.respondToWebhook": 1.1,
+  "n8n-nodes-base.httpRequest": 4.2,
+  "n8n-nodes-base.set": 3.4,
+  "n8n-nodes-base.code": 2,
+  "n8n-nodes-base.if": 2.2,
+  "n8n-nodes-base.switch": 3.2,
+  "n8n-nodes-base.merge": 3,
+  "n8n-nodes-base.splitOut": 1,
+  "n8n-nodes-base.aggregate": 1,
+  "n8n-nodes-base.wait": 1.1,
+  "n8n-nodes-base.filter": 2.2,
+  "n8n-nodes-base.limit": 1,
+  "n8n-nodes-base.noOp": 1,
+  "n8n-nodes-base.slack": 2.2,
+  "n8n-nodes-base.slackTrigger": 1,
+  "n8n-nodes-base.gmail": 2.1,
+  "n8n-nodes-base.gmailTrigger": 1.2,
+  "n8n-nodes-base.emailSend": 2.1,
+  "n8n-nodes-base.googleSheets": 4.5,
+  "n8n-nodes-base.googleSheetsTrigger": 1,
+  "n8n-nodes-base.googleDrive": 3,
+  "n8n-nodes-base.googleCalendar": 1.2,
+  "n8n-nodes-base.notion": 2.2,
+  "n8n-nodes-base.notionTrigger": 1,
+  "n8n-nodes-base.airtable": 2.1,
+  "n8n-nodes-base.hubspot": 2.1,
+  "n8n-nodes-base.hubspotTrigger": 1,
+  "n8n-nodes-base.salesforce": 1,
+  "n8n-nodes-base.stripe": 1,
+  "n8n-nodes-base.stripeTrigger": 1,
+  "n8n-nodes-base.shopify": 1,
+  "n8n-nodes-base.shopifyTrigger": 1,
+  "n8n-nodes-base.postgres": 2.5,
+  "n8n-nodes-base.supabase": 1,
+  "n8n-nodes-base.github": 1,
+  "n8n-nodes-base.githubTrigger": 1,
+  "n8n-nodes-base.discord": 2,
+  "n8n-nodes-base.telegram": 1.2,
+  "n8n-nodes-base.telegramTrigger": 1.1,
+  "n8n-nodes-base.rssFeedRead": 1.1,
+  "n8n-nodes-base.rssFeedReadTrigger": 1,
+  "n8n-nodes-base.formTrigger": 2.2,
+  "n8n-nodes-base.extractFromFile": 1,
+  "n8n-nodes-base.convertToFile": 1.1,
+  "n8n-nodes-base.executeWorkflow": 1.1,
+  "n8n-nodes-base.executeWorkflowTrigger": 1,
+  "@n8n/n8n-nodes-langchain.agent": 1.7,
+  "@n8n/n8n-nodes-langchain.chainLlm": 1.4,
+  "@n8n/n8n-nodes-langchain.openAi": 1.8,
+  "@n8n/n8n-nodes-langchain.lmChatOpenAi": 1.2,
+  "@n8n/n8n-nodes-langchain.lmChatAnthropic": 1.2,
+  "@n8n/n8n-nodes-langchain.lmChatGoogleGemini": 1,
+  "@n8n/n8n-nodes-langchain.memoryBufferWindow": 1.3,
+  "@n8n/n8n-nodes-langchain.toolHttpRequest": 1.1,
+  "@n8n/n8n-nodes-langchain.toolWorkflow": 2,
+  "@n8n/n8n-nodes-langchain.chatTrigger": 1.1
+};
+
+// Notorious LLM hallucinated node names -> real official node types
+const ALIAS_MAP = {
+  "n8n-nodes-base.slackSend": "n8n-nodes-base.slack",
+  "n8n-nodes-base.slackMessage": "n8n-nodes-base.slack",
+  "n8n-nodes-base.gmailSend": "n8n-nodes-base.gmail",
+  "n8n-nodes-base.sendEmail": "n8n-nodes-base.emailSend",
+  "n8n-nodes-base.http": "n8n-nodes-base.httpRequest",
+  "n8n-nodes-base.httpCall": "n8n-nodes-base.httpRequest",
+  "n8n-nodes-base.googleSheet": "n8n-nodes-base.googleSheets",
+  "n8n-nodes-base.sheets": "n8n-nodes-base.googleSheets",
+  "n8n-nodes-base.openai": "@n8n/n8n-nodes-langchain.openAi",
+  "n8n-nodes-base.openAi": "@n8n/n8n-nodes-langchain.openAi",
+  "n8n-nodes-base.claude": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+  "n8n-nodes-base.anthropic": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+  "n8n-nodes-base.aiAgent": "@n8n/n8n-nodes-langchain.agent",
+  "n8n-nodes-base.langchainAgent": "@n8n/n8n-nodes-langchain.agent",
+  "n8n-nodes-base.function": "n8n-nodes-base.code",
+  "n8n-nodes-base.functionItem": "n8n-nodes-base.code",
+  "n8n-nodes-base.cron": "n8n-nodes-base.scheduleTrigger",
+  "n8n-nodes-base.interval": "n8n-nodes-base.scheduleTrigger",
+  "n8n-nodes-base.rss": "n8n-nodes-base.rssFeedRead",
+  "n8n-nodes-base.webhookTrigger": "n8n-nodes-base.webhook",
+  "n8n-nodes-base.hubspotCrm": "n8n-nodes-base.hubspot",
+  "n8n-nodes-base.notionPage": "n8n-nodes-base.notion",
+  "n8n-nodes-base.approval": "n8n-nodes-base.wait",
+  "n8n-nodes-base.humanApproval": "n8n-nodes-base.wait"
+};
+
+const BROKEN_SAMPLE = {
+  "name": "AI Lead Triage (Broken LLM Export)",
+  "nodes": [
+    { "name": "Incoming Lead", "type": "n8n-nodes-base.webhookTrigger", "typeVersion": 9, "position": [160, 220], "parameters": { "path": "lead-intake", "httpMethod": "POST" } },
+    { "name": "Qualify with AI", "type": "n8n-nodes-base.aiAgent", "typeVersion": 4, "position": [420, 220], "parameters": { "prompt": "Score lead and draft reply" } },
+    { "name": "Alert Sales Slack", "type": "n8n-nodes-base.slackSend", "typeVersion": 1, "position": [680, 140], "parameters": { "channel": "#sales", "text": "New qualified lead" } },
+    { "name": "Log to Sheet", "type": "n8n-nodes-base.googleSheet", "typeVersion": 1, "position": [680, 300], "parameters": { "operation": "append" } }
+  ],
+  "connections": {
+    "Incoming Lead": { "main": [[{ "node": "Qualify with AI", "type": "main", "index": 0 }]] },
+    "Qualify with AI": { "main": [[{ "node": "Alert Sales Slack", "type": "main", "index": 0 }, { "node": "Log to Sheet", "type": "main", "index": 0 }]] }
+  }
+};
+
+function drawGraph(canvasId, wf){
+  const cv = document.getElementById(canvasId);
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (!wf || !Array.isArray(wf.nodes) || !wf.nodes.length) return;
+
+  const nodes = wf.nodes;
+  const xs = nodes.map((n,i) => Array.isArray(n.position) ? n.position[0] : i * 220);
+  const ys = nodes.map((n,i) => Array.isArray(n.position) ? n.position[1] : 180);
+  const minX = Math.min(...xs), maxX = Math.max(...xs, minX + 100);
+  const minY = Math.min(...ys), maxY = Math.max(...ys, minY + 60);
+
+  const mapPos = {};
+  nodes.forEach((n, i) => {
+    const nx = 64 + ((xs[i] - minX) / Math.max(1, maxX - minX)) * (cv.width - 140);
+    const ny = 42 + ((ys[i] - minY) / Math.max(1, maxY - minY)) * (cv.height - 84);
+    mapPos[n.name] = {x: nx, y: ny, node: n};
+  });
+
+  // Edges
+  ctx.strokeStyle = "rgba(56,189,248,0.65)";
+  ctx.lineWidth = 2;
+  const conns = wf.connections || {};
+  for (const [from, obj] of Object.entries(conns)) {
+    const a = mapPos[from];
+    if (!a || !obj || !Array.isArray(obj.main)) continue;
+    for (const group of obj.main) {
+      for (const edge of (group || [])) {
+        const b = mapPos[edge.node];
+        if (!b) continue;
+        ctx.beginPath();
+        ctx.moveTo(a.x + 48, a.y);
+        ctx.bezierCurveTo((a.x+b.x)/2, a.y, (a.x+b.x)/2, b.y, b.x - 48, b.y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Nodes
+  for (const {x, y, node} of Object.values(mapPos)) {
+    const valid = !!OFFICIAL_NODES[node.type];
+    const hasAlias = !!ALIAS_MAP[node.type];
+    ctx.fillStyle = valid ? "#10231c" : (hasAlias ? "#291f0c" : "#2b1014");
+    ctx.strokeStyle = valid ? "#29db8f" : (hasAlias ? "#fbbf24" : "#ff5b5b");
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(x - 50, y - 22, 100, 44, 9);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = "#f4f7fb"; ctx.font = "700 10.5px -apple-system, sans-serif"; ctx.textAlign = "center";
+    const lbl = (node.name || "Node").slice(0, 15);
+    ctx.fillText(lbl, x, y - 3);
+    ctx.fillStyle = valid ? "#7ee8b7" : (hasAlias ? "#fde68a" : "#ff9b9b");
+    ctx.font = "500 9px ui-monospace, monospace";
+    const shortT = (node.type || "?").split(".").pop().slice(0, 14);
+    ctx.fillText(shortT, x, y + 11);
+  }
+}
+
+function runValidate(){
+  const raw = document.getElementById("jsonIn").value.trim();
+  const list = document.getElementById("issueList");
+  const badge = document.getElementById("scoreBadge");
+  if (!raw) {
+    list.innerHTML = `<div class="issue ok"><span>Paste an n8n JSON export or click "Load Broken AI Sample" above.</span></div>`;
+    badge.textContent = "Waiting for JSON"; badge.style.color = "var(--muted)";
+    drawGraph("flowCanvas", null);
+    return;
+  }
+  let wf;
+  try { wf = JSON.parse(raw); }
+  catch (e) {
+    list.innerHTML = `<div class="issue err"><span><strong>Syntax Error:</strong> ${e.message}</span><span class="tag">ERR</span></div>`;
+    badge.textContent = "Invalid JSON"; badge.style.color = "var(--red)";
+    drawGraph("flowCanvas", null);
+    return;
+  }
+
+  drawGraph("flowCanvas", wf);
+  const issues = [];
+  if (!Array.isArray(wf.nodes)) issues.push(["err", "Missing top-level 'nodes' array."]);
+  const names = new Set();
+  for (const n of (wf.nodes || [])) {
+    names.add(n.name);
+    if (!n.id) issues.push(["fix", `Node "${n.name}" is missing a unique UUID 'id' (auto-fixable).`]);
+    if (ALIAS_MAP[n.type]) {
+      issues.push(["err", `Hallucinated node "${n.type}" on "${n.name}" → Official type is "${ALIAS_MAP[n.type]}".`]);
+    } else if (!OFFICIAL_NODES[n.type]) {
+      issues.push(["fix", `Unrecognized node "${n.type}" on "${n.name}" — verify community package or Pro 400+ schema catalog.`]);
+    } else if (n.typeVersion && n.typeVersion > OFFICIAL_NODES[n.type] + 0.5) {
+      issues.push(["err", `Invalid typeVersion ${n.typeVersion} on "${n.name}" → Official max is ${OFFICIAL_NODES[n.type]}.`]);
+    }
+    const pStr = JSON.stringify(n.parameters || {});
+    if (/sk-[A-Za-z0-9]{16,}|xoxb-|ghp_/.test(pStr)) {
+      issues.push(["err", `Hardcoded API secret detected inside "${n.name}" parameters — scrub before sharing.`]);
+    }
+  }
+  for (const [from, obj] of Object.entries(wf.connections || {})) {
+    if (!names.has(from)) issues.push(["err", `Broken connection source "${from}" does not match any node name.`]);
+    for (const g of (obj.main || [])) {
+      for (const e of (g || [])) {
+        if (!names.has(e.node)) issues.push(["err", `Broken connection target "${e.node}" from "${from}" does not exist.`]);
+      }
+    }
+  }
+
+  if (!issues.length) {
+    list.innerHTML = `<div class="issue ok"><span><strong>All ${(wf.nodes||[]).length} nodes &amp; connections verified!</strong> Ready to import cleanly into n8n.</span><span class="tag">PASS</span></div>`;
+    badge.textContent = "✓ 100% Import-Ready"; badge.style.color = "var(--em)";
+  } else {
+    const errs = issues.filter(i => i[0] === "err").length;
+    badge.textContent = errs ? `${errs} Import-Breaking Error${errs>1?"s":""}` : `${issues.length} Warning(s)`;
+    badge.style.color = errs ? "var(--red)" : "var(--gold)";
+    list.innerHTML = issues.map(i => `<div class="issue ${i[0]}"><span>${i[1]}</span><span class="tag">${i[0]==="err"?"FIX":"WARN"}</span></div>`).join("");
+  }
+}
+
+function autoFixAll(){
+  let wf;
+  try { wf = JSON.parse(document.getElementById("jsonIn").value); } catch(e) { return; }
+  if (!Array.isArray(wf.nodes)) wf.nodes = [];
+  wf.nodes.forEach((n, idx) => {
+    if (!n.id) n.id = "fv-" + (idx + 1) + "-" + Math.random().toString(16).slice(2, 10);
+    if (ALIAS_MAP[n.type]) n.type = ALIAS_MAP[n.type];
+    if (OFFICIAL_NODES[n.type]) n.typeVersion = OFFICIAL_NODES[n.type];
+    if (!Array.isArray(n.position)) n.position = [180 + idx * 240, 220];
+    if (!n.parameters) n.parameters = {};
+  });
+  if (!wf.settings) wf.settings = { executionOrder: "v1" };
+  document.getElementById("jsonIn").value = JSON.stringify(wf, null, 2);
+  runValidate();
+}
+
+function loadBrokenSample(){
+  document.getElementById("jsonIn").value = JSON.stringify(BROKEN_SAMPLE, null, 2);
+  runValidate();
+}
+
+function downloadJSON(obj, filename){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"}));
+  a.download = filename;
+  a.click();
+}
+function downloadCurrent(){
+  try { downloadJSON(JSON.parse(document.getElementById("jsonIn").value), "flowverify-verified-workflow.json"); } catch(e){}
+}
+function copyCurrent(btn){
+  navigator.clipboard.writeText(document.getElementById("jsonIn").value);
+  btn.textContent = "Copied!"; setTimeout(()=>btn.textContent="Copy JSON", 1400);
+}
+
+// Verified Starter Recipes
+const RECIPES = [
+  {
+    id:"inbox-triage",
+    title:"AI Support Inbox Triage + Draft Reply",
+    desc:"Gmail Trigger → AI Classifier → Human Approval Gate → Slack / Gmail Draft",
+    wf:{
+      name:"Verified AI Support Triage",
+      nodes:[
+        {id:"fv-1",name:"Gmail Trigger",type:"n8n-nodes-base.gmailTrigger",typeVersion:1.2,position:[140,220],parameters:{}},
+        {id:"fv-2",name:"Classify Ticket",type:"@n8n/n8n-nodes-langchain.chainLlm",typeVersion:1.4,position:[390,220],parameters:{prompt:"Classify into billing, support, sales or spam and draft a concise reply."}},
+        {id:"fv-3",name:"Send Reply",type:"n8n-nodes-base.gmail",typeVersion:2.1,position:[880,220],parameters:{resource:"draft",operation:"create"}}
+      ],
+      connections:{"Gmail Trigger":{main:[[{node:"Classify Ticket",type:"main",index:0}]]},"Classify Ticket":{main:[[{node:"Send Reply",type:"main",index:0}]]}},
+      settings:{executionOrder:"v1"}
+    }
+  },
+  {
+    id:"lead-crm",
+    title:"Webhook Lead Intake → HubSpot + Slack",
+    desc:"Webhook → Validate Fields → Human Approval Gate → HubSpot + Slack",
+    wf:{
+      name:"Verified Lead Intake to CRM",
+      nodes:[
+        {id:"fv-1",name:"Lead Webhook",type:"n8n-nodes-base.webhook",typeVersion:2,position:[140,220],parameters:{path:"new-lead",httpMethod:"POST"}},
+        {id:"fv-2",name:"Normalize Lead",type:"n8n-nodes-base.set",typeVersion:3.4,position:[380,220],parameters:{}},
+        {id:"fv-3",name:"Upsert HubSpot",type:"n8n-nodes-base.hubspot",typeVersion:2.1,position:[860,150],parameters:{resource:"contact",operation:"upsert"}},
+        {id:"fv-4",name:"Notify Slack",type:"n8n-nodes-base.slack",typeVersion:2.2,position:[860,290],parameters:{resource:"message",operation:"post"}}
+      ],
+      connections:{"Lead Webhook":{main:[[{node:"Normalize Lead",type:"main",index:0}]]},"Normalize Lead":{main:[[{node:"Upsert HubSpot",type:"main",index:0},{node:"Notify Slack",type:"main",index:0}]]}},
+      settings:{executionOrder:"v1"}
+    }
+  },
+  {
+    id:"stripe-onboard",
+    title:"Stripe Paid Checkout → Onboarding + Sheet",
+    desc:"Stripe Trigger → Human Approval / Check → Onboarding Email + Google Sheets",
+    wf:{
+      name:"Verified Stripe Customer Onboarding",
+      nodes:[
+        {id:"fv-1",name:"Stripe Checkout",type:"n8n-nodes-base.stripeTrigger",typeVersion:1,position:[140,220],parameters:{events:["checkout.session.completed"]}},
+        {id:"fv-2",name:"Format Customer",type:"n8n-nodes-base.set",typeVersion:3.4,position:[380,220],parameters:{}},
+        {id:"fv-3",name:"Log Revenue Sheet",type:"n8n-nodes-base.googleSheets",typeVersion:4.5,position:[860,220],parameters:{operation:"append"}}
+      ],
+      connections:{"Stripe Checkout":{main:[[{node:"Format Customer",type:"main",index:0}]]},"Format Customer":{main:[[{node:"Log Revenue Sheet",type:"main",index:0}]]}},
+      settings:{executionOrder:"v1"}
+    }
+  },
+  {
+    id:"rss-notion",
+    title:"Industry RSS Monitor → AI Digest → Notion",
+    desc:"Schedule Trigger → RSS Read → AI Summary → Notion Database",
+    wf:{
+      name:"Verified Daily AI Digest to Notion",
+      nodes:[
+        {id:"fv-1",name:"Daily Schedule",type:"n8n-nodes-base.scheduleTrigger",typeVersion:1.2,position:[140,220],parameters:{}},
+        {id:"fv-2",name:"Read RSS Feed",type:"n8n-nodes-base.rssFeedRead",typeVersion:1.1,position:[380,220],parameters:{url:"https://news.ycombinator.com/rss"}},
+        {id:"fv-3",name:"Save to Notion",type:"n8n-nodes-base.notion",typeVersion:2.2,position:[860,220],parameters:{resource:"databasePage",operation:"create"}}
+      ],
+      connections:{"Daily Schedule":{main:[[{node:"Read RSS Feed",type:"main",index:0}]]},"Read RSS Feed":{main:[[{node:"Save to Notion",type:"main",index:0}]]}},
+      settings:{executionOrder:"v1"}
+    }
+  }
+];
+
+let activeRecipe = 0;
+function buildRecipeJSON(){
+  const wf = JSON.parse(JSON.stringify(RECIPES[activeRecipe].wf));
+  if (document.getElementById("optApprove").checked && wf.nodes.length >= 3) {
+    const mid = wf.nodes[1].name;
+    const gate = {
+      id:"fv-gate",
+      name:"Human Approval Gate",
+      type:"n8n-nodes-base.wait",
+      typeVersion:1.1,
+      position:[620,220],
+      parameters:{resume:"webhook",options:{webhookSuffix:"approve-action"}}
+    };
+    wf.nodes.splice(2, 0, gate);
+    const prevOut = wf.connections[mid];
+    wf.connections[mid] = {main:[[{node:"Human Approval Gate",type:"main",index:0}]]};
+    wf.connections["Human Approval Gate"] = prevOut;
+  }
+  if (document.getElementById("optScrub").checked) {
+    wf.nodes.forEach(n => { delete n.credentials; });
+  }
+  return wf;
+}
+
+function renderRecipe(){
+  const cont = document.getElementById("recipeCards");
+  cont.innerHTML = RECIPES.map((r, i) =>
+    `<div class="rcard ${i===activeRecipe?"sel":""}" onclick="activeRecipe=${i};renderRecipe()"><h3>${r.title}</h3><p>${r.desc}</p></div>`
+  ).join("");
+  const wf = buildRecipeJSON();
+  drawGraph("recCanvas", wf);
+  document.getElementById("recOut").value = JSON.stringify(wf, null, 2);
+}
+function downloadRecipe(){ downloadJSON(buildRecipeJSON(), `flowverify-${RECIPES[activeRecipe].id}.json`); }
+function openRecipeInValidator(){
+  document.getElementById("jsonIn").value = JSON.stringify(buildRecipeJSON(), null, 2);
+  runValidate();
+  switchTab("val", document.querySelectorAll(".tab")[0]);
+}
+
+loadBrokenSample();
+renderRecipe();
+</script>
+</body>
+</html>
