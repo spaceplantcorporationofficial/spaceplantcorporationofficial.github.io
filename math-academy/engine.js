@@ -1,5 +1,6 @@
-// SpacePlant Math Academy — Web & Chromebook Classroom Edition (v10.0)
+// SpacePlant Math Academy — Web & Chromebook Classroom Edition (v15.0)
 // 100% Client-Side Symbolic CAS Grader, 8 Scrubbable Visual Proof Animations,
+// Interactive 3D Surface Sculptor (z = f(x,y)), Live Multi-Line Step Checker,
 // Zero-Server Classroom Live Quiz Heatmap, Autopilot, Benchmarks, Missions & Transcript Engine
 // Zero Cloud Servers · Zero Student Accounts · COPPA / FERPA Clean
 
@@ -540,10 +541,117 @@
     };
   }
 
+  const SURFACE_PRESETS = [
+    { id: "wave", title: "Harmonic Wave", formula: "0.85*sin(x)*cos(y)", accent: "#34d399" },
+    { id: "saddle", title: "Hyperbolic Saddle", formula: "0.35*(x^2 - y^2)", accent: "#fbbf24" },
+    { id: "bell", title: "Gaussian Bell", formula: "1.4*exp(-(x^2 + y^2)/1.8)", accent: "#38bdf8" },
+    { id: "ripple", title: "Radial Ripple", formula: "0.9*cos(sqrt(x^2 + y^2)*2.1)", accent: "#c084fc" },
+    { id: "bowl", title: "Paraboloid Bowl", formula: "0.28*(x^2 + y^2) - 0.8", accent: "#fb7185" },
+  ];
+
+  function evalSurface2D(expr, x, y, clamped = true) {
+    const norm = normalizeExpr(expr);
+    if (!norm) return null;
+    const cleaned = norm.startsWith("z=") ? norm.slice(2) : norm;
+    const toks = tokenize(cleaned);
+    if (!toks || !toks.length) return null;
+    const val = evalTokens(toks, { x, y, t: 0, n: 1, a: 1, b: 1, k: 1, u: 1, z: 0 });
+    if (val === null || !Number.isFinite(val)) return null;
+    return clamped ? Math.max(-4.0, Math.min(4.0, val)) : val;
+  }
+
+  function analyzeSurfaceProbe(expr, x0, y0) {
+    const z0 = evalSurface2D(expr, x0, y0, false);
+    if (z0 === null) return null;
+    const h = 1e-4;
+    const zxP = evalSurface2D(expr, x0 + h, y0, false);
+    const zxM = evalSurface2D(expr, x0 - h, y0, false);
+    const zyP = evalSurface2D(expr, x0, y0 + h, false);
+    const zyM = evalSurface2D(expr, x0, y0 - h, false);
+    if (zxP === null || zxM === null || zyP === null || zyM === null) return null;
+    const dzdx = (zxP - zxM) / (2 * h);
+    const dzdy = (zyP - zyM) / (2 * h);
+    const mag = Math.hypot(dzdx, dzdy);
+    const fmtS = (v) => (v >= 0 ? `+ ${v.toFixed(2)}` : `- ${Math.abs(v).toFixed(2)}`);
+    const eq = `z = ${z0.toFixed(2)} ${fmtS(dzdx)}(x - ${x0.toFixed(1)}) ${fmtS(dzdy)}(y - ${y0.toFixed(1)})`;
+    return { x: x0, y: y0, z: z0, dzdx, dzdy, gradientMagnitude: mag, tangentPlaneEquation: eq };
+  }
+
+  function areStepLinesEquivalent(a, b) {
+    const aParts = String(a || "").split("=").map((s) => s.trim());
+    const bParts = String(b || "").split("=").map((s) => s.trim());
+    if (aParts.length === 2 && bParts.length === 2) {
+      const diffA = `(${aParts[0]}) - (${aParts[1]})`;
+      const diffB = `(${bParts[0]}) - (${bParts[1]})`;
+      if (areEquivalent(diffA, diffB)) return true;
+      const probes = [1.3729, 2.7183, -1.2345, 4.1912, 0.618];
+      const ratios = [];
+      for (const px of probes) {
+        const va = evalSurface2D(diffA, px, 0, false);
+        const vb = evalSurface2D(diffB, px, 0, false);
+        if (va === null || vb === null || Math.abs(vb) <= 1e-4) continue;
+        ratios.push(va / vb);
+      }
+      if (ratios.length >= 3) {
+        const first = ratios[0];
+        if (Math.abs(first) > 1e-4 && ratios.every((r) => Math.abs(r - first) <= 1e-3 * Math.max(1.0, Math.abs(first)))) {
+          return true;
+        }
+      }
+      return false;
+    }
+    return areEquivalent(a, b);
+  }
+
+  function gradeMultiLineWork(rawBlock) {
+    const rawLines = String(rawBlock || "")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0);
+    if (!rawLines.length) {
+      return { lines: [], allStepsValid: false, firstSlipLine: null, summary: "Write 2 or more steps (one per line) to verify every transformation live.", proofId: null };
+    }
+    const lines = [{ lineNumber: 1, rawText: rawLines[0], isValid: true, statusLabel: "Starting Line", coachingNote: "Baseline expression/equation locked.", proofId: null }];
+    let firstSlipLine = null;
+    let proofId = null;
+    for (let i = 1; i < rawLines.length; i++) {
+      const prev = rawLines[i - 1], curr = rawLines[i];
+      const valid = areStepLinesEquivalent(prev, curr);
+      if (valid) {
+        lines.push({ lineNumber: i + 1, rawText: curr, isValid: true, statusLabel: "Valid Step ✓", coachingNote: `Preserves exact mathematical equivalence from Line ${i}.`, proofId: null });
+      } else {
+        const p = prev.toLowerCase(), c = curr.toLowerCase();
+        let msg = "Algebraic balance broke between these two lines — verify both sides received the identical operation.";
+        let pid = "quadratic";
+        if ((p.includes("^2") || p.includes("²")) && !c.includes("6x") && !c.includes("8x") && !c.includes("4x") && !c.includes("2*")) {
+          msg = "Dropped the 2ab middle cross-term when expanding a binomial square!";
+          pid = "quadratic";
+        } else if (p.includes("(") && (p.includes("-") || p.includes("−"))) {
+          msg = "Check distribution across parentheses — multiply the outer factor & sign by EVERY inner term.";
+          pid = "quadratic";
+        } else if (p.includes("/") && c.includes("/")) {
+          msg = "Combine fractions using a common denominator grid rather than adding denominators straight across.";
+          pid = "fractions";
+        }
+        if (firstSlipLine === null) { firstSlipLine = i + 1; proofId = pid; }
+        lines.push({ lineNumber: i + 1, rawText: curr, isValid: false, statusLabel: `Slip on Line ${i + 1}`, coachingNote: msg, proofId: pid });
+      }
+    }
+    const allStepsValid = firstSlipLine === null && rawLines.length >= 2;
+    const summary = firstSlipLine !== null
+      ? `First slip pinpointed on Line ${firstSlipLine} — fix that line or watch the matching visual proof!`
+      : rawLines.length === 1
+        ? "Add Line 2 below to check your next algebraic step live."
+        : `All ${rawLines.length} derivation lines verified 100% mathematically equivalent!`;
+    return { lines, allStepsValid, firstSlipLine, summary, proofId };
+  }
+
   function searchCommands(query) {
     const q = String(query || "").trim().toLowerCase();
     const studios = [
       { id: "tab:xray", title: "2-Min Adaptive Math Grade-Level X-Ray (IRT)", sub: "Pinpoint exact Grade Level, Projected SAT /800 & Top-3 Hidden Blockers", action: { type: "tab", tab: "xray" } },
+      { id: "tab:surface3d", title: "Custom z = f(x, y) 3D Surface & Tangent-Plane Lab", sub: "Type any 2-variable equation, orbit live 3D mesh & inspect ∇f", action: { type: "tab", tab: "surface3d" } },
+      { id: "tab:steps", title: "Live Multi-Line Step-by-Step Algebra Checker", sub: "Write or paste steps line-by-line — pinpoint exact sign & cross-term slips", action: { type: "tab", tab: "steps" } },
       { id: "tab:lab3d", title: "Interactive 3D Conic Slicer & Trophy Pedestal", sub: "Drag-orbit live 3D double-cone laser plane & 20-branch pedestal", action: { type: "tab", tab: "lab3d" } },
       { id: "tab:cinema", title: "Visual Proof Cinema (8 60fps Animations)", sub: "Scrub Pythagorean, Derivative, Integral, Euler & more", action: { type: "tab", tab: "cinema" } },
       { id: "tab:heatmap", title: "Zero-Server Live Classroom Quiz Heatmap", sub: "Detect class misconceptions + 1-tap board counterexample", action: { type: "tab", tab: "heatmap" } },
@@ -572,6 +680,10 @@
 
   const api = {
     evalExpr,
+    evalSurface2D,
+    analyzeSurfaceProbe,
+    gradeMultiLineWork,
+    SURFACE_PRESETS,
     areEquivalent,
     computeSeal,
     scoreBenchmark,

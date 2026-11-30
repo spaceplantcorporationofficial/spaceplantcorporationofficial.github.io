@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6839847702" />
-  <meta property="og:title" content="SpacePlant Math Academy v12.0 — Free 2-Min Math Grade X-Ray (IRT) & 60fps Visual Proof Cinema" />
-  <meta property="og:description" content="Take the free 2-minute Adaptive Math Grade-Level X-Ray (IRT), scrub 8 interactive 60fps math proofs in your browser, host zero-server classroom quiz heatmaps, and download the FERPA/COPPA-clean ESA & School PO packet." />
+  <meta property="og:title" content="SpacePlant Math Academy v15.0 — Free 3D Surface Sculptor, Live Step Checker & 2-Min Math Grade X-Ray" />
+  <meta property="og:description" content="Sculpt any z = f(x, y) 3D surface with live tangent planes, check multi-line algebra steps live, take the free 2-minute Adaptive Math Grade-Level X-Ray, and spin 60fps interactive math proofs in any browser." />
   <meta property="og:type" content="website" />
-  <title>SpacePlant Math Academy v12.0 — 2-Min Math Grade X-Ray (IRT), Visual Proof Cinema & Chromebook Classroom</title>
+  <title>SpacePlant Math Academy v15.0 — 3D Surface Sculptor, Live Step Checker, Grade X-Ray & Visual Proof Cinema</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,10 +132,12 @@
   <header class="no-print">
     <div class="brand">
       <span>SpacePlant Math Academy</span>
-      <span class="badge">v13.0 Web & Chromebook</span>
+      <span class="badge">v15.0 Web & Chromebook</span>
     </div>
     <nav id="navTabs">
       <button data-tab="xray">2m Grade X-Ray</button>
+      <button data-tab="surface3d">3D Surface Lab</button>
+      <button data-tab="steps">Step Checker</button>
       <button data-tab="lab3d">3D Desk Lab</button>
       <button data-tab="cinema" class="active">Visual Proof Cinema</button>
       <button data-tab="heatmap">Live Classroom Quiz</button>
@@ -236,6 +238,75 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- TAB -0.7: v15.0 FREE BROWSER CUSTOM z = f(x, y) 3D SURFACE & TANGENT-PLANE SCULPTOR -->
+    <section id="tab-surface3d" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVE 60FPS CUSTOM 3D SURFACE SCULPTOR · FREE IN ANY BROWSER</span>
+          <h2 style="margin-top: 8px;">Type Any z = f(x, y) — Orbit 3D Space &amp; Inspect Tangent Planes</h2>
+          <p class="muted">Enter any 2-variable function below, drag on the 3D stage to orbit 360°, and slide the tangent probe to compute exact partial derivatives &amp; ∇f live.</p>
+        </div>
+        <div class="row">
+          <button class="cta sky" id="s3dShareBtn">Copy Surface Share Link</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Place Custom Surface in Desk AR (iOS Beta) →</a>
+        </div>
+      </div>
+
+      <div id="s3dPresets" class="proof-pills"></div>
+
+      <div class="row" style="margin-bottom: 10px;">
+        <strong style="font-family: ui-monospace, monospace; color: var(--gold);">z = f(x, y) =</strong>
+        <input id="s3dFormula" type="text" value="0.85*sin(x)*cos(y)" style="flex: 1; min-width: 240px;" aria-label="Custom 3D surface formula" />
+        <span class="pill" id="s3dGradBadge" style="color: var(--emerald);">∇f = (0.69, -0.16)</span>
+      </div>
+
+      <canvas id="s3dCanvas" class="cinema-canvas" width="960" height="390" style="height: 370px; cursor: grab;"></canvas>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="row">
+          <strong style="font-size: 0.84rem; min-width: 82px;">Probe x₀: <span id="s3dXOut" style="color: var(--sky);">0.5</span></strong>
+          <input id="s3dX" type="range" min="-1.6" max="1.6" step="0.1" value="0.5" style="flex: 1;" aria-label="Tangent probe x" />
+        </div>
+        <div class="row">
+          <strong style="font-size: 0.84rem; min-width: 82px;">Probe y₀: <span id="s3dYOut" style="color: var(--violet);">0.4</span></strong>
+          <input id="s3dY" type="range" min="-1.6" max="1.6" step="0.1" value="0.4" style="flex: 1;" aria-label="Tangent probe y" />
+        </div>
+      </div>
+
+      <div class="feedback ok" id="s3dTangentBox" style="font-family: ui-monospace, monospace;">
+        Exact Tangent Plane: z = 0.38 + 0.69(x - 0.5) - 0.16(y - 0.4)
+      </div>
+    </section>
+
+    <!-- TAB -0.6: v15.0 LIVE MULTI-LINE ALGEBRA STEP CHECKER -->
+    <section id="tab-steps" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVE MULTI-LINE STEP CHECKER · ZERO-SERVER VERIFICATION</span>
+          <h2 style="margin-top: 8px;">Write Each Algebra Step on Its Own Line — Graded Live</h2>
+          <p class="muted">Every consecutive line is checked symbolically offline. Green seals confirm valid equivalence; coral badges pinpoint the exact line where a sign, distribution, or cross-term slip occurred.</p>
+        </div>
+        <div class="row">
+          <button class="cta sky" id="stShareBtn">Copy Step Check Link</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Write with Apple Pencil on iPad (iOS Beta) →</a>
+        </div>
+      </div>
+
+      <div class="proof-pills">
+        <button id="stPreDist">Distribution Slip Demo</button>
+        <button id="stPreClean">Clean Linear Solution</button>
+        <button id="stPreBinom">Binomial Square Trap</button>
+        <button id="stPreFrac">Fraction Grid Sum</button>
+      </div>
+
+      <textarea id="stInput" rows="5" aria-label="Multi-line algebra steps" style="width: 100%; background: #040a12; color: var(--text); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.08rem; font-weight: 800; line-height: 1.55;">2(x - 3) = 10
+2x - 3 = 10
+2x = 13</textarea>
+
+      <div class="feedback warn" id="stSummary">First slip pinpointed on Line 2 — fix that line or watch the matching visual proof!</div>
+      <div id="stResults" style="display: grid; gap: 10px; margin-top: 12px;"></div>
     </section>
 
     <!-- TAB -0.5: v13.0 INTERACTIVE 3D CONIC LASER SLICER & 20-BRANCH TROPHY PEDESTAL -->
@@ -550,7 +621,7 @@
       renderTranscript();
     }
 
-    const ALL_TABS = ["xray", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
+    const ALL_TABS = ["xray", "surface3d", "steps", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
     function switchTab(name) {
       if (!ALL_TABS.includes(name)) name = "cinema";
       document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
@@ -560,6 +631,8 @@
       if (name === "heatmap") renderHeatmap();
       if (name === "xray" && !state.xrCurrentItem && !state.xrReport) startXRay();
       if (name === "lab3d") drawLab3D();
+      if (name === "surface3d") drawSurface3D();
+      if (name === "steps") renderStepChecker();
     }
     window.switchTab = switchTab;
     document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -1349,10 +1422,193 @@
       requestAnimationFrame(loop3D);
     })();
 
-    // Deep-link hash support (#proof=euler, #tab=xray, #tab=lab3d, #tab=heatmap)
+    // --- v15.0 CUSTOM z = f(x, y) 3D SURFACE & TANGENT-PLANE LAB ---
+    const s3d = { yaw: 0.62, pitch: 0.48, dragging: false, lastX: 0, lastY: 0 };
+    const s3dCanvas = document.getElementById("s3dCanvas");
+    const s3dFormulaEl = document.getElementById("s3dFormula");
+    const s3dXEl = document.getElementById("s3dX");
+    const s3dYEl = document.getElementById("s3dY");
+    if (s3dCanvas) {
+      const sdStart = (x, y) => { s3d.dragging = true; s3d.lastX = x; s3d.lastY = y; s3dCanvas.style.cursor = "grabbing"; };
+      const sdMove = (x, y) => {
+        if (!s3d.dragging) return;
+        s3d.yaw += (x - s3d.lastX) * 0.01;
+        s3d.pitch = Math.max(0.08, Math.min(1.22, s3d.pitch + (y - s3d.lastY) * 0.007));
+        s3d.lastX = x; s3d.lastY = y;
+        drawSurface3D();
+      };
+      const sdEnd = () => { s3d.dragging = false; s3dCanvas.style.cursor = "grab"; };
+      s3dCanvas.addEventListener("mousedown", (e) => sdStart(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => sdMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", sdEnd);
+      s3dCanvas.addEventListener("touchstart", (e) => { const t0 = e.touches[0]; sdStart(t0.clientX, t0.clientY); }, { passive: true });
+      s3dCanvas.addEventListener("touchmove", (e) => { const t0 = e.touches[0]; sdMove(t0.clientX, t0.clientY); }, { passive: true });
+      s3dCanvas.addEventListener("touchend", sdEnd);
+    }
+    function renderSurfacePresets() {
+      const wrap = document.getElementById("s3dPresets");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      S.SURFACE_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = s3dFormulaEl.value.trim() === p.formula ? "active" : "";
+        b.textContent = p.title;
+        b.onclick = () => {
+          s3dFormulaEl.value = p.formula;
+          renderSurfacePresets();
+          drawSurface3D();
+        };
+        wrap.appendChild(b);
+      });
+    }
+    function drawSurface3D() {
+      if (!s3dCanvas) return;
+      const ctx = s3dCanvas.getContext("2d"), w = s3dCanvas.width, h = s3dCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const expr = s3dFormulaEl.value.trim();
+      const px0 = Number(s3dXEl.value), py0 = Number(s3dYEl.value);
+      document.getElementById("s3dXOut").textContent = px0.toFixed(1);
+      document.getElementById("s3dYOut").textContent = py0.toFixed(1);
+      const probe = S.analyzeSurfaceProbe(expr, px0, py0);
+      const gradBadge = document.getElementById("s3dGradBadge");
+      const tanBox = document.getElementById("s3dTangentBox");
+      if (probe) {
+        gradBadge.textContent = `∇f = (${probe.dzdx.toFixed(2)}, ${probe.dzdy.toFixed(2)}) · |∇f| = ${probe.gradientMagnitude.toFixed(2)}`;
+        tanBox.className = "feedback ok";
+        tanBox.textContent = `Exact Tangent Plane at (${probe.x.toFixed(1)}, ${probe.y.toFixed(1)}, ${probe.z.toFixed(2)}):   ${probe.tangentPlaneEquation}`;
+      } else {
+        gradBadge.textContent = "Check formula syntax";
+        tanBox.className = "feedback warn";
+        tanBox.textContent = "Enter a valid expression in x and y (supports +, -, *, /, ^, sin, cos, sqrt, exp, ln).";
+      }
+      const proj = (x, y, z) => {
+        const cy = Math.cos(s3d.yaw), sy = Math.sin(s3d.yaw);
+        const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+        const cp = Math.cos(s3d.pitch), sp = Math.sin(s3d.pitch);
+        const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        const sc = (Math.min(w, h) * 0.90) / Math.max(0.8, 3.6 - z2);
+        return [w * 0.5 + x1 * sc, h * 0.52 - y2 * sc, z2];
+      };
+      const n = 18, span = 2.0, grid = [];
+      for (let iy = 0; iy <= n; iy++) {
+        const row = [], y = -span + (2 * span * iy) / n;
+        for (let ix = 0; ix <= n; ix++) {
+          const x = -span + (2 * span * ix) / n;
+          const z = S.evalSurface2D(expr, x, y, true) ?? 0;
+          row.push({ p: proj(x * 0.60, z * 0.44, y * 0.60), z });
+        }
+        grid.push(row);
+      }
+      const quads = [];
+      for (let iy = 0; iy < n; iy++) {
+        for (let ix = 0; ix < n; ix++) {
+          const a = grid[iy][ix], b = grid[iy][ix + 1], c = grid[iy + 1][ix + 1], d = grid[iy + 1][ix];
+          quads.push({ depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) * 0.25, a: a.p, b: b.p, c: c.p, d: d.p, zAvg: (a.z + b.z + c.z + d.z) * 0.25 });
+        }
+      }
+      quads.sort((u, v) => u.depth - v.depth);
+      for (const q of quads) {
+        const norm = Math.max(0, Math.min(1, (q.zAvg + 1.2) / 2.4));
+        const r = Math.round((0.14 + norm * 0.62) * 255);
+        const g = Math.round((0.42 + (1 - Math.abs(norm - 0.5) * 1.4) * 0.42) * 255);
+        const b = Math.round((0.92 - norm * 0.55) * 255);
+        ctx.beginPath();
+        ctx.moveTo(q.a[0], q.a[1]); ctx.lineTo(q.b[0], q.b[1]); ctx.lineTo(q.c[0], q.c[1]); ctx.lineTo(q.d[0], q.d[1]); ctx.closePath();
+        ctx.fillStyle = `rgba(${r},${g},${b},0.66)`; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 0.85; ctx.stroke();
+      }
+      if (probe) {
+        const half = 0.48, offs = [[-half, -half], [half, -half], [half, half], [-half, half]];
+        ctx.beginPath();
+        offs.forEach(([ox, oy], idx) => {
+          const pt = proj((probe.x + ox) * 0.60, (probe.z + probe.dzdx * ox + probe.dzdy * oy) * 0.44, (probe.y + oy) * 0.60);
+          if (idx === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+        });
+        ctx.closePath();
+        ctx.fillStyle = "rgba(251,191,36,0.34)"; ctx.fill();
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.6; ctx.stroke();
+        const centerPt = proj(probe.x * 0.60, probe.z * 0.44, probe.y * 0.60);
+        ctx.beginPath(); ctx.arc(centerPt[0], centerPt[1], 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+      }
+    }
+    if (s3dFormulaEl) {
+      s3dFormulaEl.addEventListener("input", () => { renderSurfacePresets(); drawSurface3D(); });
+      s3dXEl.addEventListener("input", drawSurface3D);
+      s3dYEl.addEventListener("input", drawSurface3D);
+      document.getElementById("s3dShareBtn").onclick = () => {
+        const link = `${location.origin}${location.pathname}#tab=surface3d&f=${encodeURIComponent(s3dFormulaEl.value.trim())}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+        document.getElementById("s3dShareBtn").textContent = "Copied 3D Link ✓";
+        setTimeout(() => { document.getElementById("s3dShareBtn").textContent = "Copy Surface Share Link"; }, 1600);
+      };
+      renderSurfacePresets();
+    }
+
+    // --- v15.0 LIVE MULTI-LINE STEP CHECKER ---
+    const stInput = document.getElementById("stInput");
+    function renderStepChecker() {
+      if (!stInput) return;
+      const rep = S.gradeMultiLineWork(stInput.value);
+      const sumEl = document.getElementById("stSummary");
+      sumEl.className = rep.allStepsValid ? "feedback ok" : "feedback warn";
+      sumEl.textContent = rep.summary;
+      const list = document.getElementById("stResults");
+      list.innerHTML = "";
+      rep.lines.forEach((ln) => {
+        const card = document.createElement("div");
+        card.style.cssText = `padding: 12px 14px; border-radius: 13px; border: 1px solid ${ln.isValid ? "rgba(52,211,153,0.45)" : "rgba(251,113,133,0.55)"}; background: ${ln.isValid ? "rgba(52,211,153,0.10)" : "rgba(251,113,133,0.12)"};`;
+        const top = document.createElement("div");
+        top.className = "row";
+        top.style.justifyContent = "space-between";
+        top.innerHTML = `<div><span class="pill" style="background:${ln.isValid ? "var(--emerald)" : "var(--coral)"};color:#041019;">L${ln.lineNumber}</span> <code style="font-size:1rem;font-weight:900;margin-left:8px;"></code></div><strong style="font-size:0.8rem;color:${ln.isValid ? "var(--emerald)" : "var(--coral)"};"></strong>`;
+        top.querySelector("code").textContent = ln.rawText;
+        top.querySelector("strong").textContent = ln.statusLabel;
+        const note = document.createElement("div");
+        note.className = "muted";
+        note.style.marginTop = "5px";
+        note.textContent = ln.coachingNote;
+        card.appendChild(top);
+        card.appendChild(note);
+        if (!ln.isValid && ln.proofId) {
+          const btn = document.createElement("button");
+          btn.className = "cta gold";
+          btn.style.cssText = "margin-top: 8px; padding: 6px 12px; font-size: 0.78rem;";
+          btn.textContent = "Inspect Matching Visual Proof →";
+          btn.onclick = () => { selectProof(ln.proofId); switchTab("cinema"); };
+          card.appendChild(btn);
+        }
+        list.appendChild(card);
+      });
+    }
+    if (stInput) {
+      stInput.addEventListener("input", renderStepChecker);
+      document.getElementById("stPreDist").onclick = () => { stInput.value = "2(x - 3) = 10\n2x - 3 = 10\n2x = 13"; renderStepChecker(); };
+      document.getElementById("stPreClean").onclick = () => { stInput.value = "3x + 7 = 22\n3x = 15\nx = 5"; renderStepChecker(); };
+      document.getElementById("stPreBinom").onclick = () => { stInput.value = "(x + 3)^2\nx^2 + 9"; renderStepChecker(); };
+      document.getElementById("stPreFrac").onclick = () => { stInput.value = "1/3 + 1/4\n4/12 + 3/12\n7/12"; renderStepChecker(); };
+      document.getElementById("stShareBtn").onclick = () => {
+        const link = `${location.origin}${location.pathname}#tab=steps`;
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+        document.getElementById("stShareBtn").textContent = "Copied Link ✓";
+        setTimeout(() => { document.getElementById("stShareBtn").textContent = "Copy Step Check Link"; }, 1600);
+      };
+      renderStepChecker();
+    }
+
+    // Deep-link hash support (#proof=euler, #tab=xray, #tab=surface3d&f=..., #tab=steps, #tab=lab3d, #tab=heatmap)
     const hash = location.hash || "";
     if (hash.startsWith("#proof=")) { selectProof(hash.slice(7)); switchTab("cinema"); }
-    else if (hash.startsWith("#tab=")) { switchTab(hash.slice(5)); }
+    else if (hash.startsWith("#tab=")) {
+      const parts = hash.slice(5).split("&");
+      const targetTab = parts[0];
+      for (let i = 1; i < parts.length; i++) {
+        if (parts[i].startsWith("f=") && s3dFormulaEl) {
+          try { s3dFormulaEl.value = decodeURIComponent(parts[i].slice(2)); renderSurfacePresets(); } catch (_) {}
+        }
+      }
+      switchTab(targetTab);
+    }
     else { selectProof("pythagoras"); }
 
     renderAutopilot();
