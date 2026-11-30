@@ -136,6 +136,7 @@
     </div>
     <nav id="navTabs">
       <button data-tab="xray">2m Grade X-Ray</button>
+      <button data-tab="lab3d">3D Desk Lab</button>
       <button data-tab="cinema" class="active">Visual Proof Cinema</button>
       <button data-tab="heatmap">Live Classroom Quiz</button>
       <button data-tab="autopilot">14m Autopilot</button>
@@ -234,6 +235,33 @@
             <div id="xrBlockersList" style="display: grid; gap: 10px; margin-top: 12px;"></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB -0.5: v13.0 INTERACTIVE 3D CONIC LASER SLICER & 20-BRANCH TROPHY PEDESTAL -->
+    <section id="tab-lab3d" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVE 60FPS INTERACTIVE 3D · DRAG TO ORBIT</span>
+          <h2 style="margin-top: 8px;" id="l3dTitle">Conic Section 3D Laser Slicer</h2>
+          <p class="muted" id="l3dSub">Drag directly on the 3D stage to orbit. Tilt the laser plane from 0° to 75° to morph Circle → Ellipse → Parabola → Hyperbola live.</p>
+        </div>
+        <div class="row">
+          <button class="cta" id="l3dModeConic">3D Conic Slicer</button>
+          <button class="cta ghost" id="l3dModeTrophy">20-Branch Trophy Pedestal</button>
+        </div>
+      </div>
+      <div class="row" style="margin: 10px 0;">
+        <span class="pill" id="l3dBadge" style="color: var(--emerald);">Ellipse · e = 0.58</span>
+        <span class="pill" style="color: var(--gold);">Drag Canvas to Orbit 360°</span>
+        <a class="cta gold" style="padding: 6px 13px; font-size: 0.78rem; margin-left: auto;" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Place Life-Sized on Desk in AR (iOS Beta) →</a>
+      </div>
+      <canvas id="l3dCanvas" class="cinema-canvas" width="960" height="380" style="height: 360px; cursor: grab;"></canvas>
+      <div class="row" style="margin-top: 12px;" id="l3dSliderRow">
+        <strong style="font-size: 0.85rem;">Laser Plane Tilt θ:</strong>
+        <input id="l3dAngle" type="range" min="0" max="75" value="30" style="flex: 1;" aria-label="Laser plane tilt angle" />
+        <strong id="l3dAngleOut" style="min-width: 52px; text-align: right; font-family: ui-monospace, monospace; color: var(--gold);">30°</strong>
+        <button class="cta" id="l3dSnapBtn">Snap to Parabola (45°)</button>
       </div>
     </section>
 
@@ -522,7 +550,7 @@
       renderTranscript();
     }
 
-    const ALL_TABS = ["xray", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
+    const ALL_TABS = ["xray", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
     function switchTab(name) {
       if (!ALL_TABS.includes(name)) name = "cinema";
       document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
@@ -531,6 +559,7 @@
       if (name === "transcript") renderTranscript();
       if (name === "heatmap") renderHeatmap();
       if (name === "xray" && !state.xrCurrentItem && !state.xrReport) startXRay();
+      if (name === "lab3d") drawLab3D();
     }
     window.switchTab = switchTab;
     document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -1152,7 +1181,175 @@
       setTimeout(() => { document.getElementById("xrCopyShareBtn").textContent = "Copy Shareable Grade X-Ray"; }, 1600);
     };
 
-    // Deep-link hash support (#proof=euler, #tab=xray, #tab=heatmap)
+    // --- v13.0 INTERACTIVE 3D CONIC LASER SLICER & 20-BRANCH TROPHY PEDESTAL ---
+    const l3d = { mode: "conic", angle: 30, yaw: 0.52, pitch: 0.36, dragging: false, lastX: 0, lastY: 0, t: 0 };
+    const l3dCanvas = document.getElementById("l3dCanvas");
+    if (l3dCanvas) {
+      const startDrag = (x, y) => { l3d.dragging = true; l3d.lastX = x; l3d.lastY = y; l3dCanvas.style.cursor = "grabbing"; };
+      const moveDrag = (x, y) => {
+        if (!l3d.dragging) return;
+        l3d.yaw += (x - l3d.lastX) * 0.01;
+        l3d.pitch = Math.max(0.05, Math.min(1.15, l3d.pitch + (y - l3d.lastY) * 0.007));
+        l3d.lastX = x; l3d.lastY = y;
+      };
+      const endDrag = () => { l3d.dragging = false; l3dCanvas.style.cursor = "grab"; };
+      l3dCanvas.addEventListener("mousedown", (e) => startDrag(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener("mouseup", endDrag);
+      l3dCanvas.addEventListener("touchstart", (e) => { const t0 = e.touches[0]; startDrag(t0.clientX, t0.clientY); }, { passive: true });
+      l3dCanvas.addEventListener("touchmove", (e) => { const t0 = e.touches[0]; moveDrag(t0.clientX, t0.clientY); }, { passive: true });
+      l3dCanvas.addEventListener("touchend", endDrag);
+    }
+    document.getElementById("l3dAngle").addEventListener("input", (e) => {
+      l3d.angle = Number(e.target.value);
+      document.getElementById("l3dAngleOut").textContent = `${l3d.angle}°`;
+    });
+    document.getElementById("l3dSnapBtn").onclick = () => {
+      l3d.angle = 45;
+      document.getElementById("l3dAngle").value = "45";
+      document.getElementById("l3dAngleOut").textContent = "45°";
+    };
+    document.getElementById("l3dModeConic").onclick = () => {
+      l3d.mode = "conic";
+      document.getElementById("l3dModeConic").className = "cta";
+      document.getElementById("l3dModeTrophy").className = "cta ghost";
+      document.getElementById("l3dTitle").textContent = "Conic Section 3D Laser Slicer";
+      document.getElementById("l3dSub").textContent = "Drag directly on the 3D stage to orbit. Tilt the laser plane from 0° to 75° to morph Circle → Ellipse → Parabola → Hyperbola live.";
+      document.getElementById("l3dSliderRow").classList.remove("hidden");
+    };
+    document.getElementById("l3dModeTrophy").onclick = () => {
+      l3d.mode = "trophy";
+      document.getElementById("l3dModeConic").className = "cta ghost";
+      document.getElementById("l3dModeTrophy").className = "cta";
+      document.getElementById("l3dTitle").textContent = "20-Branch 3D Spatial Mastery Trophy Pedestal";
+      document.getElementById("l3dSub").textContent = "Every branch you master lights up a metallic crystal relic on your circular museum pedestal — exportable life-sized onto your desk in iOS AR.";
+      document.getElementById("l3dSliderRow").classList.add("hidden");
+    };
+    function drawLab3D() {
+      if (!l3dCanvas) return;
+      const ctx = l3dCanvas.getContext("2d"), w = l3dCanvas.width, h = l3dCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const rotY = l3d.yaw + (l3d.dragging ? 0 : l3d.t * 0.25);
+      const pitch = l3d.mode === "trophy" ? Math.max(0.45, l3d.pitch) : l3d.pitch;
+      const proj = (x, y, z) => {
+        const cy = Math.cos(rotY), sy = Math.sin(rotY);
+        const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        const sc = (Math.min(w, h) * 0.88) / Math.max(0.8, 3.2 - z2);
+        return [w * 0.5 + x1 * sc, h * 0.54 - y2 * sc, z2];
+      };
+      if (l3d.mode === "conic") {
+        const deg = l3d.angle, rad = (deg * Math.PI) / 180;
+        const ecc = deg < 1.5 ? 0 : Math.tan(rad);
+        const kind = deg < 2 ? "Circle" : (Math.abs(deg - 45) <= 2 ? "Parabola (Exact Snap!)" : (deg < 45 ? "Ellipse" : "Hyperbola"));
+        document.getElementById("l3dBadge").textContent = `${kind} · e = ${ecc.toFixed(2)}`;
+        // Plinth ring
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const a = (i / 48) * Math.PI * 2, p = proj(Math.cos(a) * 0.92, -0.7, Math.sin(a) * 0.92);
+          if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.strokeStyle = "rgba(251,191,36,0.75)"; ctx.lineWidth = 2.2; ctx.stroke();
+        // Double cone
+        const apex = proj(0, 0, 0);
+        for (const sgn of [-1, 1]) {
+          ctx.beginPath();
+          for (let i = 0; i <= 28; i++) {
+            const a = (i / 28) * Math.PI * 2, p = proj(Math.cos(a) * 0.68, sgn * 0.72, Math.sin(a) * 0.68);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+            if (i % 2 === 0) {
+              ctx.save(); ctx.beginPath(); ctx.moveTo(apex[0], apex[1]); ctx.lineTo(p[0], p[1]);
+              ctx.strokeStyle = "rgba(56,189,248,0.34)"; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
+            }
+          }
+          ctx.fillStyle = "rgba(56,189,248,0.12)"; ctx.fill();
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+        }
+        // Laser slicer plane
+        const y0 = 0.22, corners = [[-0.88, -0.82], [0.88, -0.82], [0.88, 0.82], [-0.88, 0.82]];
+        ctx.beginPath();
+        corners.forEach(([cx, cz], idx) => {
+          const py = y0 + cx * Math.tan(Math.min(1.22, rad)) * 0.55, p = proj(cx, py, cz);
+          if (idx === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        });
+        ctx.closePath();
+        ctx.fillStyle = "rgba(52,211,153,0.24)"; ctx.fill();
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.4; ctx.stroke();
+        // Live Conic curve
+        ctx.beginPath();
+        if (deg < 43) {
+          const rx = 0.28 + (deg / 75) * 0.34;
+          for (let i = 0; i <= 56; i++) {
+            const a = (i / 56) * Math.PI * 2, x = Math.cos(a) * rx, z = Math.sin(a) * 0.28;
+            const p = proj(x, y0 + x * Math.tan(rad) * 0.55, z);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+          ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 4.2; ctx.stroke();
+        } else if (Math.abs(deg - 45) <= 2) {
+          for (let i = 0; i <= 56; i++) {
+            const u = (i / 56 - 0.5) * 1.1, x = -0.22 + u * u * 0.95, z = u * 0.62;
+            const p = proj(x, y0 + x * Math.tan(rad) * 0.55, z);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+          ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4.6; ctx.stroke();
+        } else {
+          for (const br of [-1, 1]) {
+            ctx.beginPath();
+            for (let i = 0; i <= 28; i++) {
+              const u = (i / 28 - 0.5) * 1.15, y = br * (0.22 + u * u * 0.48), z = u * 0.52;
+              const x = Math.max(-0.78, Math.min(0.78, (y - y0) / Math.max(0.35, Math.tan(rad) * 0.55)));
+              const p = proj(x, y, z);
+              if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+            }
+            ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 4.2; ctx.stroke();
+          }
+        }
+      } else {
+        document.getElementById("l3dBadge").textContent = "20-Branch Spatial Pedestal · 10 / 20 Lit";
+        for (const [rad, y, col, lw] of [[1.18, -0.3, "#fbbf24", 2.4], [1.12, -0.22, "rgba(52,211,153,0.45)", 1.4], [0.62, -0.18, "rgba(56,189,248,0.42)", 1.4]]) {
+          ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const a = (i / 60) * Math.PI * 2, p = proj(Math.cos(a) * rad, y, Math.sin(a) * rad);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+          if (rad > 1.15) { ctx.fillStyle = "rgba(11,22,38,0.82)"; ctx.fill(); }
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+        }
+        const palette = ["#34d399", "#fbbf24", "#38bdf8", "#c084fc", "#34d399", "#fbbf24", "#38bdf8", "#c084fc", "#fb7185", "#2dd4bf"];
+        const items = [];
+        for (let idx = 0; idx < 20; idx++) {
+          const inner = idx < 8, count = inner ? 8 : 12, rIdx = inner ? idx : idx - 8;
+          const r = inner ? 0.52 : 0.96, ang = (rIdx / count) * Math.PI * 2;
+          const x = Math.cos(ang) * r, z = Math.sin(ang) * r, earned = idx < 10;
+          const ht = earned ? 0.34 : 0.14;
+          const b = proj(x, -0.22, z), top = proj(x, -0.22 + ht, z), orb = proj(x, -0.22 + ht + (earned ? 0.14 : 0.08), z);
+          items.push({ depth: b[2], b, top, orb, earned, col: palette[idx % palette.length] });
+        }
+        items.sort((a, b) => a.depth - b.depth);
+        for (const it of items) {
+          ctx.beginPath(); ctx.moveTo(it.b[0], it.b[1]); ctx.lineTo(it.top[0], it.top[1]);
+          ctx.strokeStyle = it.earned ? it.col : "rgba(56,189,248,0.28)"; ctx.lineWidth = it.earned ? 9 : 5; ctx.stroke();
+          if (it.earned) {
+            ctx.beginPath(); ctx.arc(it.orb[0], it.orb[1], 16, 0, Math.PI * 2);
+            ctx.fillStyle = it.col + "33"; ctx.fill();
+            ctx.beginPath(); ctx.moveTo(it.orb[0], it.orb[1] - 12); ctx.lineTo(it.orb[0] + 10, it.orb[1]);
+            ctx.lineTo(it.orb[0], it.orb[1] + 12); ctx.lineTo(it.orb[0] - 10, it.orb[1]); ctx.closePath();
+            ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = "#ffffffcc"; ctx.lineWidth = 1.4; ctx.stroke();
+          } else {
+            ctx.beginPath(); ctx.arc(it.orb[0], it.orb[1], 6, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(56,189,248,0.45)"; ctx.lineWidth = 1.3; ctx.stroke();
+          }
+        }
+      }
+    }
+    (function loop3D() {
+      l3d.t += 0.016;
+      if (!document.getElementById("tab-lab3d").classList.contains("hidden")) drawLab3D();
+      requestAnimationFrame(loop3D);
+    })();
+
+    // Deep-link hash support (#proof=euler, #tab=xray, #tab=lab3d, #tab=heatmap)
     const hash = location.hash || "";
     if (hash.startsWith("#proof=")) { selectProof(hash.slice(7)); switchTab("cinema"); }
     else if (hash.startsWith("#tab=")) { switchTab(hash.slice(5)); }

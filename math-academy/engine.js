@@ -544,6 +544,7 @@
     const q = String(query || "").trim().toLowerCase();
     const studios = [
       { id: "tab:xray", title: "2-Min Adaptive Math Grade-Level X-Ray (IRT)", sub: "Pinpoint exact Grade Level, Projected SAT /800 & Top-3 Hidden Blockers", action: { type: "tab", tab: "xray" } },
+      { id: "tab:lab3d", title: "Interactive 3D Conic Slicer & Trophy Pedestal", sub: "Drag-orbit live 3D double-cone laser plane & 20-branch pedestal", action: { type: "tab", tab: "lab3d" } },
       { id: "tab:cinema", title: "Visual Proof Cinema (8 60fps Animations)", sub: "Scrub Pythagorean, Derivative, Integral, Euler & more", action: { type: "tab", tab: "cinema" } },
       { id: "tab:heatmap", title: "Zero-Server Live Classroom Quiz Heatmap", sub: "Detect class misconceptions + 1-tap board counterexample", action: { type: "tab", tab: "heatmap" } },
       { id: "tab:autopilot", title: "14-Minute Mastery Autopilot", sub: "4-stage daily session with live visual counterexamples", action: { type: "tab", tab: "autopilot" } },
