@@ -951,10 +951,40 @@
     return "pythagoras";
   }
 
+  const SKILL_GALAXY_BRANCHES = [
+    { id: "foundations", title: "Foundations", tier: 1, formula: "a/b + c/d = (ad+bc)/bd", prereq: [], days: 2, stab: 18, proofId: "fractions" },
+    { id: "prealg", title: "Pre-Algebra", tier: 1, formula: "a^m · a^n = a^(m+n)", prereq: ["foundations"], days: 3, stab: 16, proofId: "fractions" },
+    { id: "algebra", title: "Algebra", tier: 2, formula: "ax² + bx + c = 0", prereq: ["prealg"], days: 4, stab: 15, proofId: "quadratic" },
+    { id: "geometry", title: "Geometry", tier: 2, formula: "a² + b² = c²", prereq: ["prealg"], days: 6, stab: 14, proofId: "pythagoras" },
+    { id: "trig", title: "Trigonometry", tier: 2, formula: "sin²θ + cos²θ = 1", prereq: ["algebra", "geometry"], days: 8, stab: 12, proofId: "euler" },
+    { id: "precalc", title: "Pre-Calculus", tier: 3, formula: "f(x) = A·sin(ωx + φ)", prereq: ["algebra", "trig"], days: 7, stab: 13, proofId: "fourier" },
+    { id: "calculus", title: "Calculus", tier: 3, formula: "∫ₐᵇ f'(x) dx = f(b) − f(a)", prereq: ["precalc"], days: 11, stab: 10, proofId: "integral" },
+    { id: "multivar", title: "Multivariable", tier: 4, formula: "∇f = (∂f/∂x, ∂f/∂y)", prereq: ["calculus"], days: 14, stab: 9, proofId: "derivative" },
+    { id: "linalg", title: "Linear Algebra", tier: 4, formula: "A v = λ v · det(A)", prereq: ["algebra", "geometry"], days: 9, stab: 11, proofId: "eigen" },
+    { id: "diffeq", title: "Diff Equations", tier: 4, formula: "y'' + 2ζω₀y' + ω₀²y = 0", prereq: ["calculus", "linalg"], days: 15, stab: 9, proofId: "derivative" },
+    { id: "prob", title: "Probability", tier: 3, formula: "P(A|B) = P(B|A)P(A)/P(B)", prereq: ["algebra"], days: 5, stab: 14, proofId: "integral" },
+    { id: "discrete", title: "Discrete Math", tier: 3, formula: "|V| − |E| + |F| = 2", prereq: ["algebra"], days: 6, stab: 13, proofId: "pythagoras" },
+    { id: "real", title: "Real Analysis", tier: 5, formula: "∀ε>0 ∃δ>0 : |x−a|<δ", prereq: ["calculus"], days: 12, stab: 10, proofId: "derivative" },
+    { id: "complex", title: "Complex Analysis", tier: 5, formula: "e^(iπ) + 1 = 0", prereq: ["calculus", "trig"], days: 10, stab: 11, proofId: "euler" },
+    { id: "abstract", title: "Abstract Algebra", tier: 5, formula: "G / ker(φ) ≅ im(φ)", prereq: ["linalg", "discrete"], days: 13, stab: 10, proofId: "eigen" },
+    { id: "opt", title: "Optimization & Quant", tier: 5, formula: "w ← w − η∇L(w)", prereq: ["multivar", "linalg", "prob"], days: 8, stab: 12, proofId: "derivative" },
+    { id: "cat", title: "Category Theory", tier: 6, formula: "Hom(F(X), Y) ≅ Hom(X, G(Y))", prereq: ["abstract"], days: 14, stab: 10, proofId: "euler" },
+    { id: "domain", title: "Domain Theory", tier: 6, formula: "fix(f) = ⊔ₙ fⁿ(⊥)", prereq: ["discrete", "cat"], days: 16, stab: 10, proofId: "fourier" },
+    { id: "lean", title: "Type Theory (Lean 4)", tier: 6, formula: "Π(x:A), B(x) · Curry-Howard", prereq: ["discrete", "cat"], days: 9, stab: 12, proofId: "pythagoras" },
+    { id: "frontier", title: "Frontier Complexity", tier: 6, formula: "P ⊆ BPP ⊆ PSPACE", prereq: ["discrete", "prob", "lean"], days: 12, stab: 11, proofId: "fourier" },
+  ];
+
+  function computeGalaxyRetention(daysSince, stability) {
+    const d = Math.max(0, Number(daysSince || 0));
+    const s = Math.max(1, Number(stability || 10));
+    return Math.max(18, Math.min(100, Math.round(100 * Math.exp(-d / (s * 1.45)))));
+  }
+
   function searchCommands(query) {
     const q = String(query || "").trim().toLowerCase();
     const studios = [
       { id: "tab:xray", title: "2-Min Adaptive Math Grade-Level X-Ray (IRT)", sub: "Pinpoint exact Grade Level, Projected SAT /800 & Top-3 Hidden Blockers", action: { type: "tab", tab: "xray" } },
+      { id: "tab:galaxy", title: "Interactive 3D Skill Galaxy (20 Branches & FIRe 2.0)", sub: "Orbit all 20 math branches Grade 1 → Proofs & simulate FIRe 2.0 decay", action: { type: "tab", tab: "galaxy" } },
       { id: "tab:jam", title: "3-Minute Zero-Server QR Study Jam", sub: "Race the exact same seeded 5-question sprint with classmates or friends", action: { type: "tab", tab: "jam" } },
       { id: "tab:worksheet", title: "Paper Worksheet Answer Key & 3D Proof Explainer", sub: "Decode any printed SpacePlant worksheet QR for interactive hints & 3D proofs", action: { type: "tab", tab: "worksheet" } },
       { id: "tab:lathe", title: "2D Curve → 360° 3D Solid-of-Revolution Lathe", sub: "Draw or type r(x), spin into 3D solid & compute π∫r(x)² dx live", action: { type: "tab", tab: "lathe" } },
@@ -1006,6 +1036,8 @@
     encodeWorksheetKeyToken,
     decodeWorksheetKeyToken,
     proofIdForMachine,
+    SKILL_GALAXY_BRANCHES,
+    computeGalaxyRetention,
     areEquivalent,
     computeSeal,
     scoreBenchmark,

@@ -148,10 +148,11 @@
   <header class="no-print">
     <div class="brand">
       <span>SpacePlant Math Academy</span>
-      <span class="badge">v18.0 Web & Chromebook</span>
+      <span class="badge">v20.0 Web & Chromebook</span>
     </div>
     <nav id="navTabs">
       <button data-tab="xray">2m Grade X-Ray</button>
+      <button data-tab="galaxy">3D Skill Galaxy</button>
       <button data-tab="jam">3m QR Jam</button>
       <button data-tab="lathe">3D Solid Lathe</button>
       <button data-tab="worksheet">Paper Key QR</button>
@@ -255,6 +256,44 @@
           <div class="card" style="background: rgba(251,113,133,0.08); border-color: rgba(251,113,133,0.40); margin: 0;">
             <span class="pill" style="color: var(--coral);">TOP-3 HIDDEN PREREQUISITE BLOCKERS</span>
             <div id="xrBlockersList" style="display: grid; gap: 10px; margin-top: 12px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB -0.97: v20.0 LIVING 3D SKILL GALAXY (20 BRANCHES + FIRe 2.0 DECAY & PREREQUISITE RIPPLE) -->
+    <section id="tab-galaxy" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVING 3D SKILL CONSTELLATION · GRADE 1 TO PROOFS · FIRe 2.0</span>
+          <h2 style="margin-top: 8px;">Orbit All 20 Branches of Mathematics &amp; Rescue Fading Stars</h2>
+          <p class="muted">Drag the 3D galaxy to orbit all 20 branches connected by prerequisite links. Slide the FIRe 2.0 Memory Decay clock forward, then rescue a fading star to watch emerald credit ripple backwards into every prerequisite!</p>
+        </div>
+        <div class="row">
+          <button class="cta" id="gxRescueBtn">Rescue Selected Star (+Ripple)</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Unlock Voice Feynman Gold &amp; 3D Galaxy on iPhone/iPad/Mac →</a>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div>
+          <canvas id="gxCanvas" class="cinema-canvas" width="560" height="340" style="height: 340px; cursor: grab;"></canvas>
+          <div class="row" style="margin-top: 10px;">
+            <span class="muted" style="font-weight: 800;">FIRe 2.0 Time-Travel (+Days Without Practice): <strong id="gxDayVal" style="color: var(--gold);">+0 days</strong></span>
+            <input id="gxDaySlider" type="range" min="0" max="28" value="0" style="flex: 1; accent-color: var(--gold);" />
+          </div>
+        </div>
+        <div class="card" style="margin: 0; background: rgba(255,255,255,0.03);">
+          <span class="pill" id="gxStarTier" style="color: var(--gold);">TIER 3 · SELECTED STAR</span>
+          <h3 id="gxStarTitle" style="margin-top: 8px; font-size: 1.4rem;">Calculus</h3>
+          <div class="eq-box" id="gxStarFormula" style="font-size: 1.05rem;">∫ₐᵇ f'(x) dx = f(b) − f(a)</div>
+          <div class="row" style="margin-bottom: 10px;">
+            <span class="pill" id="gxStarRet" style="color: var(--emerald);">Memory Retention: 78%</span>
+            <span class="pill" id="gxStarPrereq" style="color: var(--sky);">Prerequisites: Pre-Calculus</span>
+          </div>
+          <div id="gxBranchPills" class="proof-pills" style="max-height: 118px; overflow-y: auto;"></div>
+          <div class="row" style="margin-top: 10px;">
+            <button class="cta sky" id="gxOpenProofBtn">Watch Live Visual Proof →</button>
           </div>
         </div>
       </div>
@@ -2052,6 +2091,176 @@
       setTimeout(() => { document.getElementById("jmCopyBtn").textContent = "Copy Jam Room Link"; }, 1600);
     };
     renderJamPacks();
+
+    // v20.0 Living 3D Skill Galaxy (20 Branches + FIRe 2.0 Decay & Prerequisite Ripple)
+    const gxCanvas = document.getElementById("gxCanvas");
+    const gxDaySlider = document.getElementById("gxDaySlider");
+    let gxYaw = 0.45, gxPitch = 0.28, gxDragging = false, gxLastX = 0, gxLastY = 0;
+    let gxSelectedId = "calculus";
+    let gxExtraDays = 0;
+    const gxRescuedBoost = {};
+    let gxRippleTime = 0;
+
+    function gxRetentionFor(br) {
+      const effDays = Math.max(0, br.days + gxExtraDays - (gxRescuedBoost[br.id] || 0));
+      return S.computeGalaxyRetention(effDays, br.stab);
+    }
+
+    function gxNode3D(idx, br) {
+      const n = S.SKILL_GALAXY_BRANCHES.length;
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      const y = 1 - (idx / (n - 1)) * 2;
+      const rad = Math.sqrt(Math.max(0.05, 1 - y * y));
+      const theta = golden * idx * 2.2;
+      return { x: Math.cos(theta) * rad * 1.15, y: y * 0.92, z: Math.sin(theta) * rad * 1.15 };
+    }
+
+    function renderGalaxyInspector() {
+      const br = S.SKILL_GALAXY_BRANCHES.find(b => b.id === gxSelectedId) || S.SKILL_GALAXY_BRANCHES[6];
+      const ret = gxRetentionFor(br);
+      const tierEl = document.getElementById("gxStarTier");
+      const titleEl = document.getElementById("gxStarTitle");
+      const formEl = document.getElementById("gxStarFormula");
+      const retEl = document.getElementById("gxStarRet");
+      const preEl = document.getElementById("gxStarPrereq");
+      const openBtn = document.getElementById("gxOpenProofBtn");
+      if (!tierEl) return;
+      tierEl.textContent = `TIER ${br.tier} · 20-BRANCH ATLAS`;
+      titleEl.textContent = br.title;
+      formEl.textContent = br.formula;
+      retEl.textContent = `FIRe 2.0 Retention: ${ret}%`;
+      retEl.style.color = ret >= 75 ? "#34d399" : (ret >= 55 ? "#fbbf24" : "#fb7185");
+      const preNames = br.prereq.map(pid => (S.SKILL_GALAXY_BRANCHES.find(b => b.id === pid) || {}).title || pid);
+      preEl.textContent = preNames.length ? `Prereqs: ${preNames.join(" + ")}` : "Foundational Root Star";
+      openBtn.onclick = () => { selectProof(br.proofId); switchTab("cinema"); };
+
+      const pills = document.getElementById("gxBranchPills");
+      if (pills) {
+        pills.innerHTML = "";
+        S.SKILL_GALAXY_BRANCHES.forEach(b => {
+          const btn = document.createElement("button");
+          btn.textContent = `${b.title} (${gxRetentionFor(b)}%)`;
+          if (b.id === br.id) btn.classList.add("active");
+          btn.onclick = () => { gxSelectedId = b.id; renderGalaxyInspector(); };
+          pills.appendChild(btn);
+        });
+      }
+    }
+
+    function drawGalaxyFrame() {
+      if (!gxCanvas) return;
+      const tab = document.getElementById("tab-galaxy");
+      if (tab && !tab.classList.contains("hidden")) {
+        if (!gxDragging) gxYaw += 0.0045;
+        const ctx = gxCanvas.getContext("2d");
+        const W = gxCanvas.width, H = gxCanvas.height;
+        ctx.clearRect(0, 0, W, H);
+        const grad = ctx.createRadialGradient(W * 0.5, H * 0.5, 16, W * 0.5, H * 0.5, W * 0.58);
+        grad.addColorStop(0, "#0b1f34");
+        grad.addColorStop(1, "#040912");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        const cy = Math.cos(gxYaw), sy = Math.sin(gxYaw);
+        const cp = Math.cos(gxPitch), sp = Math.sin(gxPitch);
+        const projected = {};
+        S.SKILL_GALAXY_BRANCHES.forEach((br, idx) => {
+          const p = gxNode3D(idx, br);
+          const rx = p.x * cy - p.z * sy;
+          const rz0 = p.x * sy + p.z * cy;
+          const ry = p.y * cp - rz0 * sp;
+          const rz = p.y * sp + rz0 * cp;
+          const persp = 3.1 / (3.1 - rz);
+          projected[br.id] = {
+            br,
+            sx: W * 0.5 + rx * 140 * persp,
+            sy: H * 0.5 - ry * 125 * persp,
+            depth: rz,
+            scale: persp,
+            ret: gxRetentionFor(br),
+          };
+        });
+
+        // Draw glowing prerequisite edges
+        S.SKILL_GALAXY_BRANCHES.forEach(br => {
+          const to = projected[br.id];
+          br.prereq.forEach(pid => {
+            const from = projected[pid];
+            if (!from || !to) return;
+            const isSelEdge = br.id === gxSelectedId || pid === gxSelectedId;
+            ctx.strokeStyle = isSelEdge ? "rgba(52,211,153,0.72)" : "rgba(56,189,248,0.18)";
+            ctx.lineWidth = isSelEdge ? 2.4 : 1.1;
+            ctx.beginPath();
+            ctx.moveTo(from.sx, from.sy);
+            ctx.lineTo(to.sx, to.sy);
+            ctx.stroke();
+          });
+        });
+
+        // Sort back-to-front and render stars
+        Object.values(projected).sort((a, b) => a.depth - b.depth).forEach(node => {
+          const isSel = node.br.id === gxSelectedId;
+          const col = node.ret >= 75 ? "#34d399" : (node.ret >= 55 ? "#fbbf24" : "#fb7185");
+          const r = (isSel ? 11.5 : 7.5) * node.scale;
+          if (isSel && gxRippleTime > 0) {
+            ctx.strokeStyle = `rgba(52,211,153,${Math.min(1, gxRippleTime)})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(node.sx, node.sy, r + (1 - gxRippleTime) * 44, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(node.sx, node.sy, r, 0, Math.PI * 2);
+          ctx.fill();
+          if (isSel) {
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+          }
+          ctx.fillStyle = isSel ? "#ffffff" : "rgba(226,232,240,0.78)";
+          ctx.font = `${isSel ? "800 12px" : "700 10px"} -apple-system, sans-serif`;
+          ctx.fillText(node.br.title, node.sx + r + 5, node.sy + 4);
+        });
+        if (gxRippleTime > 0) gxRippleTime = Math.max(0, gxRippleTime - 0.025);
+      }
+      requestAnimationFrame(drawGalaxyFrame);
+    }
+
+    if (gxCanvas) {
+      gxCanvas.addEventListener("pointerdown", e => { gxDragging = true; gxLastX = e.clientX; gxLastY = e.clientY; });
+      window.addEventListener("pointerup", () => { gxDragging = false; });
+      window.addEventListener("pointermove", e => {
+        if (!gxDragging) return;
+        gxYaw += (e.clientX - gxLastX) * 0.01;
+        gxPitch = Math.max(-1.0, Math.min(1.0, gxPitch + (e.clientY - gxLastY) * 0.01));
+        gxLastX = e.clientX; gxLastY = e.clientY;
+      });
+    }
+    if (gxDaySlider) {
+      gxDaySlider.oninput = () => {
+        gxExtraDays = Number(gxDaySlider.value);
+        document.getElementById("gxDayVal").textContent = `+${gxExtraDays} days`;
+        renderGalaxyInspector();
+      };
+    }
+    const gxRescueBtn = document.getElementById("gxRescueBtn");
+    if (gxRescueBtn) {
+      gxRescueBtn.onclick = () => {
+        const br = S.SKILL_GALAXY_BRANCHES.find(b => b.id === gxSelectedId);
+        if (!br) return;
+        gxRescuedBoost[br.id] = (br.days + gxExtraDays);
+        br.prereq.forEach(pid => {
+          const p = S.SKILL_GALAXY_BRANCHES.find(b => b.id === pid);
+          if (p) gxRescuedBoost[pid] = Math.round((p.days + gxExtraDays) * 0.85);
+        });
+        gxRippleTime = 1.0;
+        addXP(25);
+        renderGalaxyInspector();
+      };
+    }
+    renderGalaxyInspector();
+    requestAnimationFrame(drawGalaxyFrame);
 
     // v18.0 Zero-Server Paper Worksheet Answer Key & 3D Proof Explainer
     let activeWorksheetKey = S.SAMPLE_WORKSHEET_KEY;
