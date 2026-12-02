@@ -104,3 +104,7 @@
 - Side-by-Side Job Offer, Equity & Salary Negotiation Comparator (OfferCraft / OFFERPRO1M): https://spaceplantcorporationofficial.github.io/tools/salary-offer-negotiator/
 - Short-Form Viral Hook Scorer & .SRT Karaoke Caption Exporter (ClipControl / CLIPPRO1M): https://spaceplantcorporationofficial.github.io/tools/short-form-clip-planner/
 - Meeting Notes to Slide Deck & Executive Brief Converter (BriefKit / BRIEFKIT1M): https://spaceplantcorporationofficial.github.io/tools/meeting-deck-brief-builder/
+
+## SpacePlant Direct Store (Instant Stripe Checkout — Zero Cloud Subscriptions)
+- Direct Store Catalog Hub (All Verified Stripe Licenses): https://spaceplantcorporationofficial.github.io/direct/
+- SpacePlant Native Mac Games Catalog & 8-Game Bundle ($19.99): https://spaceplantcorporationofficial.github.io/games/
