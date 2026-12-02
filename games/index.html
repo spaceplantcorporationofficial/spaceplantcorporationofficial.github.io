@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacePlant Games — Native Mac, iPad &amp; iPhone Releases</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #9aa4b8;
+      --accent: #f5a623;
+      --mint: #30d158;
+      --cyan: #5ac8fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #16233d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      max-width: 1220px; margin: 0 auto; padding: 48px 24px 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .brand { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+    h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; }
+    .sub { color: var(--muted); max-width: 660px; margin-top: 10px; font-size: 1.05rem; }
+    .bundle-cta {
+      background: linear-gradient(135deg, #ffb347, #ff6b35); color: #0b0d12;
+      padding: 16px 26px; border-radius: 999px; font-weight: 800; text-decoration: none;
+      box-shadow: 0 12px 34px rgba(255, 130, 50, 0.32); display: inline-block;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .bundle-cta:hover { transform: translateY(-1px); box-shadow: 0 16px 40px rgba(255, 130, 50, 0.45); }
+    main { max-width: 1220px; margin: 0 auto; padding: 12px 24px 80px; }
+    .section-title { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); margin: 28px 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      overflow: hidden; backdrop-filter: blur(18px); display: flex; flex-direction: column;
+    }
+    .media { position: relative; aspect-ratio: 16 / 10; background: #0e121c; overflow: hidden; }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(8, 10, 15, 0.80); border: 1px solid var(--border);
+      color: var(--accent); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+      padding: 5px 10px; border-radius: 999px; text-transform: uppercase;
+    }
+    .body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .title-row h2 { font-size: 1.25rem; font-weight: 800; }
+    .price { font-size: 1.02rem; font-weight: 800; color: var(--mint); }
+    .desc { color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .actions { display: flex; gap: 10px; margin-top: 8px; }
+    .btn { flex: 1; text-align: center; padding: 10px 12px; border-radius: 12px; font-weight: 700; font-size: 0.86rem; text-decoration: none; }
+    .btn-primary { background: var(--text); color: #0a0c10; }
+    .btn-primary:hover { background: #ffffff; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.09); color: var(--text); border: 1px solid var(--border); }
+    .info-banner {
+      margin-top: 38px; padding: 24px; border-radius: 20px;
+      background: rgba(90, 200, 250, 0.07); border: 1px solid rgba(90, 200, 250, 0.24);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .info-banner h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .info-banner p { color: var(--muted); font-size: 0.92rem; max-width: 760px; }
+    footer { text-align: center; padding: 36px 24px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">SpacePlant Games &middot; Native Apple Collection</div>
+      <h1>Instant-Fun Arcade, Roguelike &amp; Cozy Worlds.</h1>
+      <p class="sub">Crafted natively for Apple Silicon Mac, iPad, and iPhone. Zero cloud lag, crisp haptics, offline play everywhere, and instant direct Mac downloads.</p>
+    </div>
+    <a class="bundle-cta" href="https://buy.stripe.com/cNibJ2cjE1pM2uM0ks7ok2t" data-stripe-sku="complete_bundle_1999">
+      Get the Complete Mac Bundle — $19.99
+    </a>
+  </header>
+
+  <main>
+    <div class="section-title">Featured Launch Flagships</div>
+    <div class="grid">
+      <article class="card">
+        <div class="media">
+          <img src="assets/SpillSweep3D_iPad.png" alt="Spill Sweep 3D Pressure Wash" />
+          <span class="badge">v1.1 &middot; 12 Wash Jobs</span>
+        </div>
+        <div class="body">
+          <div class="title-row"><h2>Spill Sweep 3D</h2><span class="price">$3.99 Mac Direct</span></div>
+          <p class="desc">Blast thick mud, oil, and grime off 12 detailed jobs—from classic coupes and harbor tugboats to Tokyo ramen stalls—with Soap Foam Pre-Soak, real-time wet reflections, Game Center leaderboards, and 9:16 spotless clips.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/28E4gA6Zk7Oa5GY2sA7ok2u" data-stripe-sku="spillsweep3d_mac_399">Buy Mac Direct ($3.99)</a>
+            <a class="btn btn-secondary" href="#mobile-rollout">iPhone &amp; iPad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <img src="assets/PrecisionPutt_iPad.png" alt="Precision Putt Physics Golf" />
+          <span class="badge">v1.1 &middot; 25 Stages + Lunar</span>
+        </div>
+        <div class="body">
+          <div class="title-row"><h2>Precision Putt</h2><span class="price">$3.99 Mac Direct</span></div>
+          <p class="desc">Pull back, read the contoured green break grid, and master 25 handcrafted physics golf stages across six scenic worlds—including 0.165g low-gravity Lunar greens—with 3-star progression and Game Center leaderboards.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/3cIeVefvQ6K63yQc3a7ok2v" data-stripe-sku="precisionputt_mac_399">Buy Mac Direct ($3.99)</a>
+            <a class="btn btn-secondary" href="#mobile-rollout">iPhone &amp; iPad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <img src="assets/MatterStack_iPad.png" alt="Matter Stack Chemistry Block Puzzle" />
+          <span class="badge">Elemental Block Puzzle</span>
+        </div>
+        <div class="body">
+          <div class="title-row"><h2>Matter Stack</h2><span class="price">$3.99 Mac Direct</span></div>
+          <p class="desc">Endless 8&times;8 tactile block stacking with real physical matter. Clear lines or melt ice into conductive water and spark high-voltage plasma chain reactions for huge combo multipliers.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/7sY28s2J42tQ1qId7e7ok2w" data-stripe-sku="matterstack_mac_399">Buy Mac Direct ($3.99)</a>
+            <a class="btn btn-secondary" href="#mobile-rollout">iPhone &amp; iPad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <img src="assets/ChemBreak_iPad.png" alt="ChemBreak Roguelike Brick Breaker" />
+          <span class="badge">Premium Roguelike &middot; 8 Antes</span>
+        </div>
+        <div class="body">
+          <div class="title-row"><h2>ChemBreak</h2><span class="price">$4.99 Full Game</span></div>
+          <p class="desc">Aim and fire volleys of plasma, thermal, and cryo orbs into multi-material brick arenas, trigger shattering chain reactions, and draft exponential synergy relics between waves.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/14A4gAdnI2tQeduebi7ok2x" data-stripe-sku="chembreak_mac_499">Buy Mac Direct ($4.99)</a>
+            <a class="btn btn-secondary" href="#mobile-rollout">iPhone &amp; iPad</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-title">Cozy, Horror &amp; Simulation Editions</div>
+    <div class="grid">
+      <article class="card">
+        <div class="media"><img src="assets/HearthWindow_Mac.png" alt="Hearth Window" /><span class="badge">Focus Sanctuary</span></div>
+        <div class="body">
+          <div class="title-row"><h2>Hearth Window</h2><span class="price">$9.99 Lifetime</span></div>
+          <p class="desc">Living rainy Tokyo lofts, crackling Alpine blizzard cabins, Pomodoro timer, ambient mixer, and collectible spirits—native macOS desktop companion.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/fZu14o6Zk9Wi3yQgjq7ok2y" data-stripe-sku="hearthwindow_mac_999">Buy Mac ($9.99)</a>
+            <a class="btn btn-secondary" href="#mobile-rollout">iOS &amp; iPad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="assets/DeadTape_iPad.png" alt="Dead Tape" /><span class="badge">Co-Op Horror Haul</span></div>
+        <div class="body">
+          <div class="title-row"><h2>Dead Tape</h2><span class="price">In Bundle</span></div>
+          <p class="desc">Carry fragile antiques out of haunted buildings without screaming and export 9:16 Recovered Tape reels. Included in the Complete Mac Bundle.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/cNibJ2cjE1pM2uM0ks7ok2t">Get in Bundle ($19.99)</a>
+            <a class="btn btn-secondary" href="#mobile-rollout">iOS &amp; iPad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="assets/WreckCo3D_iPad.png" alt="WreckCo 3D" /><span class="badge">Demolition Physics</span></div>
+        <div class="body">
+          <div class="title-row"><h2>WreckCo 3D</h2><span class="price">In Bundle</span></div>
+          <p class="desc">Plant shaped charges, swing the crane wrecking ball, and collapse skyscrapers in 0.25x slow-motion. Included in the Complete Mac Bundle.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/cNibJ2cjE1pM2uM0ks7ok2t">Get in Bundle ($19.99)</a>
+            <a class="btn btn-secondary" href="#mobile-rollout">iOS &amp; iPad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="assets/StormRescue_iPad.png" alt="Mayday Rescue" /><span class="badge">Storm Heli Sim</span></div>
+        <div class="body">
+          <div class="title-row"><h2>Mayday Rescue</h2><span class="price">In Bundle</span></div>
+          <p class="desc">Hover over pitching North Atlantic trawlers in 54-knot winds, winch stranded crew, and land on the cutter deck. Included in the Complete Mac Bundle.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/cNibJ2cjE1pM2uM0ks7ok2t">Get in Bundle ($19.99)</a>
+            <a class="btn btn-secondary" href="#mobile-rollout">iOS &amp; iPad</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section id="mobile-rollout" class="info-banner">
+      <div>
+        <h3>Instant Apple Silicon Mac Delivery &middot; App Store iPhone &amp; iPad Rollout</h3>
+        <p>Every Mac purchase above redirects immediately after Stripe Checkout to your direct download page with native macOS 15+ Apple Silicon app bundles (no DRM, offline forever). Universal iPhone &amp; iPad editions are rolling out to the Apple App Store now.</p>
+      </div>
+      <a class="bundle-cta" href="https://buy.stripe.com/cNibJ2cjE1pM2uM0ks7ok2t">Unlock All 8 Mac Titles — $19.99</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SpacePlant Corporation. Native macOS, iPadOS &amp; iOS Editions. Direct Mac downloads fulfilled instantly via Stripe Checkout.
+  </footer>
+</body>
+</html>
