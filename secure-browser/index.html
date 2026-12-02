@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacePlant Secure Browser — Zero-Cloud Private Browser for Executives, Law Firms &amp; CPAs</title>
+  <meta name="description" content="Stop accidental leaks of SSNs, EINs, payment cards, and privileged matter terms inside web portals. Instant two-tab redlines, 1-click portal schedule exports, and true Offline Lock on Mac. Apple-Notarized installer." />
+  <meta property="og:title" content="SpacePlant Secure Browser — Stop Confidential Portal Leaks at the Source" />
+  <meta property="og:description" content="Catches SSNs, EINs, cards &amp; live credentials before they enter a web form — and redlines portals with Wi-Fi physically turned OFF. 960 KB Apple-Notarized Mac app." />
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/secure-browser/" />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/direct/og-direct.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/secure-browser/" />
+  <style>
+    :root {
+      --bg: #05080f;
+      --surface: #0b1220;
+      --elev: #111b2e;
+      --border: rgba(255, 255, 255, 0.11);
+      --gold: #f5b841;
+      --green: #34d399;
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(52, 211, 153, 0.14), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 90% 18%, rgba(245, 184, 65, 0.10), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(5, 8, 15, 0.90); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; gap: 14px; flex-wrap: wrap; }
+    .brand { font-weight: 850; font-size: 1.04rem; display: flex; align-items: center; gap: 10px; }
+    .mark {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: linear-gradient(135deg, var(--green), #059669);
+      color: #04130d; font-weight: 950; font-size: 0.78rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.88rem; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--text); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.72rem; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.13); color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+    }
+    .pill.gold { background: rgba(245, 184, 65, 0.13); color: var(--gold); border-color: rgba(245, 184, 65, 0.38); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 12px; font-weight: 800; font-size: 0.92rem;
+      border: 1px solid var(--border); cursor: pointer; text-align: center; transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #080c14; border-color: transparent; }
+    .btn-green { background: var(--green); color: #04130d; border-color: transparent; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+    .hero { padding: 56px 0 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.07; letter-spacing: -0.035em; font-weight: 860; margin: 14px 0; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--green), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 1.06rem; color: var(--muted); max-width: 660px; }
+    .hero-box {
+      background: linear-gradient(160deg, rgba(52, 211, 153, 0.12), var(--surface) 62%);
+      border: 1px solid rgba(52, 211, 153, 0.42); border-radius: 20px; padding: 24px;
+    }
+    .checks { list-style: none; margin: 14px 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: #dbe5f3; }
+    .checks li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+    .section { padding: 34px 0; }
+    .sim {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 16px;
+    }
+    textarea {
+      width: 100%; height: 165px; background: #060a12; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.5;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+    .card, .tier { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 11px; }
+    .tier.featured {
+      border-color: rgba(245, 184, 65, 0.65);
+      background: linear-gradient(165deg, rgba(245, 184, 65, 0.12), var(--surface) 54%);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    }
+    .price { font-size: 2.35rem; font-weight: 900; letter-spacing: -0.03em; }
+    .price small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    table.cmp { width: 100%; border-collapse: collapse; margin-top: 18px; background: var(--surface); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    table.cmp th, table.cmp td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    table.cmp th { background: var(--elev); color: #cbd5e1; font-weight: 750; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 50px; margin-top: 34px; color: var(--muted); font-size: 0.83rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 900px) { .hero, .sim, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpacePlant Secure Browser",
+    "operatingSystem": "macOS",
+    "applicationCategory": "BusinessApplication",
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "199.00",
+      "highPrice": "4999.00",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="/secure-browser/"><span class="mark">SP</span><span>SpacePlant Secure Browser</span></a>
+      <nav class="nav-links">
+        <a href="#shield">Outbound Paste Shield</a>
+        <a href="#compare">Why Firms Switch</a>
+        <a href="#pricing">Executive &amp; Firm Pricing</a>
+        <a href="/sovereign/">Law &amp; CPA Suite</a>
+        <a class="btn btn-gold" style="padding:8px 14px;font-size:0.82rem;" href="#pricing">License or Trial →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div>
+        <span class="pill">Zero Cloud Servers · Apple-Notarized Mac Binary · ABA Rule 1.6 &amp; IRS § 7216 Ready</span>
+        <h1>Your Team Lives in Web Portals All Day. <em>Stop Confidential Leaks at the Source.</em></h1>
+        <p class="lead">
+          Every other "AI browser" streams your live tabs, cookies, and client forms to third-party servers.
+          <strong>SpacePlant Secure Browser</strong> runs 100% privately on your Mac—catching SSNs, EINs, payment cards, and live credentials <em>before</em> they enter a web form, while redlining portals and exporting schedules with Wi-Fi physically turned OFF.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+          <a class="btn btn-gold buy-link" data-tier="browser_firm_3499" href="https://buy.stripe.com/7sY9AUgzUb0m7P6d7e7ok2D">Deploy 10-Seat Firm Suite — $3,499 →</a>
+          <a class="btn btn-ghost" href="/games/downloads/SpacePlant-Secure-Browser-1.0-AppleSilicon.dmg">Download 14-Day Mac Trial (.dmg · 960 KB) ↓</a>
+        </div>
+      </div>
+      <div class="hero-box">
+        <span class="pill gold">2026 Corporate Tax Invoice Included</span>
+        <h3 style="font-size:1.22rem;margin-top:10px;">Built for High-Stakes Portal Work</h3>
+        <ul class="checks">
+          <li><strong>Outbound Paste Shield:</strong> Blocks accidental SSN, EIN, card &amp; secret leaks before websites see a character</li>
+          <li><strong>1-Click Offline Lock:</strong> Cut network access instantly while analyzing open bank, tax, or docket tabs</li>
+          <li><strong>Two-Tab Redline:</strong> Spot fee markups &amp; sneaky renewal clauses across drafts in 1 second</li>
+          <li><strong>Zero Token Meters:</strong> Apple-notarized 3.9 MB native Mac app — zero monthly per-prompt cloud bills</li>
+        </ul>
+        <a class="btn btn-green buy-link" style="width:100%;" data-tier="browser_exec_199" href="https://buy.stripe.com/bJe14o0AW4BYedu1ow7ok2i">Unlock Executive Pro Pass — $199/yr →</a>
+      </div>
+    </section>
+
+    <section class="section" id="shield">
+      <h2 style="font-size:1.85rem;font-weight:850;letter-spacing:-0.025em;">See What Happens Before Sensitive Data Leaves Your Mac</h2>
+      <p style="color:var(--muted);margin-top:4px;">Preview how SpacePlant Secure Browser masks sensitive client identifiers before any external web form or chatbot receives them:</p>
+      <div class="sim">
+        <div>
+          <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">1. Staff Clipboard Paste Into External Web Form</strong>
+          <textarea id="rawIn" oninput="previewMask()">Matter #2026-884 — Client Jordan Vance
+Taxpayer SSN: 123-45-6789 | Corporate EIN: 38-7654321
+Retainer Card: 4111 1111 1111 1111
+Please summarize Q4 tax notice exposure.</textarea>
+        </div>
+        <div>
+          <strong style="font-size:0.9rem;display:block;margin-bottom:8px;color:var(--green);">2. Protected Text Delivered to Website (Zero Raw Leak)</strong>
+          <textarea id="maskedOut" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <h2 style="font-size:1.85rem;font-weight:850;letter-spacing:-0.025em;">Why Executives &amp; Managing Partners Replace Cloud Browsers</h2>
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Cloud AI Browsers (Comet / Dia / Extensions)</th>
+            <th>SpacePlant Secure Browser</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Where Page Intelligence Runs</strong></td>
+            <td style="color:var(--rose);">Streamed to vendor cloud servers</td>
+            <td style="color:var(--green);font-weight:700;">100% locally on your Mac (works in Airplane Mode)</td>
+          </tr>
+          <tr>
+            <td><strong>Accidental SSN / EIN / Key Paste Protection</strong></td>
+            <td style="color:var(--muted);">None — sent straight to website</td>
+            <td style="color:var(--green);font-weight:700;">Intercepted &amp; masked before webpage sees a character</td>
+          </tr>
+          <tr>
+            <td><strong>ABA Rule 1.6 &amp; IRS 26 U.S.C. § 7216 Posture</strong></td>
+            <td style="color:var(--rose);">Third-party disclosure &amp; subpoena exposure</td>
+            <td style="color:var(--green);font-weight:700;">Zero cloud servers + printable IT Governance Certificate</td>
+          </tr>
+          <tr>
+            <td><strong>App Footprint &amp; Speed</strong></td>
+            <td style="color:var(--muted);">450+ MB bloated wrapper · heavy memory drain</td>
+            <td style="color:var(--green);font-weight:700;">3.9 MB Apple-notarized native app · instant launch</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2 style="font-size:1.95rem;font-weight:850;letter-spacing:-0.025em;">Simple, High-ROI Licensing (Zero Cloud Subscriptions)</h2>
+      <p style="color:var(--muted);margin-top:4px;">One prevented data incident or one billable hour saved pays for the entire license.</p>
+
+      <div class="grid-3">
+        <article class="tier">
+          <span class="pill">Solo Executive &amp; Founder</span>
+          <h3 style="font-size:1.25rem;">Executive Pro Pass</h3>
+          <div class="price">$199 <small>/ year · 1 Mac</small></div>
+          <p style="color:var(--muted);font-size:0.88rem;flex:1;">Isolated Personal, Client &amp; RAM-only Burner spaces, Outbound Paste Shield, 1-click spreadsheet schedule export, and instant two-tab redlines.</p>
+          <a class="btn btn-green buy-link" data-tier="browser_exec_199" href="https://buy.stripe.com/bJe14o0AW4BYedu1ow7ok2i">Unlock Executive Pass — $199/yr →</a>
+        </article>
+
+        <article class="tier featured">
+          <span class="pill gold">Most Popular · Law &amp; CPA Practices</span>
+          <h3 style="font-size:1.25rem;">Boutique Firm 10-Seat Suite</h3>
+          <div class="price">$3,499 <small>/ year · up to 10 seats</small></div>
+          <p style="color:var(--muted);font-size:0.88rem;flex:1;">Includes SpacePlant Secure Browser + Sovereign Document Vault across 10 Macs &amp; iPads, printable ABA Rule 1.6 / IRS § 7216 Compliance Certificate, and 2026 corporate tax invoice.</p>
+          <a class="btn btn-gold buy-link" data-tier="browser_firm_3499" href="https://buy.stripe.com/7sY9AUgzUb0m7P6d7e7ok2D">Deploy 10-Seat Firm Suite — $3,499 →</a>
+        </article>
+
+        <article class="tier">
+          <span class="pill">Solo Counsel / Perpetual CapEx</span>
+          <h3 style="font-size:1.25rem;">Solo Counsel or 15-Seat Perpetual</h3>
+          <div class="price">$1,499 <small>/ yr · or $4,999 lifetime</small></div>
+          <p style="color:var(--muted);font-size:0.88rem;flex:1;">Regulated Solo Counsel &amp; CPA Edition ($1,499/yr) with full compliance attestation, or lock in a 15-seat Founding Firm Perpetual License ($4,999 one-time).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-ghost buy-link" style="flex:1;" data-tier="browser_solo_1499" href="https://buy.stripe.com/7sY28sbfAb0m9Xe0ks7ok2C">Solo $1,499/yr</a>
+            <a class="btn btn-gold buy-link" style="flex:1;" data-tier="browser_lifetime_4999" href="https://buy.stripe.com/9B65kEbfA5G2glC7MU7ok2E">15-Seat $4,999</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 SpacePlant Corporation · Waterford, MI · Apple-Notarized Closed-Source Software (Team ID: 4XWCC93XDL)</div>
+      <div><a href="/sovereign/">Sovereign Firm Suite</a> · <a href="/direct/">Direct Store</a> · <a href="/">SpacePlant Home</a></div>
+    </footer>
+  </main>
+
+  <script>
+    function previewMask() {
+      let s = document.getElementById('rawIn').value;
+      s = s.replace(/\b\d{3}[- ]\d{2}[- ]\d{4}\b/g, '[REDACTED-SSN]');
+      s = s.replace(/\b(\d{2}-\d{7})\b/g, '[REDACTED-EIN]');
+      s = s.replace(/\b(?:\d[ -]*?){13,19}\b/g, '[REDACTED-CARD]');
+      s = s.replace(/\b(?:sk_live_|sk_test_|AKIA)[A-Za-z0-9_]+\b/g, '[REDACTED-SECRET]');
+      document.getElementById('maskedOut').value = s;
+    }
+    (function init() {
+      previewMask();
+      const src = (new URLSearchParams(location.search).get('src') || 'secure_browser').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+      document.querySelectorAll('.buy-link').forEach(a => {
+        try {
+          const u = new URL(a.href);
+          u.searchParams.set('client_reference_id', (a.dataset.tier || 'browser') + '_' + src);
+          a.href = u.toString();
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>

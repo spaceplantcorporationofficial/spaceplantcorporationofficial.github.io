@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Firm Deployment Ready — SpacePlant Sovereign AI Installer &amp; Compliance Certificate</title>
+  <title>Firm Deployment Ready — SpacePlant Sovereign AI &amp; Secure Browser</title>
   <meta name="robots" content="noindex" />
   <style>
     :root { --bg:#060911; --surface:#0c1424; --border:rgba(255,255,255,0.14); --gold:#f5b841; --green:#34d399; --sky:#60a5fa; --text:#f8fafc; --muted:#94a3b8; }
@@ -15,9 +15,11 @@
     .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px; margin-top:20px; }
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:12px; font-weight:800; font-size:0.9rem; text-decoration:none; border:1px solid var(--border); cursor:pointer; }
     .btn-gold { background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#090d16; border:none; }
+    .btn-green { background:var(--green); color:#04130d; border:none; }
     .btn-ghost { background:rgba(255,255,255,0.06); color:var(--text); }
     input { background:#060a12; border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:10px; font-size:0.9rem; width:100%; }
     .cert { background:#080e1a; border:1px solid rgba(245,184,65,0.45); border-radius:16px; padding:24px; margin-top:16px; }
+    .key-box { margin-top:14px; padding:14px 16px; background:#060b14; border:1px dashed rgba(52,211,153,0.55); border-radius:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     @media print {
       body { background:#fff; color:#111; padding:0; }
       .no-print { display:none !important; }
@@ -28,23 +30,41 @@
 <body>
   <main>
     <div class="no-print">
-      <span class="pill">Order Confirmed · Developer-ID Signed Binary Ready</span>
+      <span class="pill">Order Confirmed · Apple-Notarized Binaries Ready</span>
       <h1 id="tierTitle">Your SpacePlant Sovereign AI Suite Is Ready</h1>
-      <p style="color:var(--muted);font-size:0.96rem;">Your itemized 2026 Stripe Tax Invoice has been dispatched to your billing email. Download your signed Apple Silicon macOS installer and print your IT Governance Certificate below.</p>
+      <p style="color:var(--muted);font-size:0.96rem;">Your itemized 2026 Stripe Tax Invoice has been dispatched to your billing email. Download both signed Apple Silicon macOS installers and print your IT Governance Certificate below.</p>
     </div>
 
     <section class="card no-print">
       <h2 style="font-size:1.18rem;margin-bottom:12px;">1. Download Signed Closed-Source Apple Silicon Suite</h2>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:16px;background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.35);border-radius:14px;margin-bottom:12px;">
+        <div>
+          <strong style="display:block;font-size:1.02rem;">SpacePlant Secure Browser v1.0 (Apple-Notarized macOS .dmg)</strong>
+          <span style="font-size:0.84rem;color:var(--muted);">Outbound Paste Shield · Two-Tab Redlines · 1-Click Offline Lock · Team ID: 4XWCC93XDL</span>
+        </div>
+        <a class="btn btn-green" href="/games/downloads/SpacePlant-Secure-Browser-1.0-AppleSilicon.dmg">Download Secure Browser (960 KB) →</a>
+      </div>
+
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:16px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;">
         <div>
           <strong style="display:block;font-size:1.02rem;">MindStruct Sovereign Vault v20.1 (macOS Apple Silicon .dmg)</strong>
           <span style="font-size:0.84rem;color:var(--muted);">Signed by Developer ID: SpacePlant Corporation (4XWCC93XDL) · Hardened Runtime · 100% Offline</span>
         </div>
-        <a class="btn btn-gold" href="/games/downloads/MindStruct-Sovereign-20.1-AppleSilicon.dmg">Download macOS .dmg (5.6 MB) →</a>
+        <a class="btn btn-gold" href="/games/downloads/MindStruct-Sovereign-20.1-AppleSilicon.dmg">Download Sovereign Vault (5.6 MB) →</a>
       </div>
+
+      <div class="key-box" id="keyBox">
+        <div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-bottom:3px;">OFFLINE ACTIVATION KEY (PASTE INSIDE SPACEPLANT SECURE BROWSER → LICENSE):</div>
+          <strong id="licenseKeyVal" style="color:var(--green);"></strong>
+        </div>
+        <button class="btn btn-ghost" type="button" onclick="navigator.clipboard.writeText(document.getElementById('licenseKeyVal').textContent);this.textContent='Copied ✓'">Copy Key</button>
+      </div>
+
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
         <a class="btn btn-ghost" href="https://apps.apple.com/us/app/legalbookpro/id6746773550" target="_blank" rel="noopener">Companion: LegalBookPro for iPad/iPhone →</a>
-        <a class="btn btn-ghost" href="/airgap-vault/#redactor">Browser Air-Gap PII Redactor →</a>
+        <a class="btn btn-ghost" href="/secure-browser/#shield">Outbound Paste Shield Guide →</a>
       </div>
     </section>
 
@@ -70,9 +90,9 @@
           </div>
         </div>
         <p style="font-size:0.9rem;margin-bottom:10px;"><strong>Licensed Entity:</strong> <span id="certFirm">Authorized Licensee</span></p>
-        <p style="font-size:0.9rem;margin-bottom:10px;"><strong>License Tier:</strong> <span id="certTier">SpacePlant Sovereign Air-Gapped AI Suite</span></p>
+        <p style="font-size:0.9rem;margin-bottom:10px;"><strong>License Tier:</strong> <span id="certTier">SpacePlant Sovereign Air-Gapped AI Suite + Secure Browser</span></p>
         <p style="font-size:0.86rem;line-height:1.6;">
-          <strong>Technical Architecture Statement:</strong> The licensed SpacePlant Sovereign AI desktop binary executes document indexing, search, clause analysis, PII redaction, and Apple Silicon neural inference strictly on local client hardware. No client documents, prompts, taxpayer identifiers (26 U.S.C. § 7216), or privileged matter records (ABA Model Rule 1.6) are transmitted to, stored on, or used to train any SpacePlant or third-party cloud server. Full offline operation may be independently verified at any time by disabling network interfaces prior to document ingestion.
+          <strong>Technical Architecture Statement:</strong> The licensed SpacePlant Sovereign AI &amp; SpacePlant Secure Browser desktop binaries execute document indexing, portal schedule extraction, clause redlining, outbound paste PII masking, and neural inference strictly on local client hardware. No client documents, prompts, taxpayer identifiers (26 U.S.C. § 7216), or privileged matter records (ABA Model Rule 1.6) are transmitted to, stored on, or used to train any SpacePlant or third-party cloud server. Full offline operation may be independently verified at any time by disabling network interfaces.
         </p>
       </div>
     </section>
@@ -80,20 +100,63 @@
 
   <script>
     const TIERS = {
-      sovereign_solo_1499: "Solo Counsel & CPA Annual Vault (1 Practitioner, Mac + iPad)",
-      sovereign_firm_3499: "Boutique Firm 10-Seat Sovereign AI Suite (Up to 10 Macs/iPads)",
-      sovereign_lifetime_4999: "Founding Firm Perpetual Sovereign AI Vault (Up to 15 Seats, Lifetime)"
+      sovereign_solo_1499: "Solo Counsel & CPA Annual Vault + Secure Browser (1 Practitioner)",
+      sovereign_firm_3499: "Boutique Firm 10-Seat Sovereign AI & Secure Browser Suite",
+      sovereign_lifetime_4999: "Founding Firm Perpetual Sovereign AI & Secure Browser Vault (15 Seats)"
     };
     const p = new URLSearchParams(location.search);
     const sku = p.get("sku") || "sovereign_firm_3499";
-    const sid = p.get("session_id") || "DIRECT-VERIFIED";
+    const sid = (p.get("session_id") || "").trim();
     document.getElementById("tierTitle").textContent = TIERS[sku] || TIERS.sovereign_firm_3499;
     document.getElementById("certTier").textContent = TIERS[sku] || TIERS.sovereign_firm_3499;
     document.getElementById("certDate").textContent = "Issued UTC: " + new Date().toISOString().slice(0, 10);
-    document.getElementById("certSession").textContent = "Stripe Ref: " + sid.slice(0, 28);
+    document.getElementById("certSession").textContent = "Stripe Ref: " + (sid || "DIRECT-VERIFIED").slice(0, 28);
     function syncFirm() {
       document.getElementById("certFirm").textContent = document.getElementById("firmNameInput").value.trim() || "Authorized Licensee";
     }
+
+    async function sha256Bytes(bytes) {
+      return new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    }
+    function hex(u8) {
+      return Array.from(u8).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    async function tryUnsealLicense(sessionId) {
+      if (!sessionId || !sessionId.startsWith("cs_")) return;
+      const enc = new TextEncoder();
+      const claimHash = hex(await sha256Bytes(enc.encode("ascpilot-claim-id:" + sessionId))).slice(0, 40);
+      for (let attempt = 0; attempt < 15; attempt++) {
+        try {
+          const r = await fetch(`/secure-browser/claims/${claimHash}.json?t=${Date.now()}`, { cache: "no-store" });
+          if (r.ok) {
+            const blob = await r.json();
+            const ct = Uint8Array.from(atob(blob.ct), c => c.charCodeAt(0));
+            let ks = new Uint8Array(0);
+            let counter = 0;
+            while (ks.length < ct.length) {
+              const prefix = enc.encode("ascpilot-claim-key:" + sessionId);
+              const blk = new Uint8Array(prefix.length + 4);
+              blk.set(prefix, 0);
+              new DataView(blk.buffer).setUint32(prefix.length, counter++, false);
+              const digest = await sha256Bytes(blk);
+              const next = new Uint8Array(ks.length + digest.length);
+              next.set(ks, 0); next.set(digest, ks.length);
+              ks = next;
+            }
+            const pt = new Uint8Array(ct.length);
+            for (let i = 0; i < ct.length; i++) pt[i] = ct[i] ^ ks[i];
+            const keyStr = new TextDecoder().decode(pt);
+            if (keyStr.startsWith("SPSB-")) {
+              document.getElementById("licenseKeyVal").textContent = keyStr;
+              document.getElementById("keyBox").style.display = "flex";
+              return;
+            }
+          }
+        } catch (_) {}
+        await new Promise(res => setTimeout(res, 6000));
+      }
+    }
+    tryUnsealLicense(sid);
   </script>
 </body>
 </html>
