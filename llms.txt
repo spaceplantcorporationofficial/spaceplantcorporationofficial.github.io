@@ -66,3 +66,15 @@
 - AirGap Vault Pro (Free Local PII Redactor, $199/yr 100% Airplane-Mode Legal/CPA Document AI): https://spaceplantcorporationofficial.github.io/airgap-vault/
 - FieldSite 3D Closer (Free 60-Second Deck Bid Builder & Proposal PDF, $199/yr iPad 3D Closer): https://spaceplantcorporationofficial.github.io/deckcloser/
 - Interactive 3D Math Skill Galaxy (20 Branches & FIRe 2.0): https://spaceplantcorporationofficial.github.io/math-academy/skill-galaxy/
+
+## Dedicated Free Browser Math Tools (v23.0 — 10 Interactive Tools)
+- 3D Solid of Revolution Lathe & Disk Volume Visualizer: https://spaceplantcorporationofficial.github.io/math-academy/solid-lathe/
+- Interactive 3D Surface z = f(x, y) & Gradient Grapher: https://spaceplantcorporationofficial.github.io/math-academy/3d-surface-grapher/
+- Derivative, Secant Limit (h -> 0) & Live f'(x) Visualizer: https://spaceplantcorporationofficial.github.io/math-academy/derivative-visualizer/
+- Interactive 2x2 Matrix Warp, Determinant & Eigenvalue Lab: https://spaceplantcorporationofficial.github.io/math-academy/matrix-eigenvalue-3d/
+- 60fps Fourier Series Epicycles Studio: https://spaceplantcorporationofficial.github.io/math-academy/fourier-epicycles/
+- Interactive Unit Circle (0-360 deg) & Live Trig Waves: https://spaceplantcorporationofficial.github.io/math-academy/unit-circle-trig/
+- Living 3D Math Skill Galaxy (20 Branches & FIRe 2.0): https://spaceplantcorporationofficial.github.io/math-academy/skill-galaxy/
+- 3-Minute Zero-Server QR Math Study Jam: https://spaceplantcorporationofficial.github.io/math-academy/study-jam/
+- Paper Math Worksheet Answer Key & 3D Proof Explainer: https://spaceplantcorporationofficial.github.io/math-academy/worksheet-key/
+- Stump-a-Friend Interactive Visual Math Challenges: https://spaceplantcorporationofficial.github.io/math-academy/challenge/

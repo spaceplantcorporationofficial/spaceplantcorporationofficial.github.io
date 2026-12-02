@@ -980,9 +980,167 @@
     return Math.max(18, Math.min(100, Math.round(100 * Math.exp(-d / (s * 1.45)))));
   }
 
+  // --- v23.0 4 HIGH-SEO INTERACTIVE CALCULATOR ENGINES ---
+  const DERIVATIVE_PRESETS = [
+    { id: "cubic", title: "Cubic Peaks", formula: "0.35*x^3 - 1.4*x" },
+    { id: "sine", title: "Sine Wave", formula: "1.8*sin(x)" },
+    { id: "parabola", title: "Parabola", formula: "0.5*x^2 - x" },
+    { id: "well", title: "Double Well", formula: "0.18*x^4 - 0.9*x^2 + 0.5" },
+    { id: "exp", title: "Exponential", formula: "0.65*exp(0.55*x) - 0.8" },
+  ];
+
+  function evalDerivativeAt(expr, x0, hSecant = 0.8) {
+    const y0 = evalExpr(expr, { x: x0 });
+    if (!Number.isFinite(y0)) return null;
+    const eps = 1e-4;
+    const yp = evalExpr(expr, { x: x0 + eps });
+    const ym = evalExpr(expr, { x: x0 - eps });
+    if (!Number.isFinite(yp) || !Number.isFinite(ym)) return null;
+    const slope = (yp - ym) / (2 * eps);
+    const h = Math.abs(hSecant) < 1e-4 ? 1e-4 : hSecant;
+    const yH = evalExpr(expr, { x: x0 + h });
+    const secantSlope = Number.isFinite(yH) ? (yH - y0) / h : slope;
+    const b = y0 - slope * x0;
+    const bStr = b >= 0 ? `+ ${b.toFixed(2)}` : `- ${Math.abs(b).toFixed(2)}`;
+    return {
+      x: x0,
+      y: y0,
+      slope,
+      h,
+      yH: Number.isFinite(yH) ? yH : y0,
+      secantSlope,
+      tangentEq: `y = ${slope.toFixed(2)}x ${bStr}`,
+    };
+  }
+
+  function analyzeMatrix2x2(a, b, c, d) {
+    const det = a * d - b * c;
+    const trace = a + d;
+    const disc = trace * trace - 4 * det;
+    const eigenvectors = [];
+    let eigenvalues = [];
+    if (disc >= -1e-9) {
+      const sq = Math.sqrt(Math.max(0, disc));
+      const l1 = 0.5 * (trace + sq);
+      const l2 = 0.5 * (trace - sq);
+      eigenvalues = [l1, l2];
+      const pushVec = (lam) => {
+        let vx = b, vy = lam - a;
+        if (Math.hypot(vx, vy) < 1e-5) { vx = lam - d; vy = c; }
+        if (Math.hypot(vx, vy) < 1e-5) { vx = 1; vy = 0; }
+        const len = Math.hypot(vx, vy) || 1;
+        eigenvectors.push({ lambda: lam, x: vx / len, y: vy / len });
+      };
+      pushVec(l1);
+      if (Math.abs(l1 - l2) > 1e-4) pushVec(l2);
+      else if (Math.abs(b) < 1e-5 && Math.abs(c) < 1e-5) eigenvectors.push({ lambda: l2, x: 0, y: 1 });
+      return {
+        det,
+        trace,
+        disc,
+        isRealEigen: true,
+        eigenvalues,
+        eigenLabel: `λ₁ = ${l1.toFixed(2)}, λ₂ = ${l2.toFixed(2)}`,
+        eigenvectors,
+      };
+    }
+    const re = 0.5 * trace;
+    const im = 0.5 * Math.sqrt(-disc);
+    return {
+      det,
+      trace,
+      disc,
+      isRealEigen: false,
+      eigenvalues: [{ re, im }, { re, im: -im }],
+      eigenLabel: `λ = ${re.toFixed(2)} ± ${im.toFixed(2)}i (Rotation)`,
+      eigenvectors: [],
+    };
+  }
+
+  function computeFourierTerms(preset, nHarmonics) {
+    const nMax = Math.max(1, Math.min(20, Math.round(Number(nHarmonics) || 5)));
+    const terms = [];
+    for (let k = 0; k < nMax; k++) {
+      if (preset === "sawtooth") {
+        const n = k + 1;
+        const amp = (2 * (n % 2 === 1 ? 1 : -1)) / (n * Math.PI);
+        terms.push({ freq: n, amp, phase: 0 });
+      } else if (preset === "triangle") {
+        const n = 2 * k + 1;
+        const sign = k % 2 === 0 ? 1 : -1;
+        const amp = (8 * sign) / (Math.PI * Math.PI * n * n);
+        terms.push({ freq: n, amp, phase: 0 });
+      } else if (preset === "pulse") {
+        const n = k + 1;
+        const amp = (1.15 / n) * Math.sin(n * Math.PI * 0.25);
+        terms.push({ freq: n, amp, phase: 0 });
+      } else {
+        // square wave default
+        const n = 2 * k + 1;
+        const amp = 4 / (n * Math.PI);
+        terms.push({ freq: n, amp, phase: 0 });
+      }
+    }
+    return terms;
+  }
+
+  function evalFourierAt(preset, nHarmonics, theta) {
+    const terms = computeFourierTerms(preset, nHarmonics);
+    let x = 0, y = 0;
+    const chain = [];
+    for (const t of terms) {
+      const angle = t.freq * theta + t.phase;
+      const nx = x + t.amp * Math.cos(angle);
+      const ny = y + t.amp * Math.sin(angle);
+      chain.push({ cx: x, cy: y, radius: Math.abs(t.amp), nx, ny, freq: t.freq });
+      x = nx; y = ny;
+    }
+    return { x, y, chain };
+  }
+
+  const SPECIAL_RAD_LABELS = {
+    0: "0", 30: "π/6", 45: "π/4", 60: "π/3", 90: "π/2",
+    120: "2π/3", 135: "3π/4", 150: "5π/6", 180: "π",
+    210: "7π/6", 225: "5π/4", 240: "4π/3", 270: "3π/2",
+    300: "5π/3", 315: "7π/4", 330: "11π/6", 360: "2π",
+  };
+
+  function analyzeUnitCircle(degRaw) {
+    const deg = ((Number(degRaw) % 360) + 360) % 360;
+    const rad = (deg * Math.PI) / 180;
+    const s = Math.sin(rad);
+    const c = Math.cos(rad);
+    const tanDefined = Math.abs(c) > 1e-6;
+    const t = tanDefined ? s / c : null;
+    const roundedDeg = Math.round(deg);
+    const radLabel = Math.abs(deg - roundedDeg) < 0.05 && SPECIAL_RAD_LABELS[roundedDeg]
+      ? SPECIAL_RAD_LABELS[roundedDeg]
+      : `${(deg / 180).toFixed(2)}π (${rad.toFixed(3)} rad)`;
+    let quadrant = "Axis";
+    if (deg > 0 && deg < 90) quadrant = "Quadrant I (+, +)";
+    else if (deg > 90 && deg < 180) quadrant = "Quadrant II (−, +)";
+    else if (deg > 180 && deg < 270) quadrant = "Quadrant III (−, −)";
+    else if (deg > 270 && deg < 360) quadrant = "Quadrant IV (+, −)";
+    return {
+      deg,
+      rad,
+      radLabel,
+      sin: s,
+      cos: c,
+      tan: t,
+      tanLabel: tanDefined ? t.toFixed(4) : "Undefined (Vertical Asymptote)",
+      quadrant,
+      identityCheck: s * s + c * c,
+    };
+  }
+
   function searchCommands(query) {
     const q = String(query || "").trim().toLowerCase();
     const studios = [
+      { id: "tab:derivative", title: "Derivative & Tangent Slope Visualizer", sub: "Scrub x₀, shrink secant h → 0 & compare f(x) vs live f'(x)", action: { type: "tab", tab: "derivative" } },
+      { id: "tab:matrix3d", title: "2×2 Matrix Warp & Eigenvalue Lab", sub: "Warp basis vectors î, ĵ, inspect det(A) area & live real eigenvectors", action: { type: "tab", tab: "matrix3d" } },
+      { id: "tab:fourier", title: "Fourier Series Epicycles Studio (60fps)", sub: "Spin N = 1..15 nested harmonic circles to trace square & sawtooth waves", action: { type: "tab", tab: "fourier" } },
+      { id: "tab:unitcircle", title: "Unit Circle & Live Trig Wave Explorer", sub: "Scrub 0°–360° with exact π radians, sin/cos/tan triangle & live waves", action: { type: "tab", tab: "unitcircle" } },
       { id: "tab:xray", title: "2-Min Adaptive Math Grade-Level X-Ray (IRT)", sub: "Pinpoint exact Grade Level, Projected SAT /800 & Top-3 Hidden Blockers", action: { type: "tab", tab: "xray" } },
       { id: "tab:galaxy", title: "Interactive 3D Skill Galaxy (20 Branches & FIRe 2.0)", sub: "Orbit all 20 math branches Grade 1 → Proofs & simulate FIRe 2.0 decay", action: { type: "tab", tab: "galaxy" } },
       { id: "tab:jam", title: "3-Minute Zero-Server QR Study Jam", sub: "Race the exact same seeded 5-question sprint with classmates or friends", action: { type: "tab", tab: "jam" } },
@@ -1038,6 +1196,12 @@
     proofIdForMachine,
     SKILL_GALAXY_BRANCHES,
     computeGalaxyRetention,
+    DERIVATIVE_PRESETS,
+    evalDerivativeAt,
+    analyzeMatrix2x2,
+    computeFourierTerms,
+    evalFourierAt,
+    analyzeUnitCircle,
     areEquivalent,
     computeSeal,
     scoreBenchmark,

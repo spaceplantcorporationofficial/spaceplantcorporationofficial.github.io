@@ -1,0 +1,3161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6839847702" />
+  <meta property="og:title" content="Warp 2D Space Live & Spot Real Eigenvectors & Determinant Area (Zero Login)" />
+  <meta property="og:description" content="Slide 2×2 matrix entries [a, b; c, d] to watch the coordinate grid and basis vectors î, ĵ warp live, inspect signed determinant area det(A), and visualize real eigenvector lines or complex rotations." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/math-academy/og/og-matrix-eigen.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/math-academy/matrix-eigenvalue-3d/" />
+  <title>Free Interactive 2×2 Matrix Transformation, Determinant & Eigenvalue Visualizer — SpacePlant</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "WebApplication",
+    "LearningResource"
+  ],
+  "name": "Free Interactive 2×2 Matrix Transformation, Determinant & Eigenvalue Visualizer — SpacePlant",
+  "description": "Slide 2×2 matrix entries [a, b; c, d] to watch the coordinate grid and basis vectors î, ĵ warp live, inspect signed determinant area det(A), and visualize real eigenvector lines or complex rotations.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web, iOS, iPadOS, macOS, ChromeOS",
+  "isAccessibleForFree": true,
+  "educationalUse": "Interactive Visual Mathematics",
+  "about": "Linear Algebra, Matrix Transformations, Determinant Area, Eigenvalues and Eigenvectors",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://spaceplantcorporationofficial.github.io/math-academy/matrix-eigenvalue-3d/",
+  "image": "https://spaceplantcorporationofficial.github.io/math-academy/og/og-matrix-eigen.png",
+  "downloadUrl": "https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=abd0e36f-543a-4bac-a8ea-65a3e8eb5c52"
+}
+  </script>
+  <meta name="description" content="Slide 2×2 matrix entries [a, b; c, d] to watch the coordinate grid and basis vectors î, ĵ warp live, inspect signed determinant area det(A), and visualize real eigenvector lines or complex rotations." />
+  <style>
+    :root {
+      --bg: #050d16; --surface: #0c1928; --surface-2: #122438;
+      --emerald: #34d399; --gold: #fbbf24; --sky: #38bdf8; --violet: #c084fc; --coral: #fb7185;
+      --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0e2438 0%, var(--bg) 60%);
+      color: var(--text); min-height: 100vh; line-height: 1.5;
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 22px; border-bottom: 1px solid var(--border); background: rgba(5,13,22,0.92); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .badge { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(52,211,153,0.16); color: var(--emerald); border: 1px solid rgba(52,211,153,0.35); }
+    .badge.gold { background: rgba(251,191,36,0.16); color: var(--gold); border-color: rgba(251,191,36,0.4); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    nav button {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    nav button.active { background: var(--emerald); color: #041019; border-color: var(--emerald); }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 18px 72px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 18px; }
+    .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; background: linear-gradient(135deg, rgba(52,211,153,0.15), rgba(56,189,248,0.09)); }
+    .app-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-radius: 16px; margin-bottom: 16px;
+      background: linear-gradient(90deg, rgba(251,191,36,0.14), rgba(52,211,153,0.14));
+      border: 1px solid rgba(251,191,36,0.35);
+    }
+    h1, h2, h3 { margin: 0 0 8px; letter-spacing: -0.02em; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .cta {
+      background: var(--emerald); color: #041019; border: none; padding: 11px 18px; border-radius: 999px;
+      font-weight: 900; font-size: 0.88rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cta.gold { background: var(--gold); color: #041019; }
+    .cta.sky { background: var(--sky); color: #041019; }
+    .cta.coral { background: var(--coral); color: #041019; }
+    .cta.ghost { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .eq-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.38rem; font-weight: 900;
+      color: var(--emerald); background: #040a12; border: 1px solid rgba(52,211,153,0.35);
+      border-radius: 14px; padding: 16px; text-align: center; margin: 12px 0;
+    }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice-btn {
+      background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border);
+      padding: 13px; border-radius: 12px; font-weight: 800; font-family: ui-monospace, monospace; font-size: 1rem; cursor: pointer;
+    }
+    .choice-btn:hover { border-color: var(--emerald); background: rgba(52,211,153,0.14); }
+    input[type="text"], select {
+      width: 100%; background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 14px; font-size: 0.96rem; font-family: ui-monospace, monospace;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pill { font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--text); }
+    .feedback { padding: 14px; border-radius: 14px; margin-top: 12px; font-weight: 700; }
+    .feedback.ok { background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.45); color: #a7f3d0; }
+    .feedback.warn { background: rgba(251,191,36,0.14); border: 1px solid rgba(251,191,36,0.45); color: #fde68a; }
+    .hidden { display: none !important; }
+    .bar-track { height: 18px; background: rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; flex: 1; }
+    .bar-fill { height: 100%; border-radius: 8px; transition: width 0.2s ease; }
+    .proof-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .proof-pills button {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 12px; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+    }
+    .proof-pills button.active { background: var(--gold); color: #041019; border-color: var(--gold); }
+    .cinema-canvas {
+      width: 100%; height: 340px; display: block; border-radius: 16px;
+      background: radial-gradient(circle at center, #0d2238 0%, #040a12 100%);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .heatmap-table { width: 100%; border-collapse: separate; border-spacing: 6px; margin-top: 12px; }
+    .heatmap-table th, .heatmap-table td { padding: 10px 8px; text-align: center; border-radius: 10px; font-size: 0.82rem; font-weight: 800; }
+    .heatmap-table th { background: rgba(255,255,255,0.07); color: var(--muted); }
+    .cell-ok { background: rgba(52,211,153,0.22); color: #a7f3d0; border: 1px solid rgba(52,211,153,0.45); }
+    .cell-trap { background: rgba(251,113,133,0.24); color: #fecdd3; border: 1px solid rgba(251,113,133,0.55); cursor: pointer; }
+    .cell-miss { background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); cursor: pointer; }
+    .cmd-backdrop {
+      position: fixed; inset: 0; background: rgba(2,8,16,0.75); backdrop-filter: blur(8px);
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 10vh; z-index: 60;
+    }
+    .cmd-modal {
+      width: min(640px, 92vw); background: #0c1928; border: 1px solid rgba(52,211,153,0.45);
+      border-radius: 20px; padding: 18px; box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+    }
+    .cmd-item {
+      width: 100%; text-align: left; background: rgba(255,255,255,0.04); border: 1px solid transparent;
+      color: var(--text); padding: 10px 14px; border-radius: 12px; cursor: pointer; margin-top: 6px;
+    }
+    .cmd-item:hover { background: rgba(52,211,153,0.14); border-color: rgba(52,211,153,0.45); }
+    .transcript-paper { background: #fbfbf7; color: #111827; border: 4px double #14532d; border-radius: 14px; padding: 28px; }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { border: none; padding: 0; background: #fff; }
+    }
+  </style>
+  <script>window.SP_DEFAULT_TAB = "matrix3d";</script>
+</head>
+<body>
+  <header class="no-print">
+    <div class="brand">
+      <span>SpacePlant Math Academy</span>
+      <span class="badge">v23.0 Web & Chromebook</span>
+    </div>
+    <nav id="navTabs">
+      <button data-tab="xray">2m Grade X-Ray</button>
+      <button data-tab="galaxy">3D Skill Galaxy</button>
+      <button data-tab="jam">3m QR Jam</button>
+      <button data-tab="lathe">3D Solid Lathe</button>
+      <button data-tab="worksheet">Paper Key QR</button>
+      <button data-tab="challenge">Play Challenge</button>
+      <button data-tab="surface3d">3D Surface Lab</button>
+      <button data-tab="derivative">Derivative Lab</button>
+      <button data-tab="matrix3d">Matrix &amp; Eigen</button>
+      <button data-tab="fourier">Fourier Epicycles</button>
+      <button data-tab="unitcircle">Unit Circle Trig</button>
+      <button data-tab="steps">Step Checker</button>
+      <button data-tab="lab3d">3D Desk Lab</button>
+      <button data-tab="cinema" class="active">Visual Proof Cinema</button>
+      <button data-tab="heatmap">Live Classroom Quiz</button>
+      <button data-tab="autopilot">14m Autopilot</button>
+      <button data-tab="studio9">Graph & Worksheets</button>
+      <button data-tab="cas">CAS Studio</button>
+      <button data-tab="missions">Missions</button>
+      <button data-tab="benchmark">Pre/Post</button>
+      <button data-tab="transcript">Transcript PDF</button>
+      <button data-tab="licenses">Family & ESA</button>
+      <button id="openCmdBtn" class="cta ghost" style="padding: 6px 12px; font-size: 0.78rem;">Jump (Cmd+K)</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Native Apple Edition Conversion Funnel -->
+    <div class="app-banner no-print">
+      <div>
+        <strong style="color: var(--gold);">Try Live in Your Browser — Then Unlock All 120 Topics, 20 Live 3D Proof Machines + AR Trophy Room &amp; Parent Growth PDF</strong>
+        <div class="muted" style="font-size: 0.82rem;">iPhone, iPad &amp; Mac Native App · 100% Private On-Device SI · Zero Ads · Zero Student Accounts · Up to 6 Family Profiles</div>
+      </div>
+      <div class="row">
+        <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Join iOS Public Beta (Free) →</a>
+        <a class="cta ghost" href="../SPACEPLANT-ESA-SCHOOL-PO-AND-PRIVACY-PACKET.pdf" target="_blank" rel="noopener">Download ESA / School PO PDF</a>
+      </div>
+    </div>
+
+    <section class="card hero no-print">
+      <div style="max-width: 650px;">
+        <div class="row" style="margin-bottom: 8px;">
+          <span class="pill" id="xpBadge">XP: 120</span>
+          <span class="pill" id="syllabusPill">US · Common Core, SAT & AP</span>
+          <span class="pill">Zero Servers · COPPA / FERPA Clean</span>
+        </div>
+        <h1>See Math Click in 60fps — On Any Chromebook, Mac, iPad, or iPhone.</h1>
+        <p class="muted">Scrub 8 interactive visual proofs, host zero-server classroom quizzes with instant misconception heatmaps, plot curves, verify algebra offline, and print sealed mastery transcripts.</p>
+      </div>
+      <div class="row">
+        <select id="syllabusSelect" aria-label="Global Exam Syllabus" style="width: auto; min-width: 220px;"></select>
+        <button class="cta gold" onclick="switchTab('xray')">Free 2m Grade X-Ray →</button>
+        <button class="cta" onclick="switchTab('autopilot')">Start 14m Autopilot</button>
+      </div>
+    </section>
+
+    <!-- TAB -1 (FREE VIRAL LEAD MAGNET): v12.0 2-MIN ADAPTIVE MATH GRADE-LEVEL X-RAY (IRT) -->
+    <section id="tab-xray" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">FREE 2-MINUTE ADAPTIVE MATH GRADE-LEVEL X-RAY (IRT)</span>
+          <h2 style="margin-top: 8px;">Pinpoint Your True Grade Level &amp; Top-3 Hidden Math Blockers</h2>
+          <p class="muted">8 computer-adaptive Rasch IRT questions dynamically calibrate difficulty from Grade 3 through AP Calculus &amp; Linear Algebra — 100% client-side, zero sign-up.</p>
+        </div>
+        <div class="row">
+          <span class="pill" id="xrStepPill" style="color: var(--sky);">Question 1 / 8</span>
+          <span class="pill" id="xrDiffPill" style="color: var(--gold);">Live Target: Grade 8.4</span>
+          <button class="cta ghost" id="xrRestartBtn" style="padding: 7px 12px; font-size: 0.8rem;">Restart X-Ray</button>
+        </div>
+      </div>
+
+      <div style="margin: 14px 0;">
+        <div class="row" style="justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px;">
+          <span>Adaptive Calibration Meter (Grade 3 → College STEM)</span>
+          <strong id="xrThetaLabel" style="color: var(--emerald);">θ = +0.00</strong>
+        </div>
+        <div class="bar-track" style="height: 12px;">
+          <div id="xrMeterFill" class="bar-fill" style="width: 45%; background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24);"></div>
+        </div>
+      </div>
+
+      <div id="xrQuestionPane">
+        <div class="row" style="margin-bottom: 6px;">
+          <span class="pill" id="xrBranch" style="color: var(--emerald);">Geometry</span>
+          <span class="muted" id="xrPrompt">Hypotenuse with legs 6 and 8:</span>
+        </div>
+        <div class="eq-box" id="xrEquation">c = √(6² + 8²)</div>
+        <div class="choices" id="xrChoices"></div>
+      </div>
+
+      <div id="xrResultPane" class="hidden" style="margin-top: 14px;">
+        <div class="grid-2">
+          <div class="card" style="background: rgba(52,211,153,0.10); border-color: rgba(52,211,153,0.45); margin: 0;">
+            <span class="pill" style="color: var(--emerald);">CERTIFIED ADAPTIVE X-RAY REPORT</span>
+            <h2 id="xrGradeOut" style="font-size: 2rem; color: var(--emerald); margin-top: 10px;">Grade 10.5</h2>
+            <div class="row" style="margin: 10px 0;">
+              <span class="pill" id="xrSatOut" style="color: var(--gold);">Projected SAT Math: 650–690 / 800</span>
+              <span class="pill" id="xrPctOut" style="color: var(--sky);">78th Percentile</span>
+              <span class="pill" id="xrSealOut">Seal: SPXR-0000-0000</span>
+            </div>
+            <p class="muted" id="xrScoreDetail" style="margin-bottom: 12px;"></p>
+            <div class="row">
+              <button class="cta" id="xrCopyShareBtn">Copy Shareable Grade X-Ray</button>
+              <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Unlock Full 3D Desk AR &amp; Cognitive Brain (iOS Beta) →</a>
+            </div>
+          </div>
+          <div class="card" style="background: rgba(251,113,133,0.08); border-color: rgba(251,113,133,0.40); margin: 0;">
+            <span class="pill" style="color: var(--coral);">TOP-3 HIDDEN PREREQUISITE BLOCKERS</span>
+            <div id="xrBlockersList" style="display: grid; gap: 10px; margin-top: 12px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB -0.97: v20.0 LIVING 3D SKILL GALAXY (20 BRANCHES + FIRe 2.0 DECAY & PREREQUISITE RIPPLE) -->
+    <section id="tab-galaxy" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVING 3D SKILL CONSTELLATION · GRADE 1 TO PROOFS · FIRe 2.0</span>
+          <h2 style="margin-top: 8px;">Orbit All 20 Branches of Mathematics &amp; Rescue Fading Stars</h2>
+          <p class="muted">Drag the 3D galaxy to orbit all 20 branches connected by prerequisite links. Slide the FIRe 2.0 Memory Decay clock forward, then rescue a fading star to watch emerald credit ripple backwards into every prerequisite!</p>
+        </div>
+        <div class="row">
+          <button class="cta" id="gxRescueBtn">Rescue Selected Star (+Ripple)</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Unlock Voice Feynman Gold &amp; 3D Galaxy on iPhone/iPad/Mac →</a>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div>
+          <canvas id="gxCanvas" class="cinema-canvas" width="560" height="340" style="height: 340px; cursor: grab;"></canvas>
+          <div class="row" style="margin-top: 10px;">
+            <span class="muted" style="font-weight: 800;">FIRe 2.0 Time-Travel (+Days Without Practice): <strong id="gxDayVal" style="color: var(--gold);">+0 days</strong></span>
+            <input id="gxDaySlider" type="range" min="0" max="28" value="0" style="flex: 1; accent-color: var(--gold);" />
+          </div>
+        </div>
+        <div class="card" style="margin: 0; background: rgba(255,255,255,0.03);">
+          <span class="pill" id="gxStarTier" style="color: var(--gold);">TIER 3 · SELECTED STAR</span>
+          <h3 id="gxStarTitle" style="margin-top: 8px; font-size: 1.4rem;">Calculus</h3>
+          <div class="eq-box" id="gxStarFormula" style="font-size: 1.05rem;">∫ₐᵇ f'(x) dx = f(b) − f(a)</div>
+          <div class="row" style="margin-bottom: 10px;">
+            <span class="pill" id="gxStarRet" style="color: var(--emerald);">Memory Retention: 78%</span>
+            <span class="pill" id="gxStarPrereq" style="color: var(--sky);">Prerequisites: Pre-Calculus</span>
+          </div>
+          <div id="gxBranchPills" class="proof-pills" style="max-height: 118px; overflow-y: auto;"></div>
+          <div class="row" style="margin-top: 10px;">
+            <button class="cta sky" id="gxOpenProofBtn">Watch Live Visual Proof →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB -0.95: v17.0 ZERO-SERVER 3-MINUTE QR STUDY JAM -->
+    <section id="tab-jam" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold" id="jmRoomBadge">3-MINUTE ZERO-SERVER QR STUDY JAM · ROOM SP-7K2M</span>
+          <h2 id="jmTitle" style="margin-top: 8px;">Algebra &amp; SAT Sprint — 5 Synchronized Questions</h2>
+          <p class="muted" id="jmSub">Everyone who scans the Jam QR or opens this room link races the exact same 5 seeded problems simultaneously — zero accounts, zero servers.</p>
+        </div>
+        <div class="row">
+          <span class="pill" id="jmClock" style="color: var(--gold);">⏱ 3:00</span>
+          <button class="cta sky" id="jmCopyBtn">Copy Jam Room Link</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Host With Live QR on iPad/iPhone →</a>
+        </div>
+      </div>
+
+      <div id="jmPackPills" class="proof-pills"></div>
+
+      <div id="jmQuestionPane">
+        <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
+          <span class="pill" id="jmStepPill" style="color: var(--emerald);">Question 1 / 5</span>
+          <span class="pill" id="jmScorePill" style="color: var(--sky);">Score: 0 / 5</span>
+        </div>
+        <div class="muted" id="jmPrompt" style="font-weight: 700;">Solve cleanly for x:</div>
+        <div class="eq-box" id="jmEq">3x + 7 = 22</div>
+        <div class="choices" id="jmChoices"></div>
+      </div>
+
+      <div id="jmDonePane" class="hidden" style="margin-top: 12px;">
+        <div class="feedback ok" id="jmFinalBanner">Jam Complete!</div>
+        <div id="jmSlipReveal" class="feedback warn hidden" style="margin-top: 10px;"></div>
+        <div class="row" style="margin-top: 12px;">
+          <button class="cta" id="jmRestartBtn">Race Fresh 5Q Seed</button>
+          <button class="cta gold hidden" id="jmProofRevealBtn">Watch Live Visual Proof Reveal →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB -0.92: v18.0 ZERO-SERVER PRINTED WORKSHEET ANSWER KEY & 3D EXPLAINER -->
+    <section id="tab-worksheet" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold" id="wkSheetBadge">PAPER WORKSHEET KEY · SHEET WS-18042</span>
+          <h2 id="wkTitle" style="margin-top: 8px;">Interactive Answer Key &amp; 3D Visual Proof Explainer</h2>
+          <p class="muted" id="wkSub">Scanned straight from a printed SpacePlant paper worksheet — reveal official answers, inspect Socratic hints, or launch the live 3D Visual Proof for any missed question with zero accounts.</p>
+        </div>
+        <div class="row">
+          <button class="cta sky" id="wkToggleAnswersBtn">Hide Answers</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Print Custom Sheets on iPad/iPhone →</a>
+        </div>
+      </div>
+
+      <div id="wkScoreStrip" class="feedback ok" style="margin-bottom: 12px;">Tap any missed question below to unlock its Socratic hint &amp; 1-tap 3D Visual Proof repair.</div>
+      <div id="wkItemsList" style="display: grid; gap: 10px;"></div>
+    </section>
+
+    <!-- TAB -0.9: v16.0 2D-CURVE-TO-3D SOLID-OF-REVOLUTION LATHE -->
+    <section id="tab-lathe" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVE 60FPS 2D → 360° 3D SOLID-OF-REVOLUTION LATHE</span>
+          <h2 style="margin-top: 8px;">Draw or Type r(x) — Spin a 3D Solid &amp; Compute V = π∫r(x)² dx Live</h2>
+          <p class="muted">Draw your own 2D curve on the sketch pad below (or type any formula), drag the 3D viewport to orbit 360°, and mint a zero-server Challenge link to stump friends.</p>
+        </div>
+        <div class="row">
+          <button class="cta sky" id="ltChallengeBtn">Mint Challenge Link</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Place Spun Solid on Desk in AR (iOS Beta) →</a>
+        </div>
+      </div>
+
+      <div id="ltPresets" class="proof-pills"></div>
+
+      <div class="row" style="margin-bottom: 10px;">
+        <strong style="font-family: ui-monospace, monospace; color: var(--gold);">r(x) =</strong>
+        <input id="ltFormula" type="text" value="0.42*sin(x*1.65) + 0.85" style="flex: 1; min-width: 220px;" aria-label="Solid of revolution radius formula" />
+        <button class="cta ghost" id="ltClearDrawBtn" style="padding: 8px 13px; font-size: 0.8rem;">Use Formula</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="muted" style="font-size: 0.78rem; margin-bottom: 6px; font-weight: 800;">DRAW 2D CURVE PROFILE (MOUSE OR TOUCH)</div>
+          <canvas id="ltDrawCanvas" class="cinema-canvas" width="460" height="220" style="height: 220px; cursor: crosshair;"></canvas>
+        </div>
+        <div>
+          <div class="muted" style="font-size: 0.78rem; margin-bottom: 6px; font-weight: 800;">LIVE 3D REVOLVED SOLID (DRAG TO ORBIT)</div>
+          <canvas id="lt3DCanvas" class="cinema-canvas" width="460" height="220" style="height: 220px; cursor: grab;"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="row">
+          <strong style="font-size: 0.84rem; min-width: 112px;">Spin: <span id="ltSweepOut" style="color: var(--emerald);">315°</span></strong>
+          <input id="ltSweep" type="range" min="20" max="360" step="5" value="315" style="flex: 1;" aria-label="Lathe sweep angle" />
+        </div>
+        <div class="row">
+          <strong style="font-size: 0.84rem; min-width: 112px;">Disk Slice: <span id="ltSliceOut" style="color: var(--gold);">50%</span></strong>
+          <input id="ltSlice" type="range" min="5" max="95" step="1" value="50" style="flex: 1;" aria-label="Disk slice position" />
+        </div>
+      </div>
+
+      <div class="feedback ok" id="ltReadout" style="font-family: ui-monospace, monospace;">
+        V = π ∫[0.0 → 3.6] [r(x)]² dx = 10.42 u³  ·  Surface Area S = 22.15 u²
+      </div>
+    </section>
+
+    <!-- TAB -0.8: v16.0 ZERO-SERVER STUMP-A-FRIEND CHALLENGE QR PLAYER -->
+    <section id="tab-challenge" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold" id="chFromBadge">STUMP A FRIEND · ZERO-SERVER CHALLENGE QR</span>
+          <h2 id="chTitle" style="margin-top: 8px;">Paraboloid Nosecone Volume</h2>
+          <p class="muted" id="chPrompt">Spin r(x) = sqrt(x + 0.15) on [0, 3.2] around the x-axis. Compute exact Disk Volume V = π∫r(x)² dx:</p>
+        </div>
+        <div class="row">
+          <span class="pill" id="chTimerPill" style="color: var(--emerald);">⏱ 0s / Goal 32s</span>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Get Full 3D iOS/Mac App →</a>
+        </div>
+      </div>
+
+      <div class="eq-box" id="chFormula">sqrt(x + 0.15)</div>
+
+      <div class="row">
+        <input id="chAnswerInput" type="text" placeholder="Enter your numeric answer (e.g. 17.59)…" style="flex: 1; min-width: 220px;" />
+        <button class="cta" id="chCheckBtn">Verify &amp; Beat Time</button>
+        <button class="cta ghost" id="chCopyLinkBtn">Copy Challenge Link</button>
+      </div>
+      <div id="chFeedback" class="feedback ok hidden"></div>
+
+      <div class="row" style="margin-top: 14px;">
+        <button class="cta sky" onclick="switchTab('lathe')">Mint a Spun-Solid Counter-Challenge →</button>
+        <button class="cta ghost" onclick="switchTab('surface3d')">Open 3D Surface Lab</button>
+        <button class="cta ghost" onclick="switchTab('steps')">Open Live Step Checker</button>
+      </div>
+    </section>
+
+    <!-- TAB -0.7: v15.0 FREE BROWSER CUSTOM z = f(x, y) 3D SURFACE & TANGENT-PLANE SCULPTOR -->
+    <section id="tab-surface3d" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVE 60FPS CUSTOM 3D SURFACE SCULPTOR · FREE IN ANY BROWSER</span>
+          <h2 style="margin-top: 8px;">Type Any z = f(x, y) — Orbit 3D Space &amp; Inspect Tangent Planes</h2>
+          <p class="muted">Enter any 2-variable function below, drag on the 3D stage to orbit 360°, and slide the tangent probe to compute exact partial derivatives &amp; ∇f live.</p>
+        </div>
+        <div class="row">
+          <button class="cta sky" id="s3dShareBtn">Copy Surface Share Link</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Place Custom Surface in Desk AR (iOS Beta) →</a>
+        </div>
+      </div>
+
+      <div id="s3dPresets" class="proof-pills"></div>
+
+      <div class="row" style="margin-bottom: 10px;">
+        <strong style="font-family: ui-monospace, monospace; color: var(--gold);">z = f(x, y) =</strong>
+        <input id="s3dFormula" type="text" value="0.85*sin(x)*cos(y)" style="flex: 1; min-width: 240px;" aria-label="Custom 3D surface formula" />
+        <span class="pill" id="s3dGradBadge" style="color: var(--emerald);">∇f = (0.69, -0.16)</span>
+      </div>
+
+      <canvas id="s3dCanvas" class="cinema-canvas" width="960" height="390" style="height: 370px; cursor: grab;"></canvas>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="row">
+          <strong style="font-size: 0.84rem; min-width: 82px;">Probe x₀: <span id="s3dXOut" style="color: var(--sky);">0.5</span></strong>
+          <input id="s3dX" type="range" min="-1.6" max="1.6" step="0.1" value="0.5" style="flex: 1;" aria-label="Tangent probe x" />
+        </div>
+        <div class="row">
+          <strong style="font-size: 0.84rem; min-width: 82px;">Probe y₀: <span id="s3dYOut" style="color: var(--violet);">0.4</span></strong>
+          <input id="s3dY" type="range" min="-1.6" max="1.6" step="0.1" value="0.4" style="flex: 1;" aria-label="Tangent probe y" />
+        </div>
+      </div>
+
+      <div class="feedback ok" id="s3dTangentBox" style="font-family: ui-monospace, monospace;">
+        Exact Tangent Plane: z = 0.38 + 0.69(x - 0.5) - 0.16(y - 0.4)
+      </div>
+    </section>
+
+    <!-- TAB -0.6: v15.0 LIVE MULTI-LINE ALGEBRA STEP CHECKER -->
+    <section id="tab-steps" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVE MULTI-LINE STEP CHECKER · ZERO-SERVER VERIFICATION</span>
+          <h2 style="margin-top: 8px;">Write Each Algebra Step on Its Own Line — Graded Live</h2>
+          <p class="muted">Every consecutive line is checked symbolically offline. Green seals confirm valid equivalence; coral badges pinpoint the exact line where a sign, distribution, or cross-term slip occurred.</p>
+        </div>
+        <div class="row">
+          <button class="cta sky" id="stShareBtn">Copy Step Check Link</button>
+          <a class="cta gold" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Write with Apple Pencil on iPad (iOS Beta) →</a>
+        </div>
+      </div>
+
+      <div class="proof-pills">
+        <button id="stPreDist">Distribution Slip Demo</button>
+        <button id="stPreClean">Clean Linear Solution</button>
+        <button id="stPreBinom">Binomial Square Trap</button>
+        <button id="stPreFrac">Fraction Grid Sum</button>
+      </div>
+
+      <textarea id="stInput" rows="5" aria-label="Multi-line algebra steps" style="width: 100%; background: #040a12; color: var(--text); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.08rem; font-weight: 800; line-height: 1.55;">2(x - 3) = 10
+2x - 3 = 10
+2x = 13</textarea>
+
+      <div class="feedback warn" id="stSummary">First slip pinpointed on Line 2 — fix that line or watch the matching visual proof!</div>
+      <div id="stResults" style="display: grid; gap: 10px; margin-top: 12px;"></div>
+    </section>
+
+    <!-- TAB -0.5: v13.0 INTERACTIVE 3D CONIC LASER SLICER & 20-BRANCH TROPHY PEDESTAL -->
+    <section id="tab-lab3d" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">LIVE 60FPS INTERACTIVE 3D · DRAG TO ORBIT</span>
+          <h2 style="margin-top: 8px;" id="l3dTitle">Conic Section 3D Laser Slicer</h2>
+          <p class="muted" id="l3dSub">Drag directly on the 3D stage to orbit. Tilt the laser plane from 0° to 75° to morph Circle → Ellipse → Parabola → Hyperbola live.</p>
+        </div>
+        <div class="row">
+          <button class="cta" id="l3dModeConic">3D Conic Slicer</button>
+          <button class="cta ghost" id="l3dModeTrophy">20-Branch Trophy Pedestal</button>
+        </div>
+      </div>
+      <div class="row" style="margin: 10px 0;">
+        <span class="pill" id="l3dBadge" style="color: var(--emerald);">Ellipse · e = 0.58</span>
+        <span class="pill" style="color: var(--gold);">Drag Canvas to Orbit 360°</span>
+        <a class="cta gold" style="padding: 6px 13px; font-size: 0.78rem; margin-left: auto;" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Place Life-Sized on Desk in AR (iOS Beta) →</a>
+      </div>
+      <canvas id="l3dCanvas" class="cinema-canvas" width="960" height="380" style="height: 360px; cursor: grab;"></canvas>
+      <div class="row" style="margin-top: 12px;" id="l3dSliderRow">
+        <strong style="font-size: 0.85rem;">Laser Plane Tilt θ:</strong>
+        <input id="l3dAngle" type="range" min="0" max="75" value="30" style="flex: 1;" aria-label="Laser plane tilt angle" />
+        <strong id="l3dAngleOut" style="min-width: 52px; text-align: right; font-family: ui-monospace, monospace; color: var(--gold);">30°</strong>
+        <button class="cta" id="l3dSnapBtn">Snap to Parabola (45°)</button>
+      </div>
+    </section>
+
+    <!-- TAB 0 (FEATURED VIRAL DEMO): v12.0 VISUAL PROOF CINEMA -->
+    <section id="tab-cinema" class="card">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <span class="badge gold">v10.0 VISUAL PROOF CINEMA · 60FPS INTERACTIVE</span>
+          <h2 id="vpTitle" style="margin-top: 8px;">Pythagorean Area Rearrangement</h2>
+        </div>
+        <div class="row">
+          <span class="pill" id="vpBranch" style="color: var(--emerald);">Geometry</span>
+          <code id="vpFormula" style="font-size: 1.05rem; font-weight: 900; color: var(--gold); padding: 6px 12px; background: #040a12; border-radius: 10px; border: 1px solid rgba(251,191,36,0.35);">a² + b² = c²</code>
+        </div>
+      </div>
+      <div id="vpTabs" class="proof-pills"></div>
+      <canvas id="vpCanvas" class="cinema-canvas" width="960" height="360"></canvas>
+      <div class="row" style="margin-top: 12px;">
+        <button class="cta" id="vpPlayBtn">Pause</button>
+        <button class="cta ghost" id="vpResetBtn">Replay 0%</button>
+        <input id="vpScrub" type="range" min="0" max="1000" value="0" style="flex: 1;" aria-label="Scrub proof animation progress" />
+        <strong id="vpPct" style="min-width: 48px; text-align: right; font-family: ui-monospace, monospace; color: var(--gold);">0%</strong>
+        <button class="cta ghost" id="vpCopyLinkBtn">Copy Proof Link</button>
+      </div>
+      <div id="vpNarration" class="feedback ok" style="margin-top: 12px;"></div>
+    </section>
+
+    <!-- TAB 1: v10.0 ZERO-SERVER LIVE CLASSROOM QUIZ & TEACHER HEATMAP -->
+    <section id="tab-heatmap" class="card hidden">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <span class="badge">v10.0 ZERO-SERVER CLASSROOM LIVE QUIZ & HEATMAP</span>
+          <h2 style="margin-top: 8px;" id="hmTitle">Algebra I Misconception Buster (5Q)</h2>
+        </div>
+        <div class="row">
+          <select id="hmDeckSelect" style="width: auto; min-width: 240px;"></select>
+          <button class="cta" id="hmSimBtn">Simulate New Class Pulse</button>
+        </div>
+      </div>
+      <p class="muted">Zero Wi-Fi servers or student accounts needed. Tap any red misconception cell to project a 1-tap visual counterexample straight onto the classroom board.</p>
+      <div class="row" style="margin: 12px 0;">
+        <span class="pill" id="hmRoomCode" style="color: var(--sky);">Room Code: ALG-104</span>
+        <span class="pill" id="hmAvgMastery" style="color: var(--emerald);">Class Mastery: --%</span>
+        <span class="pill" id="hmHardestBadge" style="color: var(--coral);">Top Trap: --</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="heatmap-table" id="hmTable"></table>
+      </div>
+      <div id="hmCounterCard" class="card" style="margin-top: 14px; background: rgba(251,113,133,0.10); border-color: rgba(251,113,133,0.45);">
+        <div class="row" style="justify-content: space-between;">
+          <strong style="color: var(--coral);" id="hmTrapHeadline">Board Counterexample Alert</strong>
+          <button class="cta gold" id="hmOpenProofBtn">Launch Live Visual Proof →</button>
+        </div>
+        <p id="hmTrapBody" style="margin: 8px 0 0; color: #ffe4e6; font-weight: 700;"></p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 14-MIN AUTOPILOT -->
+    <section id="tab-autopilot" class="card hidden">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <span class="badge" id="apStageTag">STAGE 1 OF 4 · 2-MIN WARM-UP</span>
+        <span class="muted" id="apTopicLabel">Active Frontier: Quadratic Expansion & Calculus Readiness</span>
+      </div>
+      <h2 id="apHeadline">Warm-Up: Solve the Linear Balance Equation</h2>
+      <p class="muted" id="apPrompt">Enter any mathematically equivalent expression — our offline Symbolic CAS verifies it instantly.</p>
+      <div class="eq-box" id="apEquation">3x + 7 = 22</div>
+      <div class="row">
+        <input id="apInput" type="text" placeholder="Type answer (e.g., 5, x=5, x^2+6x+9, (x+3)(x+3))..." style="flex: 1;" />
+        <button class="cta" id="apCheckBtn">Check Answer</button>
+        <button class="cta ghost" id="apNextBtn">Next Stage →</button>
+      </div>
+      <div id="apFeedback" class="feedback hidden"></div>
+      <div id="apCounterexample" class="card hidden" style="margin-top: 14px; background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.4);">
+        <h3 style="color: var(--gold);">Visual Counterexample Proof: Watch Why (x + 3)² ≠ x² + 9</h3>
+        <p class="muted">Drag live test value <strong>x</strong> to see the missing <code>6x</code> area rectangles appear:</p>
+        <div class="row" style="margin: 10px 0;">
+          <label for="cxSlider">Test x = <strong id="cxVal">2</strong></label>
+          <input id="cxSlider" type="range" min="1" max="6" step="1" value="2" style="flex: 1;" />
+        </div>
+        <div class="row" style="margin-bottom: 6px;">
+          <span style="width: 150px; color: var(--emerald); font-weight: 800;">(x + 3)² True Area</span>
+          <div class="bar-track"><div id="cxTrueBar" class="bar-fill" style="background: var(--emerald); width: 100%;"></div></div>
+          <strong id="cxTrueNum" style="width: 48px; text-align: right; color: var(--emerald);">25</strong>
+        </div>
+        <div class="row">
+          <span style="width: 150px; color: var(--gold); font-weight: 800;">x² + 9 Missing Gap</span>
+          <div class="bar-track"><div id="cxWrongBar" class="bar-fill" style="background: var(--gold); width: 52%;"></div></div>
+          <strong id="cxWrongNum" style="width: 48px; text-align: right; color: var(--gold);">13</strong>
+        </div>
+        <p id="cxSummary" style="margin-top: 10px; color: #fde68a; font-weight: 700;"></p>
+      </div>
+    </section>
+
+    <!-- TAB 3: SYMBOLIC CAS SANDBOX -->
+    <section id="tab-cas" class="card hidden">
+      <span class="badge">OFFLINE SYMBOLIC CAS EQUIVALENCE GRADER</span>
+      <h2 style="margin-top: 8px;">Verify Any Two Mathematical Expressions Offline</h2>
+      <p class="muted">Tests algebra, factoring, implicit multiplication, trig identities, radicals & fractions across 7 non-degenerate irrational probes — zero false negatives.</p>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div>
+          <label class="muted">Student Expression</label>
+          <input id="casA" type="text" value="(x + 3)^2" />
+        </div>
+        <div>
+          <label class="muted">Target Canonical Form</label>
+          <input id="casB" type="text" value="x^2 + 6x + 9" />
+        </div>
+      </div>
+      <div class="row" style="margin-top: 12px;">
+        <button class="cta" id="casTestBtn">Verify Equivalence</button>
+        <button class="cta ghost" onclick="setCasDemo('sin(x)^2 + cos(x)^2', '1')">Trig Identity</button>
+        <button class="cta ghost" onclick="setCasDemo('sqrt(8)', '2*sqrt(2)')">Radical Form</button>
+        <button class="cta ghost" onclick="setCasDemo('(x - 2)(x + 2)', 'x^2 - 4')">Factored Form</button>
+        <button class="cta ghost" onclick="setCasDemo('(x + 3)^2', 'x^2 + 9')">Catch Misconception</button>
+      </div>
+      <div id="casOut" class="feedback hidden"></div>
+    </section>
+
+    <!-- TAB 4: GRAPHING CALCULATOR, WORD->EQ & WORKSHEETS -->
+    <section id="tab-studio9" class="card hidden">
+      <span class="badge">OFFLINE GRAPHING CALCULATOR, WORD→EQ & PAPER WORKSHEETS</span>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <h3 style="margin-top: 0;">Multi-Curve Graphing & Calculus Calculator</h3>
+          <div class="row" style="margin-bottom: 8px;">
+            <input id="webGraphF" type="text" value="x^2 - 4" style="flex: 1;" aria-label="f(x)" />
+            <input id="webGraphG" type="text" value="2*x - 1" style="flex: 1;" aria-label="g(x)" />
+            <button class="cta" id="webGraphPlotBtn">Plot</button>
+          </div>
+          <canvas id="webGraphCanvas" width="460" height="230" style="width: 100%; height: 230px; background: #061019; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);"></canvas>
+          <p class="muted" id="webGraphStats" style="margin-top: 8px; font-family: ui-monospace, monospace; font-size: 0.82rem;"></p>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <h3 style="margin-top: 0;">Word Problem → Equation Translator</h3>
+          <p class="muted" style="font-size: 0.9rem;">"Maya has <strong>7 more than</strong> <strong>triple Leo's marbles</strong>. Together Maya's jar <strong>holds 22 marbles total</strong>."</p>
+          <div class="row" style="margin: 10px 0;">
+            <button class="cta ghost" onclick="toggleWordChunk('3x')">"triple Leo's marbles" → 3x</button>
+            <button class="cta ghost" onclick="toggleWordChunk('+ 7')">"7 more than" → + 7</button>
+            <button class="cta ghost" onclick="toggleWordChunk('= 22')">"22 total" → = 22</button>
+          </div>
+          <div class="eq-box" id="webWordEq" style="font-size: 1.15rem; padding: 12px;">Tap phrases above…</div>
+          <div class="row">
+            <button class="cta" onclick="verifyWebWordEq()">Verify Model</button>
+            <button class="cta ghost" onclick="resetWebWordEq()">Reset</button>
+            <button class="cta gold" onclick="printClassroomWorksheet()">Print 10-Problem Worksheet</button>
+          </div>
+          <div id="webWordFeedback" class="feedback hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: REAL-WORLD MISSIONS -->
+    <section id="tab-missions" class="card hidden">
+      <span class="badge">PLAYABLE REAL-WORLD MISSIONS</span>
+      <h2 style="margin-top: 8px;">Apply Formulas to Aerospace, Finance, Bridges & Medicine</h2>
+      <div id="missionTabs" class="row" style="margin: 12px 0;"></div>
+      <div class="card" style="background: var(--surface-2);">
+        <span class="pill" id="mTag"></span>
+        <h3 id="mTitle" style="margin-top: 8px;"></h3>
+        <p class="muted" id="mPrompt"></p>
+        <div class="row" style="margin: 14px 0;">
+          <input id="mSlider" type="range" style="flex: 1;" />
+          <strong id="mReadout" style="min-width: 90px; font-family: ui-monospace, monospace; color: var(--emerald);"></strong>
+        </div>
+        <div id="mStatus" class="feedback ok"></div>
+        <div class="row" style="margin-top: 12px;">
+          <button class="cta gold" id="mAutoLock">Lock Exact Mission Solution (+60 XP)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PRE/POST BENCHMARK -->
+    <section id="tab-benchmark" class="card hidden">
+      <div class="row" style="justify-content: space-between;">
+        <span class="badge">LOCKED PRE/POST BENCHMARK · ZERO HINTS</span>
+        <div class="row">
+          <button class="cta ghost" id="bmPreBtn">Baseline Pre-Test</button>
+          <button class="cta ghost" id="bmPostBtn">Verified Post-Test</button>
+        </div>
+      </div>
+      <h2 style="margin-top: 10px;" id="bmHeading">Baseline Pre-Test (Item 1/8)</h2>
+      <div class="eq-box" id="bmEq"></div>
+      <p id="bmPrompt" class="muted"></p>
+      <div id="bmChoices" class="choices"></div>
+      <div id="bmResult" class="feedback ok hidden"></div>
+    </section>
+
+    <!-- TAB 7: OFFICIAL TRANSCRIPT PDF -->
+    <section id="tab-transcript" class="card hidden">
+      <div class="row no-print" style="justify-content: space-between; margin-bottom: 14px;">
+        <input id="learnerNameInput" type="text" value="Alex Scholar" style="max-width: 280px;" />
+        <button class="cta" onclick="window.print()">Print / Save Official Transcript PDF</button>
+      </div>
+      <div class="transcript-paper" id="transcriptPaper">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #14532d; padding-bottom: 12px;">
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 900; color: #15803d; letter-spacing: 0.08em;">SPACEPLANT MATH ACADEMY</div>
+            <h2 style="margin: 4px 0 0; color: #0f172a;">Official Mastery Transcript & Course Certificate</h2>
+          </div>
+          <div style="text-align: right; font-family: ui-monospace, monospace; font-size: 0.85rem;">
+            <strong id="trSeal" style="color: #15803d;">SPMA-0000-0000</strong><br />
+            <span id="trDate" style="color: #475569;"></span>
+          </div>
+        </div>
+        <p style="margin: 14px 0 6px;"><strong>Learner:</strong> <span id="trName">Alex Scholar</span> · <strong>Global Syllabus:</strong> <span id="trSyllabus"></span></p>
+        <p style="margin: 0 0 12px;"><strong>Total XP:</strong> <span id="trXP">120</span> · <strong>Missions Cleared:</strong> <span id="trMissions">0</span></p>
+        <div id="trBenchmarkStamp" style="background: #ecfdf5; border: 1px solid #10b981; border-radius: 10px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.88rem; color: #065f46; font-weight: 700;">
+          Complete the Baseline Pre-Test & Verified Post-Test to stamp certified Grade-Level & Percentile growth here.
+        </div>
+        <p style="margin-top: 16px; font-size: 0.82rem; color: #475569;">
+          SpacePlant Corporation · Independent Offline Mastery Verification · Suitable for homeschool ESA portfolios, private tutor records & institutional review.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 8: DIRECT FAMILY, ESA & SCHOOL LICENSING -->
+    <section id="tab-licenses" class="card hidden">
+      <span class="badge">DIRECT FAMILY, ESA & SCHOOL SEATS · ZERO APP STORE WAIT</span>
+      <h2 style="margin-top: 8px;">Chromebook, Windows, Mac & iPad Access for Families, Co-ops & Schools</h2>
+      <p class="muted">100% offline-capable · Zero student accounts · COPPA/FERPA clean · Eligible for state ESA homeschool funds (ClassWallet, Step Up For Students, Odyssey).</p>
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <span class="pill" style="color: var(--emerald);">UP TO 6 FAMILY LEARNERS</span>
+          <h3 style="margin-top: 10px;">Family All-Platform Annual — $39/yr</h3>
+          <p class="muted">Full K–12 + AP Calculus + SAT/IB/A-Level + Official Printable Mastery Transcripts across Chromebook, Mac, iPad & iPhone. Saves $4,700+/yr vs. private tutoring.</p>
+          <a class="cta" href="mailto:garbarzjacob@gmail.com?subject=SpacePlant%20Math%20Academy%20Family%20Annual%20License%20(%2439%2Fyr)" style="margin-top: 8px;">Activate Family License</a>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <span class="pill" style="color: var(--gold);">ESA & HOMESCHOOL CO-OPS (10+ SEATS)</span>
+          <h3 style="margin-top: 10px;">School & Co-op Site License — $25/seat/yr</h3>
+          <p class="muted">Direct ESA/school invoice, Apple School Manager VPP codes, Chromebook classroom deployment & zero-IT setup.</p>
+          <a class="cta gold" href="mailto:garbarzjacob@gmail.com?subject=SpacePlant%20Math%20Academy%20School%20%2F%20ESA%20Bulk%20Seat%20Quote" style="margin-top: 8px;">Request Instant Seat Invoice</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 9: DERIVATIVE & TANGENT SLOPE VISUALIZER (SEO TOOL #7) -->
+    <section id="tab-derivative" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">FREE INTERACTIVE CALCULUS VISUALIZER · ZERO LOGIN</span>
+          <h2 style="margin-top: 8px;">Derivative, Secant Limit (h → 0) &amp; Live f'(x) Grapher</h2>
+          <p class="muted">Drag x₀ along any curve f(x), collapse the blue secant chord h → 0 into the golden tangent line, and watch the purple derivative curve f'(x) track every peak and inflection point live.</p>
+        </div>
+        <div class="row">
+          <button class="cta gold" id="dvAnimateHBtn" style="padding: 8px 14px; font-size: 0.82rem;">Animate h → 0</button>
+        </div>
+      </div>
+      <div class="row" id="dvPresetBar" style="margin: 12px 0;"></div>
+      <div class="grid-2" style="margin-top: 10px; align-items: start;">
+        <div>
+          <canvas id="dvCanvas" width="820" height="400" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(52,211,153,0.28); background: #040912;"></canvas>
+          <div class="row" style="margin-top: 8px; font-size: 0.8rem;">
+            <span class="pill" style="color: var(--emerald);">━ f(x) Curve</span>
+            <span class="pill" style="color: var(--gold);">━ Exact Tangent Line</span>
+            <span class="pill" style="color: var(--sky);">╌ Secant Chord (h)</span>
+            <span class="pill" style="color: var(--purple);">━ Live Derivative f'(x)</span>
+          </div>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <label class="muted" for="dvFormulaInput" style="font-size: 0.82rem; font-weight: 700;">Function f(x)</label>
+          <input id="dvFormulaInput" type="text" value="0.35*x^3 - 1.4*x" style="margin: 6px 0 12px;" />
+          <div style="margin-bottom: 12px;">
+            <div class="row" style="justify-content: space-between; font-size: 0.84rem;">
+              <span>Tangent Point x₀</span>
+              <strong id="dvX0Label" style="color: var(--emerald);">x₀ = 1.00</strong>
+            </div>
+            <input id="dvX0Slider" type="range" min="-3.2" max="3.2" step="0.05" value="1.0" style="width: 100%;" />
+          </div>
+          <div style="margin-bottom: 14px;">
+            <div class="row" style="justify-content: space-between; font-size: 0.84rem;">
+              <span>Secant Step h (shrink toward 0)</span>
+              <strong id="dvHLabel" style="color: var(--sky);">h = 1.10</strong>
+            </div>
+            <input id="dvHSlider" type="range" min="0.02" max="2.0" step="0.02" value="1.1" style="width: 100%;" />
+          </div>
+          <div class="eq-box" id="dvTangentEq" style="font-size: 1.05rem;">y = -0.35x - 0.70</div>
+          <div class="row" style="margin-top: 10px;">
+            <span class="pill" id="dvFVal" style="color: var(--emerald);">f(x₀) = -1.05</span>
+            <span class="pill" id="dvSlopeVal" style="color: var(--gold);">f'(x₀) = -0.35</span>
+            <span class="pill" id="dvSecantVal" style="color: var(--sky);">Secant = +1.36</span>
+          </div>
+          <p class="muted" id="dvInsight" style="margin-top: 10px; font-size: 0.86rem;"></p>
+          <div class="row" style="margin-top: 12px;">
+            <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=abd0e36f-543a-4bac-a8ea-65a3e8eb5c52" target="_blank" rel="noopener">Unlock Full 3D Calculus &amp; AP BC Track →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 10: 2x2 MATRIX WARP & EIGENVALUE LAB (SEO TOOL #8) -->
+    <section id="tab-matrix3d" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge">FREE LINEAR ALGEBRA &amp; EIGENVALUE VISUALIZER · ZERO LOGIN</span>
+          <h2 style="margin-top: 8px;">Interactive 2×2 Matrix Grid Warp, Determinant &amp; Eigenvectors</h2>
+          <p class="muted">Slide entries [a, b; c, d] to warp 2D space live. Watch basis vectors î and ĵ transform, see |det(A)| scale the golden unit square, and spot purple Eigenvector rays that stay locked on their own span.</p>
+        </div>
+        <button class="cta" id="mxMorphAnimBtn" style="padding: 8px 14px; font-size: 0.82rem;">Replay Warp 0→100%</button>
+      </div>
+      <div class="row" id="mxPresetBar" style="margin: 12px 0;"></div>
+      <div class="grid-2" style="margin-top: 10px; align-items: start;">
+        <div>
+          <canvas id="mxCanvas" width="820" height="420" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(56,189,248,0.28); background: #040912;"></canvas>
+          <div class="row" style="margin-top: 8px; font-size: 0.8rem;">
+            <span class="pill" style="color: var(--emerald);">→ î = (a, c)</span>
+            <span class="pill" style="color: var(--sky);">→ ĵ = (b, d)</span>
+            <span class="pill" style="color: var(--gold);">■ Area = |det(A)|</span>
+            <span class="pill" style="color: var(--purple);">↔ Real Eigenvectors</span>
+          </div>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <div class="grid-2" style="gap: 10px;">
+            <div>
+              <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>a (îₓ)</span><strong id="mxALab" style="color: var(--emerald);">1.40</strong></div>
+              <input id="mxA" type="range" min="-2.5" max="2.5" step="0.05" value="1.4" style="width: 100%;" />
+            </div>
+            <div>
+              <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>b (ĵₓ)</span><strong id="mxBLab" style="color: var(--sky);">0.60</strong></div>
+              <input id="mxB" type="range" min="-2.5" max="2.5" step="0.05" value="0.6" style="width: 100%;" />
+            </div>
+            <div>
+              <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>c (îᵧ)</span><strong id="mxCLab" style="color: var(--emerald);">0.30</strong></div>
+              <input id="mxC" type="range" min="-2.5" max="2.5" step="0.05" value="0.3" style="width: 100%;" />
+            </div>
+            <div>
+              <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>d (ĵᵧ)</span><strong id="mxDLab" style="color: var(--sky);">1.20</strong></div>
+              <input id="mxD" type="range" min="-2.5" max="2.5" step="0.05" value="1.2" style="width: 100%;" />
+            </div>
+          </div>
+          <div style="margin: 12px 0;">
+            <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>Warp Progress (I → A)</span><strong id="mxTLab" style="color: var(--gold);">100%</strong></div>
+            <input id="mxT" type="range" min="0" max="100" step="1" value="100" style="width: 100%;" />
+          </div>
+          <div class="eq-box" id="mxMatrixEq" style="font-size: 1.0rem;">A = [[ 1.40, 0.60 ], [ 0.30, 1.20 ]]</div>
+          <div class="row" style="margin-top: 10px;">
+            <span class="pill" id="mxDetPill" style="color: var(--gold);">det(A) = 1.50</span>
+            <span class="pill" id="mxTracePill" style="color: var(--sky);">tr(A) = 2.60</span>
+            <span class="pill" id="mxEigenPill" style="color: var(--purple);">λ₁ = 1.74, λ₂ = 0.86</span>
+          </div>
+          <p class="muted" id="mxInsight" style="margin-top: 10px; font-size: 0.86rem;"></p>
+          <div class="row" style="margin-top: 12px;">
+            <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=abd0e36f-543a-4bac-a8ea-65a3e8eb5c52" target="_blank" rel="noopener">Explore 3D Eigen-Cube &amp; Linear Algebra in App →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 11: FOURIER SERIES EPICYCLES STUDIO (SEO TOOL #9) -->
+    <section id="tab-fourier" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">60FPS HARMONIC VISUALIZER · ZERO LOGIN</span>
+          <h2 style="margin-top: 8px;">Fourier Series Epicycles — Watch Spinning Circles Paint Any Wave</h2>
+          <p class="muted">Stack N = 1 to 15 spinning sine harmonics tip-to-tail and watch pure circular motion synthesize razor-sharp Square, Sawtooth, Triangle, and Pulse waveforms live at 60fps.</p>
+        </div>
+        <button class="cta" id="frPlayBtn" style="padding: 8px 14px; font-size: 0.82rem;">Pause</button>
+      </div>
+      <div class="row" id="frPresetBar" style="margin: 12px 0;"></div>
+      <canvas id="frCanvas" width="900" height="390" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(192,132,252,0.32); background: #040912; margin-top: 6px;"></canvas>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <div class="row" style="justify-content: space-between; font-size: 0.86rem;">
+            <span>Harmonic Circles (N)</span>
+            <strong id="frNLabel" style="color: var(--emerald);">N = 5 circles</strong>
+          </div>
+          <input id="frNSlider" type="range" min="1" max="15" step="1" value="5" style="width: 100%; margin: 8px 0 12px;" />
+          <div class="row" style="justify-content: space-between; font-size: 0.86rem;">
+            <span>Angular Speed</span>
+            <strong id="frSpeedLabel" style="color: var(--sky);">1.0×</strong>
+          </div>
+          <input id="frSpeedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1.0" style="width: 100%; margin-top: 8px;" />
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <span class="pill" style="color: var(--purple);">ACTIVE FOURIER SUM</span>
+          <div class="eq-box" id="frFormulaBox" style="font-size: 0.92rem; margin-top: 8px;">f(θ) = (4/π)[sin(θ) + (1/3)sin(3θ) + (1/5)sin(5θ) + …]</div>
+          <p class="muted" style="font-size: 0.84rem; margin-top: 8px;">Notice the Gibbs corner overshoot at sharp jumps — even at N = 15, spinning circles ring slightly around discontinuities!</p>
+          <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=abd0e36f-543a-4bac-a8ea-65a3e8eb5c52" target="_blank" rel="noopener" style="margin-top: 8px;">Spin 3D Harmonic Tubes on iPhone, iPad &amp; Mac →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 12: UNIT CIRCLE & LIVE TRIG WAVE EXPLORER (SEO TOOL #10) -->
+    <section id="tab-unitcircle" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge">FREE INTERACTIVE UNIT CIRCLE &amp; TRIG WAVE · ZERO LOGIN</span>
+          <h2 style="margin-top: 8px;">Interactive Unit Circle (0°–360°), Exact π Radians &amp; Live sin/cos Waves</h2>
+          <p class="muted">Scrub θ from 0° to 360° or snap to exact special angles. See the color-coded right triangle inside the unit circle directly trace the live sine and cosine waves side-by-side.</p>
+        </div>
+        <button class="cta" id="ucPlayBtn" style="padding: 8px 14px; font-size: 0.82rem;">Animate Orbit</button>
+      </div>
+      <div class="row" id="ucSnapBar" style="margin: 12px 0;"></div>
+      <canvas id="ucCanvas" width="900" height="390" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(52,211,153,0.32); background: #040912;"></canvas>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <div class="row" style="justify-content: space-between; font-size: 0.88rem;">
+            <span>Angle θ</span>
+            <strong id="ucAngleLabel" style="color: var(--gold);">45° · π/4 rad</strong>
+          </div>
+          <input id="ucAngleSlider" type="range" min="0" max="360" step="1" value="45" style="width: 100%; margin: 10px 0;" />
+          <div class="row">
+            <span class="pill" id="ucQuadPill" style="color: var(--sky);">Quadrant I (+, +)</span>
+            <span class="pill" id="ucIdPill" style="color: var(--emerald);">sin²θ + cos²θ = 1.0000</span>
+          </div>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <div class="row" style="gap: 8px;">
+            <span class="pill" id="ucSinPill" style="color: var(--emerald); font-size: 0.92rem;">sin θ = 0.7071</span>
+            <span class="pill" id="ucCosPill" style="color: var(--sky); font-size: 0.92rem;">cos θ = 0.7071</span>
+            <span class="pill" id="ucTanPill" style="color: var(--gold); font-size: 0.92rem;">tan θ = 1.0000</span>
+          </div>
+          <p class="muted" style="font-size: 0.85rem; margin-top: 10px;">Every point on the Unit Circle has coordinates (cos θ, sin θ) with hypotenuse r = 1 — making the Pythagorean Theorem literally sin²θ + cos²θ = 1.</p>
+          <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=abd0e36f-543a-4bac-a8ea-65a3e8eb5c52" target="_blank" rel="noopener" style="margin-top: 8px;">Unlock All 120 Visual Math Topics on iOS &amp; Mac →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cmd+K Smart Command Palette Modal -->
+  <div id="cmdBackdrop" class="cmd-backdrop hidden no-print">
+    <div class="cmd-modal">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <strong style="color: var(--emerald);">Smart Command Palette (Cmd+K / Ctrl+K)</strong>
+        <button class="cta ghost" id="closeCmdBtn" style="padding: 5px 10px; font-size: 0.78rem;">Esc</button>
+      </div>
+      <input id="cmdInput" type="text" placeholder="Jump to any studio or visual proof (e.g. euler, heatmap, graph, transcript)..." />
+      <div id="cmdResults" style="max-height: 320px; overflow-y: auto; margin-top: 8px;"></div>
+    </div>
+  </div>
+
+  <script src="../engine.js"></script>
+  <script>
+    const S = window.SpacePlantMathWeb;
+    const state = {
+      xp: Number(localStorage.getItem("spma_xp") || 120),
+      missionsCleared: JSON.parse(localStorage.getItem("spma_missions") || "[]"),
+      syllabusId: localStorage.getItem("spma_syl") || S.SYLLABI[0].id,
+      apStage: 0,
+      bmKind: "pre",
+      bmIdx: 0,
+      bmAnswers: {},
+      activeMission: S.MISSIONS[0],
+      proofIdx: 0,
+      proofT: 0,
+      proofPlaying: true,
+      hmDeckIdx: 0,
+      hmRoster: [],
+      hmSelectedProofId: "quadratic",
+      xrTheta: 0.0,
+      xrResponses: [],
+      xrCurrentItem: null,
+      xrReport: null,
+    };
+
+    const AP_STAGES = [
+      { tag: "STAGE 1 OF 4 · 2-MIN WARM-UP", title: "Warm-Up: Solve the Linear Balance Equation", prompt: "Isolate x cleanly (try 5 or x = 5).", eq: "3x + 7 = 22", expected: "5" },
+      { tag: "STAGE 2 OF 4 · 3-MIN LIVING LESSON", title: "Living Example: Expand the Binomial Square", prompt: "Multiply (x + 3)(x + 3) completely. Watch what happens if you type x^2 + 9!", eq: "(x + 3)² = ?", expected: "x^2 + 6x + 9" },
+      { tag: "STAGE 3 OF 4 · 6-MIN SYMBOLIC MASTERY", title: "Active Mastery: Derivative Tangent Slope", prompt: "Differentiate f(x) = 3x² + 5x − 4 using the Power Rule (type 6x + 5).", eq: "d/dx [3x² + 5x − 4]", expected: "6x + 5" },
+      { tag: "STAGE 4 OF 4 · 3-MIN CAPSTONE", title: "Capstone: Instantaneous Slope at x = 2", prompt: "Substitute x = 2 into f'(x) = 6x + 5 to lock your +120 XP session!", eq: "f'(2) = 6(2) + 5", expected: "17" },
+    ];
+
+    function saveState() {
+      localStorage.setItem("spma_xp", String(state.xp));
+      localStorage.setItem("spma_missions", JSON.stringify(state.missionsCleared));
+      localStorage.setItem("spma_syl", state.syllabusId);
+      document.getElementById("xpBadge").textContent = `XP: ${state.xp}`;
+      renderTranscript();
+    }
+
+    const ALL_TABS = ["xray", "galaxy", "jam", "lathe", "worksheet", "challenge", "surface3d", "derivative", "matrix3d", "fourier", "unitcircle", "steps", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
+    function switchTab(name) {
+      if (!ALL_TABS.includes(name)) name = "cinema";
+      document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      ALL_TABS.forEach((t) => {
+        const el = document.getElementById("tab-" + t);
+        if (el) el.classList.toggle("hidden", t !== name);
+      });
+      if (name === "studio9") plotWebGraph();
+      if (name === "transcript") renderTranscript();
+      if (name === "heatmap") renderHeatmap();
+      if (name === "xray" && !state.xrCurrentItem && !state.xrReport) startXRay();
+      if (name === "galaxy") renderGalaxyInspector();
+      if (name === "worksheet") renderWorksheetKey();
+      if (name === "jam") renderJam();
+      if (name === "lab3d") drawLab3D();
+      if (name === "lathe") drawLatheBoth();
+      if (name === "challenge") renderChallengePlayer();
+      if (name === "surface3d") drawSurface3D();
+      if (name === "derivative") drawDerivativeLab();
+      if (name === "matrix3d") drawMatrixLab();
+      if (name === "fourier") drawFourierLab();
+      if (name === "unitcircle") drawUnitCircleLab();
+      if (name === "steps") renderStepChecker();
+    }
+    window.switchTab = switchTab;
+    document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // --- v10.0 VISUAL PROOF CINEMA (8 SCRUBBABLE 60FPS CANVAS ANIMATIONS) ---
+    function selectProof(id) {
+      const idx = S.VISUAL_PROOF_EPISODES.findIndex((e) => e.id === id);
+      state.proofIdx = idx >= 0 ? idx : 0;
+      state.proofT = 0;
+      state.proofPlaying = true;
+      document.getElementById("vpPlayBtn").textContent = "Pause";
+      renderProofTabs();
+      updateProofMeta();
+    }
+
+    function renderProofTabs() {
+      const wrap = document.getElementById("vpTabs");
+      wrap.innerHTML = "";
+      S.VISUAL_PROOF_EPISODES.forEach((ep, i) => {
+        const b = document.createElement("button");
+        b.className = i === state.proofIdx ? "active" : "";
+        b.textContent = `${i + 1}. ${ep.title.split(" ")[0]} · ${ep.branch}`;
+        b.onclick = () => selectProof(ep.id);
+        wrap.appendChild(b);
+      });
+    }
+
+    function updateProofMeta() {
+      const ep = S.VISUAL_PROOF_EPISODES[state.proofIdx];
+      document.getElementById("vpTitle").textContent = ep.title;
+      document.getElementById("vpBranch").textContent = ep.branch;
+      document.getElementById("vpFormula").textContent = ep.formula;
+      const beatIdx = Math.min(ep.beats.length - 1, Math.floor(state.proofT * ep.beats.length));
+      document.getElementById("vpNarration").textContent = `Beat ${beatIdx + 1}/4: ${ep.beats[beatIdx]}`;
+      document.getElementById("vpScrub").value = String(Math.round(state.proofT * 1000));
+      document.getElementById("vpPct").textContent = `${Math.round(state.proofT * 100)}%`;
+    }
+
+    function drawProofFrame() {
+      const canvas = document.getElementById("vpCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      const t = state.proofT;
+      const ep = S.VISUAL_PROOF_EPISODES[state.proofIdx];
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = "rgba(255,255,255,0.05)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y <= h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      if (ep.id === "pythagoras") {
+        const s = 260, ox = (w - s) / 2, oy = (h - s) / 2, a = 100, b = s - a;
+        ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3; ctx.strokeRect(ox, oy, s, s);
+        const slide = Math.min(1, Math.max(0, (t - 0.15) / 0.65));
+        const drawTri = (pts, fill) => {
+          ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+          ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#041019"; ctx.lineWidth = 2; ctx.stroke();
+        };
+        if (slide < 0.15) {
+          ctx.fillStyle = "rgba(52,211,153,0.28)";
+          ctx.beginPath(); ctx.moveTo(ox + a, oy); ctx.lineTo(ox + s, oy + a); ctx.lineTo(ox + b, oy + s); ctx.lineTo(ox, oy + b); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#34d399"; ctx.font = "900 32px ui-monospace, monospace"; ctx.fillText("c²", ox + s / 2 - 18, oy + s / 2 + 12);
+        }
+        if (slide > 0.7) {
+          const alpha = (slide - 0.7) / 0.3;
+          ctx.fillStyle = `rgba(56,189,248,${0.32 * alpha})`; ctx.fillRect(ox + a, oy, b, b);
+          ctx.fillStyle = `rgba(52,211,153,${0.34 * alpha})`; ctx.fillRect(ox + b, oy + b, a, a);
+          ctx.fillStyle = "#bae6fd"; ctx.font = "900 28px ui-monospace, monospace"; ctx.fillText("b²", ox + a + b / 2 - 16, oy + b / 2 + 10);
+          ctx.fillStyle = "#a7f3d0"; ctx.font = "900 24px ui-monospace, monospace"; ctx.fillText("a²", ox + b + a / 2 - 14, oy + b + a / 2 + 10);
+        }
+        drawTri([[ox, oy], [ox + a, oy], [ox, oy + b]], "rgba(251,191,36,0.78)");
+        drawTri([[ox, oy + b], [ox + b, oy + s], [ox, oy + s]], "rgba(251,191,36,0.78)");
+        const dx3 = -b * slide, dy3 = -a * slide;
+        drawTri([[ox + s + dx3, oy + a + dy3], [ox + s + dx3, oy + s + dy3], [ox + b + dx3, oy + s + dy3]], "rgba(192,132,252,0.8)");
+        const dx2 = -a * slide, dy2 = b * slide;
+        drawTri([[ox + a + dx2, oy + dy2], [ox + s + dx2, oy + dy2], [ox + s + dx2, oy + a + dy2]], "rgba(251,113,133,0.8)");
+      } else if (ep.id === "quadratic") {
+        const ox = w / 2 - 150, oy = 52, xLen = 150, bHalf = 68;
+        ctx.fillStyle = "rgba(56,189,248,0.34)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+        ctx.fillRect(ox, oy, xLen, xLen); ctx.strokeRect(ox, oy, xLen, xLen);
+        ctx.fillStyle = "#e0f2fe"; ctx.font = "900 26px ui-monospace, monospace"; ctx.fillText("x²", ox + 58, oy + 85);
+        // Strip 1 stays right of x^2
+        ctx.fillStyle = "rgba(52,211,153,0.35)"; ctx.strokeStyle = "#34d399";
+        ctx.fillRect(ox + xLen + 4, oy, bHalf, xLen); ctx.strokeRect(ox + xLen + 4, oy, bHalf, xLen);
+        ctx.fillStyle = "#a7f3d0"; ctx.font = "800 18px ui-monospace, monospace"; ctx.fillText("(b/2)x", ox + xLen + 8, oy + 82);
+        // Strip 2 morphs from right to bottom
+        const m = Math.min(1, Math.max(0, (t - 0.2) / 0.5));
+        const sx = ox + xLen + 4 + bHalf + 6;
+        const rx = sx * (1 - m) + ox * m;
+        const ry = oy * (1 - m) + (oy + xLen + 4) * m;
+        const rw = bHalf * (1 - m) + xLen * m;
+        const rh = xLen * (1 - m) + bHalf * m;
+        ctx.fillStyle = "rgba(192,132,252,0.36)"; ctx.strokeStyle = "#c084fc";
+        ctx.fillRect(rx, ry, rw, rh); ctx.strokeRect(rx, ry, rw, rh);
+        if (t > 0.72) {
+          const a = (t - 0.72) / 0.28;
+          ctx.fillStyle = `rgba(251,191,36,${0.48 * a})`; ctx.strokeStyle = `rgba(251,191,36,${a})`;
+          ctx.fillRect(ox + xLen + 4, oy + xLen + 4, bHalf, bHalf); ctx.strokeRect(ox + xLen + 4, oy + xLen + 4, bHalf, bHalf);
+          ctx.fillStyle = "#fef3c7"; ctx.font = "900 16px ui-monospace, monospace"; ctx.fillText("(b/2)²", ox + xLen + 10, oy + xLen + 42);
+        }
+      } else if (ep.id === "derivative") {
+        const toX = (x) => 120 + ((x + 0.5) / 4.2) * (w - 220);
+        const toY = (y) => h - 50 - (y / 11) * (h - 90);
+        ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(80, toY(0)); ctx.lineTo(w - 60, toY(0)); ctx.moveTo(toX(0), 24); ctx.lineTo(toX(0), h - 24); ctx.stroke();
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3.5; ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const x = -0.3 + (3.6 * i) / 120, y = x * x;
+          if (i === 0) ctx.moveTo(toX(x), toY(y)); else ctx.lineTo(toX(x), toY(y));
+        }
+        ctx.stroke();
+        const x0 = 1.0, stepH = Math.max(0.02, 2.0 * Math.pow(1 - t, 1.8));
+        const x1 = x0 + stepH, y0 = x0 * x0, y1 = x1 * x1, slope = (y1 - y0) / (x1 - x0);
+        ctx.strokeStyle = stepH < 0.08 ? "#34d399" : "#fbbf24"; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(toX(x0 - 1.1), toY(y0 - slope * 1.1));
+        ctx.lineTo(toX(x0 + 2.2), toY(y0 + slope * 2.2));
+        ctx.stroke();
+        [[x0, y0, "#34d399"], [x1, y1, "#fb7185"]].forEach(([px, py, c]) => {
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(toX(px), toY(py), 7, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`h = ${stepH.toFixed(3)}   ·   Slope = ${slope.toFixed(3)} → f'(1) = 2.000`, 110, 44);
+      } else if (ep.id === "integral") {
+        const toX = (x) => 120 + (x / 2.2) * (w - 220);
+        const toY = (y) => h - 50 - (y / 4.5) * (h - 90);
+        const n = Math.max(4, Math.round(4 + t * 44)), dx = 2.0 / n;
+        let sum = 0;
+        for (let i = 0; i < n; i++) {
+          const xm = (i + 0.5) * dx, ym = xm * xm;
+          sum += ym * dx;
+          ctx.fillStyle = "rgba(192,132,252,0.34)"; ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 1.4;
+          const xL = toX(i * dx), xR = toX((i + 1) * dx), yTop = toY(ym), yBot = toY(0);
+          ctx.fillRect(xL, yTop, xR - xL, yBot - yTop); ctx.strokeRect(xL, yTop, xR - xL, yBot - yTop);
+        }
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3.5; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) { const x = (2.1 * i) / 100; if (i === 0) ctx.moveTo(toX(x), toY(x * x)); else ctx.lineTo(toX(x), toY(x * x)); }
+        ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`Rectangles n = ${n}   ·   Riemann Sum = ${sum.toFixed(4)}   ·   Exact = 2.6667`, 110, 44);
+      } else if (ep.id === "euler") {
+        const cx = w / 2, cy = h / 2 + 12, R = 122, theta = t * Math.PI;
+        ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - R - 40, cy); ctx.lineTo(cx + R + 40, cy); ctx.moveTo(cx, cy - R - 24); ctx.lineTo(cx, cy + R + 24); ctx.stroke();
+        ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, -theta, true); ctx.stroke();
+        const px = cx + R * Math.cos(theta), py = cy - R * Math.sin(theta);
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`θ = ${(theta / Math.PI).toFixed(2)}π rad   ·   e^(iθ) = ${Math.cos(theta).toFixed(2)} + ${Math.sin(theta).toFixed(2)}i`, 130, 38);
+      } else if (ep.id === "determinant") {
+        const cx = w / 2 - 110, cy = h - 75, scale = 95;
+        const a = 1 + 1.1 * t, b = 0.7 * t, c = 0.25 * t, d = 1 + 0.65 * t;
+        const det = a * d - b * c;
+        ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 2;
+        ctx.fillRect(cx, cy - scale, scale, scale); ctx.strokeRect(cx, cy - scale, scale, scale);
+        ctx.fillStyle = "rgba(45,212,191,0.32)"; ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy); ctx.lineTo(cx + a * scale, cy - c * scale);
+        ctx.lineTo(cx + (a + b) * scale, cy - (c + d) * scale); ctx.lineTo(cx + b * scale, cy - d * scale);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`Unit Square Area = 1.00   →   Transformed Area = |det(A)| = ${det.toFixed(2)}`, 120, 44);
+      } else if (ep.id === "fractions") {
+        const boxW = 240, boxH = 180, y0 = 96, x1 = w / 2 - 280, x2 = w / 2 + 40;
+        const gridAlpha = Math.min(1, Math.max(0, (t - 0.2) / 0.4));
+        ctx.fillStyle = "rgba(52,211,153,0.45)"; ctx.fillRect(x1, y0, boxW / 3, boxH);
+        ctx.fillStyle = "rgba(56,189,248,0.45)"; ctx.fillRect(x2, y0, boxW, boxH / 4);
+        [x1, x2].forEach((bx) => {
+          ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3; ctx.strokeRect(bx, y0, boxW, boxH);
+          for (let i = 1; i < 3; i++) {
+            ctx.strokeStyle = bx === x1 ? "#34d399" : `rgba(52,211,153,${gridAlpha})`; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(bx + (boxW * i) / 3, y0); ctx.lineTo(bx + (boxW * i) / 3, y0 + boxH); ctx.stroke();
+          }
+          for (let j = 1; j < 4; j++) {
+            ctx.strokeStyle = bx === x2 ? "#38bdf8" : `rgba(56,189,248,${gridAlpha})`; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(bx, y0 + (boxH * j) / 4); ctx.lineTo(bx + boxW, y0 + (boxH * j) / 4); ctx.stroke();
+          }
+        });
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 20px ui-monospace, monospace";
+        ctx.fillText(t > 0.6 ? "4/12 + 3/12 = 7/12 Exact Common-Grid Tiles!" : "1/3 (vertical)  +  1/4 (horizontal)", w / 2 - 225, 52);
+      } else if (ep.id === "galton") {
+        const bins = [1, 8, 28, 56, 70, 56, 28, 8, 1];
+        const barW = 68, ox = (w - bins.length * barW) / 2, baseY = h - 46;
+        bins.forEach((cnt, i) => {
+          const jitter = (1 - t) * Math.sin(i * 3.7 + 1) * 18;
+          const bh = Math.max(6, (cnt / 70) * 230 * (0.2 + 0.8 * t) + jitter);
+          ctx.fillStyle = "rgba(245,158,11,0.45)"; ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2;
+          ctx.fillRect(ox + i * barW + 8, baseY - bh, barW - 16, bh);
+          ctx.strokeRect(ox + i * barW + 8, baseY - bh, barW - 16, bh);
+        });
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3; ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const u = -3 + (6 * i) / 120, px = ox + ((u + 3) / 6) * (bins.length * barW), py = baseY - Math.exp(-0.5 * u * u) * 232 * t;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px ui-monospace, monospace";
+        ctx.fillText(`Simulated Beads = ${Math.round(12 + t * 988)}   ·   Converging to Normal Bell Curve`, 150, 42);
+      }
+    }
+
+    let lastTs = 0;
+    function tickCinema(ts) {
+      if (lastTs && state.proofPlaying && !document.getElementById("tab-cinema").classList.contains("hidden")) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        state.proofT = (state.proofT + dt * 0.14) % 1.0;
+        updateProofMeta();
+        drawProofFrame();
+      }
+      lastTs = ts;
+      requestAnimationFrame(tickCinema);
+    }
+    document.getElementById("vpPlayBtn").onclick = () => {
+      state.proofPlaying = !state.proofPlaying;
+      document.getElementById("vpPlayBtn").textContent = state.proofPlaying ? "Pause" : "Play 60fps";
+    };
+    document.getElementById("vpResetBtn").onclick = () => { state.proofT = 0; updateProofMeta(); drawProofFrame(); };
+    document.getElementById("vpScrub").addEventListener("input", (e) => {
+      state.proofPlaying = false;
+      document.getElementById("vpPlayBtn").textContent = "Play 60fps";
+      state.proofT = Number(e.target.value) / 1000;
+      updateProofMeta();
+      drawProofFrame();
+    });
+    document.getElementById("vpCopyLinkBtn").onclick = () => {
+      const ep = S.VISUAL_PROOF_EPISODES[state.proofIdx];
+      const url = `${location.origin}${location.pathname}#proof=${ep.id}`;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      document.getElementById("vpCopyLinkBtn").textContent = "Copied!";
+      setTimeout(() => { document.getElementById("vpCopyLinkBtn").textContent = "Copy Proof Link"; }, 1400);
+    };
+
+    // --- v10.0 ZERO-SERVER CLASSROOM LIVE QUIZ & HEATMAP ---
+    const hmSel = document.getElementById("hmDeckSelect");
+    S.CLASSROOM_LIVE_DECKS.forEach((d, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx); opt.textContent = d.title;
+      hmSel.appendChild(opt);
+    });
+    function simulateRoster(deck) {
+      const names = ["Maya R.", "Devon K.", "Sofia M.", "Kenji T.", "Amina B.", "Lucas P."];
+      return names.map((name, sIdx) => {
+        const answers = {};
+        deck.questions.forEach((q, qIdx) => {
+          const r = ((sIdx * 17 + qIdx * 31 + Math.floor(Math.random() * 100)) % 100);
+          answers[q.id] = qIdx === 0 && r < 48 ? "trap" : (r < 68 ? "correct" : (r < 88 ? "trap" : "miss"));
+        });
+        return { name, answers };
+      });
+    }
+    function showHeatmapTrap(qStat) {
+      state.hmSelectedProofId = qStat.proofId;
+      document.getElementById("hmTrapHeadline").textContent = `Board Counterexample · ${qStat.label}: ${qStat.trapTag}`;
+      document.getElementById("hmTrapBody").textContent = `${qStat.prompt} — ${qStat.counterexample}`;
+    }
+    function renderHeatmap() {
+      const deck = S.CLASSROOM_LIVE_DECKS[state.hmDeckIdx];
+      if (!state.hmRoster.length) state.hmRoster = simulateRoster(deck);
+      const summary = S.computeClassroomHeatmap(deck, state.hmRoster);
+      document.getElementById("hmTitle").textContent = deck.title;
+      document.getElementById("hmRoomCode").textContent = `Offline Room Code: ${summary.code}`;
+      document.getElementById("hmAvgMastery").textContent = `Class Mastery: ${summary.avgMastery}%`;
+      document.getElementById("hmHardestBadge").textContent = summary.hardest ? `Top Trap: ${summary.hardest.label} (${summary.hardest.masteryPct}%)` : "Top Trap: None";
+      const tbl = document.getElementById("hmTable");
+      let html = `<tr><th>Student</th>${summary.qStats.map((q) => `<th>${q.label}<br/><span style="color:var(--emerald)">${q.masteryPct}%</span></th>`).join("")}</tr>`;
+      for (const st of state.hmRoster) {
+        html += `<tr><td style="text-align:left;background:rgba(255,255,255,0.05)">${st.name}</td>`;
+        summary.qStats.forEach((q, qIdx) => {
+          const res = st.answers[q.id];
+          const cls = res === "correct" ? "cell-ok" : (res === "trap" ? "cell-trap" : "cell-miss");
+          const lbl = res === "correct" ? "✓ Mastered" : (res === "trap" ? "⚠ Trap Hit" : "○ Review");
+          html += `<td class="${cls}" onclick="window._hmClickQ(${qIdx})">${lbl}</td>`;
+        });
+        html += `</tr>`;
+      }
+      tbl.innerHTML = html;
+      window._hmClickQ = (idx) => showHeatmapTrap(summary.qStats[idx]);
+      if (summary.hardest) showHeatmapTrap(summary.hardest);
+    }
+    hmSel.onchange = () => { state.hmDeckIdx = Number(hmSel.value); state.hmRoster = simulateRoster(S.CLASSROOM_LIVE_DECKS[state.hmDeckIdx]); renderHeatmap(); };
+    document.getElementById("hmSimBtn").onclick = () => { state.hmRoster = simulateRoster(S.CLASSROOM_LIVE_DECKS[state.hmDeckIdx]); renderHeatmap(); };
+    document.getElementById("hmOpenProofBtn").onclick = () => { switchTab("cinema"); selectProof(state.hmSelectedProofId); };
+
+    // --- CMD+K SMART COMMAND PALETTE ---
+    const cmdBackdrop = document.getElementById("cmdBackdrop");
+    const cmdInput = document.getElementById("cmdInput");
+    function renderCmdResults() {
+      const items = S.searchCommands(cmdInput.value);
+      const wrap = document.getElementById("cmdResults");
+      wrap.innerHTML = "";
+      items.forEach((it) => {
+        const b = document.createElement("button");
+        b.className = "cmd-item";
+        b.innerHTML = `<div style="font-weight:900">${it.title}</div><div class="muted" style="font-size:0.8rem">${it.sub}</div>`;
+        b.onclick = () => {
+          cmdBackdrop.classList.add("hidden");
+          if (it.action.type === "tab") switchTab(it.action.tab);
+          else if (it.action.type === "proof") { switchTab("cinema"); selectProof(it.action.proofId); }
+        };
+        wrap.appendChild(b);
+      });
+    }
+    function openCmdPalette() { cmdBackdrop.classList.remove("hidden"); cmdInput.value = ""; renderCmdResults(); setTimeout(() => cmdInput.focus(), 20); }
+    document.getElementById("openCmdBtn").onclick = openCmdPalette;
+    document.getElementById("closeCmdBtn").onclick = () => cmdBackdrop.classList.add("hidden");
+    cmdInput.addEventListener("input", renderCmdResults);
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdPalette(); }
+      if (e.key === "Escape") cmdBackdrop.classList.add("hidden");
+    });
+
+    // Syllabi dropdown
+    const sylSel = document.getElementById("syllabusSelect");
+    S.SYLLABI.forEach((syl) => {
+      const opt = document.createElement("option");
+      opt.value = syl.id; opt.textContent = syl.label;
+      if (syl.id === state.syllabusId) opt.selected = true;
+      sylSel.appendChild(opt);
+    });
+    sylSel.addEventListener("change", () => {
+      state.syllabusId = sylSel.value;
+      document.getElementById("syllabusPill").textContent = S.SYLLABI.find((x) => x.id === state.syllabusId).label;
+      saveState();
+    });
+
+    // Autopilot
+    function renderAutopilot() {
+      const st = AP_STAGES[state.apStage % AP_STAGES.length];
+      document.getElementById("apStageTag").textContent = st.tag;
+      document.getElementById("apHeadline").textContent = st.title;
+      document.getElementById("apPrompt").textContent = st.prompt;
+      document.getElementById("apEquation").textContent = st.eq;
+      document.getElementById("apInput").value = "";
+      document.getElementById("apFeedback").classList.add("hidden");
+      document.getElementById("apCounterexample").classList.add("hidden");
+    }
+    function updateCX() {
+      const x = Number(document.getElementById("cxSlider").value);
+      const t = (x + 3) * (x + 3), w = x * x + 9;
+      document.getElementById("cxVal").textContent = String(x);
+      document.getElementById("cxTrueNum").textContent = String(t);
+      document.getElementById("cxWrongNum").textContent = String(w);
+      document.getElementById("cxWrongBar").style.width = `${Math.round((w / t) * 100)}%`;
+      document.getElementById("cxSummary").textContent = `At x = ${x}: (x+3)² = ${t}, whereas x²+9 = ${w}. Dropping the cross-term loses +${t - w} area units!`;
+    }
+    document.getElementById("cxSlider").addEventListener("input", updateCX);
+    document.getElementById("apCheckBtn").addEventListener("click", () => {
+      const st = AP_STAGES[state.apStage % AP_STAGES.length];
+      const val = document.getElementById("apInput").value;
+      const fb = document.getElementById("apFeedback");
+      fb.classList.remove("hidden", "ok", "warn");
+      if (S.areEquivalent(val, st.expected)) {
+        state.xp += 35; saveState();
+        fb.classList.add("ok");
+        fb.textContent = `Exact Symbolic Match! +35 XP earned. Tap "Next Stage" to keep your momentum.`;
+        document.getElementById("apCounterexample").classList.add("hidden");
+      } else {
+        fb.classList.add("warn");
+        fb.textContent = `Not equivalent yet — inspect the Visual Counterexample below to see why the expression breaks!`;
+        updateCX();
+        document.getElementById("apCounterexample").classList.remove("hidden");
+      }
+    });
+    document.getElementById("apNextBtn").addEventListener("click", () => { state.apStage = (state.apStage + 1) % AP_STAGES.length; renderAutopilot(); });
+
+    // CAS Studio
+    window.setCasDemo = (a, b) => { document.getElementById("casA").value = a; document.getElementById("casB").value = b; runCasCheck(); };
+    function runCasCheck() {
+      const a = document.getElementById("casA").value, b = document.getElementById("casB").value;
+      const eq = S.areEquivalent(a, b);
+      const out = document.getElementById("casOut");
+      out.classList.remove("hidden", "ok", "warn");
+      out.classList.add(eq ? "ok" : "warn");
+      out.textContent = eq
+        ? `EQUIVALENT ✓ — "${a}" and "${b}" matched across 7 non-degenerate irrational test vectors.`
+        : `NOT EQUIVALENT ✗ — Counterexample detected between "${a}" and "${b}".`;
+    }
+    document.getElementById("casTestBtn").addEventListener("click", runCasCheck);
+
+    // Missions
+    function renderMissionTabs() {
+      const wrap = document.getElementById("missionTabs");
+      wrap.innerHTML = "";
+      S.MISSIONS.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.className = "cta " + (m.id === state.activeMission.id ? "" : "ghost");
+        btn.textContent = m.title;
+        btn.onclick = () => { state.activeMission = m; renderMission(); renderMissionTabs(); };
+        wrap.appendChild(btn);
+      });
+    }
+    function renderMission() {
+      const m = state.activeMission;
+      document.getElementById("mTag").textContent = m.tag;
+      document.getElementById("mTitle").textContent = m.title;
+      document.getElementById("mPrompt").textContent = m.prompt;
+      const sl = document.getElementById("mSlider");
+      sl.min = m.min; sl.max = m.max; sl.step = m.step; sl.value = m.init;
+      updateMissionReadout();
+    }
+    function updateMissionReadout() {
+      const m = state.activeMission, v = Number(document.getElementById("mSlider").value);
+      document.getElementById("mReadout").textContent = `${v} ${m.unit}`;
+      const ok = Math.abs(v - m.target) <= m.tol;
+      const st = document.getElementById("mStatus");
+      st.classList.toggle("ok", ok); st.classList.toggle("warn", !ok);
+      st.textContent = ok ? `MISSION LOCKED ✓ — ${m.formula}` : `Dialing ${v} ${m.unit}… ${v < m.target ? "increase" : "decrease"} to lock the exact invariant.`;
+    }
+    document.getElementById("mSlider").addEventListener("input", updateMissionReadout);
+    document.getElementById("mAutoLock").addEventListener("click", () => {
+      document.getElementById("mSlider").value = state.activeMission.target;
+      updateMissionReadout();
+      if (!state.missionsCleared.includes(state.activeMission.id)) { state.missionsCleared.push(state.activeMission.id); state.xp += 60; saveState(); }
+    });
+
+    // Benchmark
+    function renderBenchmark() {
+      const bank = S.BENCHMARKS[state.bmKind], item = bank[state.bmIdx];
+      document.getElementById("bmHeading").textContent = `${state.bmKind === "pre" ? "Baseline Pre-Test" : "Verified Post-Test"} (Item ${state.bmIdx + 1}/${bank.length} · ${item.domain})`;
+      document.getElementById("bmEq").textContent = item.eq;
+      document.getElementById("bmPrompt").textContent = item.prompt;
+      const box = document.getElementById("bmChoices");
+      box.innerHTML = "";
+      item.choices.forEach((ch) => {
+        const b = document.createElement("button");
+        b.className = "choice-btn"; b.textContent = ch;
+        b.onclick = () => {
+          state.bmAnswers[item.id] = ch;
+          if (state.bmIdx + 1 < bank.length) { state.bmIdx++; renderBenchmark(); }
+          else {
+            const r = S.scoreBenchmark(state.bmKind, state.bmAnswers);
+            localStorage.setItem("spma_bm_" + state.bmKind, JSON.stringify(r));
+            const res = document.getElementById("bmResult");
+            res.classList.remove("hidden");
+            res.textContent = `Certified ${r.kind === "pre" ? "Baseline Pre-Test" : "Verified Post-Test"}: ${r.correct}/${r.total} · Grade ${r.grade.toFixed(1)} · ${r.percentile}th Percentile [Seal ${r.seal}] — stamped onto your Official Transcript!`;
+            renderTranscript();
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+    document.getElementById("bmPreBtn").onclick = () => { state.bmKind = "pre"; state.bmIdx = 0; state.bmAnswers = {}; document.getElementById("bmResult").classList.add("hidden"); renderBenchmark(); };
+    document.getElementById("bmPostBtn").onclick = () => { state.bmKind = "post"; state.bmIdx = 0; state.bmAnswers = {}; document.getElementById("bmResult").classList.add("hidden"); renderBenchmark(); };
+
+    // Transcript
+    function renderTranscript() {
+      const name = document.getElementById("learnerNameInput").value || "Alex Scholar";
+      const syl = S.SYLLABI.find((x) => x.id === state.syllabusId) || S.SYLLABI[0];
+      document.getElementById("trName").textContent = name;
+      document.getElementById("trSyllabus").textContent = syl.label;
+      document.getElementById("trXP").textContent = String(state.xp);
+      document.getElementById("trMissions").textContent = `${state.missionsCleared.length}/${S.MISSIONS.length}`;
+      document.getElementById("trDate").textContent = new Date().toLocaleDateString();
+      document.getElementById("trSeal").textContent = S.computeSeal("SPMA", `${name}|${state.xp}|${state.missionsCleared.length}`);
+      const pre = JSON.parse(localStorage.getItem("spma_bm_pre") || "null");
+      const post = JSON.parse(localStorage.getItem("spma_bm_post") || "null");
+      const stamp = document.getElementById("trBenchmarkStamp");
+      if (pre && post) {
+        const gain = (post.grade - pre.grade).toFixed(1);
+        stamp.textContent = `Verified Benchmark Growth: Grade ${pre.grade.toFixed(1)} (${pre.percentile}th %ile) → Grade ${post.grade.toFixed(1)} (${post.percentile}th %ile) · ${Number(gain) >= 0 ? "+" : ""}${gain} Grade Levels [${post.seal}]`;
+      } else if (pre) {
+        stamp.textContent = `Verified Baseline Pre-Test: Grade ${pre.grade.toFixed(1)} · ${pre.percentile}th Percentile [${pre.seal}]`;
+      }
+    }
+    document.getElementById("learnerNameInput").addEventListener("input", renderTranscript);
+
+    // Graphing Calculator, Word->Eq & Worksheets
+    function plotWebGraph() {
+      const canvas = document.getElementById("webGraphCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+      const fStr = document.getElementById("webGraphF").value || "x^2 - 4";
+      const gStr = document.getElementById("webGraphG").value || "";
+      ctx.clearRect(0, 0, w, h);
+      const span = 6, ySpan = 6;
+      const toX = (x) => ((x + span) / (2 * span)) * w;
+      const toY = (y) => h - ((y + ySpan) / (2 * ySpan)) * h;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(w, toY(0)); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), h); ctx.stroke();
+      const drawCurve = (expr, color) => {
+        ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= 200; i++) {
+          const x = -span + (2 * span * i) / 200, y = S.evalExpr(expr, { x });
+          if (Number.isFinite(y) && Math.abs(y) < 30) {
+            if (!started) { ctx.moveTo(toX(x), toY(y)); started = true; } else { ctx.lineTo(toX(x), toY(y)); }
+          } else { started = false; }
+        }
+        ctx.stroke();
+      };
+      if (gStr.trim()) drawCurve(gStr, "#38bdf8");
+      drawCurve(fStr, "#34d399");
+      const y1 = S.evalExpr(fStr, { x: 1 }), slope1 = (S.evalExpr(fStr, { x: 1.001 }) - S.evalExpr(fStr, { x: 0.999 })) / 0.002;
+      document.getElementById("webGraphStats").textContent =
+        Number.isFinite(y1) ? `f(1) = ${y1.toFixed(2)} · Tangent slope f'(1) ≈ ${slope1.toFixed(2)} · 100% client-side` : "Enter a valid expression in x";
+    }
+    document.getElementById("webGraphPlotBtn").onclick = plotWebGraph;
+    let wordChunks = [];
+    window.toggleWordChunk = (tok) => {
+      if (wordChunks.includes(tok)) wordChunks = wordChunks.filter((x) => x !== tok);
+      else wordChunks.push(tok);
+      document.getElementById("webWordEq").textContent = wordChunks.length ? wordChunks.join(" ") : "Tap phrases above…";
+    };
+    window.resetWebWordEq = () => { wordChunks = []; document.getElementById("webWordEq").textContent = "Tap phrases above…"; document.getElementById("webWordFeedback").classList.add("hidden"); };
+    window.verifyWebWordEq = () => {
+      const eq = wordChunks.join(" "), fb = document.getElementById("webWordFeedback");
+      fb.classList.remove("hidden");
+      const ok = eq.includes("=") && S.areEquivalent(eq.split("=")[0], "3x + 7") && S.areEquivalent(eq.split("=")[1], "22");
+      fb.className = "feedback " + (ok ? "ok" : "warn");
+      fb.textContent = ok ? "Verified! 3x + 7 = 22 models the story cleanly (solving gives x = 5 marbles). +50 XP!" : "Tap all 3 phrase blocks so the left side expressions equal the total (= 22).";
+      if (ok) { state.xp += 50; saveState(); }
+    };
+    window.printClassroomWorksheet = () => {
+      const win = window.open("", "_blank");
+      if (!win) { window.print(); return; }
+      const probs = [
+        ["3x + 7 = 22", "5"], ["2(x - 3) = 10", "8"], ["x^2 - 5x + 6 = 0", "2, 3"],
+        ["1/3 + 1/4", "7/12"], ["d/dx(3x^2 + 5x)", "6x + 5"], ["4x - 9 = 15", "6"],
+        ["(x + 4)^2 expanded", "x^2 + 8x + 16"], ["sqrt(50) simplified", "5*sqrt(2)"],
+        ["sin(30°) + cos(60°)", "1"], ["∫_0^2 3x^2 dx", "8"]
+      ];
+      win.document.write(`<html><head><title>SpacePlant Math Academy Printable Worksheet</title><style>body{font-family:system-ui,sans-serif;padding:28px;color:#0f172a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:1px solid #94a3b8;padding:12px;height:110px;border-radius:8px}@media print{.break{page-break-before:always}}</style></head><body><h2>SpacePlant Math Academy — Printable Paper Worksheet</h2><p>Show each step cleanly, then snap with Live Camera Homework Rescue to grade every line.</p><div class="grid">${probs.map((p,i)=>`<div class="box"><strong>${i+1}. Solve / Evaluate:</strong><div style="font-family:monospace;font-size:1.1rem;margin-top:6px">${p[0]}</div></div>`).join("")}</div><div class="break"><h2>Parent / Teacher Official Answer Key</h2><ol>${probs.map((p)=>`<li><code>${p[0]}</code> → <strong>${p[1]}</strong></li>`).join("")}</ol></div></body></html>`);
+      win.document.close(); win.print();
+    };
+
+    // --- v12.0 FREE 2-MINUTE ADAPTIVE MATH GRADE-LEVEL X-RAY (IRT) ---
+    function startXRay() {
+      state.xrTheta = 0.0;
+      state.xrResponses = [];
+      state.xrReport = null;
+      state.xrCurrentItem = S.selectNextCAT(state.xrTheta, []);
+      document.getElementById("xrQuestionPane").classList.remove("hidden");
+      document.getElementById("xrResultPane").classList.add("hidden");
+      renderXRayStep();
+    }
+    function renderXRayStep() {
+      const item = state.xrCurrentItem;
+      if (!item) return;
+      const stepNum = state.xrResponses.length + 1;
+      document.getElementById("xrStepPill").textContent = `Question ${stepNum} / 8`;
+      document.getElementById("xrDiffPill").textContent = `Live Target: Grade ${item.grade.toFixed(1)}`;
+      document.getElementById("xrThetaLabel").textContent = `θ = ${state.xrTheta >= 0 ? "+" : ""}${state.xrTheta.toFixed(2)}`;
+      const pct = Math.max(5, Math.min(100, Math.round(((state.xrTheta + 2.6) / 5.7) * 100)));
+      document.getElementById("xrMeterFill").style.width = `${pct}%`;
+      document.getElementById("xrBranch").textContent = `${item.branch} · Grade ${item.grade.toFixed(1)}`;
+      document.getElementById("xrPrompt").textContent = item.prompt;
+      document.getElementById("xrEquation").textContent = item.eq;
+      const box = document.getElementById("xrChoices");
+      box.innerHTML = "";
+      item.choices.forEach((ch) => {
+        const b = document.createElement("button");
+        b.className = "choice-btn";
+        b.textContent = ch;
+        b.onclick = () => {
+          const clean = ch.replace(/\$/g, "");
+          const ok = S.areEquivalent(clean, item.expected);
+          state.xrResponses.push({ id: item.id, answer: clean });
+          const decayStep = Math.max(0.38, 0.85 - (state.xrResponses.length - 1) * 0.06);
+          state.xrTheta = S.updateTheta(state.xrTheta, item.b, ok, decayStep);
+          if (state.xrResponses.length >= 8) {
+            finishXRay();
+          } else {
+            state.xrCurrentItem = S.selectNextCAT(state.xrTheta, state.xrResponses.map((r) => r.id));
+            renderXRayStep();
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+    function finishXRay() {
+      const rep = S.evaluateCAT(state.xrResponses);
+      state.xrReport = rep;
+      state.xrCurrentItem = null;
+      state.xp += 80;
+      saveState();
+      localStorage.setItem("spma_xray_latest", JSON.stringify(rep));
+      document.getElementById("xrStepPill").textContent = "X-Ray Complete (8 / 8)";
+      document.getElementById("xrDiffPill").textContent = rep.gradeLabel;
+      document.getElementById("xrThetaLabel").textContent = `Final θ = ${rep.theta >= 0 ? "+" : ""}${rep.theta.toFixed(2)}`;
+      const pct = Math.max(5, Math.min(100, Math.round(((rep.theta + 2.6) / 5.7) * 100)));
+      document.getElementById("xrMeterFill").style.width = `${pct}%`;
+      document.getElementById("xrQuestionPane").classList.add("hidden");
+      document.getElementById("xrResultPane").classList.remove("hidden");
+      document.getElementById("xrGradeOut").textContent = rep.gradeLabel;
+      document.getElementById("xrSatOut").textContent = `Projected SAT Math: ${rep.satBand}`;
+      document.getElementById("xrPctOut").textContent = `${rep.percentile}th Percentile`;
+      document.getElementById("xrSealOut").textContent = `Seal: ${rep.seal}`;
+      document.getElementById("xrScoreDetail").textContent = `Solved ${rep.correct}/${rep.total} dynamically adapted items (+80 XP). Share your X-Ray or jump straight into a 60fps Visual Proof to close each gap permanently.`;
+      const list = document.getElementById("xrBlockersList");
+      list.innerHTML = "";
+      rep.blockers.forEach((bk, idx) => {
+        const div = document.createElement("div");
+        div.style.cssText = "padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center; gap: 10px;";
+        div.innerHTML = `<div><strong style="color:#fecdd3">${idx + 1}. ${bk.branch}</strong><div class="muted" style="font-size:0.82rem">${bk.blocker}</div></div>`;
+        const btn = document.createElement("button");
+        btn.className = "cta gold";
+        btn.style.cssText = "padding: 6px 12px; font-size: 0.78rem; white-space: nowrap;";
+        btn.textContent = "Visual Proof →";
+        btn.onclick = () => { switchTab("cinema"); selectProof(bk.proofId); };
+        div.appendChild(btn);
+        list.appendChild(div);
+      });
+    }
+    document.getElementById("xrRestartBtn").onclick = startXRay;
+    document.getElementById("xrCopyShareBtn").onclick = () => {
+      const rep = state.xrReport;
+      if (!rep) return;
+      const topGap = rep.blockers[0] ? `${rep.blockers[0].branch} (${rep.blockers[0].blocker})` : "None";
+      const txt = `SpacePlant Math Academy — 2-Min Adaptive Grade X-Ray\n• Certified Level: ${rep.gradeLabel} (${rep.percentile}th %ile)\n• Projected SAT Math: ${rep.satBand}\n• #1 Priority Gap: ${topGap}\n• Seal: ${rep.seal}\nTry it free (zero login): https://spaceplantcorporationofficial.github.io/math-academy/#tab=xray`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      document.getElementById("xrCopyShareBtn").textContent = "Copied X-Ray!";
+      setTimeout(() => { document.getElementById("xrCopyShareBtn").textContent = "Copy Shareable Grade X-Ray"; }, 1600);
+    };
+
+    // --- v13.0 INTERACTIVE 3D CONIC LASER SLICER & 20-BRANCH TROPHY PEDESTAL ---
+    const l3d = { mode: "conic", angle: 30, yaw: 0.52, pitch: 0.36, dragging: false, lastX: 0, lastY: 0, t: 0 };
+    const l3dCanvas = document.getElementById("l3dCanvas");
+    if (l3dCanvas) {
+      const startDrag = (x, y) => { l3d.dragging = true; l3d.lastX = x; l3d.lastY = y; l3dCanvas.style.cursor = "grabbing"; };
+      const moveDrag = (x, y) => {
+        if (!l3d.dragging) return;
+        l3d.yaw += (x - l3d.lastX) * 0.01;
+        l3d.pitch = Math.max(0.05, Math.min(1.15, l3d.pitch + (y - l3d.lastY) * 0.007));
+        l3d.lastX = x; l3d.lastY = y;
+      };
+      const endDrag = () => { l3d.dragging = false; l3dCanvas.style.cursor = "grab"; };
+      l3dCanvas.addEventListener("mousedown", (e) => startDrag(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener("mouseup", endDrag);
+      l3dCanvas.addEventListener("touchstart", (e) => { const t0 = e.touches[0]; startDrag(t0.clientX, t0.clientY); }, { passive: true });
+      l3dCanvas.addEventListener("touchmove", (e) => { const t0 = e.touches[0]; moveDrag(t0.clientX, t0.clientY); }, { passive: true });
+      l3dCanvas.addEventListener("touchend", endDrag);
+    }
+    document.getElementById("l3dAngle").addEventListener("input", (e) => {
+      l3d.angle = Number(e.target.value);
+      document.getElementById("l3dAngleOut").textContent = `${l3d.angle}°`;
+    });
+    document.getElementById("l3dSnapBtn").onclick = () => {
+      l3d.angle = 45;
+      document.getElementById("l3dAngle").value = "45";
+      document.getElementById("l3dAngleOut").textContent = "45°";
+    };
+    document.getElementById("l3dModeConic").onclick = () => {
+      l3d.mode = "conic";
+      document.getElementById("l3dModeConic").className = "cta";
+      document.getElementById("l3dModeTrophy").className = "cta ghost";
+      document.getElementById("l3dTitle").textContent = "Conic Section 3D Laser Slicer";
+      document.getElementById("l3dSub").textContent = "Drag directly on the 3D stage to orbit. Tilt the laser plane from 0° to 75° to morph Circle → Ellipse → Parabola → Hyperbola live.";
+      document.getElementById("l3dSliderRow").classList.remove("hidden");
+    };
+    document.getElementById("l3dModeTrophy").onclick = () => {
+      l3d.mode = "trophy";
+      document.getElementById("l3dModeConic").className = "cta ghost";
+      document.getElementById("l3dModeTrophy").className = "cta";
+      document.getElementById("l3dTitle").textContent = "20-Branch 3D Spatial Mastery Trophy Pedestal";
+      document.getElementById("l3dSub").textContent = "Every branch you master lights up a metallic crystal relic on your circular museum pedestal — exportable life-sized onto your desk in iOS AR.";
+      document.getElementById("l3dSliderRow").classList.add("hidden");
+    };
+    function drawLab3D() {
+      if (!l3dCanvas) return;
+      const ctx = l3dCanvas.getContext("2d"), w = l3dCanvas.width, h = l3dCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const rotY = l3d.yaw + (l3d.dragging ? 0 : l3d.t * 0.25);
+      const pitch = l3d.mode === "trophy" ? Math.max(0.45, l3d.pitch) : l3d.pitch;
+      const proj = (x, y, z) => {
+        const cy = Math.cos(rotY), sy = Math.sin(rotY);
+        const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        const sc = (Math.min(w, h) * 0.88) / Math.max(0.8, 3.2 - z2);
+        return [w * 0.5 + x1 * sc, h * 0.54 - y2 * sc, z2];
+      };
+      if (l3d.mode === "conic") {
+        const deg = l3d.angle, rad = (deg * Math.PI) / 180;
+        const ecc = deg < 1.5 ? 0 : Math.tan(rad);
+        const kind = deg < 2 ? "Circle" : (Math.abs(deg - 45) <= 2 ? "Parabola (Exact Snap!)" : (deg < 45 ? "Ellipse" : "Hyperbola"));
+        document.getElementById("l3dBadge").textContent = `${kind} · e = ${ecc.toFixed(2)}`;
+        // Plinth ring
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const a = (i / 48) * Math.PI * 2, p = proj(Math.cos(a) * 0.92, -0.7, Math.sin(a) * 0.92);
+          if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.strokeStyle = "rgba(251,191,36,0.75)"; ctx.lineWidth = 2.2; ctx.stroke();
+        // Double cone
+        const apex = proj(0, 0, 0);
+        for (const sgn of [-1, 1]) {
+          ctx.beginPath();
+          for (let i = 0; i <= 28; i++) {
+            const a = (i / 28) * Math.PI * 2, p = proj(Math.cos(a) * 0.68, sgn * 0.72, Math.sin(a) * 0.68);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+            if (i % 2 === 0) {
+              ctx.save(); ctx.beginPath(); ctx.moveTo(apex[0], apex[1]); ctx.lineTo(p[0], p[1]);
+              ctx.strokeStyle = "rgba(56,189,248,0.34)"; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
+            }
+          }
+          ctx.fillStyle = "rgba(56,189,248,0.12)"; ctx.fill();
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+        }
+        // Laser slicer plane
+        const y0 = 0.22, corners = [[-0.88, -0.82], [0.88, -0.82], [0.88, 0.82], [-0.88, 0.82]];
+        ctx.beginPath();
+        corners.forEach(([cx, cz], idx) => {
+          const py = y0 + cx * Math.tan(Math.min(1.22, rad)) * 0.55, p = proj(cx, py, cz);
+          if (idx === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        });
+        ctx.closePath();
+        ctx.fillStyle = "rgba(52,211,153,0.24)"; ctx.fill();
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.4; ctx.stroke();
+        // Live Conic curve
+        ctx.beginPath();
+        if (deg < 43) {
+          const rx = 0.28 + (deg / 75) * 0.34;
+          for (let i = 0; i <= 56; i++) {
+            const a = (i / 56) * Math.PI * 2, x = Math.cos(a) * rx, z = Math.sin(a) * 0.28;
+            const p = proj(x, y0 + x * Math.tan(rad) * 0.55, z);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+          ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 4.2; ctx.stroke();
+        } else if (Math.abs(deg - 45) <= 2) {
+          for (let i = 0; i <= 56; i++) {
+            const u = (i / 56 - 0.5) * 1.1, x = -0.22 + u * u * 0.95, z = u * 0.62;
+            const p = proj(x, y0 + x * Math.tan(rad) * 0.55, z);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+          ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4.6; ctx.stroke();
+        } else {
+          for (const br of [-1, 1]) {
+            ctx.beginPath();
+            for (let i = 0; i <= 28; i++) {
+              const u = (i / 28 - 0.5) * 1.15, y = br * (0.22 + u * u * 0.48), z = u * 0.52;
+              const x = Math.max(-0.78, Math.min(0.78, (y - y0) / Math.max(0.35, Math.tan(rad) * 0.55)));
+              const p = proj(x, y, z);
+              if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+            }
+            ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 4.2; ctx.stroke();
+          }
+        }
+      } else {
+        document.getElementById("l3dBadge").textContent = "20-Branch Spatial Pedestal · 10 / 20 Lit";
+        for (const [rad, y, col, lw] of [[1.18, -0.3, "#fbbf24", 2.4], [1.12, -0.22, "rgba(52,211,153,0.45)", 1.4], [0.62, -0.18, "rgba(56,189,248,0.42)", 1.4]]) {
+          ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const a = (i / 60) * Math.PI * 2, p = proj(Math.cos(a) * rad, y, Math.sin(a) * rad);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+          if (rad > 1.15) { ctx.fillStyle = "rgba(11,22,38,0.82)"; ctx.fill(); }
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+        }
+        const palette = ["#34d399", "#fbbf24", "#38bdf8", "#c084fc", "#34d399", "#fbbf24", "#38bdf8", "#c084fc", "#fb7185", "#2dd4bf"];
+        const items = [];
+        for (let idx = 0; idx < 20; idx++) {
+          const inner = idx < 8, count = inner ? 8 : 12, rIdx = inner ? idx : idx - 8;
+          const r = inner ? 0.52 : 0.96, ang = (rIdx / count) * Math.PI * 2;
+          const x = Math.cos(ang) * r, z = Math.sin(ang) * r, earned = idx < 10;
+          const ht = earned ? 0.34 : 0.14;
+          const b = proj(x, -0.22, z), top = proj(x, -0.22 + ht, z), orb = proj(x, -0.22 + ht + (earned ? 0.14 : 0.08), z);
+          items.push({ depth: b[2], b, top, orb, earned, col: palette[idx % palette.length] });
+        }
+        items.sort((a, b) => a.depth - b.depth);
+        for (const it of items) {
+          ctx.beginPath(); ctx.moveTo(it.b[0], it.b[1]); ctx.lineTo(it.top[0], it.top[1]);
+          ctx.strokeStyle = it.earned ? it.col : "rgba(56,189,248,0.28)"; ctx.lineWidth = it.earned ? 9 : 5; ctx.stroke();
+          if (it.earned) {
+            ctx.beginPath(); ctx.arc(it.orb[0], it.orb[1], 16, 0, Math.PI * 2);
+            ctx.fillStyle = it.col + "33"; ctx.fill();
+            ctx.beginPath(); ctx.moveTo(it.orb[0], it.orb[1] - 12); ctx.lineTo(it.orb[0] + 10, it.orb[1]);
+            ctx.lineTo(it.orb[0], it.orb[1] + 12); ctx.lineTo(it.orb[0] - 10, it.orb[1]); ctx.closePath();
+            ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = "#ffffffcc"; ctx.lineWidth = 1.4; ctx.stroke();
+          } else {
+            ctx.beginPath(); ctx.arc(it.orb[0], it.orb[1], 6, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(56,189,248,0.45)"; ctx.lineWidth = 1.3; ctx.stroke();
+          }
+        }
+      }
+    }
+    (function loop3D() {
+      l3d.t += 0.016;
+      if (!document.getElementById("tab-lab3d").classList.contains("hidden")) drawLab3D();
+      requestAnimationFrame(loop3D);
+    })();
+
+    // --- v15.0 CUSTOM z = f(x, y) 3D SURFACE & TANGENT-PLANE LAB ---
+    const s3d = { yaw: 0.62, pitch: 0.48, dragging: false, lastX: 0, lastY: 0 };
+    const s3dCanvas = document.getElementById("s3dCanvas");
+    const s3dFormulaEl = document.getElementById("s3dFormula");
+    const s3dXEl = document.getElementById("s3dX");
+    const s3dYEl = document.getElementById("s3dY");
+    if (s3dCanvas) {
+      const sdStart = (x, y) => { s3d.dragging = true; s3d.lastX = x; s3d.lastY = y; s3dCanvas.style.cursor = "grabbing"; };
+      const sdMove = (x, y) => {
+        if (!s3d.dragging) return;
+        s3d.yaw += (x - s3d.lastX) * 0.01;
+        s3d.pitch = Math.max(0.08, Math.min(1.22, s3d.pitch + (y - s3d.lastY) * 0.007));
+        s3d.lastX = x; s3d.lastY = y;
+        drawSurface3D();
+      };
+      const sdEnd = () => { s3d.dragging = false; s3dCanvas.style.cursor = "grab"; };
+      s3dCanvas.addEventListener("mousedown", (e) => sdStart(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => sdMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", sdEnd);
+      s3dCanvas.addEventListener("touchstart", (e) => { const t0 = e.touches[0]; sdStart(t0.clientX, t0.clientY); }, { passive: true });
+      s3dCanvas.addEventListener("touchmove", (e) => { const t0 = e.touches[0]; sdMove(t0.clientX, t0.clientY); }, { passive: true });
+      s3dCanvas.addEventListener("touchend", sdEnd);
+    }
+    function renderSurfacePresets() {
+      const wrap = document.getElementById("s3dPresets");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      S.SURFACE_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = s3dFormulaEl.value.trim() === p.formula ? "active" : "";
+        b.textContent = p.title;
+        b.onclick = () => {
+          s3dFormulaEl.value = p.formula;
+          renderSurfacePresets();
+          drawSurface3D();
+        };
+        wrap.appendChild(b);
+      });
+    }
+    function drawSurface3D() {
+      if (!s3dCanvas) return;
+      const ctx = s3dCanvas.getContext("2d"), w = s3dCanvas.width, h = s3dCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const expr = s3dFormulaEl.value.trim();
+      const px0 = Number(s3dXEl.value), py0 = Number(s3dYEl.value);
+      document.getElementById("s3dXOut").textContent = px0.toFixed(1);
+      document.getElementById("s3dYOut").textContent = py0.toFixed(1);
+      const probe = S.analyzeSurfaceProbe(expr, px0, py0);
+      const gradBadge = document.getElementById("s3dGradBadge");
+      const tanBox = document.getElementById("s3dTangentBox");
+      if (probe) {
+        gradBadge.textContent = `∇f = (${probe.dzdx.toFixed(2)}, ${probe.dzdy.toFixed(2)}) · |∇f| = ${probe.gradientMagnitude.toFixed(2)}`;
+        tanBox.className = "feedback ok";
+        tanBox.textContent = `Exact Tangent Plane at (${probe.x.toFixed(1)}, ${probe.y.toFixed(1)}, ${probe.z.toFixed(2)}):   ${probe.tangentPlaneEquation}`;
+      } else {
+        gradBadge.textContent = "Check formula syntax";
+        tanBox.className = "feedback warn";
+        tanBox.textContent = "Enter a valid expression in x and y (supports +, -, *, /, ^, sin, cos, sqrt, exp, ln).";
+      }
+      const proj = (x, y, z) => {
+        const cy = Math.cos(s3d.yaw), sy = Math.sin(s3d.yaw);
+        const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+        const cp = Math.cos(s3d.pitch), sp = Math.sin(s3d.pitch);
+        const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        const sc = (Math.min(w, h) * 0.90) / Math.max(0.8, 3.6 - z2);
+        return [w * 0.5 + x1 * sc, h * 0.52 - y2 * sc, z2];
+      };
+      const n = 18, span = 2.0, grid = [];
+      for (let iy = 0; iy <= n; iy++) {
+        const row = [], y = -span + (2 * span * iy) / n;
+        for (let ix = 0; ix <= n; ix++) {
+          const x = -span + (2 * span * ix) / n;
+          const z = S.evalSurface2D(expr, x, y, true) ?? 0;
+          row.push({ p: proj(x * 0.60, z * 0.44, y * 0.60), z });
+        }
+        grid.push(row);
+      }
+      const quads = [];
+      for (let iy = 0; iy < n; iy++) {
+        for (let ix = 0; ix < n; ix++) {
+          const a = grid[iy][ix], b = grid[iy][ix + 1], c = grid[iy + 1][ix + 1], d = grid[iy + 1][ix];
+          quads.push({ depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) * 0.25, a: a.p, b: b.p, c: c.p, d: d.p, zAvg: (a.z + b.z + c.z + d.z) * 0.25 });
+        }
+      }
+      quads.sort((u, v) => u.depth - v.depth);
+      for (const q of quads) {
+        const norm = Math.max(0, Math.min(1, (q.zAvg + 1.2) / 2.4));
+        const r = Math.round((0.14 + norm * 0.62) * 255);
+        const g = Math.round((0.42 + (1 - Math.abs(norm - 0.5) * 1.4) * 0.42) * 255);
+        const b = Math.round((0.92 - norm * 0.55) * 255);
+        ctx.beginPath();
+        ctx.moveTo(q.a[0], q.a[1]); ctx.lineTo(q.b[0], q.b[1]); ctx.lineTo(q.c[0], q.c[1]); ctx.lineTo(q.d[0], q.d[1]); ctx.closePath();
+        ctx.fillStyle = `rgba(${r},${g},${b},0.66)`; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 0.85; ctx.stroke();
+      }
+      if (probe) {
+        const half = 0.48, offs = [[-half, -half], [half, -half], [half, half], [-half, half]];
+        ctx.beginPath();
+        offs.forEach(([ox, oy], idx) => {
+          const pt = proj((probe.x + ox) * 0.60, (probe.z + probe.dzdx * ox + probe.dzdy * oy) * 0.44, (probe.y + oy) * 0.60);
+          if (idx === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+        });
+        ctx.closePath();
+        ctx.fillStyle = "rgba(251,191,36,0.34)"; ctx.fill();
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.6; ctx.stroke();
+        const centerPt = proj(probe.x * 0.60, probe.z * 0.44, probe.y * 0.60);
+        ctx.beginPath(); ctx.arc(centerPt[0], centerPt[1], 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+      }
+    }
+    if (s3dFormulaEl) {
+      s3dFormulaEl.addEventListener("input", () => { renderSurfacePresets(); drawSurface3D(); });
+      s3dXEl.addEventListener("input", drawSurface3D);
+      s3dYEl.addEventListener("input", drawSurface3D);
+      document.getElementById("s3dShareBtn").onclick = () => {
+        const link = `${location.origin}${location.pathname}#tab=surface3d&f=${encodeURIComponent(s3dFormulaEl.value.trim())}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+        document.getElementById("s3dShareBtn").textContent = "Copied 3D Link ✓";
+        setTimeout(() => { document.getElementById("s3dShareBtn").textContent = "Copy Surface Share Link"; }, 1600);
+      };
+      renderSurfacePresets();
+    }
+
+    // --- v15.0 LIVE MULTI-LINE STEP CHECKER ---
+    const stInput = document.getElementById("stInput");
+    function renderStepChecker() {
+      if (!stInput) return;
+      const rep = S.gradeMultiLineWork(stInput.value);
+      const sumEl = document.getElementById("stSummary");
+      sumEl.className = rep.allStepsValid ? "feedback ok" : "feedback warn";
+      sumEl.textContent = rep.summary;
+      const list = document.getElementById("stResults");
+      list.innerHTML = "";
+      rep.lines.forEach((ln) => {
+        const card = document.createElement("div");
+        card.style.cssText = `padding: 12px 14px; border-radius: 13px; border: 1px solid ${ln.isValid ? "rgba(52,211,153,0.45)" : "rgba(251,113,133,0.55)"}; background: ${ln.isValid ? "rgba(52,211,153,0.10)" : "rgba(251,113,133,0.12)"};`;
+        const top = document.createElement("div");
+        top.className = "row";
+        top.style.justifyContent = "space-between";
+        top.innerHTML = `<div><span class="pill" style="background:${ln.isValid ? "var(--emerald)" : "var(--coral)"};color:#041019;">L${ln.lineNumber}</span> <code style="font-size:1rem;font-weight:900;margin-left:8px;"></code></div><strong style="font-size:0.8rem;color:${ln.isValid ? "var(--emerald)" : "var(--coral)"};"></strong>`;
+        top.querySelector("code").textContent = ln.rawText;
+        top.querySelector("strong").textContent = ln.statusLabel;
+        const note = document.createElement("div");
+        note.className = "muted";
+        note.style.marginTop = "5px";
+        note.textContent = ln.coachingNote;
+        card.appendChild(top);
+        card.appendChild(note);
+        if (!ln.isValid && ln.proofId) {
+          const btn = document.createElement("button");
+          btn.className = "cta gold";
+          btn.style.cssText = "margin-top: 8px; padding: 6px 12px; font-size: 0.78rem;";
+          btn.textContent = "Inspect Matching Visual Proof →";
+          btn.onclick = () => { selectProof(ln.proofId); switchTab("cinema"); };
+          card.appendChild(btn);
+        }
+        list.appendChild(card);
+      });
+    }
+    if (stInput) {
+      stInput.addEventListener("input", renderStepChecker);
+      document.getElementById("stPreDist").onclick = () => { stInput.value = "2(x - 3) = 10\n2x - 3 = 10\n2x = 13"; renderStepChecker(); };
+      document.getElementById("stPreClean").onclick = () => { stInput.value = "3x + 7 = 22\n3x = 15\nx = 5"; renderStepChecker(); };
+      document.getElementById("stPreBinom").onclick = () => { stInput.value = "(x + 3)^2\nx^2 + 9"; renderStepChecker(); };
+      document.getElementById("stPreFrac").onclick = () => { stInput.value = "1/3 + 1/4\n4/12 + 3/12\n7/12"; renderStepChecker(); };
+      document.getElementById("stShareBtn").onclick = () => {
+        const link = `${location.origin}${location.pathname}#tab=steps`;
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+        document.getElementById("stShareBtn").textContent = "Copied Link ✓";
+        setTimeout(() => { document.getElementById("stShareBtn").textContent = "Copy Step Check Link"; }, 1600);
+      };
+      renderStepChecker();
+    }
+
+    // --- v16.0 2D-CURVE-TO-3D SOLID-OF-REVOLUTION LATHE ---
+    const lt = { yaw: 0.52, pitch: 0.34, dragging3d: false, lastX: 0, lastY: 0, drawing2d: false, customRadii: null, xMin: 0.0, xMax: 3.6 };
+    const ltDrawCanvas = document.getElementById("ltDrawCanvas");
+    const lt3DCanvas = document.getElementById("lt3DCanvas");
+    const ltFormulaEl = document.getElementById("ltFormula");
+    const ltSweepEl = document.getElementById("ltSweep");
+    const ltSliceEl = document.getElementById("ltSlice");
+
+    function activeLatheRadii() {
+      if (lt.customRadii && lt.customRadii.length >= 8) return lt.customRadii;
+      return S.sampleLatheRadii(ltFormulaEl.value.trim(), lt.xMin, lt.xMax, 44) || new Array(44).fill(0.75);
+    }
+    function renderLathePresets() {
+      const wrap = document.getElementById("ltPresets");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      S.LATHE_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = !lt.customRadii && ltFormulaEl.value.trim() === p.formula ? "active" : "";
+        b.textContent = p.title;
+        b.onclick = () => {
+          lt.customRadii = null;
+          lt.xMin = p.xMin; lt.xMax = p.xMax;
+          ltFormulaEl.value = p.formula;
+          renderLathePresets();
+          drawLatheBoth();
+        };
+        wrap.appendChild(b);
+      });
+    }
+    function drawLatheBoth() {
+      if (!ltDrawCanvas || !lt3DCanvas) return;
+      const radii = activeLatheRadii();
+      const sweep = Number(ltSweepEl.value);
+      const sliceNorm = Number(ltSliceEl.value) / 100.0;
+      document.getElementById("ltSweepOut").textContent = `${sweep}°`;
+      document.getElementById("ltSliceOut").textContent = `${Math.round(sliceNorm * 100)}%`;
+      const m = S.analyzeSolidOfRevolution(radii, lt.xMin, lt.xMax, sliceNorm);
+      document.getElementById("ltReadout").textContent = `V = π ∫[${lt.xMin.toFixed(1)} → ${lt.xMax.toFixed(1)}] [r(x)]² dx = ${m.volume.toFixed(2)} u³   ·   Surface Area S = ${m.surfaceArea.toFixed(2)} u²   ·   Slice Disk A = ${m.sliceDiskArea.toFixed(2)} u²`;
+
+      // 2D Sketch Pad
+      const dCtx = ltDrawCanvas.getContext("2d"), dw = ltDrawCanvas.width, dh = ltDrawCanvas.height;
+      dCtx.clearRect(0, 0, dw, dh);
+      const axisY = dh * 0.88;
+      dCtx.strokeStyle = "rgba(251,191,36,0.65)"; dCtx.lineWidth = 2; dCtx.setLineDash([6, 4]);
+      dCtx.beginPath(); dCtx.moveTo(14, axisY); dCtx.lineTo(dw - 14, axisY); dCtx.stroke(); dCtx.setLineDash([]);
+      dCtx.beginPath();
+      radii.forEach((r, idx) => {
+        const px = 14 + (idx / (radii.length - 1)) * (dw - 28);
+        const py = axisY - Math.min(1, r / 1.9) * (dh * 0.76);
+        if (idx === 0) dCtx.moveTo(px, py); else dCtx.lineTo(px, py);
+      });
+      dCtx.strokeStyle = "#38bdf8"; dCtx.lineWidth = 3.2; dCtx.stroke();
+      const sx = 14 + sliceNorm * (dw - 28), sr = Math.min(1, m.sliceRadius / 1.9) * (dh * 0.76);
+      dCtx.strokeStyle = "#fbbf24"; dCtx.lineWidth = 3.5;
+      dCtx.beginPath(); dCtx.moveTo(sx, axisY); dCtx.lineTo(sx, axisY - sr); dCtx.stroke();
+
+      // 3D Lathe Canvas
+      const ctx = lt3DCanvas.getContext("2d"), w = lt3DCanvas.width, h = lt3DCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const proj = (x, y, z) => {
+        const cy = Math.cos(lt.yaw), sy = Math.sin(lt.yaw);
+        const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+        const cp = Math.cos(lt.pitch), sp = Math.sin(lt.pitch);
+        const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        const sc = (Math.min(w, h) * 0.96) / Math.max(0.85, 3.5 - z2);
+        return [w * 0.5 + x1 * sc, h * 0.52 - y2 * sc, z2];
+      };
+      const rings = 18, segs = Math.max(6, Math.round((sweep / 360) * 22)), sweepRad = (sweep * Math.PI) / 180;
+      const maxR = Math.max(0.6, ...radii), grid = [];
+      for (let ir = 0; ir < rings; ir++) {
+        const u = ir / (rings - 1), x3 = -1.15 + u * 2.3;
+        const fIdx = u * (radii.length - 1), lo = Math.floor(fIdx), hi = Math.min(radii.length - 1, lo + 1);
+        const r = (radii[lo] * (1 - (fIdx - lo)) + radii[hi] * (fIdx - lo)) * (0.72 / maxR);
+        const row = [];
+        for (let s = 0; s <= segs; s++) {
+          const th = (s / segs) * sweepRad;
+          row.push({ p: proj(x3, r * Math.cos(th), r * Math.sin(th)), r });
+        }
+        grid.push(row);
+      }
+      const quads = [];
+      for (let ir = 0; ir < rings - 1; ir++) {
+        for (let s = 0; s < segs; s++) {
+          const a = grid[ir][s], b = grid[ir][s + 1], c = grid[ir + 1][s + 1], d = grid[ir + 1][s];
+          quads.push({ depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) * 0.25, a: a.p, b: b.p, c: c.p, d: d.p, rn: Math.min(1, (a.r + c.r) * 0.7) });
+        }
+      }
+      quads.sort((u, v) => u.depth - v.depth);
+      for (const q of quads) {
+        ctx.beginPath(); ctx.moveTo(q.a[0], q.a[1]); ctx.lineTo(q.b[0], q.b[1]); ctx.lineTo(q.c[0], q.c[1]); ctx.lineTo(q.d[0], q.d[1]); ctx.closePath();
+        ctx.fillStyle = `rgba(${Math.round((0.1 + q.rn * 0.25) * 255)},${Math.round((0.55 + q.rn * 0.33) * 255)},${Math.round((0.86 - q.rn * 0.28) * 255)},0.62)`;
+        ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 0.8; ctx.stroke();
+      }
+      // Gold disk cross-section
+      const sX3 = -1.15 + sliceNorm * 2.3, sR = m.sliceRadius * (0.72 / maxR);
+      ctx.beginPath();
+      for (let k = 0; k <= 32; k++) {
+        const th = (k / 32) * sweepRad, pt = proj(sX3, sR * Math.cos(th), sR * Math.sin(th));
+        if (k === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+      }
+      if (sweep >= 355) ctx.closePath();
+      ctx.fillStyle = "rgba(251,191,36,0.28)"; ctx.fill(); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.8; ctx.stroke();
+    }
+    if (ltDrawCanvas) {
+      const paintProfile = (clientX, clientY) => {
+        const rect = ltDrawCanvas.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        const ny = Math.max(0.06, Math.min(0.92, (clientY - rect.top) / Math.max(1, rect.height)));
+        if (!lt.customRadii) lt.customRadii = activeLatheRadii().slice();
+        const center = Math.round(nx * (lt.customRadii.length - 1));
+        const newR = Math.max(0.08, Math.min(1.85, ((0.88 - ny) / 0.78) * 1.85));
+        for (let d = -3; d <= 3; d++) {
+          const i = center + d;
+          if (i >= 0 && i < lt.customRadii.length) {
+            const w = Math.exp(-(d * d) / 4.5);
+            lt.customRadii[i] = lt.customRadii[i] * (1 - w) + newR * w;
+          }
+        }
+        renderLathePresets();
+        drawLatheBoth();
+      };
+      ltDrawCanvas.addEventListener("mousedown", (e) => { lt.drawing2d = true; paintProfile(e.clientX, e.clientY); });
+      window.addEventListener("mousemove", (e) => { if (lt.drawing2d) paintProfile(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", () => { lt.drawing2d = false; });
+      ltDrawCanvas.addEventListener("touchstart", (e) => { lt.drawing2d = true; paintProfile(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      ltDrawCanvas.addEventListener("touchmove", (e) => { if (lt.drawing2d) paintProfile(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      ltDrawCanvas.addEventListener("touchend", () => { lt.drawing2d = false; });
+
+      lt3DCanvas.addEventListener("mousedown", (e) => { lt.dragging3d = true; lt.lastX = e.clientX; lt.lastY = e.clientY; });
+      window.addEventListener("mousemove", (e) => {
+        if (!lt.dragging3d) return;
+        lt.yaw += (e.clientX - lt.lastX) * 0.01;
+        lt.pitch = Math.max(-0.85, Math.min(1.05, lt.pitch + (e.clientY - lt.lastY) * 0.008));
+        lt.lastX = e.clientX; lt.lastY = e.clientY;
+        drawLatheBoth();
+      });
+      window.addEventListener("mouseup", () => { lt.dragging3d = false; });
+      ltFormulaEl.addEventListener("input", () => { lt.customRadii = null; renderLathePresets(); drawLatheBoth(); });
+      ltSweepEl.addEventListener("input", drawLatheBoth);
+      ltSliceEl.addEventListener("input", drawLatheBoth);
+      document.getElementById("ltClearDrawBtn").onclick = () => { lt.customRadii = null; renderLathePresets(); drawLatheBoth(); };
+      document.getElementById("ltChallengeBtn").onclick = () => {
+        const radii = activeLatheRadii();
+        const m = S.analyzeSolidOfRevolution(radii, lt.xMin, lt.xMax, 0.5);
+        const f = ltFormulaEl.value.trim() || "0.42*sin(x*1.65) + 0.85";
+        const tok = S.encodeChallengeToken({
+          n: "Web Scholar",
+          k: "solid",
+          t: "Match My Spun 3D Solid Volume",
+          f,
+          p: `Spin r(x) = ${f} on [${lt.xMin.toFixed(1)}, ${lt.xMax.toFixed(1)}]. Compute exact Disk Volume V = π∫r(x)² dx:`,
+          a: Number(m.volume.toFixed(2)),
+          tol: Math.max(0.35, Number((m.volume * 0.06).toFixed(2))),
+          s: 35,
+        });
+        const link = `${location.origin}${location.pathname}#tab=challenge&c=${tok}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+        activeWebChallenge = S.decodeChallengeToken(tok);
+        document.getElementById("ltChallengeBtn").textContent = "Copied Challenge Link ✓";
+        setTimeout(() => { document.getElementById("ltChallengeBtn").textContent = "Mint Challenge Link"; }, 1800);
+      };
+      renderLathePresets();
+    }
+
+    // --- v16.0 ZERO-SERVER STUMP-A-FRIEND CHALLENGE QR PLAYER ---
+    let activeWebChallenge = {
+      creatorName: "SpacePlant Scholar",
+      kind: "solid",
+      title: "Paraboloid Nosecone Volume",
+      formula: "sqrt(x + 0.15)",
+      prompt: "Spin r(x) = sqrt(x + 0.15) on [0, 3.2] around the x-axis. Compute exact Disk Volume V = π∫r(x)² dx:",
+      targetNumericAnswer: 17.59,
+      tolerance: 0.45,
+      creatorScoreSeconds: 32,
+    };
+    let chElapsed = 0, chSolved = false;
+    function renderChallengePlayer() {
+      const c = activeWebChallenge;
+      document.getElementById("chFromBadge").textContent = `CHALLENGE FROM ${c.creatorName.toUpperCase()} · ZERO-SERVER QR`;
+      document.getElementById("chTitle").textContent = c.title;
+      document.getElementById("chPrompt").textContent = c.prompt;
+      document.getElementById("chFormula").textContent = c.formula;
+      document.getElementById("chTimerPill").textContent = `⏱ ${chElapsed}s / Goal ${c.creatorScoreSeconds}s`;
+    }
+    setInterval(() => {
+      if (!document.getElementById("tab-challenge").classList.contains("hidden") && !chSolved) {
+        chElapsed++;
+        document.getElementById("chTimerPill").textContent = `⏱ ${chElapsed}s / Goal ${activeWebChallenge.creatorScoreSeconds}s`;
+      }
+    }, 1000);
+    document.getElementById("chCheckBtn").onclick = () => {
+      const res = S.verifyChallengeAttempt(activeWebChallenge, document.getElementById("chAnswerInput").value);
+      const fb = document.getElementById("chFeedback");
+      fb.classList.remove("hidden");
+      fb.className = res.passed ? "feedback ok" : "feedback warn";
+      if (res.passed) {
+        chSolved = true;
+        const beat = chElapsed <= activeWebChallenge.creatorScoreSeconds;
+        fb.textContent = res.feedback + (beat ? ` 🏆 BEAT ${activeWebChallenge.creatorName}'s ${activeWebChallenge.creatorScoreSeconds}s TIME!` : ` Solved in ${chElapsed}s!`);
+        state.xp += beat ? 60 : 40;
+        saveState();
+      } else {
+        fb.textContent = res.feedback;
+      }
+    };
+    document.getElementById("chCopyLinkBtn").onclick = () => {
+      const c = activeWebChallenge;
+      const tok = S.encodeChallengeToken({ n: c.creatorName, k: c.kind, t: c.title, f: c.formula, p: c.prompt, a: c.targetNumericAnswer, tol: c.tolerance, s: c.creatorScoreSeconds });
+      const link = `${location.origin}${location.pathname}#tab=challenge&c=${tok}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      document.getElementById("chCopyLinkBtn").textContent = "Copied Link ✓";
+      setTimeout(() => { document.getElementById("chCopyLinkBtn").textContent = "Copy Challenge Link"; }, 1600);
+    };
+
+    // --- v17.0 ZERO-SERVER 3-MINUTE QR STUDY JAM ---
+    let activeJamRoom = { roomCode: "SP-7K2M", hostName: "SpacePlant Scholar", pack: "alg", seed: 247, durationSeconds: 180, hostScore: 5 };
+    let jmQuestions = S.generateJamSprint(activeJamRoom);
+    let jmIdx = 0, jmCorrect = 0, jmMissed = [], jmRemain = 180, jmDone = false;
+
+    function loadJamRoom(room) {
+      activeJamRoom = room;
+      jmQuestions = S.generateJamSprint(room);
+      jmIdx = 0; jmCorrect = 0; jmMissed = []; jmRemain = room.durationSeconds || 180; jmDone = false;
+      renderJamPacks();
+      renderJam();
+    }
+    function renderJamPacks() {
+      const wrap = document.getElementById("jmPackPills");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      S.JAM_PACKS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = activeJamRoom.pack === p.id ? "active" : "";
+        b.textContent = p.title;
+        b.onclick = () => loadJamRoom({ ...activeJamRoom, pack: p.id, seed: ((activeJamRoom.seed + 19) % 899) + 100 });
+        wrap.appendChild(b);
+      });
+    }
+    function renderJam() {
+      const packObj = S.JAM_PACKS.find((x) => x.id === activeJamRoom.pack) || S.JAM_PACKS[0];
+      document.getElementById("jmRoomBadge").textContent = `3-MINUTE ZERO-SERVER QR STUDY JAM · ROOM ${activeJamRoom.roomCode} · HOST: ${activeJamRoom.hostName.toUpperCase()}`;
+      document.getElementById("jmTitle").textContent = `${packObj.title} — 5 Synchronized Questions`;
+      const m = Math.floor(jmRemain / 60), s = jmRemain % 60;
+      document.getElementById("jmClock").textContent = `⏱ ${m}:${String(s).padStart(2, "0")}`;
+      document.getElementById("jmScorePill").textContent = `Score: ${jmCorrect} / ${jmQuestions.length}`;
+      const qPane = document.getElementById("jmQuestionPane"), dPane = document.getElementById("jmDonePane");
+      if (!jmDone && jmIdx < jmQuestions.length) {
+        qPane.classList.remove("hidden"); dPane.classList.add("hidden");
+        const q = jmQuestions[jmIdx];
+        document.getElementById("jmStepPill").textContent = `Question ${q.idx} / ${jmQuestions.length}`;
+        document.getElementById("jmPrompt").textContent = q.prompt;
+        document.getElementById("jmEq").textContent = q.eq;
+        const wrap = document.getElementById("jmChoices");
+        wrap.innerHTML = "";
+        q.choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.textContent = ch;
+          btn.onclick = () => {
+            if (ch === q.correct) jmCorrect++; else jmMissed.push(q);
+            if (jmIdx + 1 < jmQuestions.length) jmIdx++;
+            else { jmDone = true; state.xp += jmCorrect * 20; saveState(); }
+            renderJam();
+          };
+          wrap.appendChild(btn);
+        });
+      } else {
+        qPane.classList.add("hidden"); dPane.classList.remove("hidden");
+        document.getElementById("jmFinalBanner").textContent = `Jam Complete (Room ${activeJamRoom.roomCode})! You scored ${jmCorrect} / ${jmQuestions.length} (+${jmCorrect * 20} XP) against ${activeJamRoom.hostName}.`;
+        const slipEl = document.getElementById("jmSlipReveal"), revBtn = document.getElementById("jmProofRevealBtn");
+        if (jmMissed.length > 0) {
+          const top = jmMissed[0];
+          slipEl.classList.remove("hidden"); revBtn.classList.remove("hidden");
+          slipEl.textContent = `Top Slip Reveal (${top.eq}): ${top.slip}`;
+          revBtn.onclick = () => { selectProof(top.proofId); switchTab("cinema"); };
+        } else {
+          slipEl.classList.add("hidden"); revBtn.classList.add("hidden");
+        }
+      }
+    }
+    setInterval(() => {
+      if (!document.getElementById("tab-jam").classList.contains("hidden") && !jmDone && jmRemain > 0) {
+        jmRemain--;
+        if (jmRemain === 0) jmDone = true;
+        renderJam();
+      }
+    }, 1000);
+    document.getElementById("jmRestartBtn").onclick = () => {
+      loadJamRoom({ ...activeJamRoom, seed: ((activeJamRoom.seed + 37) % 899) + 100 });
+    };
+    document.getElementById("jmCopyBtn").onclick = () => {
+      const tok = S.encodeChallengeToken({ r: activeJamRoom.roomCode, h: activeJamRoom.hostName, p: activeJamRoom.pack, s: activeJamRoom.seed, d: activeJamRoom.durationSeconds, sc: Math.max(jmCorrect, 4) });
+      const link = `${location.origin}${location.pathname}#tab=jam&j=${tok}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      document.getElementById("jmCopyBtn").textContent = "Copied Jam Link ✓";
+      setTimeout(() => { document.getElementById("jmCopyBtn").textContent = "Copy Jam Room Link"; }, 1600);
+    };
+    renderJamPacks();
+
+    // v20.0 Living 3D Skill Galaxy (20 Branches + FIRe 2.0 Decay & Prerequisite Ripple)
+    const gxCanvas = document.getElementById("gxCanvas");
+    const gxDaySlider = document.getElementById("gxDaySlider");
+    let gxYaw = 0.45, gxPitch = 0.28, gxDragging = false, gxLastX = 0, gxLastY = 0;
+    let gxSelectedId = "calculus";
+    let gxExtraDays = 0;
+    const gxRescuedBoost = {};
+    let gxRippleTime = 0;
+
+    function gxRetentionFor(br) {
+      const effDays = Math.max(0, br.days + gxExtraDays - (gxRescuedBoost[br.id] || 0));
+      return S.computeGalaxyRetention(effDays, br.stab);
+    }
+
+    function gxNode3D(idx, br) {
+      const n = S.SKILL_GALAXY_BRANCHES.length;
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      const y = 1 - (idx / (n - 1)) * 2;
+      const rad = Math.sqrt(Math.max(0.05, 1 - y * y));
+      const theta = golden * idx * 2.2;
+      return { x: Math.cos(theta) * rad * 1.15, y: y * 0.92, z: Math.sin(theta) * rad * 1.15 };
+    }
+
+    function renderGalaxyInspector() {
+      const br = S.SKILL_GALAXY_BRANCHES.find(b => b.id === gxSelectedId) || S.SKILL_GALAXY_BRANCHES[6];
+      const ret = gxRetentionFor(br);
+      const tierEl = document.getElementById("gxStarTier");
+      const titleEl = document.getElementById("gxStarTitle");
+      const formEl = document.getElementById("gxStarFormula");
+      const retEl = document.getElementById("gxStarRet");
+      const preEl = document.getElementById("gxStarPrereq");
+      const openBtn = document.getElementById("gxOpenProofBtn");
+      if (!tierEl) return;
+      tierEl.textContent = `TIER ${br.tier} · 20-BRANCH ATLAS`;
+      titleEl.textContent = br.title;
+      formEl.textContent = br.formula;
+      retEl.textContent = `FIRe 2.0 Retention: ${ret}%`;
+      retEl.style.color = ret >= 75 ? "#34d399" : (ret >= 55 ? "#fbbf24" : "#fb7185");
+      const preNames = br.prereq.map(pid => (S.SKILL_GALAXY_BRANCHES.find(b => b.id === pid) || {}).title || pid);
+      preEl.textContent = preNames.length ? `Prereqs: ${preNames.join(" + ")}` : "Foundational Root Star";
+      openBtn.onclick = () => { selectProof(br.proofId); switchTab("cinema"); };
+
+      const pills = document.getElementById("gxBranchPills");
+      if (pills) {
+        pills.innerHTML = "";
+        S.SKILL_GALAXY_BRANCHES.forEach(b => {
+          const btn = document.createElement("button");
+          btn.textContent = `${b.title} (${gxRetentionFor(b)}%)`;
+          if (b.id === br.id) btn.classList.add("active");
+          btn.onclick = () => { gxSelectedId = b.id; renderGalaxyInspector(); };
+          pills.appendChild(btn);
+        });
+      }
+    }
+
+    function drawGalaxyFrame() {
+      if (!gxCanvas) return;
+      const tab = document.getElementById("tab-galaxy");
+      if (tab && !tab.classList.contains("hidden")) {
+        if (!gxDragging) gxYaw += 0.0045;
+        const ctx = gxCanvas.getContext("2d");
+        const W = gxCanvas.width, H = gxCanvas.height;
+        ctx.clearRect(0, 0, W, H);
+        const grad = ctx.createRadialGradient(W * 0.5, H * 0.5, 16, W * 0.5, H * 0.5, W * 0.58);
+        grad.addColorStop(0, "#0b1f34");
+        grad.addColorStop(1, "#040912");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        const cy = Math.cos(gxYaw), sy = Math.sin(gxYaw);
+        const cp = Math.cos(gxPitch), sp = Math.sin(gxPitch);
+        const projected = {};
+        S.SKILL_GALAXY_BRANCHES.forEach((br, idx) => {
+          const p = gxNode3D(idx, br);
+          const rx = p.x * cy - p.z * sy;
+          const rz0 = p.x * sy + p.z * cy;
+          const ry = p.y * cp - rz0 * sp;
+          const rz = p.y * sp + rz0 * cp;
+          const persp = 3.1 / (3.1 - rz);
+          projected[br.id] = {
+            br,
+            sx: W * 0.5 + rx * 140 * persp,
+            sy: H * 0.5 - ry * 125 * persp,
+            depth: rz,
+            scale: persp,
+            ret: gxRetentionFor(br),
+          };
+        });
+
+        // Draw glowing prerequisite edges
+        S.SKILL_GALAXY_BRANCHES.forEach(br => {
+          const to = projected[br.id];
+          br.prereq.forEach(pid => {
+            const from = projected[pid];
+            if (!from || !to) return;
+            const isSelEdge = br.id === gxSelectedId || pid === gxSelectedId;
+            ctx.strokeStyle = isSelEdge ? "rgba(52,211,153,0.72)" : "rgba(56,189,248,0.18)";
+            ctx.lineWidth = isSelEdge ? 2.4 : 1.1;
+            ctx.beginPath();
+            ctx.moveTo(from.sx, from.sy);
+            ctx.lineTo(to.sx, to.sy);
+            ctx.stroke();
+          });
+        });
+
+        // Sort back-to-front and render stars
+        Object.values(projected).sort((a, b) => a.depth - b.depth).forEach(node => {
+          const isSel = node.br.id === gxSelectedId;
+          const col = node.ret >= 75 ? "#34d399" : (node.ret >= 55 ? "#fbbf24" : "#fb7185");
+          const r = (isSel ? 11.5 : 7.5) * node.scale;
+          if (isSel && gxRippleTime > 0) {
+            ctx.strokeStyle = `rgba(52,211,153,${Math.min(1, gxRippleTime)})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(node.sx, node.sy, r + (1 - gxRippleTime) * 44, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(node.sx, node.sy, r, 0, Math.PI * 2);
+          ctx.fill();
+          if (isSel) {
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+          }
+          ctx.fillStyle = isSel ? "#ffffff" : "rgba(226,232,240,0.78)";
+          ctx.font = `${isSel ? "800 12px" : "700 10px"} -apple-system, sans-serif`;
+          ctx.fillText(node.br.title, node.sx + r + 5, node.sy + 4);
+        });
+        if (gxRippleTime > 0) gxRippleTime = Math.max(0, gxRippleTime - 0.025);
+      }
+      requestAnimationFrame(drawGalaxyFrame);
+    }
+
+    if (gxCanvas) {
+      gxCanvas.addEventListener("pointerdown", e => { gxDragging = true; gxLastX = e.clientX; gxLastY = e.clientY; });
+      window.addEventListener("pointerup", () => { gxDragging = false; });
+      window.addEventListener("pointermove", e => {
+        if (!gxDragging) return;
+        gxYaw += (e.clientX - gxLastX) * 0.01;
+        gxPitch = Math.max(-1.0, Math.min(1.0, gxPitch + (e.clientY - gxLastY) * 0.01));
+        gxLastX = e.clientX; gxLastY = e.clientY;
+      });
+    }
+    if (gxDaySlider) {
+      gxDaySlider.oninput = () => {
+        gxExtraDays = Number(gxDaySlider.value);
+        document.getElementById("gxDayVal").textContent = `+${gxExtraDays} days`;
+        renderGalaxyInspector();
+      };
+    }
+    const gxRescueBtn = document.getElementById("gxRescueBtn");
+    if (gxRescueBtn) {
+      gxRescueBtn.onclick = () => {
+        const br = S.SKILL_GALAXY_BRANCHES.find(b => b.id === gxSelectedId);
+        if (!br) return;
+        gxRescuedBoost[br.id] = (br.days + gxExtraDays);
+        br.prereq.forEach(pid => {
+          const p = S.SKILL_GALAXY_BRANCHES.find(b => b.id === pid);
+          if (p) gxRescuedBoost[pid] = Math.round((p.days + gxExtraDays) * 0.85);
+        });
+        gxRippleTime = 1.0;
+        addXP(25);
+        renderGalaxyInspector();
+      };
+    }
+    renderGalaxyInspector();
+    requestAnimationFrame(drawGalaxyFrame);
+
+    // v18.0 Zero-Server Paper Worksheet Answer Key & 3D Proof Explainer
+    let activeWorksheetKey = S.SAMPLE_WORKSHEET_KEY;
+    let wkShowAnswers = true;
+    let wkMissedSet = new Set();
+
+    function renderWorksheetKey() {
+      const badge = document.getElementById("wkSheetBadge");
+      const title = document.getElementById("wkTitle");
+      const sub = document.getElementById("wkSub");
+      const strip = document.getElementById("wkScoreStrip");
+      const list = document.getElementById("wkItemsList");
+      const toggleBtn = document.getElementById("wkToggleAnswersBtn");
+      if (!badge || !list) return;
+      badge.textContent = `PAPER WORKSHEET KEY · SHEET ${activeWorksheetKey.id} · ${activeWorksheetKey.n.toUpperCase()}`;
+      title.textContent = activeWorksheetKey.t;
+      toggleBtn.textContent = wkShowAnswers ? "Hide Answers" : "Reveal Answers";
+
+      const total = activeWorksheetKey.q.length;
+      const correct = Math.max(0, total - wkMissedSet.size);
+      strip.textContent = wkMissedSet.size === 0
+        ? `Paper Score: ${correct}/${total} — Tap any problem you missed on paper to inspect its Socratic hint & jump straight into its 3D Visual Proof.`
+        : `Paper Score: ${correct}/${total} (${wkMissedSet.size} flagged for 3D repair) — Tap "Launch 3D Proof" on any flagged problem below.`;
+      strip.className = wkMissedSet.size === 0 ? "feedback ok" : "feedback warn";
+
+      list.innerHTML = "";
+      activeWorksheetKey.q.forEach((item) => {
+        const missed = wkMissedSet.has(item.i);
+        const row = document.createElement("div");
+        row.className = "card";
+        row.style.margin = "0";
+        row.style.padding = "14px";
+        row.style.borderColor = missed ? "rgba(251,113,133,0.55)" : "rgba(52,211,153,0.28)";
+        row.style.background = missed ? "rgba(251,113,133,0.09)" : "rgba(255,255,255,0.03)";
+
+        const top = document.createElement("div");
+        top.className = "row";
+        top.style.justifyContent = "space-between";
+        const left = document.createElement("div");
+        left.innerHTML = `<strong style="color:${missed ? "#fb7185" : "#34d399"}; font-family: ui-monospace, monospace;">Q${item.i}</strong> <span style="font-weight:800; margin-left:6px;"></span>`;
+        left.querySelector("span").textContent = item.p;
+
+        const right = document.createElement("div");
+        right.className = "row";
+        if (wkShowAnswers) {
+          const ansPill = document.createElement("span");
+          ansPill.className = "pill";
+          ansPill.style.color = "#fbbf24";
+          ansPill.style.fontFamily = "ui-monospace, monospace";
+          ansPill.textContent = `Ans: ${item.a}`;
+          right.appendChild(ansPill);
+        }
+        const flagBtn = document.createElement("button");
+        flagBtn.className = missed ? "cta coral" : "cta ghost";
+        flagBtn.style.padding = "6px 12px";
+        flagBtn.style.fontSize = "0.78rem";
+        flagBtn.textContent = missed ? "Missed ✓" : "Mark Missed";
+        flagBtn.onclick = () => {
+          if (wkMissedSet.has(item.i)) wkMissedSet.delete(item.i);
+          else wkMissedSet.add(item.i);
+          renderWorksheetKey();
+        };
+        right.appendChild(flagBtn);
+
+        const proofBtn = document.createElement("button");
+        proofBtn.className = "cta gold";
+        proofBtn.style.padding = "6px 12px";
+        proofBtn.style.fontSize = "0.78rem";
+        proofBtn.textContent = "Launch 3D Proof →";
+        proofBtn.onclick = () => {
+          selectProof(S.proofIdForMachine(item.m));
+          switchTab("cinema");
+        };
+        right.appendChild(proofBtn);
+
+        top.appendChild(left);
+        top.appendChild(right);
+        row.appendChild(top);
+
+        const hintP = document.createElement("div");
+        hintP.className = "muted";
+        hintP.style.fontSize = "0.84rem";
+        hintP.style.marginTop = "8px";
+        hintP.textContent = `Socratic Hint: ${item.h}`;
+        row.appendChild(hintP);
+
+        list.appendChild(row);
+      });
+    }
+    const wkToggleBtn = document.getElementById("wkToggleAnswersBtn");
+    if (wkToggleBtn) {
+      wkToggleBtn.onclick = () => { wkShowAnswers = !wkShowAnswers; renderWorksheetKey(); };
+    }
+    renderWorksheetKey();
+
+    // =========================================================================
+    // v23.0 FOUR HIGH-SEO INTERACTIVE CALCULATORS (ZERO-SERVER, 60FPS CANVAS)
+    // =========================================================================
+
+    // 1. Derivative, Secant Limit (h -> 0) & Live f'(x) Visualizer
+    const dvCanvas = document.getElementById("dvCanvas");
+    const dvFormulaInput = document.getElementById("dvFormulaInput");
+    const dvX0Slider = document.getElementById("dvX0Slider");
+    const dvHSlider = document.getElementById("dvHSlider");
+    let dvAnimId = null;
+
+    function renderDerivativePresets() {
+      const bar = document.getElementById("dvPresetBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      S.DERIVATIVE_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "cta ghost";
+        b.style.padding = "6px 12px";
+        b.style.fontSize = "0.78rem";
+        b.textContent = `${p.title}: ${p.formula}`;
+        b.onclick = () => {
+          dvFormulaInput.value = p.formula;
+          drawDerivativeLab();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function drawDerivativeLab() {
+      if (!dvCanvas) return;
+      const ctx = dvCanvas.getContext("2d");
+      const W = dvCanvas.width, H = dvCanvas.height;
+      const expr = (dvFormulaInput && dvFormulaInput.value) || "0.35*x^3 - 1.4*x";
+      const x0 = Number(dvX0Slider ? dvX0Slider.value : 1.0);
+      const hStep = Number(dvHSlider ? dvHSlider.value : 1.1);
+      if (document.getElementById("dvX0Label")) document.getElementById("dvX0Label").textContent = `x₀ = ${x0.toFixed(2)}`;
+      if (document.getElementById("dvHLabel")) document.getElementById("dvHLabel").textContent = `h = ${hStep.toFixed(2)}`;
+
+      ctx.clearRect(0, 0, W, H);
+      const xSpan = 4.5, ySpan = 4.5;
+      const toX = (x) => ((x + xSpan) / (2 * xSpan)) * W;
+      const toY = (y) => H - ((y + ySpan) / (2 * ySpan)) * H;
+
+      // Grid
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      for (let gx = -4; gx <= 4; gx++) { ctx.beginPath(); ctx.moveTo(toX(gx), 0); ctx.lineTo(toX(gx), H); ctx.stroke(); }
+      for (let gy = -4; gy <= 4; gy++) { ctx.beginPath(); ctx.moveTo(0, toY(gy)); ctx.lineTo(W, toY(gy)); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(255,255,255,0.26)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+
+      // Purple derivative curve f'(x)
+      ctx.strokeStyle = "rgba(192,132,252,0.72)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= 260; i++) {
+        const x = -xSpan + (2 * xSpan * i) / 260;
+        const d = S.evalDerivativeAt(expr, x, 0.01);
+        if (d && Number.isFinite(d.slope) && Math.abs(d.slope) < 25) {
+          if (!started) { ctx.moveTo(toX(x), toY(d.slope)); started = true; }
+          else ctx.lineTo(toX(x), toY(d.slope));
+        } else { started = false; }
+      }
+      ctx.stroke();
+
+      // Emerald curve f(x)
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      started = false;
+      for (let i = 0; i <= 260; i++) {
+        const x = -xSpan + (2 * xSpan * i) / 260;
+        const y = S.evalExpr(expr, { x });
+        if (Number.isFinite(y) && Math.abs(y) < 25) {
+          if (!started) { ctx.moveTo(toX(x), toY(y)); started = true; }
+          else ctx.lineTo(toX(x), toY(y));
+        } else { started = false; }
+      }
+      ctx.stroke();
+
+      const res = S.evalDerivativeAt(expr, x0, hStep);
+      if (!res) return;
+
+      // Dashed Sky Secant Chord + Rise/Run triangle
+      const x1 = x0 + hStep;
+      const y1 = res.yH;
+      ctx.save();
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(toX(x0 - 1.6), toY(res.y - res.secantSlope * 1.6));
+      ctx.lineTo(toX(x1 + 1.6), toY(y1 + res.secantSlope * 1.6));
+      ctx.stroke();
+      ctx.restore();
+
+      // Rise/Run right triangle
+      ctx.strokeStyle = "rgba(56,189,248,0.45)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(toX(x0), toY(res.y));
+      ctx.lineTo(toX(x1), toY(res.y));
+      ctx.lineTo(toX(x1), toY(y1));
+      ctx.stroke();
+
+      // Exact Gold Tangent Line
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(toX(x0 - 2.4), toY(res.y - res.slope * 2.4));
+      ctx.lineTo(toX(x0 + 2.4), toY(res.y + res.slope * 2.4));
+      ctx.stroke();
+
+      // Points: (x0, f(x0)), (x0+h, f(x0+h)), (x0, f'(x0))
+      const drawDot = (px, py, col, r) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8; ctx.stroke();
+      };
+      drawDot(toX(x1), toY(y1), "#38bdf8", 6);
+      drawDot(toX(x0), toY(res.slope), "#c084fc", 6);
+      drawDot(toX(x0), toY(res.y), "#fbbf24", 8);
+
+      document.getElementById("dvTangentEq").textContent = res.tangentEq;
+      document.getElementById("dvFVal").textContent = `f(${x0.toFixed(2)}) = ${res.y.toFixed(2)}`;
+      document.getElementById("dvSlopeVal").textContent = `f'(${x0.toFixed(2)}) = ${res.slope.toFixed(3)}`;
+      document.getElementById("dvSecantVal").textContent = `Secant (h=${hStep.toFixed(2)}) = ${res.secantSlope.toFixed(3)}`;
+      const diff = Math.abs(res.slope - res.secantSlope);
+      const turning = Math.abs(res.slope) < 0.12 ? "Near a horizontal peak/valley where f'(x₀) ≈ 0!" : (res.slope > 0 ? "Positive slope: curve is climbing right." : "Negative slope: curve is descending right.");
+      document.getElementById("dvInsight").textContent = `${turning} |Secant − Tangent| error = ${diff.toFixed(4)}.`;
+    }
+
+    if (dvFormulaInput) dvFormulaInput.addEventListener("input", drawDerivativeLab);
+    if (dvX0Slider) dvX0Slider.addEventListener("input", drawDerivativeLab);
+    if (dvHSlider) dvHSlider.addEventListener("input", drawDerivativeLab);
+    const dvAnimBtn = document.getElementById("dvAnimateHBtn");
+    if (dvAnimBtn) {
+      dvAnimBtn.onclick = () => {
+        if (dvAnimId) cancelAnimationFrame(dvAnimId);
+        let curH = 1.9;
+        function stepH() {
+          curH = Math.max(0.02, curH * 0.94);
+          dvHSlider.value = curH.toFixed(2);
+          drawDerivativeLab();
+          if (curH > 0.025) dvAnimId = requestAnimationFrame(stepH);
+          else dvAnimId = null;
+        }
+        stepH();
+      };
+    }
+    renderDerivativePresets();
+    drawDerivativeLab();
+
+    // 2. 2x2 Matrix Grid Warp, Determinant & Eigenvalue Lab
+    const mxCanvas = document.getElementById("mxCanvas");
+    const mxA = document.getElementById("mxA"), mxB = document.getElementById("mxB");
+    const mxC = document.getElementById("mxC"), mxD = document.getElementById("mxD");
+    const mxT = document.getElementById("mxT");
+    const MX_PRESETS = [
+      { title: "Shear", a: 1.0, b: 1.0, c: 0.0, d: 1.0 },
+      { title: "45° Rotation", a: 0.71, b: -0.71, c: 0.71, d: 0.71 },
+      { title: "Stretch + Eigen", a: 1.8, b: 0.4, c: 0.4, d: 1.1 },
+      { title: "Flip Orientation", a: -1.2, b: 0.5, c: 0.4, d: 1.3 },
+      { title: "Singular (det=0)", a: 1.5, b: 0.75, c: 1.0, d: 0.5 },
+    ];
+    function renderMatrixPresets() {
+      const bar = document.getElementById("mxPresetBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      MX_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "cta ghost";
+        b.style.padding = "6px 12px";
+        b.style.fontSize = "0.78rem";
+        b.textContent = p.title;
+        b.onclick = () => {
+          mxA.value = p.a; mxB.value = p.b; mxC.value = p.c; mxD.value = p.d; mxT.value = 100;
+          drawMatrixLab();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function drawMatrixLab() {
+      if (!mxCanvas) return;
+      const ctx = mxCanvas.getContext("2d");
+      const W = mxCanvas.width, H = mxCanvas.height;
+      const ta = Number(mxA.value), tb = Number(mxB.value), tc = Number(mxC.value), td = Number(mxD.value);
+      const t = Number(mxT.value) / 100;
+      const a = 1 + (ta - 1) * t, b = tb * t, c = tc * t, d = 1 + (td - 1) * t;
+      document.getElementById("mxALab").textContent = ta.toFixed(2);
+      document.getElementById("mxBLab").textContent = tb.toFixed(2);
+      document.getElementById("mxCLab").textContent = tc.toFixed(2);
+      document.getElementById("mxDLab").textContent = td.toFixed(2);
+      document.getElementById("mxTLab").textContent = `${Math.round(t * 100)}%`;
+
+      ctx.clearRect(0, 0, W, H);
+      const scale = 58, ox = W / 2, oy = H / 2;
+      const toScreen = (x, y) => [ox + x * scale, oy - y * scale];
+      const mapPt = (x, y) => toScreen(a * x + b * y, c * x + d * y);
+
+      // Ghost original grid
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      for (let i = -6; i <= 6; i++) {
+        let p0 = toScreen(i, -6), p1 = toScreen(i, 6);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+        p0 = toScreen(-6, i); p1 = toScreen(6, i);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      }
+
+      // Warped grid
+      ctx.strokeStyle = "rgba(56,189,248,0.22)";
+      ctx.lineWidth = 1.2;
+      for (let i = -5; i <= 5; i++) {
+        let p0 = mapPt(i, -5), p1 = mapPt(i, 5);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+        p0 = mapPt(-5, i); p1 = mapPt(5, i);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      }
+
+      // Shaded transformed unit square
+      const detNow = a * d - b * c;
+      const u0 = mapPt(0, 0), u1 = mapPt(1, 0), u2 = mapPt(1, 1), u3 = mapPt(0, 1);
+      ctx.fillStyle = Math.abs(detNow) < 0.05 ? "rgba(251,113,133,0.35)" : (detNow >= 0 ? "rgba(251,191,36,0.26)" : "rgba(251,113,133,0.26)");
+      ctx.strokeStyle = detNow >= 0 ? "#fbbf24" : "#fb7185";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(u0[0], u0[1]); ctx.lineTo(u1[0], u1[1]); ctx.lineTo(u2[0], u2[1]); ctx.lineTo(u3[0], u3[1]); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Real Eigenvector rays for target matrix A
+      const info = S.analyzeMatrix2x2(ta, tb, tc, td);
+      if (info.isRealEigen) {
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = "rgba(192,132,252,0.85)";
+        ctx.lineWidth = 2.2;
+        info.eigenvectors.forEach((ev) => {
+          const e0 = toScreen(-ev.x * 5, -ev.y * 5);
+          const e1 = toScreen(ev.x * 5, ev.y * 5);
+          ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // Basis vector arrows i-hat & j-hat
+      const drawVec = (pt, col, label) => {
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+        const ang = Math.atan2(pt[1] - oy, pt[0] - ox);
+        ctx.beginPath();
+        ctx.moveTo(pt[0], pt[1]);
+        ctx.lineTo(pt[0] - 12 * Math.cos(ang - 0.35), pt[1] - 12 * Math.sin(ang - 0.35));
+        ctx.lineTo(pt[0] - 12 * Math.cos(ang + 0.35), pt[1] - 12 * Math.sin(ang + 0.35));
+        ctx.closePath(); ctx.fill();
+        ctx.font = "800 14px ui-monospace, monospace";
+        ctx.fillText(label, pt[0] + 8, pt[1] - 6);
+      };
+      drawVec(u1, "#34d399", `î(${a.toFixed(1)},${c.toFixed(1)})`);
+      drawVec(u3, "#38bdf8", `ĵ(${b.toFixed(1)},${d.toFixed(1)})`);
+
+      document.getElementById("mxMatrixEq").textContent = `A = [[ ${ta.toFixed(2)}, ${tb.toFixed(2)} ], [ ${tc.toFixed(2)}, ${td.toFixed(2)} ]]`;
+      document.getElementById("mxDetPill").textContent = `det(A) = ${info.det.toFixed(2)}`;
+      document.getElementById("mxTracePill").textContent = `tr(A) = ${info.trace.toFixed(2)}`;
+      document.getElementById("mxEigenPill").textContent = info.eigenLabel;
+      document.getElementById("mxInsight").textContent = Math.abs(info.det) < 0.05
+        ? "det(A) ≈ 0: Space collapses onto a 1D line — this matrix is SINGULAR (not invertible)!"
+        : (info.det < 0
+          ? `Negative determinant (${info.det.toFixed(2)}): Space flips inside-out like a mirror and scales area by ${Math.abs(info.det).toFixed(2)}×.`
+          : (info.isRealEigen
+            ? `Every vector on a purple dashed Eigenvector line only stretches by λ without rotating! Area scales by ${info.det.toFixed(2)}×.`
+            : `Complex eigenvalues: pure rotational twist — zero real directions stay fixed!`));
+    }
+
+    [mxA, mxB, mxC, mxD, mxT].forEach((el) => { if (el) el.addEventListener("input", drawMatrixLab); });
+    const mxMorphBtn = document.getElementById("mxMorphAnimBtn");
+    if (mxMorphBtn) {
+      mxMorphBtn.onclick = () => {
+        let p = 0;
+        function stepM() {
+          p = Math.min(100, p + 2.5);
+          mxT.value = String(Math.round(p));
+          drawMatrixLab();
+          if (p < 100) requestAnimationFrame(stepM);
+        }
+        stepM();
+      };
+    }
+    renderMatrixPresets();
+    drawMatrixLab();
+
+    // 3. 60fps Fourier Series Epicycles Studio
+    const frCanvas = document.getElementById("frCanvas");
+    const frNSlider = document.getElementById("frNSlider");
+    const frSpeedSlider = document.getElementById("frSpeedSlider");
+    let frPreset = "square", frTheta = 0, frPlaying = true, frWave = [];
+
+    const FR_PRESETS = [
+      { id: "square", label: "Square Wave (Odd Harmonics)", eq: "f(θ) = (4/π) Σ sin((2k+1)θ) / (2k+1)" },
+      { id: "sawtooth", label: "Sawtooth Wave", eq: "f(θ) = (2/π) Σ (−1)^(n+1) sin(nθ) / n" },
+      { id: "triangle", label: "Triangle Wave (1/n² Decay)", eq: "f(θ) = (8/π²) Σ (−1)^k sin((2k+1)θ) / (2k+1)²" },
+      { id: "pulse", label: "Narrow Pulse Train", eq: "f(θ) = Σ (1.15/n) sin(nπ/4) sin(nθ)" },
+    ];
+    function renderFourierPresets() {
+      const bar = document.getElementById("frPresetBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      FR_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "cta " + (p.id === frPreset ? "" : "ghost");
+        b.style.padding = "6px 12px";
+        b.style.fontSize = "0.78rem";
+        b.textContent = p.label;
+        b.onclick = () => {
+          frPreset = p.id;
+          frWave = [];
+          document.getElementById("frFormulaBox").textContent = p.eq;
+          renderFourierPresets();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function drawFourierLab() {
+      if (!frCanvas) return;
+      const ctx = frCanvas.getContext("2d");
+      const W = frCanvas.width, H = frCanvas.height;
+      const N = Number(frNSlider ? frNSlider.value : 5);
+      const spd = Number(frSpeedSlider ? frSpeedSlider.value : 1.0);
+      if (document.getElementById("frNLabel")) document.getElementById("frNLabel").textContent = `N = ${N} harmonic circle${N === 1 ? "" : "s"}`;
+      if (document.getElementById("frSpeedLabel")) document.getElementById("frSpeedLabel").textContent = `${spd.toFixed(1)}×`;
+
+      ctx.clearRect(0, 0, W, H);
+      const cx0 = 210, cy0 = H / 2, radScale = 95, waveStartX = 410;
+
+      // Subtle guide axis
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(30, cy0); ctx.lineTo(W - 20, cy0); ctx.stroke();
+
+      const ev = S.evalFourierAt(frPreset, N, frTheta);
+      // Draw nested spinning circles & arms
+      ev.chain.forEach((seg, idx) => {
+        const sx = cx0 + seg.cx * radScale, sy = cy0 - seg.cy * radScale;
+        const nx = cx0 + seg.nx * radScale, ny = cy0 - seg.ny * radScale;
+        const rPx = seg.radius * radScale;
+        ctx.strokeStyle = idx === 0 ? "rgba(52,211,153,0.45)" : "rgba(192,132,252,0.34)";
+        ctx.lineWidth = idx === 0 ? 1.8 : 1.2;
+        ctx.beginPath(); ctx.arc(sx, sy, rPx, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.strokeStyle = idx === 0 ? "#34d399" : "#fbbf24";
+        ctx.lineWidth = Math.max(1.2, 2.4 - idx * 0.12);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(nx, ny); ctx.stroke();
+      });
+
+      const tipX = cx0 + ev.x * radScale, tipY = cy0 - ev.y * radScale;
+      frWave.unshift(tipY);
+      if (frWave.length > 440) frWave.pop();
+
+      // Horizontal laser bridge to waveform
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(56,189,248,0.75)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(waveStartX, tipY); ctx.stroke();
+      ctx.restore();
+
+      // Tip dot & Wave head dot
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath(); ctx.arc(tipX, tipY, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#34d399";
+      ctx.beginPath(); ctx.arc(waveStartX, tipY, 6, 0, Math.PI * 2); ctx.fill();
+
+      // Traced Wave
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      for (let i = 0; i < frWave.length; i++) {
+        const wx = waveStartX + i * 1.05;
+        if (wx > W - 16) break;
+        if (i === 0) ctx.moveTo(wx, frWave[i]);
+        else ctx.lineTo(wx, frWave[i]);
+      }
+      ctx.stroke();
+    }
+
+    const frPlayBtn = document.getElementById("frPlayBtn");
+    if (frPlayBtn) {
+      frPlayBtn.onclick = () => {
+        frPlaying = !frPlaying;
+        frPlayBtn.textContent = frPlaying ? "Pause" : "Resume";
+      };
+    }
+    if (frNSlider) frNSlider.addEventListener("input", () => { frWave = []; drawFourierLab(); });
+    renderFourierPresets();
+    drawFourierLab();
+
+    // 4. Interactive Unit Circle (0-360°) & Synchronized Live sin/cos Waves
+    const ucCanvas = document.getElementById("ucCanvas");
+    const ucAngleSlider = document.getElementById("ucAngleSlider");
+    let ucPlaying = false;
+    const UC_SNAPS = [0, 30, 45, 60, 90, 120, 135, 150, 180, 225, 270, 315];
+
+    function renderUnitCircleSnaps() {
+      const bar = document.getElementById("ucSnapBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      UC_SNAPS.forEach((deg) => {
+        const info = S.analyzeUnitCircle(deg);
+        const b = document.createElement("button");
+        b.className = "cta ghost";
+        b.style.padding = "5px 10px";
+        b.style.fontSize = "0.76rem";
+        b.textContent = `${deg}° (${info.radLabel})`;
+        b.onclick = () => {
+          ucAngleSlider.value = String(deg);
+          drawUnitCircleLab();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function drawUnitCircleLab() {
+      if (!ucCanvas) return;
+      const ctx = ucCanvas.getContext("2d");
+      const W = ucCanvas.width, H = ucCanvas.height;
+      const deg = Number(ucAngleSlider ? ucAngleSlider.value : 45);
+      const info = S.analyzeUnitCircle(deg);
+
+      ctx.clearRect(0, 0, W, H);
+      const cx = 195, cy = H / 2, R = 132;
+
+      // Unit Circle axes & ring
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(cx - R - 26, cy); ctx.lineTo(cx + R + 26, cy); ctx.moveTo(cx, cy - R - 26); ctx.lineTo(cx, cy + R + 26); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      // Angle wedge
+      ctx.fillStyle = "rgba(251,191,36,0.18)";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, 34, 0, -info.rad, true); ctx.closePath(); ctx.fill();
+
+      const px = cx + info.cos * R, py = cy - info.sin * R;
+
+      // Cosine leg (sky), Sine leg (emerald), Radius (white)
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.stroke();
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+
+      // Tangent segment on x = 1 if defined and bounded
+      if (info.tan !== null && Math.abs(info.tan) < 3.2) {
+        const tx = cx + R, ty = cy - info.tan * R;
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(tx, cy); ctx.lineTo(tx, ty); ctx.stroke();
+      }
+
+      // Circle Point
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+
+      // Right-hand synchronized Sine & Cosine Wave plot
+      const wx0 = 405, wLen = W - wx0 - 30, amp = 115;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(wx0, cy); ctx.lineTo(wx0 + wLen, cy); ctx.moveTo(wx0, cy - amp - 18); ctx.lineTo(wx0, cy + amp + 18); ctx.stroke();
+
+      // Cosine wave (sky)
+      ctx.strokeStyle = "rgba(56,189,248,0.65)"; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const rad = (2 * Math.PI * i) / 180;
+        const x = wx0 + (wLen * i) / 180, y = cy - Math.cos(rad) * amp;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Sine wave (emerald)
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const rad = (2 * Math.PI * i) / 180;
+        const x = wx0 + (wLen * i) / 180, y = cy - Math.sin(rad) * amp;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Live vertical sweep cursor
+      const curX = wx0 + (deg / 360) * wLen;
+      const curSinY = cy - info.sin * amp;
+      const curCosY = cy - info.cos * amp;
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(251,191,36,0.7)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(curX, cy - amp - 14); ctx.lineTo(curX, cy + amp + 14); ctx.stroke();
+      ctx.strokeStyle = "rgba(52,211,153,0.45)";
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(curX, curSinY); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(curX, curSinY, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(curX, curCosY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      document.getElementById("ucAngleLabel").textContent = `${deg}° · ${info.radLabel}`;
+      document.getElementById("ucQuadPill").textContent = info.quadrant;
+      document.getElementById("ucIdPill").textContent = `sin²θ + cos²θ = ${info.identityCheck.toFixed(4)}`;
+      document.getElementById("ucSinPill").textContent = `sin θ = ${info.sin.toFixed(4)}`;
+      document.getElementById("ucCosPill").textContent = `cos θ = ${info.cos.toFixed(4)}`;
+      document.getElementById("ucTanPill").textContent = `tan θ = ${info.tanLabel}`;
+    }
+
+    if (ucAngleSlider) ucAngleSlider.addEventListener("input", drawUnitCircleLab);
+    const ucPlayBtn = document.getElementById("ucPlayBtn");
+    if (ucPlayBtn) {
+      ucPlayBtn.onclick = () => {
+        ucPlaying = !ucPlaying;
+        ucPlayBtn.textContent = ucPlaying ? "Pause Orbit" : "Animate Orbit";
+      };
+    }
+    renderUnitCircleSnaps();
+    drawUnitCircleLab();
+
+    function tickV23Calculators() {
+      const fTab = document.getElementById("tab-fourier");
+      if (fTab && !fTab.classList.contains("hidden") && frPlaying) {
+        const spd = Number(frSpeedSlider ? frSpeedSlider.value : 1.0);
+        frTheta += 0.025 * spd;
+        drawFourierLab();
+      }
+      const uTab = document.getElementById("tab-unitcircle");
+      if (uTab && !uTab.classList.contains("hidden") && ucPlaying && ucAngleSlider) {
+        const nextDeg = (Number(ucAngleSlider.value) + 1) % 361;
+        ucAngleSlider.value = String(nextDeg);
+        drawUnitCircleLab();
+      }
+      requestAnimationFrame(tickV23Calculators);
+    }
+    requestAnimationFrame(tickV23Calculators);
+
+    // Deep-link query + hash + SEO page default-tab support
+    const searchParams = new URLSearchParams(location.search || "");
+    const hash = location.hash || "";
+    let resolvedInitialTab = typeof window.SP_DEFAULT_TAB === "string" ? window.SP_DEFAULT_TAB : null;
+
+    if (searchParams.has("f") && s3dFormulaEl) {
+      try { s3dFormulaEl.value = searchParams.get("f"); renderSurfacePresets(); } catch (_) {}
+    }
+    if (searchParams.has("c")) {
+      const decoded = S.decodeChallengeToken(searchParams.get("c"));
+      if (decoded) { activeWebChallenge = decoded; chElapsed = 0; chSolved = false; resolvedInitialTab = "challenge"; }
+    }
+    if (searchParams.has("j")) {
+      const decodedJam = S.decodeJamToken(searchParams.get("j"));
+      if (decodedJam) { loadJamRoom(decodedJam); resolvedInitialTab = "jam"; }
+    }
+    if (searchParams.has("w")) {
+      const decodedWk = S.decodeWorksheetKeyToken(searchParams.get("w"));
+      if (decodedWk) { activeWorksheetKey = decodedWk; wkMissedSet = new Set(); renderWorksheetKey(); resolvedInitialTab = "worksheet"; }
+    }
+    if (searchParams.has("tab")) {
+      resolvedInitialTab = searchParams.get("tab");
+    }
+
+    if (hash.startsWith("#proof=")) { selectProof(hash.slice(7)); switchTab("cinema"); }
+    else if (hash.startsWith("#tab=")) {
+      const parts = hash.slice(5).split("&");
+      const targetTab = parts[0];
+      for (let i = 1; i < parts.length; i++) {
+        if (parts[i].startsWith("f=") && s3dFormulaEl) {
+          try { s3dFormulaEl.value = decodeURIComponent(parts[i].slice(2)); renderSurfacePresets(); } catch (_) {}
+        } else if (parts[i].startsWith("c=")) {
+          const decoded = S.decodeChallengeToken(parts[i].slice(2));
+          if (decoded) { activeWebChallenge = decoded; chElapsed = 0; chSolved = false; }
+        } else if (parts[i].startsWith("j=")) {
+          const decodedJam = S.decodeJamToken(parts[i].slice(2));
+          if (decodedJam) loadJamRoom(decodedJam);
+        } else if (parts[i].startsWith("w=")) {
+          const decodedWk = S.decodeWorksheetKeyToken(parts[i].slice(2));
+          if (decodedWk) { activeWorksheetKey = decodedWk; wkMissedSet = new Set(); renderWorksheetKey(); }
+        }
+      }
+      switchTab(targetTab);
+    } else if (resolvedInitialTab) {
+      selectProof("pythagoras");
+      switchTab(resolvedInitialTab);
+    } else {
+      selectProof("pythagoras");
+    }
+
+    renderAutopilot();
+    renderMissionTabs();
+    renderMission();
+    renderBenchmark();
+    saveState();
+    drawProofFrame();
+    requestAnimationFrame(tickCinema);
+  </script>
+</body>
+</html>

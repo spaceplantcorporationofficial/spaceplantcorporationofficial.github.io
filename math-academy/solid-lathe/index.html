@@ -148,7 +148,7 @@
   <header class="no-print">
     <div class="brand">
       <span>SpacePlant Math Academy</span>
-      <span class="badge">v20.0 Web & Chromebook</span>
+      <span class="badge">v23.0 Web & Chromebook</span>
     </div>
     <nav id="navTabs">
       <button data-tab="xray">2m Grade X-Ray</button>
@@ -158,6 +158,10 @@
       <button data-tab="worksheet">Paper Key QR</button>
       <button data-tab="challenge">Play Challenge</button>
       <button data-tab="surface3d">3D Surface Lab</button>
+      <button data-tab="derivative">Derivative Lab</button>
+      <button data-tab="matrix3d">Matrix &amp; Eigen</button>
+      <button data-tab="fourier">Fourier Epicycles</button>
+      <button data-tab="unitcircle">Unit Circle Trig</button>
       <button data-tab="steps">Step Checker</button>
       <button data-tab="lab3d">3D Desk Lab</button>
       <button data-tab="cinema" class="active">Visual Proof Cinema</button>
@@ -761,6 +765,188 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 9: DERIVATIVE & TANGENT SLOPE VISUALIZER (SEO TOOL #7) -->
+    <section id="tab-derivative" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">FREE INTERACTIVE CALCULUS VISUALIZER · ZERO LOGIN</span>
+          <h2 style="margin-top: 8px;">Derivative, Secant Limit (h → 0) &amp; Live f'(x) Grapher</h2>
+          <p class="muted">Drag x₀ along any curve f(x), collapse the blue secant chord h → 0 into the golden tangent line, and watch the purple derivative curve f'(x) track every peak and inflection point live.</p>
+        </div>
+        <div class="row">
+          <button class="cta gold" id="dvAnimateHBtn" style="padding: 8px 14px; font-size: 0.82rem;">Animate h → 0</button>
+        </div>
+      </div>
+      <div class="row" id="dvPresetBar" style="margin: 12px 0;"></div>
+      <div class="grid-2" style="margin-top: 10px; align-items: start;">
+        <div>
+          <canvas id="dvCanvas" width="820" height="400" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(52,211,153,0.28); background: #040912;"></canvas>
+          <div class="row" style="margin-top: 8px; font-size: 0.8rem;">
+            <span class="pill" style="color: var(--emerald);">━ f(x) Curve</span>
+            <span class="pill" style="color: var(--gold);">━ Exact Tangent Line</span>
+            <span class="pill" style="color: var(--sky);">╌ Secant Chord (h)</span>
+            <span class="pill" style="color: var(--purple);">━ Live Derivative f'(x)</span>
+          </div>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <label class="muted" for="dvFormulaInput" style="font-size: 0.82rem; font-weight: 700;">Function f(x)</label>
+          <input id="dvFormulaInput" type="text" value="0.35*x^3 - 1.4*x" style="margin: 6px 0 12px;" />
+          <div style="margin-bottom: 12px;">
+            <div class="row" style="justify-content: space-between; font-size: 0.84rem;">
+              <span>Tangent Point x₀</span>
+              <strong id="dvX0Label" style="color: var(--emerald);">x₀ = 1.00</strong>
+            </div>
+            <input id="dvX0Slider" type="range" min="-3.2" max="3.2" step="0.05" value="1.0" style="width: 100%;" />
+          </div>
+          <div style="margin-bottom: 14px;">
+            <div class="row" style="justify-content: space-between; font-size: 0.84rem;">
+              <span>Secant Step h (shrink toward 0)</span>
+              <strong id="dvHLabel" style="color: var(--sky);">h = 1.10</strong>
+            </div>
+            <input id="dvHSlider" type="range" min="0.02" max="2.0" step="0.02" value="1.1" style="width: 100%;" />
+          </div>
+          <div class="eq-box" id="dvTangentEq" style="font-size: 1.05rem;">y = -0.35x - 0.70</div>
+          <div class="row" style="margin-top: 10px;">
+            <span class="pill" id="dvFVal" style="color: var(--emerald);">f(x₀) = -1.05</span>
+            <span class="pill" id="dvSlopeVal" style="color: var(--gold);">f'(x₀) = -0.35</span>
+            <span class="pill" id="dvSecantVal" style="color: var(--sky);">Secant = +1.36</span>
+          </div>
+          <p class="muted" id="dvInsight" style="margin-top: 10px; font-size: 0.86rem;"></p>
+          <div class="row" style="margin-top: 12px;">
+            <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=93ebe920-ae66-4b2d-9016-890c3978a1af" target="_blank" rel="noopener">Unlock Full 3D Calculus &amp; AP BC Track →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 10: 2x2 MATRIX WARP & EIGENVALUE LAB (SEO TOOL #8) -->
+    <section id="tab-matrix3d" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge">FREE LINEAR ALGEBRA &amp; EIGENVALUE VISUALIZER · ZERO LOGIN</span>
+          <h2 style="margin-top: 8px;">Interactive 2×2 Matrix Grid Warp, Determinant &amp; Eigenvectors</h2>
+          <p class="muted">Slide entries [a, b; c, d] to warp 2D space live. Watch basis vectors î and ĵ transform, see |det(A)| scale the golden unit square, and spot purple Eigenvector rays that stay locked on their own span.</p>
+        </div>
+        <button class="cta" id="mxMorphAnimBtn" style="padding: 8px 14px; font-size: 0.82rem;">Replay Warp 0→100%</button>
+      </div>
+      <div class="row" id="mxPresetBar" style="margin: 12px 0;"></div>
+      <div class="grid-2" style="margin-top: 10px; align-items: start;">
+        <div>
+          <canvas id="mxCanvas" width="820" height="420" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(56,189,248,0.28); background: #040912;"></canvas>
+          <div class="row" style="margin-top: 8px; font-size: 0.8rem;">
+            <span class="pill" style="color: var(--emerald);">→ î = (a, c)</span>
+            <span class="pill" style="color: var(--sky);">→ ĵ = (b, d)</span>
+            <span class="pill" style="color: var(--gold);">■ Area = |det(A)|</span>
+            <span class="pill" style="color: var(--purple);">↔ Real Eigenvectors</span>
+          </div>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <div class="grid-2" style="gap: 10px;">
+            <div>
+              <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>a (îₓ)</span><strong id="mxALab" style="color: var(--emerald);">1.40</strong></div>
+              <input id="mxA" type="range" min="-2.5" max="2.5" step="0.05" value="1.4" style="width: 100%;" />
+            </div>
+            <div>
+              <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>b (ĵₓ)</span><strong id="mxBLab" style="color: var(--sky);">0.60</strong></div>
+              <input id="mxB" type="range" min="-2.5" max="2.5" step="0.05" value="0.6" style="width: 100%;" />
+            </div>
+            <div>
+              <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>c (îᵧ)</span><strong id="mxCLab" style="color: var(--emerald);">0.30</strong></div>
+              <input id="mxC" type="range" min="-2.5" max="2.5" step="0.05" value="0.3" style="width: 100%;" />
+            </div>
+            <div>
+              <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>d (ĵᵧ)</span><strong id="mxDLab" style="color: var(--sky);">1.20</strong></div>
+              <input id="mxD" type="range" min="-2.5" max="2.5" step="0.05" value="1.2" style="width: 100%;" />
+            </div>
+          </div>
+          <div style="margin: 12px 0;">
+            <div class="row" style="justify-content: space-between; font-size: 0.82rem;"><span>Warp Progress (I → A)</span><strong id="mxTLab" style="color: var(--gold);">100%</strong></div>
+            <input id="mxT" type="range" min="0" max="100" step="1" value="100" style="width: 100%;" />
+          </div>
+          <div class="eq-box" id="mxMatrixEq" style="font-size: 1.0rem;">A = [[ 1.40, 0.60 ], [ 0.30, 1.20 ]]</div>
+          <div class="row" style="margin-top: 10px;">
+            <span class="pill" id="mxDetPill" style="color: var(--gold);">det(A) = 1.50</span>
+            <span class="pill" id="mxTracePill" style="color: var(--sky);">tr(A) = 2.60</span>
+            <span class="pill" id="mxEigenPill" style="color: var(--purple);">λ₁ = 1.74, λ₂ = 0.86</span>
+          </div>
+          <p class="muted" id="mxInsight" style="margin-top: 10px; font-size: 0.86rem;"></p>
+          <div class="row" style="margin-top: 12px;">
+            <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=93ebe920-ae66-4b2d-9016-890c3978a1af" target="_blank" rel="noopener">Explore 3D Eigen-Cube &amp; Linear Algebra in App →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 11: FOURIER SERIES EPICYCLES STUDIO (SEO TOOL #9) -->
+    <section id="tab-fourier" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge gold">60FPS HARMONIC VISUALIZER · ZERO LOGIN</span>
+          <h2 style="margin-top: 8px;">Fourier Series Epicycles — Watch Spinning Circles Paint Any Wave</h2>
+          <p class="muted">Stack N = 1 to 15 spinning sine harmonics tip-to-tail and watch pure circular motion synthesize razor-sharp Square, Sawtooth, Triangle, and Pulse waveforms live at 60fps.</p>
+        </div>
+        <button class="cta" id="frPlayBtn" style="padding: 8px 14px; font-size: 0.82rem;">Pause</button>
+      </div>
+      <div class="row" id="frPresetBar" style="margin: 12px 0;"></div>
+      <canvas id="frCanvas" width="900" height="390" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(192,132,252,0.32); background: #040912; margin-top: 6px;"></canvas>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <div class="row" style="justify-content: space-between; font-size: 0.86rem;">
+            <span>Harmonic Circles (N)</span>
+            <strong id="frNLabel" style="color: var(--emerald);">N = 5 circles</strong>
+          </div>
+          <input id="frNSlider" type="range" min="1" max="15" step="1" value="5" style="width: 100%; margin: 8px 0 12px;" />
+          <div class="row" style="justify-content: space-between; font-size: 0.86rem;">
+            <span>Angular Speed</span>
+            <strong id="frSpeedLabel" style="color: var(--sky);">1.0×</strong>
+          </div>
+          <input id="frSpeedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1.0" style="width: 100%; margin-top: 8px;" />
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <span class="pill" style="color: var(--purple);">ACTIVE FOURIER SUM</span>
+          <div class="eq-box" id="frFormulaBox" style="font-size: 0.92rem; margin-top: 8px;">f(θ) = (4/π)[sin(θ) + (1/3)sin(3θ) + (1/5)sin(5θ) + …]</div>
+          <p class="muted" style="font-size: 0.84rem; margin-top: 8px;">Notice the Gibbs corner overshoot at sharp jumps — even at N = 15, spinning circles ring slightly around discontinuities!</p>
+          <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=93ebe920-ae66-4b2d-9016-890c3978a1af" target="_blank" rel="noopener" style="margin-top: 8px;">Spin 3D Harmonic Tubes on iPhone, iPad &amp; Mac →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 12: UNIT CIRCLE & LIVE TRIG WAVE EXPLORER (SEO TOOL #10) -->
+    <section id="tab-unitcircle" class="card hidden">
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div>
+          <span class="badge">FREE INTERACTIVE UNIT CIRCLE &amp; TRIG WAVE · ZERO LOGIN</span>
+          <h2 style="margin-top: 8px;">Interactive Unit Circle (0°–360°), Exact π Radians &amp; Live sin/cos Waves</h2>
+          <p class="muted">Scrub θ from 0° to 360° or snap to exact special angles. See the color-coded right triangle inside the unit circle directly trace the live sine and cosine waves side-by-side.</p>
+        </div>
+        <button class="cta" id="ucPlayBtn" style="padding: 8px 14px; font-size: 0.82rem;">Animate Orbit</button>
+      </div>
+      <div class="row" id="ucSnapBar" style="margin: 12px 0;"></div>
+      <canvas id="ucCanvas" width="900" height="390" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(52,211,153,0.32); background: #040912;"></canvas>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <div class="row" style="justify-content: space-between; font-size: 0.88rem;">
+            <span>Angle θ</span>
+            <strong id="ucAngleLabel" style="color: var(--gold);">45° · π/4 rad</strong>
+          </div>
+          <input id="ucAngleSlider" type="range" min="0" max="360" step="1" value="45" style="width: 100%; margin: 10px 0;" />
+          <div class="row">
+            <span class="pill" id="ucQuadPill" style="color: var(--sky);">Quadrant I (+, +)</span>
+            <span class="pill" id="ucIdPill" style="color: var(--emerald);">sin²θ + cos²θ = 1.0000</span>
+          </div>
+        </div>
+        <div class="card" style="background: var(--surface-2); margin: 0;">
+          <div class="row" style="gap: 8px;">
+            <span class="pill" id="ucSinPill" style="color: var(--emerald); font-size: 0.92rem;">sin θ = 0.7071</span>
+            <span class="pill" id="ucCosPill" style="color: var(--sky); font-size: 0.92rem;">cos θ = 0.7071</span>
+            <span class="pill" id="ucTanPill" style="color: var(--gold); font-size: 0.92rem;">tan θ = 1.0000</span>
+          </div>
+          <p class="muted" style="font-size: 0.85rem; margin-top: 10px;">Every point on the Unit Circle has coordinates (cos θ, sin θ) with hypotenuse r = 1 — making the Pythagorean Theorem literally sin²θ + cos²θ = 1.</p>
+          <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-math-academy/id6839847702?ppid=93ebe920-ae66-4b2d-9016-890c3978a1af" target="_blank" rel="noopener" style="margin-top: 8px;">Unlock All 120 Visual Math Topics on iOS &amp; Mac →</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Cmd+K Smart Command Palette Modal -->
@@ -814,20 +1000,29 @@
       renderTranscript();
     }
 
-    const ALL_TABS = ["xray", "jam", "lathe", "challenge", "surface3d", "steps", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
+    const ALL_TABS = ["xray", "galaxy", "jam", "lathe", "worksheet", "challenge", "surface3d", "derivative", "matrix3d", "fourier", "unitcircle", "steps", "lab3d", "cinema", "heatmap", "autopilot", "studio9", "cas", "missions", "benchmark", "transcript", "licenses"];
     function switchTab(name) {
       if (!ALL_TABS.includes(name)) name = "cinema";
       document.querySelectorAll("#navTabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
-      ALL_TABS.forEach((t) => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
+      ALL_TABS.forEach((t) => {
+        const el = document.getElementById("tab-" + t);
+        if (el) el.classList.toggle("hidden", t !== name);
+      });
       if (name === "studio9") plotWebGraph();
       if (name === "transcript") renderTranscript();
       if (name === "heatmap") renderHeatmap();
       if (name === "xray" && !state.xrCurrentItem && !state.xrReport) startXRay();
+      if (name === "galaxy") renderGalaxyInspector();
+      if (name === "worksheet") renderWorksheetKey();
       if (name === "jam") renderJam();
       if (name === "lab3d") drawLab3D();
       if (name === "lathe") drawLatheBoth();
       if (name === "challenge") renderChallengePlayer();
       if (name === "surface3d") drawSurface3D();
+      if (name === "derivative") drawDerivativeLab();
+      if (name === "matrix3d") drawMatrixLab();
+      if (name === "fourier") drawFourierLab();
+      if (name === "unitcircle") drawUnitCircleLab();
       if (name === "steps") renderStepChecker();
     }
     window.switchTab = switchTab;
@@ -2355,6 +2550,554 @@
       wkToggleBtn.onclick = () => { wkShowAnswers = !wkShowAnswers; renderWorksheetKey(); };
     }
     renderWorksheetKey();
+
+    // =========================================================================
+    // v23.0 FOUR HIGH-SEO INTERACTIVE CALCULATORS (ZERO-SERVER, 60FPS CANVAS)
+    // =========================================================================
+
+    // 1. Derivative, Secant Limit (h -> 0) & Live f'(x) Visualizer
+    const dvCanvas = document.getElementById("dvCanvas");
+    const dvFormulaInput = document.getElementById("dvFormulaInput");
+    const dvX0Slider = document.getElementById("dvX0Slider");
+    const dvHSlider = document.getElementById("dvHSlider");
+    let dvAnimId = null;
+
+    function renderDerivativePresets() {
+      const bar = document.getElementById("dvPresetBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      S.DERIVATIVE_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "cta ghost";
+        b.style.padding = "6px 12px";
+        b.style.fontSize = "0.78rem";
+        b.textContent = `${p.title}: ${p.formula}`;
+        b.onclick = () => {
+          dvFormulaInput.value = p.formula;
+          drawDerivativeLab();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function drawDerivativeLab() {
+      if (!dvCanvas) return;
+      const ctx = dvCanvas.getContext("2d");
+      const W = dvCanvas.width, H = dvCanvas.height;
+      const expr = (dvFormulaInput && dvFormulaInput.value) || "0.35*x^3 - 1.4*x";
+      const x0 = Number(dvX0Slider ? dvX0Slider.value : 1.0);
+      const hStep = Number(dvHSlider ? dvHSlider.value : 1.1);
+      if (document.getElementById("dvX0Label")) document.getElementById("dvX0Label").textContent = `x₀ = ${x0.toFixed(2)}`;
+      if (document.getElementById("dvHLabel")) document.getElementById("dvHLabel").textContent = `h = ${hStep.toFixed(2)}`;
+
+      ctx.clearRect(0, 0, W, H);
+      const xSpan = 4.5, ySpan = 4.5;
+      const toX = (x) => ((x + xSpan) / (2 * xSpan)) * W;
+      const toY = (y) => H - ((y + ySpan) / (2 * ySpan)) * H;
+
+      // Grid
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      for (let gx = -4; gx <= 4; gx++) { ctx.beginPath(); ctx.moveTo(toX(gx), 0); ctx.lineTo(toX(gx), H); ctx.stroke(); }
+      for (let gy = -4; gy <= 4; gy++) { ctx.beginPath(); ctx.moveTo(0, toY(gy)); ctx.lineTo(W, toY(gy)); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(255,255,255,0.26)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+
+      // Purple derivative curve f'(x)
+      ctx.strokeStyle = "rgba(192,132,252,0.72)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= 260; i++) {
+        const x = -xSpan + (2 * xSpan * i) / 260;
+        const d = S.evalDerivativeAt(expr, x, 0.01);
+        if (d && Number.isFinite(d.slope) && Math.abs(d.slope) < 25) {
+          if (!started) { ctx.moveTo(toX(x), toY(d.slope)); started = true; }
+          else ctx.lineTo(toX(x), toY(d.slope));
+        } else { started = false; }
+      }
+      ctx.stroke();
+
+      // Emerald curve f(x)
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      started = false;
+      for (let i = 0; i <= 260; i++) {
+        const x = -xSpan + (2 * xSpan * i) / 260;
+        const y = S.evalExpr(expr, { x });
+        if (Number.isFinite(y) && Math.abs(y) < 25) {
+          if (!started) { ctx.moveTo(toX(x), toY(y)); started = true; }
+          else ctx.lineTo(toX(x), toY(y));
+        } else { started = false; }
+      }
+      ctx.stroke();
+
+      const res = S.evalDerivativeAt(expr, x0, hStep);
+      if (!res) return;
+
+      // Dashed Sky Secant Chord + Rise/Run triangle
+      const x1 = x0 + hStep;
+      const y1 = res.yH;
+      ctx.save();
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(toX(x0 - 1.6), toY(res.y - res.secantSlope * 1.6));
+      ctx.lineTo(toX(x1 + 1.6), toY(y1 + res.secantSlope * 1.6));
+      ctx.stroke();
+      ctx.restore();
+
+      // Rise/Run right triangle
+      ctx.strokeStyle = "rgba(56,189,248,0.45)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(toX(x0), toY(res.y));
+      ctx.lineTo(toX(x1), toY(res.y));
+      ctx.lineTo(toX(x1), toY(y1));
+      ctx.stroke();
+
+      // Exact Gold Tangent Line
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(toX(x0 - 2.4), toY(res.y - res.slope * 2.4));
+      ctx.lineTo(toX(x0 + 2.4), toY(res.y + res.slope * 2.4));
+      ctx.stroke();
+
+      // Points: (x0, f(x0)), (x0+h, f(x0+h)), (x0, f'(x0))
+      const drawDot = (px, py, col, r) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8; ctx.stroke();
+      };
+      drawDot(toX(x1), toY(y1), "#38bdf8", 6);
+      drawDot(toX(x0), toY(res.slope), "#c084fc", 6);
+      drawDot(toX(x0), toY(res.y), "#fbbf24", 8);
+
+      document.getElementById("dvTangentEq").textContent = res.tangentEq;
+      document.getElementById("dvFVal").textContent = `f(${x0.toFixed(2)}) = ${res.y.toFixed(2)}`;
+      document.getElementById("dvSlopeVal").textContent = `f'(${x0.toFixed(2)}) = ${res.slope.toFixed(3)}`;
+      document.getElementById("dvSecantVal").textContent = `Secant (h=${hStep.toFixed(2)}) = ${res.secantSlope.toFixed(3)}`;
+      const diff = Math.abs(res.slope - res.secantSlope);
+      const turning = Math.abs(res.slope) < 0.12 ? "Near a horizontal peak/valley where f'(x₀) ≈ 0!" : (res.slope > 0 ? "Positive slope: curve is climbing right." : "Negative slope: curve is descending right.");
+      document.getElementById("dvInsight").textContent = `${turning} |Secant − Tangent| error = ${diff.toFixed(4)}.`;
+    }
+
+    if (dvFormulaInput) dvFormulaInput.addEventListener("input", drawDerivativeLab);
+    if (dvX0Slider) dvX0Slider.addEventListener("input", drawDerivativeLab);
+    if (dvHSlider) dvHSlider.addEventListener("input", drawDerivativeLab);
+    const dvAnimBtn = document.getElementById("dvAnimateHBtn");
+    if (dvAnimBtn) {
+      dvAnimBtn.onclick = () => {
+        if (dvAnimId) cancelAnimationFrame(dvAnimId);
+        let curH = 1.9;
+        function stepH() {
+          curH = Math.max(0.02, curH * 0.94);
+          dvHSlider.value = curH.toFixed(2);
+          drawDerivativeLab();
+          if (curH > 0.025) dvAnimId = requestAnimationFrame(stepH);
+          else dvAnimId = null;
+        }
+        stepH();
+      };
+    }
+    renderDerivativePresets();
+    drawDerivativeLab();
+
+    // 2. 2x2 Matrix Grid Warp, Determinant & Eigenvalue Lab
+    const mxCanvas = document.getElementById("mxCanvas");
+    const mxA = document.getElementById("mxA"), mxB = document.getElementById("mxB");
+    const mxC = document.getElementById("mxC"), mxD = document.getElementById("mxD");
+    const mxT = document.getElementById("mxT");
+    const MX_PRESETS = [
+      { title: "Shear", a: 1.0, b: 1.0, c: 0.0, d: 1.0 },
+      { title: "45° Rotation", a: 0.71, b: -0.71, c: 0.71, d: 0.71 },
+      { title: "Stretch + Eigen", a: 1.8, b: 0.4, c: 0.4, d: 1.1 },
+      { title: "Flip Orientation", a: -1.2, b: 0.5, c: 0.4, d: 1.3 },
+      { title: "Singular (det=0)", a: 1.5, b: 0.75, c: 1.0, d: 0.5 },
+    ];
+    function renderMatrixPresets() {
+      const bar = document.getElementById("mxPresetBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      MX_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "cta ghost";
+        b.style.padding = "6px 12px";
+        b.style.fontSize = "0.78rem";
+        b.textContent = p.title;
+        b.onclick = () => {
+          mxA.value = p.a; mxB.value = p.b; mxC.value = p.c; mxD.value = p.d; mxT.value = 100;
+          drawMatrixLab();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function drawMatrixLab() {
+      if (!mxCanvas) return;
+      const ctx = mxCanvas.getContext("2d");
+      const W = mxCanvas.width, H = mxCanvas.height;
+      const ta = Number(mxA.value), tb = Number(mxB.value), tc = Number(mxC.value), td = Number(mxD.value);
+      const t = Number(mxT.value) / 100;
+      const a = 1 + (ta - 1) * t, b = tb * t, c = tc * t, d = 1 + (td - 1) * t;
+      document.getElementById("mxALab").textContent = ta.toFixed(2);
+      document.getElementById("mxBLab").textContent = tb.toFixed(2);
+      document.getElementById("mxCLab").textContent = tc.toFixed(2);
+      document.getElementById("mxDLab").textContent = td.toFixed(2);
+      document.getElementById("mxTLab").textContent = `${Math.round(t * 100)}%`;
+
+      ctx.clearRect(0, 0, W, H);
+      const scale = 58, ox = W / 2, oy = H / 2;
+      const toScreen = (x, y) => [ox + x * scale, oy - y * scale];
+      const mapPt = (x, y) => toScreen(a * x + b * y, c * x + d * y);
+
+      // Ghost original grid
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      for (let i = -6; i <= 6; i++) {
+        let p0 = toScreen(i, -6), p1 = toScreen(i, 6);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+        p0 = toScreen(-6, i); p1 = toScreen(6, i);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      }
+
+      // Warped grid
+      ctx.strokeStyle = "rgba(56,189,248,0.22)";
+      ctx.lineWidth = 1.2;
+      for (let i = -5; i <= 5; i++) {
+        let p0 = mapPt(i, -5), p1 = mapPt(i, 5);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+        p0 = mapPt(-5, i); p1 = mapPt(5, i);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      }
+
+      // Shaded transformed unit square
+      const detNow = a * d - b * c;
+      const u0 = mapPt(0, 0), u1 = mapPt(1, 0), u2 = mapPt(1, 1), u3 = mapPt(0, 1);
+      ctx.fillStyle = Math.abs(detNow) < 0.05 ? "rgba(251,113,133,0.35)" : (detNow >= 0 ? "rgba(251,191,36,0.26)" : "rgba(251,113,133,0.26)");
+      ctx.strokeStyle = detNow >= 0 ? "#fbbf24" : "#fb7185";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(u0[0], u0[1]); ctx.lineTo(u1[0], u1[1]); ctx.lineTo(u2[0], u2[1]); ctx.lineTo(u3[0], u3[1]); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Real Eigenvector rays for target matrix A
+      const info = S.analyzeMatrix2x2(ta, tb, tc, td);
+      if (info.isRealEigen) {
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = "rgba(192,132,252,0.85)";
+        ctx.lineWidth = 2.2;
+        info.eigenvectors.forEach((ev) => {
+          const e0 = toScreen(-ev.x * 5, -ev.y * 5);
+          const e1 = toScreen(ev.x * 5, ev.y * 5);
+          ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // Basis vector arrows i-hat & j-hat
+      const drawVec = (pt, col, label) => {
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+        const ang = Math.atan2(pt[1] - oy, pt[0] - ox);
+        ctx.beginPath();
+        ctx.moveTo(pt[0], pt[1]);
+        ctx.lineTo(pt[0] - 12 * Math.cos(ang - 0.35), pt[1] - 12 * Math.sin(ang - 0.35));
+        ctx.lineTo(pt[0] - 12 * Math.cos(ang + 0.35), pt[1] - 12 * Math.sin(ang + 0.35));
+        ctx.closePath(); ctx.fill();
+        ctx.font = "800 14px ui-monospace, monospace";
+        ctx.fillText(label, pt[0] + 8, pt[1] - 6);
+      };
+      drawVec(u1, "#34d399", `î(${a.toFixed(1)},${c.toFixed(1)})`);
+      drawVec(u3, "#38bdf8", `ĵ(${b.toFixed(1)},${d.toFixed(1)})`);
+
+      document.getElementById("mxMatrixEq").textContent = `A = [[ ${ta.toFixed(2)}, ${tb.toFixed(2)} ], [ ${tc.toFixed(2)}, ${td.toFixed(2)} ]]`;
+      document.getElementById("mxDetPill").textContent = `det(A) = ${info.det.toFixed(2)}`;
+      document.getElementById("mxTracePill").textContent = `tr(A) = ${info.trace.toFixed(2)}`;
+      document.getElementById("mxEigenPill").textContent = info.eigenLabel;
+      document.getElementById("mxInsight").textContent = Math.abs(info.det) < 0.05
+        ? "det(A) ≈ 0: Space collapses onto a 1D line — this matrix is SINGULAR (not invertible)!"
+        : (info.det < 0
+          ? `Negative determinant (${info.det.toFixed(2)}): Space flips inside-out like a mirror and scales area by ${Math.abs(info.det).toFixed(2)}×.`
+          : (info.isRealEigen
+            ? `Every vector on a purple dashed Eigenvector line only stretches by λ without rotating! Area scales by ${info.det.toFixed(2)}×.`
+            : `Complex eigenvalues: pure rotational twist — zero real directions stay fixed!`));
+    }
+
+    [mxA, mxB, mxC, mxD, mxT].forEach((el) => { if (el) el.addEventListener("input", drawMatrixLab); });
+    const mxMorphBtn = document.getElementById("mxMorphAnimBtn");
+    if (mxMorphBtn) {
+      mxMorphBtn.onclick = () => {
+        let p = 0;
+        function stepM() {
+          p = Math.min(100, p + 2.5);
+          mxT.value = String(Math.round(p));
+          drawMatrixLab();
+          if (p < 100) requestAnimationFrame(stepM);
+        }
+        stepM();
+      };
+    }
+    renderMatrixPresets();
+    drawMatrixLab();
+
+    // 3. 60fps Fourier Series Epicycles Studio
+    const frCanvas = document.getElementById("frCanvas");
+    const frNSlider = document.getElementById("frNSlider");
+    const frSpeedSlider = document.getElementById("frSpeedSlider");
+    let frPreset = "square", frTheta = 0, frPlaying = true, frWave = [];
+
+    const FR_PRESETS = [
+      { id: "square", label: "Square Wave (Odd Harmonics)", eq: "f(θ) = (4/π) Σ sin((2k+1)θ) / (2k+1)" },
+      { id: "sawtooth", label: "Sawtooth Wave", eq: "f(θ) = (2/π) Σ (−1)^(n+1) sin(nθ) / n" },
+      { id: "triangle", label: "Triangle Wave (1/n² Decay)", eq: "f(θ) = (8/π²) Σ (−1)^k sin((2k+1)θ) / (2k+1)²" },
+      { id: "pulse", label: "Narrow Pulse Train", eq: "f(θ) = Σ (1.15/n) sin(nπ/4) sin(nθ)" },
+    ];
+    function renderFourierPresets() {
+      const bar = document.getElementById("frPresetBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      FR_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "cta " + (p.id === frPreset ? "" : "ghost");
+        b.style.padding = "6px 12px";
+        b.style.fontSize = "0.78rem";
+        b.textContent = p.label;
+        b.onclick = () => {
+          frPreset = p.id;
+          frWave = [];
+          document.getElementById("frFormulaBox").textContent = p.eq;
+          renderFourierPresets();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function drawFourierLab() {
+      if (!frCanvas) return;
+      const ctx = frCanvas.getContext("2d");
+      const W = frCanvas.width, H = frCanvas.height;
+      const N = Number(frNSlider ? frNSlider.value : 5);
+      const spd = Number(frSpeedSlider ? frSpeedSlider.value : 1.0);
+      if (document.getElementById("frNLabel")) document.getElementById("frNLabel").textContent = `N = ${N} harmonic circle${N === 1 ? "" : "s"}`;
+      if (document.getElementById("frSpeedLabel")) document.getElementById("frSpeedLabel").textContent = `${spd.toFixed(1)}×`;
+
+      ctx.clearRect(0, 0, W, H);
+      const cx0 = 210, cy0 = H / 2, radScale = 95, waveStartX = 410;
+
+      // Subtle guide axis
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(30, cy0); ctx.lineTo(W - 20, cy0); ctx.stroke();
+
+      const ev = S.evalFourierAt(frPreset, N, frTheta);
+      // Draw nested spinning circles & arms
+      ev.chain.forEach((seg, idx) => {
+        const sx = cx0 + seg.cx * radScale, sy = cy0 - seg.cy * radScale;
+        const nx = cx0 + seg.nx * radScale, ny = cy0 - seg.ny * radScale;
+        const rPx = seg.radius * radScale;
+        ctx.strokeStyle = idx === 0 ? "rgba(52,211,153,0.45)" : "rgba(192,132,252,0.34)";
+        ctx.lineWidth = idx === 0 ? 1.8 : 1.2;
+        ctx.beginPath(); ctx.arc(sx, sy, rPx, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.strokeStyle = idx === 0 ? "#34d399" : "#fbbf24";
+        ctx.lineWidth = Math.max(1.2, 2.4 - idx * 0.12);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(nx, ny); ctx.stroke();
+      });
+
+      const tipX = cx0 + ev.x * radScale, tipY = cy0 - ev.y * radScale;
+      frWave.unshift(tipY);
+      if (frWave.length > 440) frWave.pop();
+
+      // Horizontal laser bridge to waveform
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(56,189,248,0.75)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(waveStartX, tipY); ctx.stroke();
+      ctx.restore();
+
+      // Tip dot & Wave head dot
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath(); ctx.arc(tipX, tipY, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#34d399";
+      ctx.beginPath(); ctx.arc(waveStartX, tipY, 6, 0, Math.PI * 2); ctx.fill();
+
+      // Traced Wave
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      for (let i = 0; i < frWave.length; i++) {
+        const wx = waveStartX + i * 1.05;
+        if (wx > W - 16) break;
+        if (i === 0) ctx.moveTo(wx, frWave[i]);
+        else ctx.lineTo(wx, frWave[i]);
+      }
+      ctx.stroke();
+    }
+
+    const frPlayBtn = document.getElementById("frPlayBtn");
+    if (frPlayBtn) {
+      frPlayBtn.onclick = () => {
+        frPlaying = !frPlaying;
+        frPlayBtn.textContent = frPlaying ? "Pause" : "Resume";
+      };
+    }
+    if (frNSlider) frNSlider.addEventListener("input", () => { frWave = []; drawFourierLab(); });
+    renderFourierPresets();
+    drawFourierLab();
+
+    // 4. Interactive Unit Circle (0-360°) & Synchronized Live sin/cos Waves
+    const ucCanvas = document.getElementById("ucCanvas");
+    const ucAngleSlider = document.getElementById("ucAngleSlider");
+    let ucPlaying = false;
+    const UC_SNAPS = [0, 30, 45, 60, 90, 120, 135, 150, 180, 225, 270, 315];
+
+    function renderUnitCircleSnaps() {
+      const bar = document.getElementById("ucSnapBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      UC_SNAPS.forEach((deg) => {
+        const info = S.analyzeUnitCircle(deg);
+        const b = document.createElement("button");
+        b.className = "cta ghost";
+        b.style.padding = "5px 10px";
+        b.style.fontSize = "0.76rem";
+        b.textContent = `${deg}° (${info.radLabel})`;
+        b.onclick = () => {
+          ucAngleSlider.value = String(deg);
+          drawUnitCircleLab();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    function drawUnitCircleLab() {
+      if (!ucCanvas) return;
+      const ctx = ucCanvas.getContext("2d");
+      const W = ucCanvas.width, H = ucCanvas.height;
+      const deg = Number(ucAngleSlider ? ucAngleSlider.value : 45);
+      const info = S.analyzeUnitCircle(deg);
+
+      ctx.clearRect(0, 0, W, H);
+      const cx = 195, cy = H / 2, R = 132;
+
+      // Unit Circle axes & ring
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(cx - R - 26, cy); ctx.lineTo(cx + R + 26, cy); ctx.moveTo(cx, cy - R - 26); ctx.lineTo(cx, cy + R + 26); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      // Angle wedge
+      ctx.fillStyle = "rgba(251,191,36,0.18)";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, 34, 0, -info.rad, true); ctx.closePath(); ctx.fill();
+
+      const px = cx + info.cos * R, py = cy - info.sin * R;
+
+      // Cosine leg (sky), Sine leg (emerald), Radius (white)
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.stroke();
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+
+      // Tangent segment on x = 1 if defined and bounded
+      if (info.tan !== null && Math.abs(info.tan) < 3.2) {
+        const tx = cx + R, ty = cy - info.tan * R;
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(tx, cy); ctx.lineTo(tx, ty); ctx.stroke();
+      }
+
+      // Circle Point
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+
+      // Right-hand synchronized Sine & Cosine Wave plot
+      const wx0 = 405, wLen = W - wx0 - 30, amp = 115;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(wx0, cy); ctx.lineTo(wx0 + wLen, cy); ctx.moveTo(wx0, cy - amp - 18); ctx.lineTo(wx0, cy + amp + 18); ctx.stroke();
+
+      // Cosine wave (sky)
+      ctx.strokeStyle = "rgba(56,189,248,0.65)"; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const rad = (2 * Math.PI * i) / 180;
+        const x = wx0 + (wLen * i) / 180, y = cy - Math.cos(rad) * amp;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Sine wave (emerald)
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const rad = (2 * Math.PI * i) / 180;
+        const x = wx0 + (wLen * i) / 180, y = cy - Math.sin(rad) * amp;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Live vertical sweep cursor
+      const curX = wx0 + (deg / 360) * wLen;
+      const curSinY = cy - info.sin * amp;
+      const curCosY = cy - info.cos * amp;
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(251,191,36,0.7)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(curX, cy - amp - 14); ctx.lineTo(curX, cy + amp + 14); ctx.stroke();
+      ctx.strokeStyle = "rgba(52,211,153,0.45)";
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(curX, curSinY); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(curX, curSinY, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(curX, curCosY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      document.getElementById("ucAngleLabel").textContent = `${deg}° · ${info.radLabel}`;
+      document.getElementById("ucQuadPill").textContent = info.quadrant;
+      document.getElementById("ucIdPill").textContent = `sin²θ + cos²θ = ${info.identityCheck.toFixed(4)}`;
+      document.getElementById("ucSinPill").textContent = `sin θ = ${info.sin.toFixed(4)}`;
+      document.getElementById("ucCosPill").textContent = `cos θ = ${info.cos.toFixed(4)}`;
+      document.getElementById("ucTanPill").textContent = `tan θ = ${info.tanLabel}`;
+    }
+
+    if (ucAngleSlider) ucAngleSlider.addEventListener("input", drawUnitCircleLab);
+    const ucPlayBtn = document.getElementById("ucPlayBtn");
+    if (ucPlayBtn) {
+      ucPlayBtn.onclick = () => {
+        ucPlaying = !ucPlaying;
+        ucPlayBtn.textContent = ucPlaying ? "Pause Orbit" : "Animate Orbit";
+      };
+    }
+    renderUnitCircleSnaps();
+    drawUnitCircleLab();
+
+    function tickV23Calculators() {
+      const fTab = document.getElementById("tab-fourier");
+      if (fTab && !fTab.classList.contains("hidden") && frPlaying) {
+        const spd = Number(frSpeedSlider ? frSpeedSlider.value : 1.0);
+        frTheta += 0.025 * spd;
+        drawFourierLab();
+      }
+      const uTab = document.getElementById("tab-unitcircle");
+      if (uTab && !uTab.classList.contains("hidden") && ucPlaying && ucAngleSlider) {
+        const nextDeg = (Number(ucAngleSlider.value) + 1) % 361;
+        ucAngleSlider.value = String(nextDeg);
+        drawUnitCircleLab();
+      }
+      requestAnimationFrame(tickV23Calculators);
+    }
+    requestAnimationFrame(tickV23Calculators);
 
     // Deep-link query + hash + SEO page default-tab support
     const searchParams = new URLSearchParams(location.search || "");
