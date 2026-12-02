@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "4XWCC93XDL.com.spaceplant.mathacademy"
+        ],
+        "components": [
+          {
+            "/": "/math-academy",
+            "comment": "SpacePlant Math Academy root Universal Link & New Year Streak In-App Event"
+          },
+          {
+            "/": "/math-academy/*",
+            "comment": "All 7 In-App Events, 3-Min QR Study Jam, 3D Solid Lathe, Surface Grapher, Paper Worksheet QR & Skill Galaxy"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "4XWCC93XDL.com.spaceplant.mathacademy"
+    ]
+  }
+}
