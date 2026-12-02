@@ -78,3 +78,11 @@
 - 3-Minute Zero-Server QR Math Study Jam: https://spaceplantcorporationofficial.github.io/math-academy/study-jam/
 - Paper Math Worksheet Answer Key & 3D Proof Explainer: https://spaceplantcorporationofficial.github.io/math-academy/worksheet-key/
 - Stump-a-Friend Interactive Visual Math Challenges: https://spaceplantcorporationofficial.github.io/math-academy/challenge/
+
+## Dedicated Free Physics & Chemistry Browser Simulators (6 Interactive Tools)
+- 60fps Projectile Motion, Multi-Planet Gravity & Air Drag Simulator: https://spaceplantcorporationofficial.github.io/physics-academy/projectile-motion/
+- 60fps Keplerian Orbital Mechanics & Escape Velocity Simulator: https://spaceplantcorporationofficial.github.io/physics-academy/orbital-gravity/
+- 60fps Double-Slit Wave Interference Tank & Acoustic Beats Lab: https://spaceplantcorporationofficial.github.io/physics-academy/wave-interference/
+- Exact Chemical Equation Balancer & Stoichiometry Conservation Lab: https://spaceplantcorporationofficial.github.io/chemistry-academy/equation-balancer/
+- Interactive Periodic Table & 60fps Bohr Electron Shell Visualizer: https://spaceplantcorporationofficial.github.io/chemistry-academy/periodic-table/
+- Acid-Base pH Titration Curve, Buffer Zone & Indicator Beaker Lab: https://spaceplantcorporationofficial.github.io/chemistry-academy/ph-titration/

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6841817953" />
+  <title>Free Interactive Acid-Base pH Titration Curve &amp; Indicator Lab — SpacePlant Chemistry Academy</title>
+  <meta name="description" content="Simulate Strong Acid, Weak Acid (CH3COOH Buffer Zone), and Weak Base pH titration curves live with an animated color-changing indicator beaker — 100% free, zero login." />
+  <meta property="og:title" content="Interactive Acid-Base pH Titration Curve, Buffer Zone &amp; Indicator Beaker (Zero Login)" />
+  <meta property="og:description" content="Watch phenolphthalein, bromothymol blue, methyl orange &amp; universal indicator shift color live while plotting exact pH, pKa half-equivalence &amp; equivalence points." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/chemistry-academy/og/og-titration.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/chemistry-academy/ph-titration/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "LearningResource"],
+    "name": "Free Interactive Acid-Base pH Titration Curve & Indicator Lab — SpacePlant Chemistry Academy",
+    "description": "Analytical Strong Acid, Weak Acid Buffer, and Weak Base pH titration curve simulator with live indicator color-changing glass beaker.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, iOS, iPadOS, macOS, ChromeOS",
+    "isAccessibleForFree": true,
+    "educationalUse": "Interactive Visual Chemistry",
+    "about": "Acid-Base Titration, pH Curves, Henderson-Hasselbalch Buffer, Equivalence Point, AP Chemistry",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/chemistry-academy/ph-titration/",
+    "image": "https://spaceplantcorporationofficial.github.io/chemistry-academy/og/og-titration.png",
+    "downloadUrl": "https://apps.apple.com/us/app/spaceplant-chemistry-academy/id6841817953?ppid=cefaa0a3-1844-45a2-9c49-075c87fc6e99"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --purple:#c084fc; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#171636 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1100px; margin:0 auto; padding:22px 18px 60px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1.55fr 1fr; gap:16px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.74rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(251,113,133,0.16); color:var(--coral); border:1px solid rgba(251,113,133,0.38); }
+    .pill { font-size:0.8rem; font-weight:800; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid var(--border); font-family:ui-monospace,monospace; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    .cta.active { background:var(--coral); color:#041019; }
+    canvas { width:100%; height:auto; background:#040912; border-radius:16px; border:1px solid rgba(251,113,133,0.32); display:block; }
+    input[type="range"] { width:100%; accent-color:var(--coral); margin:6px 0 12px; }
+    .muted { color:var(--muted); font-size:0.88rem; }
+    .eq-box { background:#06101c; border:1px solid rgba(251,191,36,0.35); border-radius:12px; padding:11px 14px; font-family:ui-monospace,monospace; font-weight:800; color:var(--gold); font-size:0.94rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">SpacePlant Chemistry Academy</strong>
+      <span class="badge">ACID-BASE pH TITRATION LAB</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/chemistry-academy/">All Chem Labs</a>
+      <a class="cta ghost" href="/chemistry-academy/equation-balancer/">Equation Balancer</a>
+      <a class="cta ghost" href="/chemistry-academy/periodic-table/">Periodic Table &amp; Bohr</a>
+      <a class="cta active" href="/chemistry-academy/ph-titration/">pH Titration Lab</a>
+      <a class="cta ghost" href="/math-academy/">Math Hub (10 Tools)</a>
+      <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-chemistry-academy/id6841817953?ppid=cefaa0a3-1844-45a2-9c49-075c87fc6e99" target="_blank" rel="noopener">Get Chemistry Academy App →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">EXACT HENDERSON-HASSELBALCH BUFFER &amp; INDICATOR SIMULATOR · ZERO LOGIN</span>
+      <h1 style="margin:8px 0 6px;font-size:1.55rem;">Interactive Acid-Base pH Titration Curve &amp; Live Indicator Beaker</h1>
+      <p class="muted" style="margin:0 0 14px;">Drip titrant mL-by-mL into a swirling virtual beaker and compare Strong Acid vs. Weak Acid Buffer curves, half-equivalence (pH = pKₐ), and real indicator color transitions.</p>
+
+      <div class="row" id="sysBar" style="margin-bottom:10px;"></div>
+      <div class="row" id="indBar" style="margin-bottom:14px;"></div>
+
+      <div class="grid-2">
+        <div>
+          <canvas id="titCanvas" width="760" height="410"></canvas>
+          <div class="row" style="margin-top:10px;">
+            <span class="pill" style="color:var(--emerald);">━ Exact pH Titration Curve</span>
+            <span class="pill" style="color:var(--gold);">● Half-Equivalence (pH = pKₐ)</span>
+            <span class="pill" style="color:var(--coral);">◆ Equivalence Point</span>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="row" style="justify-content:space-between;"><span>Titrant Volume Added</span><strong id="volOut" style="color:var(--coral);">25.0 mL</strong></div>
+          <input id="volSl" type="range" min="0" max="55" step="0.25" value="18.0" />
+
+          <div class="row" style="justify-content:space-between;"><span>Analyte Concentration (25 mL)</span><strong id="molOut" style="color:var(--sky);">0.10 M</strong></div>
+          <input id="molSl" type="range" min="0.05" max="0.18" step="0.01" value="0.10" />
+
+          <div class="eq-box" id="phReadout">pH = 5.17 · Buffer Zone</div>
+          <div class="row" style="margin-top:10px;">
+            <span class="pill" id="eqVolPill" style="color:var(--gold);">Equivalence: 25.0 mL</span>
+            <span class="pill" id="indColorPill" style="color:var(--emerald);">Indicator: Colorless</span>
+          </div>
+          <p class="muted" id="titInsight" style="margin:10px 0 12px;"></p>
+          <a class="cta gold" style="width:100%;text-align:center;" href="https://apps.apple.com/us/app/spaceplant-chemistry-academy/id6841817953?ppid=cefaa0a3-1844-45a2-9c49-075c87fc6e99" target="_blank" rel="noopener">Master AP Chemistry Buffers &amp; Equilibrium in App →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/stem-engines.js"></script>
+  <script>
+    const ST = window.SpacePlantSTEM;
+    const SYSTEMS = [
+      { id: "weak_acid_strong_base", label: "Weak Acid + Strong Base (CH₃COOH + NaOH)" },
+      { id: "strong_acid_strong_base", label: "Strong Acid + Strong Base (HCl + NaOH)" },
+      { id: "weak_base_strong_acid", label: "Weak Base + Strong Acid (NH₃ + HCl)" },
+    ];
+    const INDICATORS = [
+      { id: "phenolphthalein", label: "Phenolphthalein (pH 8.2–10)" },
+      { id: "bromothymol", label: "Bromothymol Blue (pH 6.0–7.6)" },
+      { id: "methyl_orange", label: "Methyl Orange (pH 3.1–4.4)" },
+      { id: "universal", label: "Universal Rainbow (pH 1–14)" },
+    ];
+    let sysId = "weak_acid_strong_base", indId = "phenolphthalein", waveT = 0;
+
+    function renderBars() {
+      sysBar.innerHTML = "";
+      SYSTEMS.forEach((s) => {
+        const b = document.createElement("button");
+        b.className = "cta " + (s.id === sysId ? "active" : "ghost");
+        b.textContent = s.label;
+        b.onclick = () => { sysId = s.id; renderBars(); };
+        sysBar.appendChild(b);
+      });
+      indBar.innerHTML = "";
+      INDICATORS.forEach((i) => {
+        const b = document.createElement("button");
+        b.className = "cta " + (i.id === indId ? "gold" : "ghost");
+        b.style.padding = "6px 12px"; b.style.fontSize = "0.78rem";
+        b.textContent = i.label;
+        b.onclick = () => { indId = i.id; renderBars(); };
+        indBar.appendChild(b);
+      });
+    }
+
+    function draw() {
+      const c = document.getElementById("titCanvas"), ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      const vol = Number(volSl.value), mA = Number(molSl.value);
+      volOut.textContent = vol.toFixed(2) + " mL";
+      molOut.textContent = mA.toFixed(2) + " M";
+      waveT += 0.08;
+
+      const cur = ST.computeTitrationPH(sysId, vol, mA, 25.0, 0.10);
+      const col = ST.indicatorColor(indId, cur.pH);
+      phReadout.textContent = `pH = ${cur.pH.toFixed(2)}  ·  ${cur.region}`;
+      eqVolPill.textContent = `Equivalence: ${cur.eqVolMl.toFixed(1)} mL`;
+      indColorPill.textContent = `Beaker: ${col.label}`;
+      indColorPill.style.color = col.hex;
+      titInsight.textContent = cur.pKa
+        ? `At half-equivalence (${cur.halfEqVolMl.toFixed(1)} mL), [HA] = [A⁻] so pH = pKₐ = ${cur.pKa.toFixed(2)} — peak buffer capacity resisting pH jumps!`
+        : `Strong acid + strong base produces a razor-sharp vertical jump right through neutral pH = 7.00 at ${cur.eqVolMl.toFixed(1)} mL.`;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // LEFT: Animated Swirling Glass Beaker
+      const bx = 34, by = 110, bw = 165, bh = 230;
+      const fillFrac = Math.min(0.88, 0.36 + (vol / 55) * 0.48);
+      const liqY = by + bh * (1 - fillFrac);
+      // Drip drop from burette
+      const dropY = 38 + ((waveT * 18) % 68);
+      ctx.fillStyle = "rgba(186,230,253,0.8)";
+      ctx.fillRect(bx + bw / 2 - 5, 16, 10, 32);
+      ctx.beginPath(); ctx.arc(bx + bw / 2, dropY, 4, 0, Math.PI * 2); ctx.fill();
+
+      // Liquid body with wave top
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(bx + 4, by + bh - 4);
+      ctx.lineTo(bx + 4, liqY);
+      for (let x = 0; x <= bw - 8; x += 8) {
+        ctx.lineTo(bx + 4 + x, liqY + Math.sin(waveT + x * 0.06) * 3.5);
+      }
+      ctx.lineTo(bx + bw - 4, by + bh - 4);
+      ctx.closePath();
+      ctx.globalAlpha = col.alpha;
+      ctx.fillStyle = col.hex;
+      ctx.fill();
+      ctx.restore();
+
+      // Glass walls & pH digital badge
+      ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 22px ui-monospace, monospace"; ctx.textAlign = "center";
+      ctx.fillText(`pH ${cur.pH.toFixed(2)}`, bx + bw / 2, by + bh + 32);
+      ctx.textAlign = "left";
+
+      // RIGHT: Analytical Titration Curve
+      const gx = 248, gy = 30, gw = W - gx - 26, gh = H - 72;
+      const toX = (v) => gx + (v / 55) * gw;
+      const toY = (p) => gy + gh - (p / 14) * gh;
+
+      // Grid & pH 7 neutral dashed line
+      ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1;
+      for (let p = 0; p <= 14; p += 2) {
+        ctx.beginPath(); ctx.moveTo(gx, toY(p)); ctx.lineTo(gx + gw, toY(p)); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "700 11px ui-monospace, monospace";
+        ctx.fillText(String(p), gx - 22, toY(p) + 4);
+      }
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = "rgba(52,211,153,0.4)";
+      ctx.beginPath(); ctx.moveTo(gx, toY(7)); ctx.lineTo(gx + gw, toY(7)); ctx.stroke();
+      ctx.restore();
+
+      // Buffer shading band if weak acid/base
+      if (cur.pKa) {
+        ctx.fillStyle = "rgba(251,191,36,0.10)";
+        ctx.fillRect(gx, toY(Math.min(14, cur.pKa + 1)), Math.min(gw, toX(cur.eqVolMl * 0.9) - gx), toY(Math.max(0, cur.pKa - 1)) - toY(Math.min(14, cur.pKa + 1)));
+      }
+
+      // Curve
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3.2; ctx.beginPath();
+      for (let i = 0; i <= 220; i++) {
+        const v = (55 * i) / 220;
+        const p = ST.computeTitrationPH(sysId, v, mA, 25.0, 0.10).pH;
+        if (i === 0) ctx.moveTo(toX(v), toY(p)); else ctx.lineTo(toX(v), toY(p));
+      }
+      ctx.stroke();
+
+      // Equivalence & Half-Equivalence markers
+      if (cur.eqVolMl <= 55) {
+        const eqPH = ST.computeTitrationPH(sysId, cur.eqVolMl, mA, 25.0, 0.10).pH;
+        ctx.fillStyle = "#fb7185";
+        ctx.beginPath(); ctx.arc(toX(cur.eqVolMl), toY(eqPH), 5.5, 0, Math.PI * 2); ctx.fill();
+        if (cur.pKa) {
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath(); ctx.arc(toX(cur.halfEqVolMl), toY(cur.pKa), 5.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Active volume dot
+      ctx.fillStyle = col.hex;
+      ctx.beginPath(); ctx.arc(toX(vol), toY(cur.pH), 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.2; ctx.stroke();
+
+      ctx.fillStyle = "#94a3b8"; ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText("Titrant Added (0 → 55 mL)", gx + gw / 2 - 80, H - 12);
+      requestAnimationFrame(draw);
+    }
+
+    renderBars();
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>

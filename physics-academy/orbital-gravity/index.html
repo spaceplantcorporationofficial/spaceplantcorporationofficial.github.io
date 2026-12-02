@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6841817371" />
+  <title>Free 60fps Keplerian Orbital Mechanics &amp; Gravity Slingshot Simulator — SpacePlant Physics Academy</title>
+  <meta name="description" content="Launch spacecraft into circular orbits, elliptical comets, or hyperbolic escape trajectories in a real 60fps Velocity-Verlet Newtonian gravity simulator — zero login, zero ads." />
+  <meta property="og:title" content="60fps Orbital Gravity &amp; Kepler's Laws Simulator (Zero Login)" />
+  <meta property="og:description" content="Dial launch speed v₀ vs. circular &amp; escape velocity to see circular orbits, elliptical comets, and hyperbolic slingshots live with velocity &amp; gravity vectors." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/physics-academy/og/og-orbital.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/physics-academy/orbital-gravity/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "LearningResource"],
+    "name": "Free 60fps Keplerian Orbital Mechanics & Gravity Simulator — SpacePlant Physics Academy",
+    "description": "Simulate circular orbits, elliptical comets, and hyperbolic escape trajectories using a live 60fps Newtonian gravity integrator.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, iOS, iPadOS, macOS, ChromeOS",
+    "isAccessibleForFree": true,
+    "educationalUse": "Interactive Visual Physics",
+    "about": "Orbital Mechanics, Kepler's Laws, Universal Gravitation, Escape Velocity, AP Physics C",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/physics-academy/orbital-gravity/",
+    "image": "https://spaceplantcorporationofficial.github.io/physics-academy/og/og-orbital.png",
+    "downloadUrl": "https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=eb6d8f45-ee51-432b-9b63-867ca2068fac"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --purple:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#0f1c38 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1100px; margin:0 auto; padding:22px 18px 60px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1.55fr 1fr; gap:16px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.74rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(56,189,248,0.16); color:var(--sky); border:1px solid rgba(56,189,248,0.38); }
+    .pill { font-size:0.8rem; font-weight:800; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid var(--border); font-family:ui-monospace,monospace; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    .cta.active { background:var(--sky); color:#041019; }
+    canvas { width:100%; height:auto; background:#030712; border-radius:16px; border:1px solid rgba(56,189,248,0.3); display:block; }
+    input[type="range"] { width:100%; accent-color:var(--sky); margin:6px 0 12px; }
+    .muted { color:var(--muted); font-size:0.88rem; }
+    .eq-box { background:#06101c; border:1px solid rgba(56,189,248,0.32); border-radius:12px; padding:11px 14px; font-family:ui-monospace,monospace; font-weight:800; color:var(--gold); font-size:0.94rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">SpacePlant Physics Academy</strong>
+      <span class="badge">60FPS ORBITAL GRAVITY LAB</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/physics-academy/">All Physics Labs</a>
+      <a class="cta ghost" href="/physics-academy/projectile-motion/">Projectile Lab</a>
+      <a class="cta active" href="/physics-academy/orbital-gravity/">Orbital Gravity</a>
+      <a class="cta ghost" href="/physics-academy/wave-interference/">Wave Interference</a>
+      <a class="cta ghost" href="/math-academy/">Math Hub (10 Tools)</a>
+      <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=eb6d8f45-ee51-432b-9b63-867ca2068fac" target="_blank" rel="noopener">Get Physics Academy App →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;">
+        <div>
+          <span class="badge">NEWTONIAN GRAVITATION &amp; KEPLER'S LAWS · ZERO LOGIN</span>
+          <h1 style="margin:8px 0 6px;font-size:1.55rem;">Interactive 60fps Orbital Gravity, Eccentricity &amp; Escape Velocity Lab</h1>
+          <p class="muted" style="margin:0;">Tune tangential launch velocity v₀ against circular velocity v_c = √(GM/r) and escape velocity √2·v_c. Watch Kepler's 2nd Law speed up the spacecraft at periapsis in real time.</p>
+        </div>
+        <div class="row">
+          <button class="cta" id="pauseBtn">Pause</button>
+          <button class="cta gold" id="relaunchBtn">Relaunch ↺</button>
+        </div>
+      </div>
+
+      <div class="row" id="presetBar" style="margin:14px 0;"></div>
+
+      <div class="grid-2">
+        <div>
+          <canvas id="orbCanvas" width="760" height="430"></canvas>
+          <div class="row" style="margin-top:10px;">
+            <span class="pill" style="color:var(--emerald);">→ Velocity Vector v</span>
+            <span class="pill" style="color:var(--coral);">→ Gravity Acceleration F/m</span>
+            <span class="pill" style="color:var(--gold);">● Central Star (GM)</span>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="row" style="justify-content:space-between;"><span>Launch Speed Ratio (v₀ / v_circ)</span><strong id="vRatOut" style="color:var(--emerald);">1.00×</strong></div>
+          <input id="vRatSl" type="range" min="0.55" max="1.55" step="0.01" value="1.00" />
+
+          <div class="row" style="justify-content:space-between;"><span>Central Star Mass (GM)</span><strong id="muOut" style="color:var(--gold);">1.00 M☉</strong></div>
+          <input id="muSl" type="range" min="0.5" max="2.5" step="0.1" value="1.0" />
+
+          <div class="row" style="justify-content:space-between;"><span>Simulation Speed</span><strong id="spdOut" style="color:var(--sky);">1.0×</strong></div>
+          <input id="spdSl" type="range" min="0.3" max="2.5" step="0.1" value="1.0" />
+
+          <div class="eq-box" id="regimeBox">Circular Orbit · e = 0.00</div>
+          <div class="row" style="margin-top:10px;">
+            <span class="pill" id="energyPill" style="color:var(--sky);">E = −0.50 (Bound)</span>
+            <span class="pill" id="speedPill" style="color:var(--emerald);">v = 1.00</span>
+            <span class="pill" id="radPill" style="color:var(--purple);">r = 1.00 AU</span>
+          </div>
+          <p class="muted" id="orbInsight" style="margin:10px 0 12px;"></p>
+          <a class="cta gold" style="width:100%;text-align:center;" href="https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=eb6d8f45-ee51-432b-9b63-867ca2068fac" target="_blank" rel="noopener">Master AP Physics C Gravitation in Physics Academy →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/stem-engines.js"></script>
+  <script>
+    const ST = window.SpacePlantSTEM;
+    const PRESETS = [
+      { title: "Perfect Circle (1.00×)", vRat: 1.00, mu: 1.0 },
+      { title: "Hohmann Transfer (1.18×)", vRat: 1.18, mu: 1.0 },
+      { title: "Halley-Style Comet (0.72×)", vRat: 0.72, mu: 1.2 },
+      { title: "Exact Escape √2 (1.42×)", vRat: 1.42, mu: 1.0 },
+      { title: "Hyperbolic Slingshot (1.52×)", vRat: 1.52, mu: 1.0 },
+    ];
+
+    let body = { x: 1.0, y: 0, vx: 0, vy: 1.0, ax: -1, ay: 0, r: 1, speed: 1 };
+    let trail = [], playing = true;
+
+    function launchOrbit() {
+      const mu = Number(muSl.value), vRat = Number(vRatSl.value);
+      const r0 = 1.0;
+      const vCirc = Math.sqrt(mu / r0);
+      const vy0 = vRat * vCirc;
+      body = { x: r0, y: 0, vx: 0, vy: vy0, ax: -mu / (r0 * r0), ay: 0, r: r0, speed: vy0 };
+      trail = [{ x: r0, y: 0 }];
+      vRatOut.textContent = vRat.toFixed(2) + "×";
+      muOut.textContent = mu.toFixed(1) + " M☉";
+      spdOut.textContent = Number(spdSl.value).toFixed(1) + "×";
+      const info = ST.analyzeOrbitState(r0, 0, vy0, mu);
+      regimeBox.textContent = `${info.regime} · e = ${info.eccentricity.toFixed(2)}`;
+      energyPill.textContent = `E = ${info.energy.toFixed(2)} (${info.energy < 0 ? "Bound" : "Unbound Escape"})`;
+      orbInsight.textContent = info.energy >= 0
+        ? `Total mechanical energy E = K + U ≥ 0! Because v₀ ≥ √2·v_circ (${info.vEsc.toFixed(2)}), gravity can never pull the spacecraft back.`
+        : `Total energy E < 0 traps the spacecraft in a closed conic orbit (eccentricity e = ${info.eccentricity.toFixed(2)}). Watch it accelerate sharply at closest approach!`;
+    }
+
+    function renderPresets() {
+      const bar = document.getElementById("presetBar");
+      bar.innerHTML = "";
+      PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "cta ghost";
+        b.textContent = p.title;
+        b.onclick = () => { vRatSl.value = p.vRat; muSl.value = p.mu; launchOrbit(); };
+        bar.appendChild(b);
+      });
+    }
+
+    function tick() {
+      const mu = Number(muSl.value), spd = Number(spdSl.value);
+      spdOut.textContent = spd.toFixed(1) + "×";
+      if (playing) {
+        const subSteps = 4;
+        const dt = (0.012 * spd) / subSteps;
+        for (let i = 0; i < subSteps; i++) {
+          body = ST.stepOrbitVerlet(body, mu, dt);
+        }
+        trail.push({ x: body.x, y: body.y });
+        if (trail.length > 420) trail.shift();
+        if (body.r > 4.2 || body.r < 0.13) launchOrbit();
+      }
+
+      const c = document.getElementById("orbCanvas"), ctx = c.getContext("2d");
+      const W = c.width, H = c.height, ox = W * 0.48, oy = H * 0.5, scale = 122;
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle starfield rings
+      ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1;
+      [0.5, 1.0, 1.5, 2.0].forEach((r) => {
+        ctx.beginPath(); ctx.arc(ox, oy, r * scale, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      // Central star glow
+      const starGrad = ctx.createRadialGradient(ox, oy, 2, ox, oy, 46);
+      starGrad.addColorStop(0, "#fef08a");
+      starGrad.addColorStop(0.35, "rgba(251,191,36,0.75)");
+      starGrad.addColorStop(1, "rgba(251,191,36,0)");
+      ctx.fillStyle = starGrad;
+      ctx.beginPath(); ctx.arc(ox, oy, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath(); ctx.arc(ox, oy, 12 + mu * 3, 0, Math.PI * 2); ctx.fill();
+
+      // Glowing orbit trail
+      if (trail.length > 1) {
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        trail.forEach((pt, i) => {
+          const px = ox + pt.x * scale, py = oy - pt.y * scale;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      }
+
+      const sx = ox + body.x * scale, sy = oy - body.y * scale;
+      // Velocity vector (emerald)
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + body.vx * 42, sy - body.vy * 42); ctx.stroke();
+      // Gravity acceleration vector (coral)
+      const aNorm = Math.min(85, Math.hypot(body.ax, body.ay) * 26);
+      const aAng = Math.atan2(-body.ay, body.ax);
+      ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(aAng) * aNorm, sy + Math.sin(aAng) * aNorm); ctx.stroke();
+
+      // Spacecraft dot
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(sx, sy, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.stroke();
+
+      speedPill.textContent = `v = ${body.speed.toFixed(2)}`;
+      radPill.textContent = `r = ${body.r.toFixed(2)} AU`;
+      requestAnimationFrame(tick);
+    }
+
+    [vRatSl, muSl].forEach((el) => el.addEventListener("input", launchOrbit));
+    pauseBtn.onclick = () => { playing = !playing; pauseBtn.textContent = playing ? "Pause" : "Resume"; };
+    relaunchBtn.onclick = launchOrbit;
+    renderPresets();
+    launchOrbit();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

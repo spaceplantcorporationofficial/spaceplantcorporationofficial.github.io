@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6841817371" />
+  <title>Free 60fps Double-Slit Wave Interference &amp; Beats Simulator — SpacePlant Physics Academy</title>
+  <meta name="description" content="Explore 2D double-slit wave interference ripple tanks, bright/dark diffraction fringes, and live acoustic beat-frequency superposition in your browser at 60fps — zero login." />
+  <meta property="og:title" content="60fps Double-Slit Interference &amp; Wave Superposition Lab (Zero Login)" />
+  <meta property="og:description" content="Adjust slit spacing d, wavelength λ, and frequency beats live to watch constructive &amp; destructive interference fringes form in real time." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/physics-academy/og/og-waves.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/physics-academy/wave-interference/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "LearningResource"],
+    "name": "Free 60fps Double-Slit Wave Interference & Beats Simulator — SpacePlant Physics Academy",
+    "description": "Interactive 2D double-slit ripple tank, diffraction intensity pattern, and 1D wave superposition/beats visualizer.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, iOS, iPadOS, macOS, ChromeOS",
+    "isAccessibleForFree": true,
+    "educationalUse": "Interactive Visual Physics",
+    "about": "Wave Interference, Double-Slit Experiment, Diffraction, Standing Waves, Beats, AP Physics 2",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/physics-academy/wave-interference/",
+    "image": "https://spaceplantcorporationofficial.github.io/physics-academy/og/og-waves.png",
+    "downloadUrl": "https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=6e1708cf-f721-43d7-a6d3-bfa4765ae3a1"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --purple:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#161838 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1100px; margin:0 auto; padding:22px 18px 60px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1.55fr 1fr; gap:16px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.74rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(192,132,252,0.16); color:var(--purple); border:1px solid rgba(192,132,252,0.38); }
+    .pill { font-size:0.8rem; font-weight:800; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid var(--border); font-family:ui-monospace,monospace; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    .cta.active { background:var(--purple); color:#041019; }
+    canvas { width:100%; height:auto; background:#030712; border-radius:16px; border:1px solid rgba(192,132,252,0.32); display:block; }
+    input[type="range"] { width:100%; accent-color:var(--purple); margin:6px 0 12px; }
+    .muted { color:var(--muted); font-size:0.88rem; }
+    .eq-box { background:#06101c; border:1px solid rgba(192,132,252,0.32); border-radius:12px; padding:11px 14px; font-family:ui-monospace,monospace; font-weight:800; color:var(--gold); font-size:0.92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">SpacePlant Physics Academy</strong>
+      <span class="badge">60FPS WAVE &amp; OPTICS LAB</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/physics-academy/">All Physics Labs</a>
+      <a class="cta ghost" href="/physics-academy/projectile-motion/">Projectile Lab</a>
+      <a class="cta ghost" href="/physics-academy/orbital-gravity/">Orbital Gravity</a>
+      <a class="cta active" href="/physics-academy/wave-interference/">Wave Interference</a>
+      <a class="cta ghost" href="/math-academy/">Math Hub (10 Tools)</a>
+      <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=6e1708cf-f721-43d7-a6d3-bfa4765ae3a1" target="_blank" rel="noopener">Get Physics Academy App →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;">
+        <div>
+          <span class="badge">DOUBLE-SLIT DIFFRACTION &amp; SUPERPOSITION · ZERO LOGIN</span>
+          <h1 style="margin:8px 0 6px;font-size:1.55rem;">60fps Double-Slit Interference Tank &amp; Acoustic Beats Visualizer</h1>
+          <p class="muted" style="margin:0;">Switch between a live 2D Double-Slit Ripple Tank with detector screen intensity fringes and a 1D Wave Superposition Lab showing standing waves and beat envelopes.</p>
+        </div>
+        <div class="row">
+          <button class="cta active" id="modeRippleBtn">2D Double-Slit Tank</button>
+          <button class="cta ghost" id="modeBeatsBtn">1D Beats &amp; Superposition</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div>
+          <canvas id="wvCanvas" width="760" height="410"></canvas>
+          <div class="row" style="margin-top:10px;">
+            <span class="pill" style="color:var(--emerald);">Bright: Δr = n·λ (Constructive)</span>
+            <span class="pill" style="color:var(--purple);">Dark: Δr = (n+½)·λ (Destructive)</span>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div id="rippleControls">
+            <div class="row" style="justify-content:space-between;"><span>Slit Separation d</span><strong id="dOut" style="color:var(--sky);">1.40 mm</strong></div>
+            <input id="dSl" type="range" min="0.4" max="2.8" step="0.05" value="1.4" />
+            <div class="row" style="justify-content:space-between;"><span>Wavelength λ</span><strong id="lamOut" style="color:var(--purple);">0.42 mm</strong></div>
+            <input id="lamSl" type="range" min="0.22" max="0.85" step="0.02" value="0.42" />
+            <div class="row" style="justify-content:space-between;"><span>Detector Probe y</span><strong id="probeOut" style="color:var(--gold);">0.00 m</strong></div>
+            <input id="probeSl" type="range" min="-2.2" max="2.2" step="0.05" value="0.0" />
+          </div>
+
+          <div id="beatsControls" style="display:none;">
+            <div class="row" style="justify-content:space-between;"><span>Wave 1 Frequency f₁</span><strong id="f1Out" style="color:var(--emerald);">5.0 Hz</strong></div>
+            <input id="f1Sl" type="range" min="2" max="12" step="0.5" value="5.0" />
+            <div class="row" style="justify-content:space-between;"><span>Wave 2 Frequency f₂</span><strong id="f2Out" style="color:var(--sky);">6.0 Hz</strong></div>
+            <input id="f2Sl" type="range" min="2" max="12" step="0.5" value="6.0" />
+          </div>
+
+          <div class="eq-box" id="wvEqBox">I(y) = I₀ cos²(π·Δr / λ) · Order m = 0.00</div>
+          <p class="muted" id="wvInsight" style="margin:10px 0 12px;"></p>
+          <a class="cta gold" style="width:100%;text-align:center;" href="https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=6e1708cf-f721-43d7-a6d3-bfa4765ae3a1" target="_blank" rel="noopener">Explore Optics &amp; Quantum Waves in Physics Academy →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/stem-engines.js"></script>
+  <script>
+    const ST = window.SpacePlantSTEM;
+    let mode = "ripple", phase = 0;
+
+    function setMode(m) {
+      mode = m;
+      modeRippleBtn.className = "cta " + (m === "ripple" ? "active" : "ghost");
+      modeBeatsBtn.className = "cta " + (m === "beats" ? "active" : "ghost");
+      rippleControls.style.display = m === "ripple" ? "block" : "none";
+      beatsControls.style.display = m === "beats" ? "block" : "none";
+    }
+    modeRippleBtn.onclick = () => setMode("ripple");
+    modeBeatsBtn.onclick = () => setMode("beats");
+
+    // Low-res offscreen buffer for blazing 60fps 2D ripple field
+    const off = document.createElement("canvas");
+    off.width = 150; off.height = 96;
+    const octx = off.getContext("2d");
+    const imgData = octx.createImageData(off.width, off.height);
+
+    function draw() {
+      const c = document.getElementById("wvCanvas"), ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+      phase += 0.14;
+
+      if (mode === "ripple") {
+        const d = Number(dSl.value), lam = Number(lamSl.value), py = Number(probeSl.value);
+        dOut.textContent = d.toFixed(2) + " mm";
+        lamOut.textContent = lam.toFixed(2) + " mm";
+        probeOut.textContent = py.toFixed(2) + " m";
+        const k = (2 * Math.PI) / lam;
+
+        const fieldW = W - 140;
+        const data = imgData.data;
+        const s1y = 0.5 - d / 6.0, s2y = 0.5 + d / 6.0;
+        for (let y = 0; y < off.height; y++) {
+          const ny = (y / off.height - 0.5) * 4.4;
+          for (let x = 0; x < off.width; x++) {
+            const nx = (x / off.width) * 4.0;
+            const r1 = Math.hypot(nx, ny - d / 2);
+            const r2 = Math.hypot(nx, ny + d / 2);
+            const val = 0.5 * (Math.sin(k * r1 - phase) + Math.sin(k * r2 - phase));
+            const idx = (y * off.width + x) * 4;
+            const pos = Math.max(0, val), neg = Math.max(0, -val);
+            data[idx] = Math.round(12 + pos * 55 + neg * 175);
+            data[idx + 1] = Math.round(18 + pos * 215 + neg * 80);
+            data[idx + 2] = Math.round(35 + pos * 170 + neg * 230);
+            data[idx + 3] = 255;
+          }
+        }
+        octx.putImageData(imgData, 0, 0);
+        ctx.drawImage(off, 0, 0, fieldW, H);
+
+        // Slit barrier on left
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(0, 0, 12, H);
+        ctx.fillStyle = "#34d399";
+        ctx.beginPath(); ctx.arc(10, s1y * H, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(10, s2y * H, 6, 0, Math.PI * 2); ctx.fill();
+
+        // Detector intensity curve on right panel
+        const detX = fieldW + 18, detW = W - detX - 16;
+        ctx.fillStyle = "#06101c"; ctx.fillRect(fieldW, 0, W - fieldW, H);
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const yCoord = -2.2 + (4.4 * i) / 140;
+          const res = ST.doubleSlitIntensity(yCoord, d, lam, 4.0);
+          const sx = detX + res.intensity * detW;
+          const sy = (i / 140) * H;
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+
+        // Probe marker
+        const probeRes = ST.doubleSlitIntensity(py, d, lam, 4.0);
+        const pScreenY = ((py + 2.2) / 4.4) * H;
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(12, s1y * H); ctx.lineTo(fieldW, pScreenY); ctx.moveTo(12, s2y * H); ctx.lineTo(fieldW, pScreenY); ctx.stroke();
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(detX + probeRes.intensity * detW, pScreenY, 6, 0, Math.PI * 2); ctx.fill();
+
+        wvEqBox.textContent = `Path Δr = ${probeRes.pathDiff.toFixed(2)} mm · Order m = ${probeRes.order.toFixed(2)} · I = ${(probeRes.intensity * 100).toFixed(0)}%`;
+        wvInsight.textContent = probeRes.intensity > 0.85
+          ? "Constructive Maximum! Both waves arrive IN PHASE (Δr ≈ integer × λ), doubling amplitude."
+          : (probeRes.intensity < 0.15
+            ? "Destructive Node! Waves arrive 180° OUT OF PHASE (Δr ≈ half-integer × λ) and cancel to dark."
+            : "Partial interference between a bright fringe and a dark nodal line. Increase slit spacing d to pack fringes tighter.");
+      } else {
+        const f1 = Number(f1Sl.value), f2 = Number(f2Sl.value);
+        f1Out.textContent = f1.toFixed(1) + " Hz";
+        f2Out.textContent = f2.toFixed(1) + " Hz";
+        const beat = Math.abs(f1 - f2);
+        const drawWave = (fn, col, yCenter, amp, lw) => {
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+          for (let i = 0; i <= 320; i++) {
+            const x = (i / 320) * (W - 40) + 20;
+            const t = (i / 320) * Math.PI * 2;
+            const y = yCenter - fn(t) * amp;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        };
+        drawWave((t) => Math.sin(f1 * t - phase * 0.4), "rgba(52,211,153,0.7)", 85, 34, 2);
+        drawWave((t) => Math.sin(f2 * t - phase * 0.4), "rgba(56,189,248,0.7)", 175, 34, 2);
+        drawWave((t) => Math.sin(f1 * t - phase * 0.4) + Math.sin(f2 * t - phase * 0.4), "#fbbf24", 310, 44, 3);
+        ctx.fillStyle = "#94a3b8"; ctx.font = "700 12px ui-monospace, monospace";
+        ctx.fillText(`Wave 1 (${f1} Hz)`, 22, 34);
+        ctx.fillText(`Wave 2 (${f2} Hz)`, 22, 130);
+        ctx.fillText(`Superposition y₁ + y₂ (Beat Frequency = |f₁ − f₂| = ${beat.toFixed(1)} Hz)`, 22, 232);
+        wvEqBox.textContent = `f_beat = |${f1.toFixed(1)} − ${f2.toFixed(1)}| = ${beat.toFixed(1)} Hz`;
+        wvInsight.textContent = beat === 0
+          ? "Identical frequencies lock completely in phase — pure double-amplitude constructive resonance!"
+          : `Slightly different frequencies drift in and out of phase ${beat.toFixed(1)} times per second, creating the throbbing acoustic beat envelope!`;
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>

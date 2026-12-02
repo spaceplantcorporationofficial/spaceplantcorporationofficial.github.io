@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6841817953" />
+  <title>Free Interactive Periodic Table &amp; 60fps Bohr Electron Shell Visualizer — SpacePlant Chemistry Academy</title>
+  <meta name="description" content="Click any element on an interactive color-coded Periodic Table to spin its 60fps Bohr electron shells, inspect s/p/d/f electron configuration, valence electrons &amp; electronegativity — zero login." />
+  <meta property="og:title" content="Interactive Periodic Table &amp; 60fps Bohr Atom Electron Visualizer (Zero Login)" />
+  <meta property="og:description" content="Tap any element to watch its orbiting electron shells live at 60fps, view complete electron configuration, atomic mass, valence electrons, and bonding family." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/chemistry-academy/og/og-periodic.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/chemistry-academy/periodic-table/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "LearningResource"],
+    "name": "Free Interactive Periodic Table & 60fps Bohr Electron Shell Visualizer — SpacePlant Chemistry Academy",
+    "description": "Interactive Periodic Table with live 60fps Bohr electron shell animation, electron configuration, valence shell count, and electronegativity.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, iOS, iPadOS, macOS, ChromeOS",
+    "isAccessibleForFree": true,
+    "educationalUse": "Interactive Visual Chemistry",
+    "about": "Periodic Table of Elements, Electron Configuration, Bohr Model, Valence Electrons, AP Chemistry",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/chemistry-academy/periodic-table/",
+    "image": "https://spaceplantcorporationofficial.github.io/chemistry-academy/og/og-periodic.png",
+    "downloadUrl": "https://apps.apple.com/us/app/spaceplant-chemistry-academy/id6841817953?ppid=7e8176b8-0f08-42ef-a3f7-948dfb593016"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --purple:#c084fc; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#0f2036 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 60px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.15fr; gap:16px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.74rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--emerald); border:1px solid rgba(52,211,153,0.38); }
+    .pill { font-size:0.8rem; font-weight:800; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid var(--border); font-family:ui-monospace,monospace; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    .cta.active { background:var(--emerald); color:#041019; }
+    .pt-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(68px, 1fr)); gap:7px; }
+    .el-tile { background:#0a1624; border:1px solid rgba(255,255,255,0.12); border-radius:11px; padding:7px 6px; text-align:center; cursor:pointer; color:#fff; transition:transform .12s, border-color .12s; }
+    .el-tile:hover { transform:translateY(-2px); border-color:var(--gold); }
+    .el-tile.selected { border:2px solid #fff; box-shadow:0 0 18px rgba(52,211,153,0.4); }
+    canvas { width:100%; height:auto; background:#030812; border-radius:16px; border:1px solid rgba(52,211,153,0.32); display:block; }
+    .muted { color:var(--muted); font-size:0.88rem; }
+    .eq-box { background:#06101c; border:1px solid rgba(56,189,248,0.35); border-radius:12px; padding:11px 14px; font-family:ui-monospace,monospace; font-weight:800; color:var(--gold); font-size:0.98rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">SpacePlant Chemistry Academy</strong>
+      <span class="badge">60FPS BOHR ATOM &amp; PERIODIC LAB</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/chemistry-academy/">All Chem Labs</a>
+      <a class="cta ghost" href="/chemistry-academy/equation-balancer/">Equation Balancer</a>
+      <a class="cta active" href="/chemistry-academy/periodic-table/">Periodic Table &amp; Bohr</a>
+      <a class="cta ghost" href="/chemistry-academy/ph-titration/">pH Titration Lab</a>
+      <a class="cta ghost" href="/math-academy/">Math Hub (10 Tools)</a>
+      <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-chemistry-academy/id6841817953?ppid=7e8176b8-0f08-42ef-a3f7-948dfb593016" target="_blank" rel="noopener">Get Chemistry Academy App →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">INTERACTIVE ELEMENT ATLAS &amp; VALENCE SHELL ANIMATOR · ZERO LOGIN</span>
+      <h1 style="margin:8px 0 6px;font-size:1.55rem;">Interactive Periodic Table &amp; 60fps Bohr Electron Shell Visualizer</h1>
+      <p class="muted" style="margin:0 0 14px;">Click any element tile to spin its exact Bohr electron shells at 60fps, inspect its full s/p/d/f electron configuration, valence electron count, electronegativity, and bonding tendency.</p>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <canvas id="bohrCanvas" width="460" height="360"></canvas>
+          <div style="margin-top:12px;">
+            <div class="row" style="justify-content:space-between;">
+              <h2 id="elTitle" style="margin:0;font-size:1.35rem;">6 · Carbon (C)</h2>
+              <span class="pill" id="elFamPill" style="color:var(--emerald);">Nonmetal</span>
+            </div>
+            <div class="eq-box" id="elCfgBox" style="margin:10px 0;">Config: [He] 2s² 2p² · Shells: [2, 4]</div>
+            <div class="row">
+              <span class="pill" id="elMassPill" style="color:var(--sky);">Mass: 12.011 u</span>
+              <span class="pill" id="elValPill" style="color:var(--gold);">Valence e⁻: 4</span>
+              <span class="pill" id="elEnPill" style="color:var(--purple);">Electronegativity: 2.55</span>
+            </div>
+            <p class="muted" id="elBondNote" style="margin:10px 0 12px;"></p>
+            <a class="cta gold" style="width:100%;text-align:center;" href="https://apps.apple.com/us/app/spaceplant-chemistry-academy/id6841817953?ppid=7e8176b8-0f08-42ef-a3f7-948dfb593016" target="_blank" rel="noopener">Spin Full 3D Orbitals &amp; Molecules in Chemistry Academy →</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="row" id="famFilterBar" style="margin-bottom:10px;"></div>
+          <div class="pt-grid" id="ptGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/stem-engines.js"></script>
+  <script>
+    const ST = window.SpacePlantSTEM;
+    const FAM_COLORS = {
+      "Alkali Metal": "#fb7185",
+      "Alkaline Earth": "#fbbf24",
+      "Transition Metal": "#38bdf8",
+      "Post-Transition": "#94a3b8",
+      "Metalloid": "#2dd4bf",
+      "Nonmetal": "#34d399",
+      "Halogen": "#f472b6",
+      "Noble Gas": "#c084fc",
+    };
+
+    let selected = ST.PERIODIC_ELEMENTS.find((e) => e.sym === "C") || ST.PERIODIC_ELEMENTS[0];
+    let activeFamily = "All", angle = 0;
+
+    function renderFilters() {
+      const bar = document.getElementById("famFilterBar");
+      bar.innerHTML = "";
+      ["All", ...Object.keys(FAM_COLORS)].forEach((fam) => {
+        const b = document.createElement("button");
+        b.className = "cta " + (fam === activeFamily ? "active" : "ghost");
+        b.style.padding = "5px 11px"; b.style.fontSize = "0.75rem";
+        b.textContent = fam;
+        b.onclick = () => { activeFamily = fam; renderFilters(); renderGrid(); };
+        bar.appendChild(b);
+      });
+    }
+
+    function renderGrid() {
+      const g = document.getElementById("ptGrid");
+      g.innerHTML = "";
+      ST.PERIODIC_ELEMENTS.filter((e) => activeFamily === "All" || e.family === activeFamily).forEach((el) => {
+        const col = FAM_COLORS[el.family] || "#34d399";
+        const btn = document.createElement("button");
+        btn.className = "el-tile" + (el.z === selected.z ? " selected" : "");
+        btn.style.borderColor = el.z === selected.z ? "#ffffff" : col + "66";
+        btn.innerHTML = `<div style="font-size:0.68rem;color:#94a3b8;text-align:left;">${el.z}</div><div style="font-size:1.25rem;font-weight:900;color:${col};">${el.sym}</div><div style="font-size:0.65rem;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${el.name}</div>`;
+        btn.onclick = () => { selected = el; renderGrid(); updateInspector(); };
+        g.appendChild(btn);
+      });
+    }
+
+    function updateInspector() {
+      const col = FAM_COLORS[selected.family] || "#34d399";
+      const valE = selected.shells[selected.shells.length - 1];
+      const neutrons = Math.max(0, Math.round(selected.mass) - selected.z);
+      elTitle.textContent = `${selected.z} · ${selected.name} (${selected.sym})`;
+      elFamPill.textContent = selected.family;
+      elFamPill.style.color = col;
+      elCfgBox.textContent = `Config: ${selected.cfg}  ·  Shells: [${selected.shells.join(", ")}]`;
+      elMassPill.textContent = `Mass: ${selected.mass} u (${selected.z}p⁺, ${neutrons}n⁰)`;
+      elValPill.textContent = `Valence e⁻: ${valE}`;
+      elEnPill.textContent = `EN: ${selected.en ? selected.en.toFixed(2) : "Inert (Full Octet)"}`;
+      elBondNote.textContent = selected.family === "Noble Gas"
+        ? `Complete outer valence shell makes ${selected.name} chemically stable and non-reactive.`
+        : (valE <= 2
+          ? `With ${valE} outer valence electron${valE === 1 ? "" : "s"}, ${selected.name} readily donates electrons to form +${valE} cations.`
+          : (valE >= 7
+            ? `Just ${8 - valE} electron shy of a full octet — ${selected.name} strongly attracts electrons to form −${8 - valE} anions or polar covalent bonds.`
+            : `${selected.name} shares its ${valE} outer electrons cleanly to form covalent networks and molecular bonds.`));
+    }
+
+    function drawBohr() {
+      const c = document.getElementById("bohrCanvas"), ctx = c.getContext("2d");
+      const W = c.width, H = c.height, cx = W / 2, cy = H / 2;
+      ctx.clearRect(0, 0, W, H);
+      angle += 0.015;
+      const col = FAM_COLORS[selected.family] || "#34d399";
+
+      // Nucleus glow
+      const ng = ctx.createRadialGradient(cx, cy, 4, cx, cy, 44);
+      ng.addColorStop(0, col); ng.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#040912"; ctx.font = "900 16px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(selected.sym, cx, cy);
+
+      const nShells = selected.shells.length;
+      const maxR = Math.min(W, H) * 0.44;
+      const stepR = (maxR - 36) / Math.max(1, nShells);
+      selected.shells.forEach((cnt, sIdx) => {
+        const r = 42 + (sIdx + 1) * stepR;
+        const isOuter = sIdx === nShells - 1;
+        ctx.strokeStyle = isOuter ? "rgba(251,191,36,0.45)" : "rgba(255,255,255,0.16)";
+        ctx.lineWidth = isOuter ? 2.0 : 1.2;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+
+        const dir = sIdx % 2 === 0 ? 1 : -1;
+        const spd = 1.0 / (1 + sIdx * 0.45);
+        for (let e = 0; e < cnt; e++) {
+          const theta = (2 * Math.PI * e) / cnt + angle * dir * spd;
+          const ex = cx + Math.cos(theta) * r, ey = cy + Math.sin(theta) * r;
+          ctx.fillStyle = isOuter ? "#fbbf24" : "#38bdf8";
+          ctx.beginPath(); ctx.arc(ex, ey, isOuter ? 5.5 : 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      requestAnimationFrame(drawBohr);
+    }
+
+    renderFilters();
+    renderGrid();
+    updateInspector();
+    requestAnimationFrame(drawBohr);
+  </script>
+</body>
+</html>

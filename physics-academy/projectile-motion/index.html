@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6841817371" />
+  <title>Free 60fps Projectile Motion &amp; Air Drag Trajectory Simulator — SpacePlant Physics Academy</title>
+  <meta name="description" content="Launch projectiles across Earth, Moon, Mars, and Jupiter gravity with live vacuum vs. air resistance trajectories, velocity vectors, apex altitude, flight time, and range — 100% free, zero login." />
+  <meta property="og:title" content="60fps Projectile Motion, Gravity &amp; Air Drag Simulator (Zero Login)" />
+  <meta property="og:description" content="Compare vacuum vs. quadratic air drag trajectories across Earth, Moon, Mars &amp; Jupiter with live velocity vector arrows and instant Range, Apex &amp; Flight Time." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/physics-academy/og/og-projectile.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/physics-academy/projectile-motion/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "LearningResource"],
+    "name": "Free 60fps Projectile Motion & Air Drag Trajectory Simulator — SpacePlant Physics Academy",
+    "description": "Launch projectiles across Earth, Moon, Mars, and Jupiter gravity with live vacuum vs. quadratic air resistance trajectories, velocity vectors, apex height, and range.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, iOS, iPadOS, macOS, ChromeOS",
+    "isAccessibleForFree": true,
+    "educationalUse": "Interactive Visual Physics",
+    "about": "Kinematics, Projectile Motion, Ballistics, Quadratic Air Drag, AP Physics 1",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/physics-academy/projectile-motion/",
+    "image": "https://spaceplantcorporationofficial.github.io/physics-academy/og/og-projectile.png",
+    "downloadUrl": "https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=56fdd1f9-3552-4b3e-80b8-02147a97c571"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#0e2438 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1100px; margin:0 auto; padding:22px 18px 60px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1.55fr 1fr; gap:16px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.74rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--emerald); border:1px solid rgba(52,211,153,0.35); }
+    .pill { font-size:0.8rem; font-weight:800; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid var(--border); font-family:ui-monospace,monospace; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    .cta.active { background:var(--sky); color:#041019; }
+    canvas { width:100%; height:auto; background:#040912; border-radius:16px; border:1px solid rgba(52,211,153,0.3); display:block; }
+    input[type="range"] { width:100%; accent-color:var(--emerald); margin:6px 0 12px; }
+    .muted { color:var(--muted); font-size:0.88rem; }
+    .eq-box { background:#06101c; border:1px solid rgba(52,211,153,0.3); border-radius:12px; padding:11px 14px; font-family:ui-monospace,monospace; font-weight:800; color:var(--gold); font-size:0.94rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">SpacePlant Physics Academy</strong>
+      <span class="badge">FREE 60FPS BALLISTICS LAB</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/physics-academy/">All Physics Labs</a>
+      <a class="cta active" href="/physics-academy/projectile-motion/">Projectile Lab</a>
+      <a class="cta ghost" href="/physics-academy/orbital-gravity/">Orbital Gravity</a>
+      <a class="cta ghost" href="/physics-academy/wave-interference/">Wave Interference</a>
+      <a class="cta ghost" href="/math-academy/">Math Hub (10 Tools)</a>
+      <a class="cta gold" href="https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=56fdd1f9-3552-4b3e-80b8-02147a97c571" target="_blank" rel="noopener">Get Physics Academy App →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;">
+        <div>
+          <span class="badge">KINEMATICS &amp; QUADRATIC AIR DRAG · ZERO LOGIN · ZERO ADS</span>
+          <h1 style="margin:8px 0 6px;font-size:1.55rem;">60fps Projectile Motion, Multi-Planet Gravity &amp; Air Drag Simulator</h1>
+          <p class="muted" style="margin:0;">Launch across Earth, Moon, Mars, and Jupiter gravity. Toggle quadratic air resistance to compare ideal vacuum parabolas against real aerodynamic flight paths with live velocity vectors.</p>
+        </div>
+        <button class="cta gold" id="fireBtn">Fire Cannon ↺</button>
+      </div>
+
+      <div class="row" id="planetBar" style="margin:14px 0;"></div>
+
+      <div class="grid-2">
+        <div>
+          <canvas id="projCanvas" width="760" height="410"></canvas>
+          <div class="row" style="margin-top:10px;">
+            <span class="pill" style="color:var(--emerald);">━ Actual Flight Path</span>
+            <span class="pill" style="color:var(--sky);">╌ Ideal Vacuum Parabola</span>
+            <span class="pill" style="color:var(--gold);">→ Velocity Vector (vₓ, vᵧ)</span>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="row" style="justify-content:space-between;"><span>Launch Angle θ</span><strong id="angOut" style="color:var(--emerald);">45°</strong></div>
+          <input id="angSl" type="range" min="5" max="85" step="1" value="45" />
+
+          <div class="row" style="justify-content:space-between;"><span>Launch Speed v₀</span><strong id="spdOut" style="color:var(--sky);">42 m/s</strong></div>
+          <input id="spdSl" type="range" min="10" max="80" step="1" value="42" />
+
+          <div class="row" style="justify-content:space-between;"><span>Cliff Launch Height h₀</span><strong id="h0Out" style="color:var(--gold);">10 m</strong></div>
+          <input id="h0Sl" type="range" min="0" max="45" step="1" value="10" />
+
+          <div class="row" style="justify-content:space-between;"><span>Air Drag Coefficient k</span><strong id="dragOut" style="color:var(--coral);">0.008 (Real Air)</strong></div>
+          <input id="dragSl" type="range" min="0" max="0.025" step="0.001" value="0.008" />
+
+          <div class="eq-box" id="summaryEq">R = 124.3 m · H = 55.1 m · T = 6.2 s</div>
+          <div class="row" style="margin-top:10px;">
+            <span class="pill" id="vacDeltaPill" style="color:var(--coral);">Drag Loss: -34% range</span>
+            <span class="pill" id="impPill" style="color:var(--sky);">Impact: 31.2 m/s</span>
+          </div>
+          <p class="muted" id="insightBox" style="margin:10px 0 12px;"></p>
+          <a class="cta gold" style="width:100%;text-align:center;" href="https://apps.apple.com/us/app/spaceplant-physics-academy/id6841817371?ppid=56fdd1f9-3552-4b3e-80b8-02147a97c571" target="_blank" rel="noopener">Unlock All 72 Physics Topics &amp; 3D Labs on iOS &amp; Mac →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/stem-engines.js"></script>
+  <script>
+    const ST = window.SpacePlantSTEM;
+    let planet = ST.PLANETS[0];
+    let sim = null, animIdx = 0;
+
+    function renderPlanets() {
+      const bar = document.getElementById("planetBar");
+      bar.innerHTML = "";
+      ST.PLANETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "cta " + (p.id === planet.id ? "active" : "ghost");
+        b.textContent = `${p.name} (g = ${p.g} m/s²)`;
+        b.onclick = () => { planet = p; renderPlanets(); recompute(true); };
+        bar.appendChild(b);
+      });
+    }
+
+    function recompute(resetAnim) {
+      const angleDeg = Number(angSl.value), speed = Number(spdSl.value), height0 = Number(h0Sl.value), dragK = Number(dragSl.value);
+      angOut.textContent = angleDeg + "°";
+      spdOut.textContent = speed + " m/s";
+      h0Out.textContent = height0 + " m";
+      dragOut.textContent = dragK === 0 ? "0.000 (Vacuum)" : `${dragK.toFixed(3)} (Air Drag)`;
+      sim = ST.simulateProjectile({ angleDeg, speed, height0, g: planet.g, dragK });
+      if (resetAnim) animIdx = 0;
+
+      summaryEq.textContent = `Range R = ${sim.range.toFixed(1)} m · Apex H = ${sim.maxHeight.toFixed(1)} m · T = ${sim.flightTime.toFixed(2)} s`;
+      const lossPct = sim.vacuumRange > 0 ? Math.max(0, (1 - sim.range / sim.vacuumRange) * 100) : 0;
+      vacDeltaPill.textContent = dragK === 0 ? "Vacuum Exact Match (0% drag)" : `Air Drag Range Loss: −${lossPct.toFixed(1)}%`;
+      impPill.textContent = `Impact Speed: ${sim.impactSpeed.toFixed(1)} m/s`;
+      insightBox.textContent = dragK === 0
+        ? `In vacuum from h₀ = ${height0} m on ${planet.name}, horizontal speed vₓ stays constant while gravity accelerates vᵧ downward at −${planet.g} m/s².`
+        : `With air resistance, the optimal max-range angle drops BELOW 45° (try 34°–39°!) because faster flight spends less time fighting drag.`;
+    }
+
+    function drawFrame() {
+      if (!sim) return;
+      const c = document.getElementById("projCanvas"), ctx = c.getContext("2d");
+      const W = c.width, H = c.height, padL = 48, padR = 26, padT = 26, padB = 38;
+      ctx.clearRect(0, 0, W, H);
+
+      const maxX = Math.max(40, sim.vacuumRange, sim.range) * 1.08;
+      const maxY = Math.max(25, sim.vacuumPeak, sim.maxHeight) * 1.18;
+      const toX = (x) => padL + (x / maxX) * (W - padL - padR);
+      const toY = (y) => H - padB - (y / maxY) * (H - padT - padB);
+
+      // Subtle grid & ground
+      ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = padT + ((H - padT - padB) * i) / 5;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(52,211,153,0.45)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(W - padR, toY(0)); ctx.stroke();
+
+      // Cliff pedestal if h0 > 0
+      const h0 = Number(h0Sl.value);
+      if (h0 > 0) {
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        ctx.fillRect(padL - 22, toY(h0), 22, toY(0) - toY(h0));
+      }
+
+      // Dashed vacuum trajectory
+      ctx.save();
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = "rgba(56,189,248,0.65)"; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      sim.vacuumPoints.forEach((pt, i) => { if (i === 0) ctx.moveTo(toX(pt.x), toY(pt.y)); else ctx.lineTo(toX(pt.x), toY(pt.y)); });
+      ctx.stroke();
+      ctx.restore();
+
+      // Actual path up to animIdx
+      const count = Math.min(sim.points.length, Math.max(2, Math.floor(animIdx)));
+      ctx.strokeStyle = planet.accent; ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const pt = sim.points[i];
+        if (i === 0) ctx.moveTo(toX(pt.x), toY(pt.y)); else ctx.lineTo(toX(pt.x), toY(pt.y));
+      }
+      ctx.stroke();
+
+      // Apex marker
+      ctx.fillStyle = "rgba(251,191,36,0.9)";
+      ctx.beginPath(); ctx.arc(toX(sim.apexX), toY(sim.maxHeight), 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText(`Apex ${sim.maxHeight.toFixed(1)}m`, toX(sim.apexX) + 8, toY(sim.maxHeight) - 6);
+
+      // Moving cannonball + live velocity vector
+      const cur = sim.points[count - 1];
+      const cx = toX(cur.x), cy = toY(cur.y);
+      const vScale = 1.6;
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + cur.vx * vScale, cy - cur.vy * vScale); ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = planet.accent; ctx.lineWidth = 2.5; ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = "#94a3b8"; ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText(`0 m`, padL - 6, H - 14);
+      ctx.fillText(`${sim.range.toFixed(1)} m`, Math.min(W - 95, toX(sim.range) - 18), H - 14);
+      ctx.fillText(`${planet.name.toUpperCase()} · g = ${planet.g} m/s²`, padL + 8, padT + 14);
+
+      if (animIdx < sim.points.length) animIdx += Math.max(0.9, sim.points.length / 85);
+      requestAnimationFrame(drawFrame);
+    }
+
+    [angSl, spdSl, h0Sl, dragSl].forEach((el) => el.addEventListener("input", () => recompute(true)));
+    fireBtn.onclick = () => { animIdx = 0; };
+    renderPlanets();
+    recompute(true);
+    requestAnimationFrame(drawFrame);
+  </script>
+</body>
+</html>
