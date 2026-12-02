@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfferCraft — Private On-Device AI Career Studio for iPhone &amp; iPad</title>
+  <meta name="description" content="Tailor your resume with honest on-device AI, rehearse interviews and counter-offers with a 3-advisor studio, and compare real cost-of-living adjusted offers — 100% privately on Apple Silicon." />
+  <style>
+    :root {
+      --bg: #070b11;
+      --surface: #0e1621;
+      --surface-2: #141f2e;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f7fb;
+      --muted: #9aa7b8;
+      --emerald: #22c997;
+      --gold: #f4c15d;
+      --cobalt: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 14% 0%, rgba(34, 201, 151, 0.16), transparent 44%),
+        radial-gradient(circle at 86% 12%, rgba(244, 193, 93, 0.10), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 88px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding-bottom: 22px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+    .brand strong { font-size: 1.08rem; letter-spacing: -0.02em; display: block; }
+    .brand span { font-size: 0.8rem; color: var(--muted); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; transition: transform .16s ease, opacity .16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: var(--emerald); color: #05130f; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .hero { text-align: center; padding: 64px 10px 44px; max-width: 820px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(34, 201, 151, 0.14); border: 1px solid rgba(34, 201, 151, 0.32);
+      color: var(--emerald); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5.6vw, 4.1rem); font-weight: 850; letter-spacing: -0.035em;
+      line-height: 1.06; margin: 20px 0 18px;
+    }
+    .hero p { font-size: 1.12rem; color: var(--muted); max-width: 660px; margin: 0 auto 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .proof-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+      margin: 44px 0 54px;
+    }
+    .proof-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; text-align: center;
+    }
+    .proof-card strong { display: block; font-size: 1.55rem; font-weight: 850; color: #fff; }
+    .proof-card span { font-size: 0.84rem; color: var(--muted); }
+    .section-head { margin-bottom: 22px; }
+    .section-head .kicker {
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--emerald);
+    }
+    .section-head h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -0.025em; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 58px; }
+    .feature {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px;
+    }
+    .feature .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .feature h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .feature p { font-size: 0.94rem; color: var(--muted); }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 64px;
+    }
+    .shot {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+    }
+    .shot img { width: 100%; height: auto; display: block; }
+    .privacy-banner {
+      background: linear-gradient(135deg, rgba(34,201,151,0.14), rgba(96,165,250,0.10));
+      border: 1px solid rgba(34,201,151,0.34); border-radius: 28px; padding: 34px 28px;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .privacy-banner h2 { font-size: 1.7rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .privacy-banner p { color: var(--muted); max-width: 620px; }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: 0.86rem; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+  <meta name="apple-itunes-app" content="app-id=6765620302, app-argument=offercraft://today" />
+  <meta property="og:title" content="OfferCraft: Private On-Device AI Job Search & Offer Studio" />
+  <meta property="og:description" content="Scan PDF resumes, OCR job postings, practice STAR mock interviews, and compare offers by real purchasing power — 100% offline on Apple Silicon." />
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/offercraft/" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <img src="../Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" alt="OfferCraft App Icon" />
+        <div>
+          <strong>OfferCraft</strong>
+          <span>AI Career Studio · iPhone &amp; iPad</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://sites.google.com/view/spaceplantcorporationapps/home" target="_blank" rel="noopener">Privacy &amp; Support</a>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6765620302" target="_blank" rel="noopener">Download on App Store ↗</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">100% On-Device Apple Silicon AI · Zero Cloud Uploads</div>
+      <h1>Craft Standout Applications.<br/>Negotiate Stronger Offers.</h1>
+      <p>OfferCraft is your private career studio for iPhone and iPad. Scan PDF resumes and job screenshots, rewrite impact bullets honestly on-device, rehearse interviews with a 3-advisor studio, and compare real purchasing power across 19 hubs.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6765620302" target="_blank" rel="noopener">Get OfferCraft Free on iOS &amp; iPadOS</a>
+        <a class="btn btn-ghost" href="#features">Explore the Studio</a>
+      </div>
+    </section>
+
+    <section class="proof-strip">
+      <div class="proof-card"><strong>0 Bytes</strong><span>Uploaded to Third-Party Clouds</span></div>
+      <div class="proof-card"><strong>120+ Skills</strong><span>Multi-Industry ATS Taxonomy</span></div>
+      <div class="proof-card"><strong>19 Hubs</strong><span>Real COLA Purchasing-Power Math</span></div>
+      <div class="proof-card"><strong>3 Advisors</strong><span>Private On-Device Interview Studio</span></div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div class="kicker">Built With Apple Intelligence &amp; Liquid Glass</div>
+        <h2>Everything you need from first application to signed offer.</h2>
+      </div>
+      <div class="grid">
+        <article class="feature">
+          <span class="tag" style="background:rgba(34,201,151,0.16);color:#22c997;">Resume AI + Vision OCR</span>
+          <h3>Honest Resume Tailoring</h3>
+          <p>Import a PDF resume or scan a job posting screenshot privately via Vision OCR. Spot missing skills and generate quantified impact bullets without fabricating experience.</p>
+        </article>
+        <article class="feature">
+          <span class="tag" style="background:rgba(96,165,250,0.16);color:#60a5fa;">Interview &amp; STAR Studio</span>
+          <h3>Rehearse Out Loud Privately</h3>
+          <p>Spar with Elena (Recruiter), Devon (Comp Strategist), and Victor (Hiring Manager), grade your behavioral answers with the STAR Coach, and listen on demand.</p>
+        </article>
+        <article class="feature">
+          <span class="tag" style="background:rgba(244,193,93,0.16);color:#f4c15d;">Real Purchasing Power</span>
+          <h3>COLA Offer Comparator</h3>
+          <p>Compare Base, Bonus, Annual Equity, and Sign-On adjusted for cost of living across SF, NYC, Austin, Chicago, London, Berlin, Tokyo &amp; Remote with interactive charts.</p>
+        </article>
+        <article class="feature">
+          <span class="tag" style="background:rgba(34,201,151,0.16);color:#22c997;">3-Step Counter Ladder</span>
+          <h3>Copy-Ready Counter Scripts</h3>
+          <p>Generate warm total-comp anchors, competing timeline notes, and sign-on/equity bridges tailored to your real numbers—plus 1-tap US-Letter Career Brief PDFs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">Designed for Calm Focus</div>
+        <h2>Adaptive Warm Paper &amp; Obsidian Liquid Glass Workspace.</h2>
+      </div>
+      <div class="gallery">
+        <div class="shot"><img src="../AppStoreMarketing/iPhone-69/01-today.png" alt="OfferCraft Today Career Command" loading="lazy" /></div>
+        <div class="shot"><img src="../AppStoreMarketing/iPhone-69/02-resume.png" alt="OfferCraft On-Device Resume AI" loading="lazy" /></div>
+        <div class="shot"><img src="../AppStoreMarketing/iPhone-69/03-coach.png" alt="OfferCraft Spoken Interview Studio" loading="lazy" /></div>
+        <div class="shot"><img src="../AppStoreMarketing/iPhone-69/04-offers.png" alt="OfferCraft Real Purchasing Power Offers" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <section class="privacy-banner">
+      <div>
+        <h2>Your job search shouldn't live on someone else's server.</h2>
+        <p>OfferCraft works in Airplane Mode. No accounts, no employer tracking, and no cloud resume harvesting—backed by flexible Free, Offer-Week Sprint Pass, Annual, Monthly, and Lifetime options.</p>
+      </div>
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6765620302" target="_blank" rel="noopener">Download OfferCraft 3.0 ↗</a>
+    </section>
+
+    <footer>
+      <span>© 2026 SpacePlant Corporation · OfferCraft</span>
+      <div style="display:flex;gap:18px;">
+        <a href="https://sites.google.com/view/spaceplantcorporationapps/home" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms (EULA)</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
