@@ -46,6 +46,39 @@
     .offer-bar { background:linear-gradient(135deg,rgba(251,113,133,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(251,113,133,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
     .muted { color:var(--muted); font-size:0.85rem; line-height:1.45; }
   </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe to paste confidential text into this PII scrubber?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All regex and Luhn checks execute 100% locally in your browser's RAM with zero network calls, zero cookies, and zero server storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What secrets and PII can it redact automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It detects OpenAI/Stripe/AWS/GitHub API keys, JWTs, email addresses, phone numbers, SSNs, Luhn-valid credit card numbers, IPv4 addresses, and custom client or project names."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I restore original names after getting a response back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every redacted entity maps to a deterministic placeholder like [EMAIL_1] or [CUSTOM_1] stored only in local memory for instant 1-click re-hydration \u2014 or use Avalon ($2.99 iOS) & AirGap Vault Pro ($199/yr) for system-wide privacy."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header>
@@ -124,6 +157,14 @@ Temporary SSN check: 123-45-6789 | OpenAI token: sk-proj_DemoSecretKey1234567890
   </div>
 </section>
 
+  
+<!-- SPACEPLANT_SEO_FAQ -->
+<section style="margin:20px auto 0;max-width:1120px;background:#0c1928;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:18px 20px;">
+  <h2 style="margin:0 0 10px;font-size:1.08rem;color:#f8fafc;">Frequently Asked Questions</h2>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">Is it safe to paste confidential text into this PII scrubber?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Yes. All regex and Luhn checks execute 100% locally in your browser's RAM with zero network calls, zero cookies, and zero server storage.</p></details>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">What secrets and PII can it redact automatically?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">It detects OpenAI/Stripe/AWS/GitHub API keys, JWTs, email addresses, phone numbers, SSNs, Luhn-valid credit card numbers, IPv4 addresses, and custom client or project names.</p></details>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">Can I restore original names after getting a response back?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Yes. Every redacted entity maps to a deterministic placeholder like [EMAIL_1] or [CUSTOM_1] stored only in local memory for instant 1-click re-hydration — or use Avalon ($2.99 iOS) & AirGap Vault Pro ($199/yr) for system-wide privacy.</p></details>
+</section>
   </main>
 
   <script src="/pro-tools-engines-v2.js"></script>

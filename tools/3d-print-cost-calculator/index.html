@@ -51,6 +51,39 @@
     .offer-bar { background:linear-gradient(135deg,rgba(192,132,252,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(192,132,252,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
     .muted { color:var(--muted); font-size:0.86rem; line-height:1.45; }
   </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How should I price custom 3D prints for clients without losing money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include filament weight plus 10\u201315% support/purge waste, electricity, machine wear ($1\u2013$1.50/hr), a 5\u201310% print failure buffer, post-processing labor, and your target profit margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What materials are supported in this 3D print cost builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One-click presets cover PLA ($22/kg), PETG ($26/kg), ABS/ASA ($30/kg), TPU ($36/kg), Carbon-Fiber Nylon PA-CF ($78/kg), and Engineering Resin ($42/L), plus custom spool prices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I save printer profiles and export branded PDF quotes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use FilamentBid on iOS/Mac or PrintForge ($49 one-time direct Mac license) to store spool inventory, printer wattage profiles, and instant client PDF quotes offline."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header>
@@ -140,6 +173,14 @@
   </div>
 </section>
 
+  
+<!-- SPACEPLANT_SEO_FAQ -->
+<section style="margin:20px auto 0;max-width:1120px;background:#0c1928;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:18px 20px;">
+  <h2 style="margin:0 0 10px;font-size:1.08rem;color:#f8fafc;">Frequently Asked Questions</h2>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">How should I price custom 3D prints for clients without losing money?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Include filament weight plus 10–15% support/purge waste, electricity, machine wear ($1–$1.50/hr), a 5–10% print failure buffer, post-processing labor, and your target profit margin.</p></details>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">What materials are supported in this 3D print cost builder?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">One-click presets cover PLA ($22/kg), PETG ($26/kg), ABS/ASA ($30/kg), TPU ($36/kg), Carbon-Fiber Nylon PA-CF ($78/kg), and Engineering Resin ($42/L), plus custom spool prices.</p></details>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">How can I save printer profiles and export branded PDF quotes?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Use FilamentBid on iOS/Mac or PrintForge ($49 one-time direct Mac license) to store spool inventory, printer wattage profiles, and instant client PDF quotes offline.</p></details>
+</section>
   </main>
 
   <script src="/pro-tools-engines.js"></script>

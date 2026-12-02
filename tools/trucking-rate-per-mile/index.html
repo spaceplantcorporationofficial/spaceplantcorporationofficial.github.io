@@ -51,6 +51,39 @@
     .offer-bar { background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(251,191,36,0.14)); border:1px solid rgba(56,189,248,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
     .muted { color:var(--muted); font-size:0.86rem; line-height:1.45; }
   </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate true all-in rate per mile (RPM) with deadhead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide total gross revenue (linehaul + fuel surcharge + accessorials) by total miles (loaded miles + deadhead miles), then subtract fuel, factoring, dispatch, maintenance, tolls, and daily fixed truck overhead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the broker counter-offer calculator work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your target net profit per all-in mile and the tool solves the exact gross linehaul rate needed to clear all variable and fixed trip costs, plus generates a copy-ready reply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a cab-friendly offline dispatch app for owner-operators?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. RoadOps: Freight & Rate AI turns broker texts into deadhead-adjusted RPM, detention timers, and settlement logs offline \u2014 redeem 1 month free Pro with code ROADOPS1M."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header>
@@ -136,6 +169,14 @@
   </div>
 </section>
 
+  
+<!-- SPACEPLANT_SEO_FAQ -->
+<section style="margin:20px auto 0;max-width:1120px;background:#0c1928;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:18px 20px;">
+  <h2 style="margin:0 0 10px;font-size:1.08rem;color:#f8fafc;">Frequently Asked Questions</h2>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">How do you calculate true all-in rate per mile (RPM) with deadhead?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Divide total gross revenue (linehaul + fuel surcharge + accessorials) by total miles (loaded miles + deadhead miles), then subtract fuel, factoring, dispatch, maintenance, tolls, and daily fixed truck overhead.</p></details>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">How does the broker counter-offer calculator work?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Enter your target net profit per all-in mile and the tool solves the exact gross linehaul rate needed to clear all variable and fixed trip costs, plus generates a copy-ready reply.</p></details>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">Is there a cab-friendly offline dispatch app for owner-operators?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Yes. RoadOps: Freight & Rate AI turns broker texts into deadhead-adjusted RPM, detention timers, and settlement logs offline — redeem 1 month free Pro with code ROADOPS1M.</p></details>
+</section>
   </main>
 
   <script src="/pro-tools-engines.js"></script>
