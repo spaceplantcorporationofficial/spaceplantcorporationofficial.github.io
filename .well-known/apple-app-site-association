@@ -13,7 +13,37 @@
           },
           {
             "/": "/math-academy/*",
-            "comment": "All 7 In-App Events, 3-Min QR Study Jam, 3D Solid Lathe, Surface Grapher, Paper Worksheet QR & Skill Galaxy"
+            "comment": "All 10 Free Math Calculators, 7 In-App Events, 3-Min QR Study Jam & Paper Worksheet QR"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "4XWCC93XDL.com.spaceplant.physicsacademy"
+        ],
+        "components": [
+          {
+            "/": "/physics-academy",
+            "comment": "SpacePlant Physics Academy root Universal Link"
+          },
+          {
+            "/": "/physics-academy/*",
+            "comment": "Projectile Motion, Orbital Gravity & Wave Interference Labs"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "4XWCC93XDL.com.spaceplant.chemistryacademy"
+        ],
+        "components": [
+          {
+            "/": "/chemistry-academy",
+            "comment": "SpacePlant Chemistry Academy root Universal Link"
+          },
+          {
+            "/": "/chemistry-academy/*",
+            "comment": "Equation Balancer, Periodic Table & pH Titration Labs"
           }
         ]
       }
@@ -26,7 +56,9 @@
   },
   "webcredentials": {
     "apps": [
-      "4XWCC93XDL.com.spaceplant.mathacademy"
+      "4XWCC93XDL.com.spaceplant.mathacademy",
+      "4XWCC93XDL.com.spaceplant.physicsacademy",
+      "4XWCC93XDL.com.spaceplant.chemistryacademy"
     ]
   }
 }
