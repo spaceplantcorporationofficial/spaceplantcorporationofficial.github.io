@@ -86,3 +86,6 @@
 - Exact Chemical Equation Balancer & Stoichiometry Conservation Lab: https://spaceplantcorporationofficial.github.io/chemistry-academy/equation-balancer/
 - Interactive Periodic Table & 60fps Bohr Electron Shell Visualizer: https://spaceplantcorporationofficial.github.io/chemistry-academy/periodic-table/
 - Acid-Base pH Titration Curve, Buffer Zone & Indicator Beaker Lab: https://spaceplantcorporationofficial.github.io/chemistry-academy/ph-titration/
+
+## Live 1-Month Free Trial App Store Offer Codes
+- Claim 1 Month Free Pro across 13 live SpacePlant iOS & Mac apps: https://spaceplantcorporationofficial.github.io/offers/
