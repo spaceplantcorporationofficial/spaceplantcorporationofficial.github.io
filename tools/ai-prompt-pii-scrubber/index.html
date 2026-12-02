@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6762163636" />
+  <title>Free AI Prompt PII &amp; API Key Scrubber (100% Local Reversible Redactor) — Avalon</title>
+  <meta name="description" content="Strip emails, phone numbers, SSNs, Luhn credit cards, AWS/Stripe/OpenAI API keys, JWTs, IPs, and client names locally before pasting prompts into cloud tools — with 1-click token restore." />
+  <meta property="og:title" content="Free Local AI Prompt PII &amp; Secret Scrubber (Zero Uploads)" />
+  <meta property="og:description" content="Anonymize sensitive client text and API keys in 1 click locally in your browser, then re-hydrate replies cleanly — by Avalon ($2.99 one-time iOS)." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-pii-scrubber.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/ai-prompt-pii-scrubber/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Local AI Prompt PII & Secret Scrubber — Avalon",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/ai-prompt-pii-scrubber/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-pii-scrubber.png",
+    "downloadUrl": "https://apps.apple.com/app/id6762163636?ct=spaceplant_tools_avalon&mt=8"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#291020 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(251,113,133,0.16); color:var(--coral); border:1px solid rgba(251,113,133,0.4); text-transform:uppercase; }
+    .badge.ok { background:rgba(52,211,153,0.16); color:var(--emerald); border-color:rgba(52,211,153,0.4); }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    textarea, input[type="text"] { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:12px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.84rem; line-height:1.5; }
+    textarea { min-height:210px; resize:vertical; }
+    .pill { font-size:0.76rem; font-weight:800; padding:4px 10px; border-radius:999px; background:#06101c; border:1px solid var(--border); }
+    .offer-bar { background:linear-gradient(135deg,rgba(251,113,133,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(251,113,133,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.85rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">Avalon Privacy Preflight</strong>
+      <span class="badge">100% LOCAL PII &amp; SECRET SCRUBBER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 12 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/app/id6762163636?ct=spaceplant_tools_avalon&mt=8" target="_blank" rel="noopener">Get Avalon ($2.99 One-Time) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge ok">ZERO NETWORK CALLS · REVERSIBLE PLACEHOLDER TOKENS</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">AI Prompt PII, Secret &amp; API Key Scrubber</h1>
+      <p class="muted" style="margin:0 0 14px;">Redact emails, phones, SSNs, Luhn-verified card numbers, AWS/Stripe/OpenAI/GitHub keys, JWTs, IPv4 addresses, and custom client names completely offline inside your browser — then re-hydrate responses in 1 click.</p>
+
+      <div class="row" style="margin-bottom:12px;">
+        <label class="pill"><input type="checkbox" id="cSecrets" checked /> API Keys &amp; JWTs</label>
+        <label class="pill"><input type="checkbox" id="cEmails" checked /> Emails</label>
+        <label class="pill"><input type="checkbox" id="cPhones" checked /> Phones</label>
+        <label class="pill"><input type="checkbox" id="cSsn" checked /> SSNs</label>
+        <label class="pill"><input type="checkbox" id="cCards" checked /> Credit Cards</label>
+        <label class="pill"><input type="checkbox" id="cIps" checked /> IPs</label>
+      </div>
+      <div style="margin-bottom:14px;">
+        <input id="customTerms" type="text" placeholder="Optional custom client/project names to scrub (comma-separated, e.g. Acme Holdings, Project Orion)" value="Acme Holdings, Project Orion" />
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong style="display:block;margin-bottom:6px;">Raw Text / Prompt (Never Leaves Browser)</strong>
+          <textarea id="rawIn">Hi team, please review Acme Holdings' production incident for Project Orion.
+Contact Sarah Chen at sarah.chen@acmeholdings.io or (415) 555-0192.
+Prod server IP: 10.42.18.91 | Stripe key: pk_live_98a7bc65de43fg21hi09
+Temporary SSN check: 123-45-6789 | OpenAI token: sk-proj_DemoSecretKey1234567890</textarea>
+          <div class="row" id="countsRow" style="margin-top:8px;"></div>
+        </div>
+        <div>
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+            <strong>Safe Scrubbed Prompt (Ready to Paste)</strong>
+            <div class="row">
+              <button class="cta" id="copySafe" style="padding:5px 12px;font-size:0.78rem;">Copy Scrubbed</button>
+              <button class="cta ghost" id="restoreTest" style="padding:5px 12px;font-size:0.78rem;">Test Re-Hydrate ↺</button>
+            </div>
+          </div>
+          <textarea id="safeOut" readonly></textarea>
+          <div class="muted" id="mapInfo" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">One-Tap iOS Share Sheet &amp; Clipboard Preflight Redaction</strong>
+          <div class="muted" style="margin-top:4px;"><strong>Avalon Privacy Preflight</strong> scrubs sensitive PDFs, clipboard text, and client drafts locally on iPhone &amp; iPad before they ever touch a cloud prompt — zero telemetry, <strong>one-time $2.99</strong>.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/app/id6762163636?ct=spaceplant_tools_avalon&mt=8" target="_blank" rel="noopener">Get Avalon ($2.99) →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines-v2.js"></script>
+  <script>
+    const E = window.SpacePlantProEnginesV2;
+    const rawIn = document.getElementById("rawIn");
+    const safeOut = document.getElementById("safeOut");
+    const customTerms = document.getElementById("customTerms");
+    const cbs = ["cSecrets","cEmails","cPhones","cSsn","cCards","cIps"].map(id => document.getElementById(id));
+    let lastRes = null;
+
+    function run() {
+      const res = E.scrubPromptPII(rawIn.value, {
+        secrets: document.getElementById("cSecrets").checked,
+        emails: document.getElementById("cEmails").checked,
+        phones: document.getElementById("cPhones").checked,
+        ssn: document.getElementById("cSsn").checked,
+        cards: document.getElementById("cCards").checked,
+        ips: document.getElementById("cIps").checked,
+        customTerms: customTerms.value
+      });
+      lastRes = res;
+      safeOut.value = res.scrubbed;
+      document.getElementById("countsRow").innerHTML =
+        `<span class="badge ok">${res.totalRedacted} Items Redacted Locally</span>` +
+        Object.entries(res.counts).filter(([, v]) => v > 0).map(([k, v]) => `<span class="pill">${k}: ${v}</span>`).join("");
+      document.getElementById("mapInfo").textContent = `${Object.keys(res.mapping).length} unique reversible tokens stored in local browser RAM only.`;
+    }
+
+    [rawIn, customTerms, ...cbs].forEach(x => x.addEventListener("input", run));
+    document.getElementById("copySafe").onclick = (e) => {
+      if (navigator.clipboard) navigator.clipboard.writeText(safeOut.value).catch(() => {});
+      e.target.textContent = "Copied ✓";
+      setTimeout(() => { e.target.textContent = "Copy Scrubbed"; }, 1400);
+    };
+    document.getElementById("restoreTest").onclick = () => {
+      if (!lastRes) return;
+      safeOut.value = E.restorePromptPII(safeOut.value, lastRes.mapping);
+      setTimeout(run, 2500);
+    };
+    run();
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6799328660" />
+  <title>Free Freelance Scope Creep Detector &amp; Change-Order Quote Builder — ScopeGuard</title>
+  <meta name="description" content="Diff a client's extra requests against your original Statement of Work (SOW), calculate hidden margin erosion, and copy a polite, firm Change-Order email — 100% private in your browser." />
+  <meta property="og:title" content="Free Scope Creep Diff &amp; Change-Order Quote Generator" />
+  <meta property="og:description" content="Catch out-of-scope requests before they crush your effective hourly rate and generate a copy-ready Change-Order email — by ScopeGuard ($4.99 one-time)." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-scope-creep.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/scope-creep-change-order/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Scope Creep Detector & Change-Order Builder — ScopeGuard",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/scope-creep-change-order/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-scope-creep.png",
+    "downloadUrl": "https://apps.apple.com/app/id6799328660?ct=spaceplant_tools_scope&mt=8"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#291e09 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(251,191,36,0.16); color:var(--gold); border:1px solid rgba(251,191,36,0.4); text-transform:uppercase; }
+    .badge.red { background:rgba(251,113,133,0.16); color:var(--coral); border-color:rgba(251,113,133,0.4); }
+    .badge.ok { background:rgba(52,211,153,0.16); color:var(--emerald); border-color:rgba(52,211,153,0.4); }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    label { display:block; font-size:0.78rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+    textarea, input { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:0.88rem; }
+    textarea { min-height:115px; resize:vertical; line-height:1.45; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin:12px 0; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .kpi .v { font-size:1.3rem; font-weight:950; margin-top:4px; }
+    .diff-item { background:#06101c; border:1px solid var(--border); border-left:4px solid var(--coral); border-radius:10px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:0.86rem; }
+    .diff-item.IN_SCOPE { border-left-color:var(--emerald); }
+    .diff-item.PARTIAL_OVERLAP { border-left-color:var(--gold); }
+    pre { background:#06101c; border:1px dashed rgba(251,191,36,0.45); border-radius:14px; padding:14px; white-space:pre-wrap; font-family:ui-monospace,monospace; font-size:0.81rem; color:#e2e8f0; margin:10px 0 0; }
+    .offer-bar { background:linear-gradient(135deg,rgba(251,191,36,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(251,191,36,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.85rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">ScopeGuard</strong>
+      <span class="badge">SCOPE CREEP &amp; CHANGE ORDER BUILDER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 12 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/app/id6799328660?ct=spaceplant_tools_scope&mt=8" target="_blank" rel="noopener">Get ScopeGuard ($4.99 One-Time) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">PROTECT YOUR EFFECTIVE HOURLY RATE · ZERO LOGIN</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Freelance &amp; Agency Scope Creep Diff + Change-Order Builder</h1>
+      <p class="muted" style="margin:0 0 14px;">Paste your signed Statement of Work deliverables alongside a client's "quick extra request." Instantly spot out-of-scope additions, quantify your margin erosion, and copy a calm, diplomatic Change-Order email.</p>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <label>Original Signed SOW Deliverables (1 per line)</label>
+          <textarea id="origScope">- 5-page marketing website design &amp; responsive build
+- Contact form integration with email alerts
+- Basic on-page SEO meta tags &amp; launch checklist
+- 2 rounds of layout revisions</textarea>
+
+          <label style="margin-top:12px;">Client's New "Quick Request" Items (1 per line)</label>
+          <textarea id="clientReq">- Add a custom member login portal with Stripe recurring billing
+- Build an interactive ROI calculator widget on the pricing page
+- Contact form integration with email alerts
+- Design 6 custom social media launch banners</textarea>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+            <div><label>Hourly Rate ($/hr)</label><input id="hourlyRate" type="number" value="140" /></div>
+            <div><label>Est. Extra Hours</label><input id="extraHours" type="number" step="0.5" value="14" /></div>
+            <div><label>Original Contract ($)</label><input id="baseContract" type="number" step="100" value="5500" /></div>
+            <div><label>Rush / Priority Fee (%)</label><input id="rushPct" type="number" min="0" max="100" value="15" /></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span class="muted">Change Order Quote</span><div class="v" id="kQuote" style="color:var(--emerald);">$0</div></div>
+            <div class="kpi"><span class="muted">Out-of-Scope Items</span><div class="v" id="kOut" style="color:var(--coral);">0</div></div>
+            <div class="kpi"><span class="muted">Scope Creep %</span><div class="v" id="kErosion" style="color:var(--gold);">0%</div></div>
+            <div class="kpi"><span class="muted">Rate If Done Free</span><div class="v" id="kEffRate" style="color:var(--sky);">$0/hr</div></div>
+          </div>
+          <div id="diffList"></div>
+          <div class="row" style="justify-content:space-between;margin-top:12px;">
+            <strong style="font-size:0.9rem;">Copy-Ready Polite Change-Order Email</strong>
+            <button class="cta" id="copyEmail" style="padding:6px 12px;font-size:0.78rem;">Copy Email</button>
+          </div>
+          <pre id="emailOut"></pre>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">One Caught Scope-Creep Request Pays for ScopeGuard 50× Over</strong>
+          <div class="muted" style="margin-top:4px;"><strong>ScopeGuard</strong> stores client SOWs, tracks change orders, and exports client-ready PDF approvals privately on iPhone &amp; iPad — zero cloud uploads, zero subscription. <strong>One-time $4.99</strong> on the App Store.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/app/id6799328660?ct=spaceplant_tools_scope&mt=8" target="_blank" rel="noopener">Get ScopeGuard ($4.99) →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines-v2.js"></script>
+  <script>
+    const E = window.SpacePlantProEnginesV2;
+    const el = Object.fromEntries(["origScope","clientReq","hourlyRate","extraHours","baseContract","rushPct"].map(id => [id, document.getElementById(id)]));
+    let lastEmail = "";
+    function render() {
+      const res = E.analyzeScopeCreep({
+        originalScope: el.origScope.value, clientRequest: el.clientReq.value,
+        hourlyRate: el.hourlyRate.value, extraHours: el.extraHours.value,
+        baseContract: el.baseContract.value, rushPct: el.rushPct.value
+      });
+      document.getElementById("kQuote").textContent = "$" + res.totalChangeOrder.toLocaleString();
+      document.getElementById("kOut").textContent = res.outCount + (res.partialCount ? ` (+${res.partialCount} partial)` : "");
+      document.getElementById("kErosion").textContent = "+" + res.marginErosionPct.toFixed(0) + "%";
+      document.getElementById("kEffRate").textContent = "$" + Math.round(res.effectiveRateIfFree) + "/hr";
+      document.getElementById("diffList").innerHTML = res.items.map(i => `
+        <div class="diff-item ${i.status}">
+          <span>${i.text.replace(/</g, "&lt;")}</span>
+          <span class="badge ${i.status === "OUT_OF_SCOPE" ? "red" : i.status === "IN_SCOPE" ? "ok" : ""}">${i.status.replace(/_/g, " ")}</span>
+        </div>
+      `).join("");
+      lastEmail = res.emailDraft;
+      document.getElementById("emailOut").textContent = res.emailDraft;
+    }
+    Object.values(el).forEach(i => i.addEventListener("input", render));
+    document.getElementById("copyEmail").onclick = (e) => {
+      if (navigator.clipboard) navigator.clipboard.writeText(lastEmail).catch(() => {});
+      e.target.textContent = "Copied ✓";
+      setTimeout(() => { e.target.textContent = "Copy Email"; }, 1400);
+    };
+    render();
+  </script>
+</body>
+</html>

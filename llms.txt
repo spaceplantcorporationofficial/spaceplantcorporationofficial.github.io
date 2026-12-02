@@ -98,3 +98,9 @@
 - 3D Print Cost & Client Quote Builder — PLA, PETG, ABS, TPU, PA-CF, Resin (FilamentBid): https://spaceplantcorporationofficial.github.io/tools/3d-print-cost-calculator/
 - Owner-Operator Trucking Rate-Per-Mile (RPM) & Broker Counter-Offer Calculator (RoadOps / ROADOPS1M): https://spaceplantcorporationofficial.github.io/tools/trucking-rate-per-mile/
 - Multi-City Trip Budget & FX Cost Split Calculator (TripCraft / TRIPCRAFT1M): https://spaceplantcorporationofficial.github.io/tools/trip-budget-planner/
+- Freelance Scope Creep Diff & Change-Order Builder (ScopeGuard $4.99): https://spaceplantcorporationofficial.github.io/tools/scope-creep-change-order/
+- Offline AI Prompt PII & API Key Scrubber (Avalon $2.99): https://spaceplantcorporationofficial.github.io/tools/ai-prompt-pii-scrubber/
+- Voiceover Script Timer & Teleprompter Pacer (VoxStudio / VOXPRO1M): https://spaceplantcorporationofficial.github.io/tools/voiceover-script-timer/
+- Side-by-Side Job Offer, Equity & Salary Negotiation Comparator (OfferCraft / OFFERPRO1M): https://spaceplantcorporationofficial.github.io/tools/salary-offer-negotiator/
+- Short-Form Viral Hook Scorer & .SRT Karaoke Caption Exporter (ClipControl / CLIPPRO1M): https://spaceplantcorporationofficial.github.io/tools/short-form-clip-planner/
+- Meeting Notes to Slide Deck & Executive Brief Converter (BriefKit / BRIEFKIT1M): https://spaceplantcorporationofficial.github.io/tools/meeting-deck-brief-builder/

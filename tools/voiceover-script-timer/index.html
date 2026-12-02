@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6766645034" />
+  <title>Free Voiceover Script Timer, WPM Calculator &amp; Teleprompter Pacer — VoxStudio</title>
+  <meta name="description" content="Calculate exact voiceover read time for TikTok, Instagram Reels, YouTube Shorts, podcasts, and 30s/60s ad spots with pause-adjusted Slow, Conversational &amp; Fast WPM + teleprompter cue cards." />
+  <meta property="og:title" content="Free Voiceover Script Timer &amp; Teleprompter Pacer (Zero Login)" />
+  <meta property="og:description" content="Check exact spoken length for 30s ads, 60s Reels/Shorts &amp; podcasts with beat-by-beat timestamps — powered by VoxStudio (VOXPRO1M 1 Month Free)." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-voiceover-timer.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/voiceover-script-timer/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Voiceover Script Timer & Teleprompter Pacer — VoxStudio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/voiceover-script-timer/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-voiceover-timer.png",
+    "downloadUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6766645034&code=VOXPRO1M"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --purple:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#211238 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1.1fr 1fr; gap:16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(192,132,252,0.16); color:var(--purple); border:1px solid rgba(192,132,252,0.4); text-transform:uppercase; }
+    .badge.ok { background:rgba(52,211,153,0.16); color:var(--emerald); border-color:rgba(52,211,153,0.4); }
+    .badge.warn { background:rgba(251,113,133,0.16); color:var(--coral); border-color:rgba(251,113,133,0.4); }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    textarea { width:100%; min-height:240px; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:14px; padding:14px; font-family:inherit; font-size:0.95rem; line-height:1.55; resize:vertical; }
+    input[type="range"] { width:100%; accent-color:var(--purple); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .kpi .v { font-size:1.35rem; font-weight:950; margin-top:4px; }
+    .beat { background:#06101c; border:1px solid var(--border); border-left:3px solid var(--purple); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:0.86rem; }
+    .offer-bar { background:linear-gradient(135deg,rgba(192,132,252,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(192,132,252,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.85rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">VoxStudio</strong>
+      <span class="badge">VOICEOVER SCRIPT TIMER &amp; PACER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 12 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6766645034&code=VOXPRO1M" target="_blank" rel="noopener">Redeem 1 Month Free (VOXPRO1M) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">PAUSE-ADJUSTED WPM · TELEPROMPTER CUE TIMESTAMPS · ZERO LOGIN</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Voiceover Script Timer &amp; Teleprompter Cue Calculator</h1>
+      <p class="muted" style="margin:0 0 14px;">Paste any TikTok, Reel, YouTube Short, ad read, or podcast intro. Automatically factors punctuation pauses alongside speaking WPM and splits your script into timestamped cue beats.</p>
+
+      <div class="grid-2">
+        <div>
+          <textarea id="scriptIn">Stop paying forty-nine dollars every single month just to generate clean voiceovers and captions.
+
+With offline neural voice synthesis right on your iPhone or iPad, you can record in Airplane Mode, strip background room noise in one tap, and drop word-for-word karaoke captions directly behind the speaker.
+
+Try your next sixty-second Reel offline today and keep 100% of your workflow private.</textarea>
+          <div style="margin-top:12px;">
+            <div class="row" style="justify-content:space-between;">
+              <strong style="font-size:0.88rem;">Speaking Pace: <span id="wpmLabel" style="color:var(--purple);">155 WPM</span></strong>
+              <div class="row">
+                <button class="cta ghost" style="padding:4px 10px;font-size:0.74rem;" data-wpm="125">Slow (125)</button>
+                <button class="cta ghost" style="padding:4px 10px;font-size:0.74rem;" data-wpm="150">Normal (150)</button>
+                <button class="cta ghost" style="padding:4px 10px;font-size:0.74rem;" data-wpm="175">Shorts (175)</button>
+              </div>
+            </div>
+            <input id="wpmSl" type="range" min="100" max="220" value="155" />
+          </div>
+          <div class="row" id="fitBadges" style="margin-top:6px;"></div>
+        </div>
+
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span class="muted">Read Time</span><div class="v" id="kTime" style="color:var(--emerald);">0:00</div></div>
+            <div class="kpi"><span class="muted">Words</span><div class="v" id="kWords" style="color:var(--sky);">0</div></div>
+            <div class="kpi"><span class="muted">Slow (125)</span><div class="v" id="kSlow" style="color:var(--gold);">0:00</div></div>
+            <div class="kpi"><span class="muted">Fast (175)</span><div class="v" id="kFast" style="color:var(--purple);">0:00</div></div>
+          </div>
+          <strong style="display:block;font-size:0.88rem;margin-bottom:8px;">Teleprompter Beat-by-Beat Timeline</strong>
+          <div id="beatsOut" style="max-height:310px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">Generate Studio Voiceovers, Mic Denoise &amp; 3D Depth Captions 100% Offline</strong>
+          <div class="muted" style="margin-top:4px;"><strong>VoxStudio</strong> replaces $564/yr of cloud voice &amp; caption subscriptions with 8 on-device neural voices, teleprompter, and .SRT/.VTT exports. Claim <strong>1 Month Free Pro</strong> with code <code>VOXPRO1M</code>.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6766645034&code=VOXPRO1M" target="_blank" rel="noopener">Redeem 1 Month Free →</a>
+          <a class="cta ghost" href="/voxstudio/">VoxStudio Demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines-v2.js"></script>
+  <script>
+    const E = window.SpacePlantProEnginesV2;
+    const scriptIn = document.getElementById("scriptIn");
+    const wpmSl = document.getElementById("wpmSl");
+
+    function render() {
+      const wpm = Number(wpmSl.value);
+      document.getElementById("wpmLabel").textContent = `${wpm} WPM`;
+      const r = E.analyzeVoiceoverScript(scriptIn.value, wpm);
+      document.getElementById("kTime").textContent = r.fmtCustom;
+      document.getElementById("kWords").textContent = r.words;
+      document.getElementById("kSlow").textContent = r.fmtSlow;
+      document.getElementById("kFast").textContent = r.fmtFast;
+      document.getElementById("fitBadges").innerHTML = `
+        <span class="badge ${r.fit30s ? "ok" : "warn"}">${r.fit30s ? "✓ Fits 30s Ad Spot" : "Over 30s Spot"}</span>
+        <span class="badge ${r.fit60s ? "ok" : "warn"}">${r.fit60s ? "✓ Fits 60s Reel / Short" : `Trim ~${r.wordsOver60s} words for 60s`}</span>
+      `;
+      document.getElementById("beatsOut").innerHTML = r.beats.map(b => `
+        <div class="beat">
+          <div class="row" style="justify-content:space-between;margin-bottom:4px;">
+            <strong style="color:var(--purple);">Beat ${b.index} · ${b.start}</strong>
+            <span class="muted" style="font-size:0.75rem;">${b.words}w · ~${b.durationSec}s</span>
+          </div>
+          <div>${b.text.replace(/</g, "&lt;")}</div>
+        </div>
+      `).join("");
+    }
+    document.querySelectorAll("[data-wpm]").forEach(btn => { btn.onclick = () => { wpmSl.value = btn.dataset.wpm; render(); }; });
+    scriptIn.addEventListener("input", render);
+    wpmSl.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

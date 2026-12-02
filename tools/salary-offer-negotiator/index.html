@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6765620302" />
+  <title>Free Side-by-Side Job Offer, Equity &amp; Salary Negotiation Calculator — OfferCraft</title>
+  <meta name="description" content="Compare 2 job offers side-by-side across base salary, annual bonus, signing bonus, 4-year equity grant, 401(k) match, PTO value, and commute savings — plus generate a counter-offer script." />
+  <meta property="og:title" content="Free Job Offer, Equity &amp; Salary Counter-Offer Comparator" />
+  <meta property="og:description" content="See true Year-1 and 4-Year annualized total compensation side-by-side and copy a calm, data-backed salary negotiation email — powered by OfferCraft." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-salary-offer.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/salary-offer-negotiator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Job Offer & Salary Negotiation Comparator — OfferCraft",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/salary-offer-negotiator/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-salary-offer.png",
+    "downloadUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6765620302&code=OFFERPRO1M"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#0b2922 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .ig { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--emerald); border:1px solid rgba(52,211,153,0.4); text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    label { display:block; font-size:0.75rem; color:var(--muted); font-weight:700; margin-bottom:3px; }
+    input { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:0.9rem; font-weight:700; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:14px 0; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .kpi .v { font-size:1.3rem; font-weight:950; margin-top:4px; }
+    canvas { width:100%; height:auto; background:#06101c; border:1px solid var(--border); border-radius:16px; display:block; margin-top:12px; }
+    .offer-bar { background:linear-gradient(135deg,rgba(52,211,153,0.16),rgba(251,191,36,0.14)); border:1px solid rgba(52,211,153,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.85rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">OfferCraft</strong>
+      <span class="badge">TOTAL COMP &amp; NEGOTIATION ENGINE</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 12 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765620302&code=OFFERPRO1M" target="_blank" rel="noopener">Redeem 1 Month Free (OFFERPRO1M) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">BASE · BONUS · SIGN-ON · 4-YR EQUITY · 401(K) · COMMUTE · ZERO LOGIN</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Job Offer Total Compensation &amp; Negotiation Comparator</h1>
+      <p class="muted" style="margin:0 0 14px;">Compare your current role against a new offer (or two competing offers) side-by-side in 100% private local browser RAM — see true Year-1 cash, 4-year annualized comp, and recommended counter-offer targets.</p>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <strong style="color:var(--sky);display:block;margin-bottom:10px;">Offer A (Current Role / Offer 1)</strong>
+          <div class="ig">
+            <div><label>Base Salary ($)</label><input id="aBase" type="number" step="5000" value="145000" /></div>
+            <div><label>Target Bonus (%)</label><input id="aBonus" type="number" step="1" value="10" /></div>
+            <div><label>Sign-On Bonus ($)</label><input id="aSign" type="number" step="2500" value="0" /></div>
+            <div><label>4-Yr Equity Total ($)</label><input id="aEq" type="number" step="10000" value="80000" /></div>
+            <div><label>401(k) Match (%)</label><input id="aMatch" type="number" step="0.5" value="4" /></div>
+            <div><label>Annual Commute Cost ($)</label><input id="aCommute" type="number" step="500" value="4200" /></div>
+          </div>
+        </div>
+        <div class="card" style="background:var(--s2);margin:0;">
+          <strong style="color:var(--emerald);display:block;margin-bottom:10px;">Offer B (New Competing Offer)</strong>
+          <div class="ig">
+            <div><label>Base Salary ($)</label><input id="bBase" type="number" step="5000" value="165000" /></div>
+            <div><label>Target Bonus (%)</label><input id="bBonus" type="number" step="1" value="15" /></div>
+            <div><label>Sign-On Bonus ($)</label><input id="bSign" type="number" step="2500" value="20000" /></div>
+            <div><label>4-Yr Equity Total ($)</label><input id="bEq" type="number" step="10000" value="160000" /></div>
+            <div><label>401(k) Match (%)</label><input id="bMatch" type="number" step="0.5" value="5" /></div>
+            <div><label>Annual Commute Cost ($)</label><input id="bCommute" type="number" step="500" value="0" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><span class="muted">Offer A (4-Yr Avg / Yr)</span><div class="v" id="kA" style="color:var(--sky);">$0</div></div>
+        <div class="kpi"><span class="muted">Offer B (4-Yr Avg / Yr)</span><div class="v" id="kB" style="color:var(--emerald);">$0</div></div>
+        <div class="kpi"><span class="muted">Year-1 Total Comp Delta</span><div class="v" id="kYr1" style="color:var(--gold);">$0</div></div>
+        <div class="kpi"><span class="muted">Suggested Counter Anchor</span><div class="v" id="kCounter" style="color:var(--emerald);">$0</div></div>
+      </div>
+
+      <canvas id="offerCanvas" width="900" height="210"></canvas>
+      <div class="row" style="justify-content:space-between;margin-top:12px;">
+        <span class="muted" id="counterHint"></span>
+        <button class="cta" id="copyScript">Copy Polite Counter-Offer Email</button>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">Private ATS Resume Checks, Mock Interviews &amp; Offer War Room on iPhone</strong>
+          <div class="muted" style="margin-top:4px;"><strong>OfferCraft</strong> keeps your resume, target companies, and negotiation scripts 100% private on-device — zero employer data leaks. Redeem <strong>1 Month Free Pro</strong> with code <code>OFFERPRO1M</code>.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765620302&code=OFFERPRO1M" target="_blank" rel="noopener">Redeem 1 Month Free →</a>
+          <a class="cta ghost" href="/offercraft/">OfferCraft Page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines-v2.js"></script>
+  <script>
+    const E = window.SpacePlantProEnginesV2;
+    const ids = ["aBase","aBonus","aSign","aEq","aMatch","aCommute","bBase","bBonus","bSign","bEq","bMatch","bCommute"];
+    const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const canvas = document.getElementById("offerCanvas");
+    const ctx = canvas.getContext("2d");
+    let scriptTxt = "";
+
+    function usd(n) { return (n < 0 ? "-$" : "$") + Math.round(Math.abs(n)).toLocaleString(); }
+
+    function drawChart(r) {
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#06101c";
+      ctx.fillRect(0, 0, W, H);
+      const rows = [
+        { label: "Offer A · Yr 1", val: r.a.year1Total, color: "#38bdf8" },
+        { label: "Offer B · Yr 1", val: r.b.year1Total, color: "#34d399" },
+        { label: "Offer A · 4-Yr Avg", val: r.a.avg4YrTotal, color: "#60a5fa" },
+        { label: "Offer B · 4-Yr Avg", val: r.b.avg4YrTotal, color: "#fbbf24" }
+      ];
+      const maxV = Math.max(50000, ...rows.map(x => x.val));
+      const padL = 165, padR = 115, bh = 28, gap = 16;
+      rows.forEach((row, i) => {
+        const y = 24 + i * (bh + gap);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 14px -apple-system, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(row.label, padL - 14, y + 19);
+        const wAvail = W - padL - padR;
+        const w = Math.max(4, (row.val / maxV) * wAvail);
+        ctx.fillStyle = "rgba(255,255,255,0.06)";
+        ctx.fillRect(padL, y, wAvail, bh);
+        ctx.fillStyle = row.color;
+        ctx.fillRect(padL, y, w, bh);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "900 14px ui-monospace, monospace";
+        ctx.fillText(usd(row.val), padL + w + 10, y + 19);
+      });
+    }
+
+    function render() {
+      const r = E.compareJobOffers(
+        { label: "Offer A", base: el.aBase.value, bonusPct: el.aBonus.value, signOn: el.aSign.value, equity4yr: el.aEq.value, matchPct: el.aMatch.value, commuteCostYr: el.aCommute.value },
+        { label: "Offer B", base: el.bBase.value, bonusPct: el.bBonus.value, signOn: el.bSign.value, equity4yr: el.bEq.value, matchPct: el.bMatch.value, commuteCostYr: el.bCommute.value }
+      );
+      document.getElementById("kA").textContent = usd(r.a.avg4YrTotal);
+      document.getElementById("kB").textContent = usd(r.b.avg4YrTotal);
+      document.getElementById("kYr1").textContent = (r.yr1Delta >= 0 ? "+" : "") + usd(r.yr1Delta);
+      document.getElementById("kCounter").textContent = usd(r.counterBaseTarget) + " base";
+      document.getElementById("counterHint").textContent = `Winner: ${r.winner} by ${usd(Math.abs(r.avg4YrDelta))}/yr annualized. Strong counter anchor: ${usd(r.counterBaseTarget)} base or +${usd(r.counterSignOn)} sign-on.`;
+      scriptTxt = `Thank you so much for the offer — I'm genuinely excited about joining the team. Based on my current total compensation and market benchmarks for this scope, if we can bring base salary to ${usd(r.counterBaseTarget)} (or bridge the gap with a ${usd(r.counterSignOn)} sign-on bonus), I am ready to sign immediately.`;
+      drawChart(r);
+    }
+    ids.forEach(id => el[id].addEventListener("input", render));
+    document.getElementById("copyScript").onclick = (e) => {
+      if (navigator.clipboard) navigator.clipboard.writeText(scriptTxt).catch(() => {});
+      e.target.textContent = "Copied ✓";
+      setTimeout(() => { e.target.textContent = "Copy Polite Counter-Offer Email"; }, 1400);
+    };
+    render();
+  </script>
+</body>
+</html>
