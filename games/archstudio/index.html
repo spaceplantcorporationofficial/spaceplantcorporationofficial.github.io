@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchStudio Pro — Real-Time Apple Silicon Spatial Walkthrough & 4K Finish Studio | SpacePlant</title>
+  <meta name="description" content="Present boutique retail interiors, luxury lounges, home cinemas, camper van layouts, and keynote stages at 120 FPS. Drop a client's tile or wood photo to swap 4K PBR finishes live in the meeting, scrub real sun-path lighting, and export 1080p flythrough MP4s." />
+  <meta property="og:title" content="ArchStudio Pro ($249 Once) — Real-Time Apple Silicon Spatial Walkthrough & 4K Finish Studio" />
+  <meta property="og:description" content="Present boutique retail interiors, luxury lounges, home cinemas, camper van layouts, and keynote stages at 120 FPS. Drop a client's tile or wood photo to swap 4K PBR finishes live in the meeting, scrub real sun-path lighting, and export 1080p flythrough MP4s." />
+  <meta property="og:image" content="https://spaceplant-pro-store.pages.dev/assets/ArchStudioPro_UI.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #9aa4b8;
+      --a1: #ff9f0a;
+      --a2: #30d158;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #16233d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    nav {
+      max-width: 1180px; margin: 0 auto; padding: 22px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .nav-brand { color: var(--text); text-decoration: none; font-weight: 800; font-size: 0.96rem; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .nav-link:hover { color: var(--text); }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 90px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--a1); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero { text-align: center; max-width: 880px; margin: 16px auto 34px; }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.45rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 16px; }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin-top: 16px; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--a1), var(--a2)); color: #06080d;
+      padding: 15px 28px; border-radius: 999px; font-weight: 800; font-size: 0.98rem; text-decoration: none;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border);
+      padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 0.96rem; text-decoration: none;
+    }
+    .media-frame {
+      border-radius: 24px; overflow: hidden; border: 1px solid var(--border);
+      background: #0b0f18; box-shadow: 0 30px 80px rgba(0,0,0,0.55); aspect-ratio: 16 / 10;
+    }
+    .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 28px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.65rem; font-weight: 800; color: var(--a1); }
+    .stat span { color: var(--muted); font-size: 0.86rem; }
+    section.block { margin-top: 56px; }
+    h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .feat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .feat h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 8px; }
+    .feat p { color: var(--muted); font-size: 0.92rem; }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    tr.win { background: rgba(48, 209, 88, 0.10); }
+    tr.win td:first-child { color: var(--a1); font-weight: 800; }
+    .bottom-cta {
+      margin-top: 56px; padding: 34px; border-radius: 24px; text-align: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+    }
+    footer { text-align: center; padding: 34px 24px; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--a1); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-brand" href="../">&larr; SpacePlant Pro Suite</a>
+    <div class="nav-links">
+      <a class="nav-link" href="../launchreel/">LaunchReel 3D</a>
+      <a class="nav-link" href="../stagecast/">StageCast Pro</a>
+      <a class="nav-link" href="../fairwayforge/">FairwayForge Pro</a>
+      <a class="nav-link" href="../prismforge/">PrismForge Studio</a>
+      <a class="nav-link" href="../archstudio/">ArchStudio Pro</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <span class="pill">B2B ArchViz · 4K Photo Finish Swapper · Physical Sun-Path</span>
+      <h1>Live Client Interior Walkthroughs & Instant 4K Finish Swaps on Any Mac.</h1>
+      <p>Present boutique retail interiors, luxury lounges, home cinemas, camper van layouts, and keynote stages at 120 FPS. Drop a client's tile or wood photo to swap 4K PBR finishes live in the meeting, scrub real sun-path lighting, and export 1080p flythrough MP4s.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://buy.stripe.com/8x200kcjE3xU1qId7e7ok2I">Buy Pro B2B Lifetime — $249 Once</a>
+        <a class="btn-secondary" href="../downloads/ArchStudioPro-1.0.0-AppleSilicon.dmg" download>Download Free Mac Preview (.dmg)</a>
+      </div>
+    </div>
+
+    <div class="media-frame">
+      <video autoplay loop muted playsinline controls poster="../assets/ArchStudioPro_UI.png">
+        <source src="../assets/web_archstudio_preview.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>5 Templates</strong><span>Retail, Lounge, Cinema, Van, Stage</span></div>
+      <div class="stat"><strong>4K Swapper</strong><span>Drop Any Photo onto Floor/Wall/Millwork</span></div>
+      <div class="stat"><strong>Sun-Path</strong><span>Real-Time Hour-of-Day Shadow Scrub</span></div>
+      <div class="stat"><strong>$1,250+/yr</strong><span>Saved vs. Lumion & Enscape Seats</span></div>
+    </div>
+
+    <section class="block">
+      <h2>Built Native for Apple Silicon Speed</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>Live 4K Photo Finish Swapper</h3><p>Drag a sample photo of oak flooring, marble, terrazzo, or plaster straight from a client email onto floors, accent walls, or millwork.</p></div>
+        <div class="feat"><h3>Physical Sun-Path & Golden Hour Scrub</h3><p>Slide solar elevation and azimuth live to show morning light, midday glare, and warm architectural dusk.</p></div>
+        <div class="feat"><h3>5 Turnkey B2B Spatial Templates</h3><p>Boutique Flagship Café & Retail, Architectural Lounge, Private Home Cinema, Custom Camper Van, and Keynote Event Stage.</p></div>
+        <div class="feat"><h3>Hero Prop Staging Built In</h3><p>Comes loaded with sculpted espresso bars, floral displays, bakery carts, concert grand pianos, and crystal chandeliers.</p></div>
+        <div class="feat"><h3>Built-In Presenter Facecam Cutout</h3><p>Walk clients through proposals on Zoom or recorded Loom-style videos with zero-green-screen Vision cutout.</p></div>
+        <div class="feat"><h3>1-Click 1080p Flythrough MP4 Export</h3><p>Deliver silky-smooth client sign-off reels in seconds directly from your MacBook at the job site.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>B2B Architectural Visualization Without Annual Per-Seat Tax</h2>
+      <table>
+        <thead>
+          <tr><th>Solution</th><th>Pricing</th><th>Platform / Speed</th><th>Ownership &amp; Workflow</th></tr>
+        </thead>
+        <tbody>
+          <tr class="win"><td>ArchStudio Pro (SpacePlant)</td><td>$249 once</td><td>Native MacBook / Mac mini</td><td>Live 4K Photo Finish Swapper + Facecam</td></tr>
+          <tr class=""><td>Lumion Pro</td><td>$1,499 / yr</td><td>Windows RTX workstation only</td><td>Expensive annual seat renewal</td></tr>
+          <tr class=""><td>Enscape / Twinmotion Commercial</td><td>$445–$540 / yr</td><td>Subscription required</td><td>No built-in client photo-to-4K PBR swapper</td></tr>
+          <tr class=""><td>Outsourced ArchViz Flythrough</td><td>$1,500+ / revision</td><td>3–5 days per change</td><td>Zero live client interaction</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bottom-cta">
+      <span class="pill">Developer-ID Signed &middot; Offline Lifetime License</span>
+      <h2 style="margin-top: 14px;">Try ArchStudio Pro Free on Your Mac Right Now</h2>
+      <p style="color: var(--muted); max-width: 640px; margin: 10px auto 0;">Download the signed Apple Silicon installer in seconds. Zero account creation, zero credit card required to preview—then unlock lifetime access forever.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://buy.stripe.com/8x200kcjE3xU1qId7e7ok2I">Buy Pro B2B Lifetime — $249 Once</a>
+        <a class="btn-secondary" href="../downloads/ArchStudioPro-1.0.0-AppleSilicon.dmg" download>Download Free Preview (.dmg)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SpacePlant Corporation &middot; Native macOS Apple Silicon Software &middot; <a href="../">View All 5 Pro Studio Apps &amp; Complete $249 Vault</a>
+  </footer>
+</body>
+</html>

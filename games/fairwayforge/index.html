@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairwayForge Pro v1.1 — Native Apple Silicon Golf Simulator & 1m LiDAR Course Studio | SpacePlant</title>
+  <meta name="description" content="Connect Garmin R10, Square Golf, Rapsodo MLM2PRO, SkyTrak, Mevo+, or Bushnell over standard Open Connect v1 TCP (port 921). Play 18 championship holes, import real 1-meter USGS LiDAR terrain, analyze green break heatmaps, and export 1080p shot-tracer reels." />
+  <meta property="og:title" content="FairwayForge Pro v1.1 ($199 Once) — Native Apple Silicon Golf Simulator & 1m LiDAR Course Studio" />
+  <meta property="og:description" content="Connect Garmin R10, Square Golf, Rapsodo MLM2PRO, SkyTrak, Mevo+, or Bushnell over standard Open Connect v1 TCP (port 921). Play 18 championship holes, import real 1-meter USGS LiDAR terrain, analyze green break heatmaps, and export 1080p shot-tracer reels." />
+  <meta property="og:image" content="https://spaceplant-pro-store.pages.dev/assets/FairwayForgePro_UI.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #9aa4b8;
+      --a1: #30d158;
+      --a2: #00b894;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #16233d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    nav {
+      max-width: 1180px; margin: 0 auto; padding: 22px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .nav-brand { color: var(--text); text-decoration: none; font-weight: 800; font-size: 0.96rem; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .nav-link:hover { color: var(--text); }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 90px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--a1); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero { text-align: center; max-width: 880px; margin: 16px auto 34px; }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.45rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 16px; }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin-top: 16px; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--a1), var(--a2)); color: #06080d;
+      padding: 15px 28px; border-radius: 999px; font-weight: 800; font-size: 0.98rem; text-decoration: none;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border);
+      padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 0.96rem; text-decoration: none;
+    }
+    .media-frame {
+      border-radius: 24px; overflow: hidden; border: 1px solid var(--border);
+      background: #0b0f18; box-shadow: 0 30px 80px rgba(0,0,0,0.55); aspect-ratio: 16 / 10;
+    }
+    .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 28px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.65rem; font-weight: 800; color: var(--a1); }
+    .stat span { color: var(--muted); font-size: 0.86rem; }
+    section.block { margin-top: 56px; }
+    h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .feat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .feat h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 8px; }
+    .feat p { color: var(--muted); font-size: 0.92rem; }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    tr.win { background: rgba(48, 209, 88, 0.10); }
+    tr.win td:first-child { color: var(--a1); font-weight: 800; }
+    .bottom-cta {
+      margin-top: 56px; padding: 34px; border-radius: 24px; text-align: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+    }
+    footer { text-align: center; padding: 34px 24px; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--a1); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-brand" href="../">&larr; SpacePlant Pro Suite</a>
+    <div class="nav-links">
+      <a class="nav-link" href="../launchreel/">LaunchReel 3D</a>
+      <a class="nav-link" href="../stagecast/">StageCast Pro</a>
+      <a class="nav-link" href="../fairwayforge/">FairwayForge Pro</a>
+      <a class="nav-link" href="../prismforge/">PrismForge Studio</a>
+      <a class="nav-link" href="../archstudio/">ArchStudio Pro</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <span class="pill">18 Championship Holes · Open Connect TCP · USGS 1m LiDAR</span>
+      <h1>The Native Mac Golf Simulator You Actually Own—Zero $250/Year Fees.</h1>
+      <p>Connect Garmin R10, Square Golf, Rapsodo MLM2PRO, SkyTrak, Mevo+, or Bushnell over standard Open Connect v1 TCP (port 921). Play 18 championship holes, import real 1-meter USGS LiDAR terrain, analyze green break heatmaps, and export 1080p shot-tracer reels.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://buy.stripe.com/6oU8wQdnIgkG4CU0ks7ok2z">Buy Lifetime License — $199 Once</a>
+        <a class="btn-secondary" href="../downloads/FairwayForgePro-1.1.0-AppleSilicon.dmg" download>Download Free Mac Preview (.dmg)</a>
+      </div>
+    </div>
+
+    <div class="media-frame">
+      <video autoplay loop muted playsinline controls poster="../assets/FairwayForgePro_UI.png">
+        <source src="../assets/web_fairwayforge_preview.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>18 Holes</strong><span>Pacific Links + Royal Glen Scotland</span></div>
+      <div class="stat"><strong>Port 921</strong><span>Real Open Connect v1 TCP Server</span></div>
+      <div class="stat"><strong>1m LiDAR</strong><span>Import Real USGS Elevation DEMs</span></div>
+      <div class="stat"><strong>$1,050+</strong><span>Saved Over 5 Years vs. GSPro</span></div>
+    </div>
+
+    <section class="block">
+      <h2>Built Native for Apple Silicon Speed</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>Real Open Connect v1 TCP Bridge</h3><p>Listens natively on TCP port 921 so Garmin R10, Square Golf, MLM2PRO, SkyTrak, and Mevo+ bridges connect immediately with zero Windows VM.</p></div>
+        <div class="feat"><h3>Tour-Calibrated 3D Ball Flight</h3><p>Full Magnus lift/spin aerodynamics calibrated to TrackMan Tour numbers (Driver 258 yd carry / 285 yd total; 7-Iron 186 yd carry).</p></div>
+        <div class="feat"><h3>18 Championship Holes Included</h3><p>Play the complete 9-hole Pacific Links coastal championship and 9-hole Royal Glen Scottish Highlands right out of the box.</p></div>
+        <div class="feat"><h3>1m USGS LiDAR Course Importer</h3><p>Load real GeoTIFF / ASC elevation files to sculpt authentic hometown fairways and green complexes directly on Apple Silicon.</p></div>
+        <div class="feat"><h3>3D Green Break Heatmaps & Replay</h3><p>Inspect live slope contours and share deterministic sub-1 KB shot replays or 1080p broadcast tracer MP4s.</p></div>
+        <div class="feat"><h3>Built-In Vision Swing Lab</h3><p>Record and overlay swing sessions locally with zero cloud subscription fees.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>5-Year Total Cost of Ownership vs. Subscription Golf Sims</h2>
+      <table>
+        <thead>
+          <tr><th>Solution</th><th>Pricing</th><th>Platform / Speed</th><th>Ownership &amp; Workflow</th></tr>
+        </thead>
+        <tbody>
+          <tr class="win"><td>FairwayForge Pro v1.1</td><td>$199 once ($199 / 5 yrs)</td><td>Native macOS Apple Silicon</td><td>Open Connect TCP + 1m LiDAR + Vision Swing Lab</td></tr>
+          <tr class=""><td>GSPro</td><td>$250 / yr ($1,250 / 5 yrs)</td><td>Windows PC + RTX GPU required</td><td>Annual renewal lock-in</td></tr>
+          <tr class=""><td>E6 Connect Expanded</td><td>$300 / yr ($1,500 / 5 yrs)</td><td>Subscription required</td><td>No native Mac LiDAR course builder</td></tr>
+          <tr class=""><td>FSX Play / Foresight</td><td>$500+ / yr + courses</td><td>Heavy Windows rig required</td><td>Expensive per-course add-ons</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bottom-cta">
+      <span class="pill">Developer-ID Signed &middot; Offline Lifetime License</span>
+      <h2 style="margin-top: 14px;">Try FairwayForge Pro v1.1 Free on Your Mac Right Now</h2>
+      <p style="color: var(--muted); max-width: 640px; margin: 10px auto 0;">Download the signed Apple Silicon installer in seconds. Zero account creation, zero credit card required to preview—then unlock lifetime access forever.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://buy.stripe.com/6oU8wQdnIgkG4CU0ks7ok2z">Buy Lifetime License — $199 Once</a>
+        <a class="btn-secondary" href="../downloads/FairwayForgePro-1.1.0-AppleSilicon.dmg" download>Download Free Preview (.dmg)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SpacePlant Corporation &middot; Native macOS Apple Silicon Software &middot; <a href="../">View All 5 Pro Studio Apps &amp; Complete $249 Vault</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrismForge Studio v1.1 — 4K Photo-to-PBR Material Forge & Studio Turntable Renderer | SpacePlant</title>
+  <meta name="description" content="Generate production-ready 4K Albedo, Tangent Normal, ORM (AO/Roughness/Metallic), and Emissive textures directly on Apple Silicon GPU. Light USDZ/OBJ models with custom .HDR environments and batch-export 16:9, 9:16, and 1:1 1080p turntable reels." />
+  <meta property="og:title" content="PrismForge Studio v1.1 ($99 Once) — 4K Photo-to-PBR Material Forge & Studio Turntable Renderer" />
+  <meta property="og:description" content="Generate production-ready 4K Albedo, Tangent Normal, ORM (AO/Roughness/Metallic), and Emissive textures directly on Apple Silicon GPU. Light USDZ/OBJ models with custom .HDR environments and batch-export 16:9, 9:16, and 1:1 1080p turntable reels." />
+  <meta property="og:image" content="https://spaceplant-pro-store.pages.dev/assets/PrismForgeStudio_UI.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #9aa4b8;
+      --a1: #bf5af2;
+      --a2: #5ac8fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #16233d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    nav {
+      max-width: 1180px; margin: 0 auto; padding: 22px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .nav-brand { color: var(--text); text-decoration: none; font-weight: 800; font-size: 0.96rem; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .nav-link:hover { color: var(--text); }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 90px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--a1); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero { text-align: center; max-width: 880px; margin: 16px auto 34px; }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.45rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 16px; }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin-top: 16px; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--a1), var(--a2)); color: #06080d;
+      padding: 15px 28px; border-radius: 999px; font-weight: 800; font-size: 0.98rem; text-decoration: none;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border);
+      padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 0.96rem; text-decoration: none;
+    }
+    .media-frame {
+      border-radius: 24px; overflow: hidden; border: 1px solid var(--border);
+      background: #0b0f18; box-shadow: 0 30px 80px rgba(0,0,0,0.55); aspect-ratio: 16 / 10;
+    }
+    .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 28px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.65rem; font-weight: 800; color: var(--a1); }
+    .stat span { color: var(--muted); font-size: 0.86rem; }
+    section.block { margin-top: 56px; }
+    h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .feat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .feat h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 8px; }
+    .feat p { color: var(--muted); font-size: 0.92rem; }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    tr.win { background: rgba(48, 209, 88, 0.10); }
+    tr.win td:first-child { color: var(--a1); font-weight: 800; }
+    .bottom-cta {
+      margin-top: 56px; padding: 34px; border-radius: 24px; text-align: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+    }
+    footer { text-align: center; padding: 34px 24px; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--a1); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-brand" href="../">&larr; SpacePlant Pro Suite</a>
+    <div class="nav-links">
+      <a class="nav-link" href="../launchreel/">LaunchReel 3D</a>
+      <a class="nav-link" href="../stagecast/">StageCast Pro</a>
+      <a class="nav-link" href="../fairwayforge/">FairwayForge Pro</a>
+      <a class="nav-link" href="../prismforge/">PrismForge Studio</a>
+      <a class="nav-link" href="../archstudio/">ArchStudio Pro</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <span class="pill">43.65 ms 4K Photo-to-PBR · .HDR IBL · Batch Turntables</span>
+      <h1>Drop Any Photo. Forge Seamless 4K PBR Maps in 43 Milliseconds.</h1>
+      <p>Generate production-ready 4K Albedo, Tangent Normal, ORM (AO/Roughness/Metallic), and Emissive textures directly on Apple Silicon GPU. Light USDZ/OBJ models with custom .HDR environments and batch-export 16:9, 9:16, and 1:1 1080p turntable reels.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://buy.stripe.com/5kQ00k4Rc9Wib1ic3a7ok2A">Buy Lifetime License — $99 Once</a>
+        <a class="btn-secondary" href="../downloads/PrismForgeStudio-1.1.0-AppleSilicon.dmg" download>Download Free Mac Preview (.dmg)</a>
+      </div>
+    </div>
+
+    <div class="media-frame">
+      <video autoplay loop muted playsinline controls poster="../assets/PrismForgeStudio_UI.png">
+        <source src="../assets/web_prismforge_preview.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>43.65 ms</strong><span>4K 4-Map PBR Generation on M6</span></div>
+      <div class="stat"><strong>12 Presets</strong><span>GPU Procedural + Photo-to-PBR</span></div>
+      <div class="stat"><strong>Float16 HDR</strong><span>Custom Radiance .HDR Studio IBL</span></div>
+      <div class="stat"><strong>$0/mo</strong><span>Replaces $600–$1,188/yr Suites</span></div>
+    </div>
+
+    <section class="block">
+      <h2>Built Native for Apple Silicon Speed</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>4K Photo-to-PBR in Milliseconds</h3><p>Drop any real-world material photo to synthesize tileable Albedo, Normal, ORM, and Emissive maps at 512, 1K, 2K, or 4K.</p></div>
+        <div class="feat"><h3>Texture-Preserving USDZ/OBJ Loader</h3><p>Import client 3D models cleanly with original UV maps and PBR textures intact, plus 12 built-in hero calibration meshes.</p></div>
+        <div class="feat"><h3>Custom Radiance .HDR IBL Lighting</h3><p>Load any studio `.hdr` environment map with real-time Float16 specular reflections and exposure scrubbing.</p></div>
+        <div class="feat"><h3>Batch Multi-Aspect Turntable Queue</h3><p>Queue multiple models and render 16:9 YouTube, 9:16 Reels, and 1:1 square 1080p MP4 turntables in seconds.</p></div>
+        <div class="feat"><h3>Live Channel Inspector</h3><p>Flip instantly between Beauty PBR, Albedo, Normals, ORM, Meshlets, and Clay shading modes.</p></div>
+        <div class="feat"><h3>Zero Cloud Credits or Telemetry</h3><p>Runs 100% offline on macOS Apple Silicon—safe for NDA product designs and unreleased game assets.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Own Your 4K Material & LookDev Pipeline Forever</h2>
+      <table>
+        <thead>
+          <tr><th>Solution</th><th>Pricing</th><th>Platform / Speed</th><th>Ownership &amp; Workflow</th></tr>
+        </thead>
+        <tbody>
+          <tr class="win"><td>PrismForge Studio v1.1</td><td>$99 once</td><td>43.65 ms 4K GPU forge</td><td>1-click batch 16:9/9:16/1:1 MP4 reels</td></tr>
+          <tr class=""><td>Adobe Substance 3D Collection</td><td>$600 / yr ($3,000 / 5 yrs)</td><td>Subscription lock-in</td><td>Cloud license checks</td></tr>
+          <tr class=""><td>KeyShot Pro</td><td>$1,188 / yr ($5,940 / 5 yrs)</td><td>Heavy subscription</td><td>No built-in 4K Photo-to-PBR forge</td></tr>
+          <tr class=""><td>Marmoset Toolbag Subscription</td><td>$180+ / yr</td><td>Recurring billing</td><td>No native Apple Silicon Photo-to-PBR</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bottom-cta">
+      <span class="pill">Developer-ID Signed &middot; Offline Lifetime License</span>
+      <h2 style="margin-top: 14px;">Try PrismForge Studio v1.1 Free on Your Mac Right Now</h2>
+      <p style="color: var(--muted); max-width: 640px; margin: 10px auto 0;">Download the signed Apple Silicon installer in seconds. Zero account creation, zero credit card required to preview—then unlock lifetime access forever.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://buy.stripe.com/5kQ00k4Rc9Wib1ic3a7ok2A">Buy Lifetime License — $99 Once</a>
+        <a class="btn-secondary" href="../downloads/PrismForgeStudio-1.1.0-AppleSilicon.dmg" download>Download Free Preview (.dmg)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SpacePlant Corporation &middot; Native macOS Apple Silicon Software &middot; <a href="../">View All 5 Pro Studio Apps &amp; Complete $249 Vault</a>
+  </footer>
+</body>
+</html>

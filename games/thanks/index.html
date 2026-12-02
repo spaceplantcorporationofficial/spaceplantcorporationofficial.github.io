@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thank You — SpacePlant Direct Mac Downloads &amp; License Keys</title>
+  <title>Thank You — SpacePlant Pro Mac Downloads &amp; Lifetime License Keys</title>
   <style>
     :root {
       --bg: #07090e;
@@ -23,7 +23,7 @@
       line-height: 1.55;
       min-height: 100vh;
     }
-    main { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
+    main { max-width: 900px; margin: 0 auto; padding: 56px 24px 80px; }
     .pill {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
       background: rgba(48, 209, 88, 0.14); border: 1px solid rgba(48, 209, 88, 0.35);
@@ -36,10 +36,19 @@
       border-radius: 20px; padding: 24px; backdrop-filter: blur(18px);
     }
     .key-card { border-color: rgba(48, 209, 88, 0.42); background: rgba(48, 209, 88, 0.07); display: none; }
-    .key-box {
+    .key-row {
       margin-top: 12px; padding: 12px 14px; border-radius: 12px;
-      background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem;
+      background: rgba(0, 0, 0, 0.48); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .key-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .key-label { font-size: 0.84rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.06em; }
+    .copy-btn {
+      background: rgba(48, 209, 88, 0.18); color: var(--mint); border: 1px solid rgba(48, 209, 88, 0.4);
+      padding: 5px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .key-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
       word-break: break-all; color: var(--mint);
     }
     .dl-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
@@ -64,66 +73,62 @@
 </head>
 <body>
   <main>
-    <span class="pill">Order Confirmed &middot; Instant Mac Download</span>
+    <span class="pill">Order Confirmed &middot; Apple-Notarized Mac Download</span>
     <h1 id="headline">Your SpacePlant Mac Download Is Ready</h1>
-    <p class="sub" id="subtitle">Thank you for supporting independent native Apple Silicon software. Download your native macOS 15+ installer(s) below.</p>
+    <p class="sub" id="subtitle">Thank you for supporting independent native Apple Silicon software. All installers are Apple-Notarized and Developer-ID signed by SpacePlant Corporation.</p>
     <p class="receipt" id="receipt"></p>
 
     <section class="card key-card" id="licenseSection">
-      <h2 style="font-size: 1.15rem; font-weight: 800; color: var(--mint);">Your Offline Lifetime License Key</h2>
+      <h2 style="font-size: 1.15rem; font-weight: 800; color: var(--mint);">Your Offline Lifetime License Key(s)</h2>
       <p class="sub" id="licenseStatus" style="margin-top:6px; font-size:0.9rem;">Verifying your Stripe Checkout receipt for instant offline key issuance...</p>
       <div id="licenseKeys"></div>
     </section>
 
     <section class="card">
-      <h2 style="font-size: 1.15rem; font-weight: 800;">Direct macOS Apple Silicon Downloads</h2>
+      <h2 style="font-size: 1.15rem; font-weight: 800;">Direct Apple-Notarized macOS Downloads</h2>
       <div class="dl-list" id="downloads"></div>
     </section>
 
     <section class="card">
-      <h2 style="font-size: 1.15rem; font-weight: 800;">First-Launch Guide on macOS</h2>
+      <h2 style="font-size: 1.15rem; font-weight: 800;">First-Launch Activation Guide</h2>
       <ol class="steps">
-        <li>Open the downloaded <code>.dmg</code> (drag to <code>Applications</code>) or double-click a <code>.zip</code> archive to extract the native <code>.app</code> bundle.</li>
-        <li>If macOS prompts on first launch for a direct web download, <strong>Control-click (Right-click) &rarr; Open</strong>, then click <strong>Open</strong> once (or approve in <em>System Settings &rarr; Privacy &amp; Security</em>).</li>
-        <li>For <strong>FairwayForge Pro</strong> and <strong>PrismForge Studio</strong>, open the Pro License sheet in-app and paste your offline <code>FAIRWAY-...</code> or <code>PRISM-...</code> key.</li>
-        <li>Runs 100% offline with zero subscriptions. Bookmark this page or keep your Stripe email receipt for re-downloads anytime.</li>
+        <li>Open each Apple-Notarized <code>.dmg</code> and drag the native <code>.app</code> into your <code>Applications</code> folder.</li>
+        <li>Launch the app, open the Pro License sheet, and paste your matching offline lifetime key (<code>FAIRWAY-...</code>, <code>PRISM-...</code>, <code>LAUNCH-...</code>, <code>STAGE-...</code>, or <code>ARCH-...</code>).</li>
+        <li>Your license verifies 100% offline using cryptographic Ed25519 signatures—zero logins, zero cloud credits, zero recurring subscriptions forever.</li>
       </ol>
     </section>
 
-    <a class="back" href="../">&larr; Back to SpacePlant Storefront</a>
+    <a class="back" href="../">&larr; Back to SpacePlant Pro Storefront</a>
   </main>
 
   <script>
     const LICENSE_WORKER_URL = "https://spaceplant-direct-license.spaceplant-roadops.workers.dev";
-    const GAMES_FILES = [
-      { name: "Spill Sweep 3D v1.1", desc: "12 Wash Jobs · Soap Foam Pre-Soak · Game Center", file: "../downloads/SpillSweep3D_macOS_arm64_v1.1.zip" },
-      { name: "Precision Putt v1.1", desc: "25 Stages · 6 Earth & 0.165g Lunar Worlds · Game Center", file: "../downloads/PrecisionPutt_macOS_arm64_v1.1.zip" },
-      { name: "Matter Stack v1.0", desc: "8×8 Elemental Matter Block Puzzle", file: "../downloads/MatterStack_macOS_arm64_v1.0.zip" },
-      { name: "ChemBreak v1.0", desc: "8-Ante Synergy Roguelike Brick Breaker", file: "../downloads/ChemBreak_macOS_arm64_v1.0.zip" },
-      { name: "Hearth Window v1.0", desc: "Cozy Desktop Focus Sanctuary", file: "../downloads/HearthWindow_macOS_arm64_v1.0.zip" },
-      { name: "Dead Tape v1.0", desc: "Bonus Title · Co-Op Horror Haul", file: "../downloads/DeadTape_macOS_arm64_v1.0.zip" },
-      { name: "WreckCo 3D v1.0", desc: "Bonus Title · Slow-Motion Demolition Physics", file: "../downloads/WreckCo3D_macOS_arm64_v1.0.zip" },
-      { name: "Mayday Rescue v1.0", desc: "Bonus Title · North Atlantic Storm Heli Sim", file: "../downloads/StormRescue_macOS_arm64_v1.0.zip" }
-    ];
-    const FAIRWAY_FILE = { name: "FairwayForge Pro v1.0 (macOS .dmg)", desc: "Open Connect TCP Golf Simulator · 1m USGS LiDAR · Vision Swing Lab", file: "../downloads/FairwayForgePro-1.0.0-AppleSilicon.dmg" };
-    const PRISM_FILE = { name: "PrismForge Studio v1.1 (macOS .dmg)", desc: "4K Photo-to-PBR Material Forge · Custom .HDR IBL · 1s Turntables", file: "../downloads/PrismForgeStudio-1.1.0-AppleSilicon.dmg" };
+    const SEALED_CLAIMS_BASE = "https://spaceplantcorporationofficial.github.io/pro-claims/";
+    const PRO_FILES = {
+      launchreel: { name: "LaunchReel 3D v1.0 (Apple-Notarized .dmg)", desc: "3D MacBook & iPhone Launch Video & Storefront Kit Studio", file: "../downloads/LaunchReel3D-1.0.0-AppleSilicon.dmg" },
+      stagecast: { name: "StageCast Pro v1.0 (Apple-Notarized .dmg)", desc: "Zero-Green-Screen 3D Virtual Podcast & Keynote Broadcast Studio", file: "../downloads/StageCastPro-1.0.0-AppleSilicon.dmg" },
+      fairwayforge: { name: "FairwayForge Pro v1.1 (Apple-Notarized .dmg)", desc: "18 Championship Holes · Open Connect TCP Launch Monitors · 1m USGS LiDAR", file: "../downloads/FairwayForgePro-1.1.0-AppleSilicon.dmg" },
+      prismforge: { name: "PrismForge Studio v1.1 (Apple-Notarized .dmg)", desc: "4K Photo-to-PBR Material Forge · Custom .HDR IBL · 1s Turntables", file: "../downloads/PrismForgeStudio-1.1.0-AppleSilicon.dmg" },
+      archstudio: { name: "ArchStudio Pro v1.0 (Apple-Notarized .dmg)", desc: "Real-Time B2B Spatial Walkthrough & 4K Photo Finish Swapper", file: "../downloads/ArchStudioPro-1.0.0-AppleSilicon.dmg" }
+    };
 
     const CATALOG = {
-      fairwayforge_pro_19900: { title: "FairwayForge Pro — Lifetime Mac License", needsKey: true, files: [FAIRWAY_FILE] },
-      prismforge_pro_9900: { title: "PrismForge Studio v1.1 — Lifetime Mac License", needsKey: true, files: [PRISM_FILE] },
-      studio_all_access_24900: { title: "SpacePlant Complete Pro & Games Vault (10 Native Titles)", needsKey: true, files: [FAIRWAY_FILE, PRISM_FILE, ...GAMES_FILES] },
-      spillsweep3d_mac_399: { title: "Spill Sweep 3D v1.1 (macOS Apple Silicon)", files: [GAMES_FILES[0]] },
-      precisionputt_mac_399: { title: "Precision Putt v1.1 (macOS Apple Silicon)", files: [GAMES_FILES[1]] },
-      matterstack_mac_399: { title: "Matter Stack v1.0 (macOS Apple Silicon)", files: [GAMES_FILES[2]] },
-      chembreak_mac_499: { title: "ChemBreak v1.0 (macOS Apple Silicon)", files: [GAMES_FILES[3]] },
-      hearthwindow_mac_999: { title: "Hearth Window Lifetime (macOS Apple Silicon)", files: [GAMES_FILES[4]] },
-      complete_bundle_1999: { title: "Complete SpacePlant Mac Bundle (8 Native Titles)", files: GAMES_FILES }
+      launchreel_3d_12900: { title: "LaunchReel 3D — Lifetime Mac License", needsKey: true, files: [PRO_FILES.launchreel] },
+      stagecast_pro_14900: { title: "StageCast Pro — Lifetime Mac License", needsKey: true, files: [PRO_FILES.stagecast] },
+      fairwayforge_pro_19900: { title: "FairwayForge Pro v1.1 — Lifetime Mac License", needsKey: true, files: [PRO_FILES.fairwayforge] },
+      prismforge_pro_9900: { title: "PrismForge Studio v1.1 — Lifetime Mac License", needsKey: true, files: [PRO_FILES.prismforge] },
+      archstudio_pro_24900: { title: "ArchStudio Pro — Lifetime B2B Mac License", needsKey: true, files: [PRO_FILES.archstudio] },
+      studio_all_access_24900: {
+        title: "SpacePlant Complete 5-App Pro Suite Vault",
+        needsKey: true,
+        files: [PRO_FILES.launchreel, PRO_FILES.stagecast, PRO_FILES.fairwayforge, PRO_FILES.prismforge, PRO_FILES.archstudio]
+      }
     };
 
     const params = new URLSearchParams(window.location.search);
-    const sku = params.get("sku") || "complete_bundle_1999";
-    const sessionId = params.get("session_id");
-    const entry = CATALOG[sku] || CATALOG.complete_bundle_1999;
+    const sku = params.get("sku") || "studio_all_access_24900";
+    const sessionId = (params.get("session_id") || "").trim();
+    const entry = CATALOG[sku] || CATALOG.studio_all_access_24900;
 
     document.getElementById("headline").textContent = entry.title;
     if (sessionId) {
@@ -136,33 +141,95 @@
       row.className = "dl-row";
       row.innerHTML =
         '<div class="dl-meta"><strong>' + item.name + '</strong><span>' + item.desc + '</span></div>' +
-        '<a class="btn" href="' + item.file + '" download>Download</a>';
+        '<a class="btn" href="' + item.file + '" download>Download .dmg</a>';
       list.appendChild(row);
     });
 
-    if (entry.needsKey && sessionId && sessionId.startsWith("cs_")) {
-      const sec = document.getElementById("licenseSection");
+    function renderKeys(keys) {
       const status = document.getElementById("licenseStatus");
       const box = document.getElementById("licenseKeys");
-      sec.style.display = "block";
-      fetch(LICENSE_WORKER_URL + "/api/claim-license?session_id=" + encodeURIComponent(sessionId))
-        .then((r) => r.json())
-        .then((data) => {
-          if (data && data.ok && Array.isArray(data.keys) && data.keys.length > 0) {
-            status.textContent = "Copy your signed offline lifetime key(s) below and paste directly into the app's Pro License activation field:";
-            data.keys.forEach((k) => {
-              const div = document.createElement("div");
-              div.className = "key-box";
-              div.textContent = k.key;
-              box.appendChild(div);
-            });
-          } else {
-            status.textContent = "Your Stripe order is confirmed! Your installer is ready above, and your signed offline lifetime license key is delivered to your Stripe receipt email referencing Session ID " + sessionId + ".";
-          }
-        })
-        .catch(() => {
-          status.textContent = "Your Stripe order is confirmed! Your installer is ready above, and your signed offline lifetime license key is delivered to your Stripe receipt email referencing Session ID " + sessionId + ".";
+      box.innerHTML = "";
+      status.textContent = "Copy each signed offline lifetime key below and paste directly into the app's Pro License activation field:";
+      keys.forEach((k) => {
+        const wrap = document.createElement("div");
+        wrap.className = "key-row";
+        wrap.innerHTML =
+          '<div class="key-head"><span class="key-label">' + k.prefix + ' · ' + (k.edition || 'Pro Lifetime') + '</span>' +
+          '<button class="copy-btn" type="button">Copy Key</button></div>' +
+          '<div class="key-code"></div>';
+        wrap.querySelector(".key-code").textContent = k.key;
+        const btn = wrap.querySelector(".copy-btn");
+        btn.addEventListener("click", () => {
+          navigator.clipboard.writeText(k.key);
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy Key"; }, 1800);
         });
+        box.appendChild(wrap);
+      });
+    }
+
+    async function sha256Bytes(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return new Uint8Array(buf);
+    }
+
+    function toHex(bytes) {
+      return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function fromB64(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function trySealedClaim(sid) {
+      const cid = toHex(await sha256Bytes("spaceplant-pro-claim-id:" + sid)).slice(0, 40);
+      const resp = await fetch(SEALED_CLAIMS_BASE + cid + ".json?t=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) return null;
+      const blob = await resp.json();
+      const keyBytes = await sha256Bytes("spaceplant-pro-claim-key:" + sid);
+      const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["decrypt"]);
+      const ptBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: fromB64(blob.iv), additionalData: new TextEncoder().encode(sid) },
+        cryptoKey,
+        fromB64(blob.data)
+      );
+      const parsed = JSON.parse(new TextDecoder().decode(ptBuf));
+      return (parsed && parsed.ok && Array.isArray(parsed.keys) && parsed.keys.length > 0) ? parsed.keys : null;
+    }
+
+    async function claimFlow(sid) {
+      const sec = document.getElementById("licenseSection");
+      const status = document.getElementById("licenseStatus");
+      sec.style.display = "block";
+      try {
+        const wr = await fetch(LICENSE_WORKER_URL + "/api/claim-license?session_id=" + encodeURIComponent(sid));
+        const wd = await wr.json();
+        if (wd && wd.ok && Array.isArray(wd.keys) && wd.keys.length > 0) {
+          renderKeys(wd.keys);
+          return;
+        }
+      } catch (_) {}
+
+      // Zero-cloud-secret sealed claim polling (auto-signed locally within ~60s)
+      for (let attempt = 1; attempt <= 24; attempt++) {
+        try {
+          const keys = await trySealedClaim(sid);
+          if (keys) {
+            renderKeys(keys);
+            return;
+          }
+        } catch (_) {}
+        status.textContent = "Order confirmed! Minting & sealing your signed offline lifetime key(s) automatically (attempt " + attempt + "/24 — usually ready within 30–60s). You can download your notarized installer(s) below while this updates...";
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+      status.textContent = "Your order is confirmed! Keep this page bookmarked and refresh in a minute, or reference Stripe Session ID " + sid + " for re-delivery anytime.";
+    }
+
+    if (entry.needsKey && sessionId.startsWith("cs_")) {
+      claimFlow(sessionId);
     }
   </script>
 </body>

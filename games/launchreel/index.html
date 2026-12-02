@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaunchReel 3D — 3D Device & Product Launch Video Studio for Apple Silicon | SpacePlant</title>
+  <meta name="description" content="Drop a screenshot onto native 3D MacBook Pro, iPhone 17 Pro Titanium, iPad Pro OLED, or luxury packaging rigs. Export a 16:9 1080p trailer, a 9:16 TikTok/Reels cut with adaptive music, and a 2880×1800 hero PNG—100% locally on your Mac." />
+  <meta property="og:title" content="LaunchReel 3D ($129 Once) — 3D Device & Product Launch Video Studio for Apple Silicon" />
+  <meta property="og:description" content="Drop a screenshot onto native 3D MacBook Pro, iPhone 17 Pro Titanium, iPad Pro OLED, or luxury packaging rigs. Export a 16:9 1080p trailer, a 9:16 TikTok/Reels cut with adaptive music, and a 2880×1800 hero PNG—100% locally on your Mac." />
+  <meta property="og:image" content="https://spaceplant-pro-store.pages.dev/assets/LaunchReel3D_UI.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #9aa4b8;
+      --a1: #5ac8fa;
+      --a2: #7b61ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #16233d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    nav {
+      max-width: 1180px; margin: 0 auto; padding: 22px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .nav-brand { color: var(--text); text-decoration: none; font-weight: 800; font-size: 0.96rem; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .nav-link:hover { color: var(--text); }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 90px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--a1); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero { text-align: center; max-width: 880px; margin: 16px auto 34px; }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.45rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 16px; }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin-top: 16px; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--a1), var(--a2)); color: #06080d;
+      padding: 15px 28px; border-radius: 999px; font-weight: 800; font-size: 0.98rem; text-decoration: none;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border);
+      padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 0.96rem; text-decoration: none;
+    }
+    .media-frame {
+      border-radius: 24px; overflow: hidden; border: 1px solid var(--border);
+      background: #0b0f18; box-shadow: 0 30px 80px rgba(0,0,0,0.55); aspect-ratio: 16 / 10;
+    }
+    .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 28px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.65rem; font-weight: 800; color: var(--a1); }
+    .stat span { color: var(--muted); font-size: 0.86rem; }
+    section.block { margin-top: 56px; }
+    h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .feat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .feat h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 8px; }
+    .feat p { color: var(--muted); font-size: 0.92rem; }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    tr.win { background: rgba(48, 209, 88, 0.10); }
+    tr.win td:first-child { color: var(--a1); font-weight: 800; }
+    .bottom-cta {
+      margin-top: 56px; padding: 34px; border-radius: 24px; text-align: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+    }
+    footer { text-align: center; padding: 34px 24px; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--a1); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-brand" href="../">&larr; SpacePlant Pro Suite</a>
+    <div class="nav-links">
+      <a class="nav-link" href="../launchreel/">LaunchReel 3D</a>
+      <a class="nav-link" href="../stagecast/">StageCast Pro</a>
+      <a class="nav-link" href="../fairwayforge/">FairwayForge Pro</a>
+      <a class="nav-link" href="../prismforge/">PrismForge Studio</a>
+      <a class="nav-link" href="../archstudio/">ArchStudio Pro</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <span class="pill">1-Click Product Hunt & App Store Launch Kit · 1.93s Export</span>
+      <h1>Turn Any App Screenshot Into a 3D Keynote Launch Trailer in 2 Seconds.</h1>
+      <p>Drop a screenshot onto native 3D MacBook Pro, iPhone 17 Pro Titanium, iPad Pro OLED, or luxury packaging rigs. Export a 16:9 1080p trailer, a 9:16 TikTok/Reels cut with adaptive music, and a 2880×1800 hero PNG—100% locally on your Mac.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://buy.stripe.com/6oU7sMgzU4BY4CUd7e7ok2G">Buy Lifetime License — $129 Once</a>
+        <a class="btn-secondary" href="../downloads/LaunchReel3D-1.0.0-AppleSilicon.dmg" download>Download Free Mac Preview (.dmg)</a>
+      </div>
+    </div>
+
+    <div class="media-frame">
+      <video autoplay loop muted playsinline controls poster="../assets/LaunchReel3D_UI.png">
+        <source src="../assets/web_launchreel_preview.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>1.93 s</strong><span>Full 16:9 + 9:16 + 2880px Kit Export</span></div>
+      <div class="stat"><strong>6 Rigs</strong><span>MacBook, iPhone 17 Pro, iPad & Packaging</span></div>
+      <div class="stat"><strong>120 FPS</strong><span>Real-Time Interactive Drag-Orbit</span></div>
+      <div class="stat"><strong>$0/mo</strong><span>Zero Render Credits or Watermarks</span></div>
+    </div>
+
+    <section class="block">
+      <h2>Built Native for Apple Silicon Speed</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>Dual Ecosystem Hero Rig</h3><p>Showcase your Mac and iPhone app side-by-side with automatic portrait aspect-fill UV cropping and Dynamic Island glass framing.</p></div>
+        <div class="feat"><h3>5 Spring Camera Choreographies</h3><p>Keynote Swoop, 360° Orbit, Macro Glass Tilt, Studio Hover, and Spring Snap Hook—all previewable live at 120 FPS.</p></div>
+        <div class="feat"><h3>1-Click Complete Launch Kit</h3><p>One button writes your 16:9 Product Hunt video, 9:16 Reels/Shorts vertical video (with music), and 2880×1800 Mac App Store hero PNG.</p></div>
+        <div class="feat"><h3>Drag-and-Drop Artwork</h3><p>Drop any PNG, JPEG, or HEIC straight onto the viewport to instantly project it onto glossy Retina displays.</p></div>
+        <div class="feat"><h3>5 Studio Lighting Backdrops</h3><p>Switch instantly between Obsidian Cyan, Keynote Sunset, Apple Silver, Emerald Studio, and Royal Violet.</p></div>
+        <div class="feat"><h3>Offline Lifetime Ownership</h3><p>Developer-ID signed native macOS Apple Silicon app. No account required, no cloud uploads of unreleased apps.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Replace 3 Subscriptions With One Native Mac App</h2>
+      <table>
+        <thead>
+          <tr><th>Solution</th><th>Pricing</th><th>Platform / Speed</th><th>Ownership &amp; Workflow</th></tr>
+        </thead>
+        <tbody>
+          <tr class="win"><td>LaunchReel 3D (SpacePlant)</td><td>$129 once</td><td>1.93s local GPU</td><td>Unlimited 1080p MP4 + Hero PNG</td></tr>
+          <tr class=""><td>Rotato Pro + Render Cloud</td><td>$59–$108 / yr</td><td>Slow CPU / cloud queue</td><td>Single device focus</td></tr>
+          <tr class=""><td>Screen Studio + Jitter Pro</td><td>$336 / yr</td><td>Cloud + 2D only</td><td>No real 3D MacBook/iPhone rigs</td></tr>
+          <tr class=""><td>Freelance 3D Launch Agency</td><td>$2,500+ / launch</td><td>7–14 days</td><td>Paid again for every app update</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bottom-cta">
+      <span class="pill">Developer-ID Signed &middot; Offline Lifetime License</span>
+      <h2 style="margin-top: 14px;">Try LaunchReel 3D Free on Your Mac Right Now</h2>
+      <p style="color: var(--muted); max-width: 640px; margin: 10px auto 0;">Download the signed Apple Silicon installer in seconds. Zero account creation, zero credit card required to preview—then unlock lifetime access forever.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://buy.stripe.com/6oU7sMgzU4BY4CUd7e7ok2G">Buy Lifetime License — $129 Once</a>
+        <a class="btn-secondary" href="../downloads/LaunchReel3D-1.0.0-AppleSilicon.dmg" download>Download Free Preview (.dmg)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SpacePlant Corporation &middot; Native macOS Apple Silicon Software &middot; <a href="../">View All 5 Pro Studio Apps &amp; Complete $249 Vault</a>
+  </footer>
+</body>
+</html>
