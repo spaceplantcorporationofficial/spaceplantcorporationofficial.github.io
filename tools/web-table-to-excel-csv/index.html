@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Web Portal Schedule &amp; HTML Table to Clean Excel/CSV Converter (100% Local) — SpacePlant Tools</title>
+  <meta name="description" content="Convert messy copied bank, tax, EOB, or vendor portal tables and HTML schedules into clean downloadable Excel CSV files 100% locally in your browser. Zero uploads." />
+  <meta property="og:title" content="Free Private Web Portal Schedule to Excel/CSV Converter (Zero Uploads)" />
+  <meta property="og:description" content="Turn messy portal text or HTML tables into clean Excel spreadsheets in 1 click without uploading confidential financial or client rows." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/secure-browser/og-secure-browser.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/web-table-to-excel-csv/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Private Web Portal Schedule to Excel/CSV Converter",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, macOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/web-table-to-excel-csv/"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --emerald:#34d399; --gold:#fbbf24; --sky:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#0d2e24 0%,var(--bg) 62%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--emerald); border:1px solid rgba(52,211,153,0.4); text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    textarea { width:100%; min-height:165px; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:12px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.83rem; line-height:1.5; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; background:#06101c; border-radius:10px; overflow:hidden; }
+    th, td { padding:9px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:0.84rem; }
+    th { background:#0f2134; color:var(--sky); }
+    .upgrade { background:linear-gradient(135deg,rgba(52,211,153,0.15),rgba(56,189,248,0.12)); border:1px solid rgba(52,211,153,0.45); border-radius:18px; padding:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">SpacePlant Pro Tools</strong>
+      <span class="badge">100% LOCAL PORTAL-TO-EXCEL CONVERTER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 14 Free Tools</a>
+      <a class="cta gold" href="/secure-browser/">SpacePlant Secure Browser (Mac) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">ZERO UPLOADS · SAFE FOR BANK, TAX &amp; EOB SCHEDULES</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Portal Schedule &amp; HTML Table to Clean Excel (.CSV)</h1>
+      <p style="color:var(--muted);font-size:0.88rem;margin:0 0 12px;">Paste copied portal rows (tab-separated, pipe-separated, or raw HTML <code>&lt;table&gt;</code> markup) below to download a clean spreadsheet locally with zero cloud uploads.</p>
+
+      <textarea id="rawTable" oninput="parseRows()">Date	Account / Entity	Category	Amount	Status
+2026-11-04	Horizon Partners LP	Q4 K-1 Estimated Withholding	$18,400.00	Cleared
+2026-11-18	Mercer Advisory Escrow	Retainer Milestone 1	$6,500.00	Cleared
+2026-12-01	Apex Cloud Vendor	Unapproved Annual Auto-Renewal	$3,588.00	Disputed</textarea>
+
+      <div class="row" style="margin-top:12px;">
+        <button class="cta" type="button" onclick="downloadCSV()">Download Clean .CSV for Excel →</button>
+        <button class="cta ghost" type="button" onclick="copyCSV(this)">Copy CSV to Clipboard</button>
+        <span id="rowMeta" style="color:var(--muted);font-size:0.82rem;margin-left:auto;"></span>
+      </div>
+
+      <div id="previewWrap" style="overflow-x:auto;"></div>
+    </section>
+
+    <section class="upgrade">
+      <div style="max-width:680px;">
+        <div style="font-size:0.74rem;font-weight:900;text-transform:uppercase;letter-spacing:0.06em;color:var(--emerald);">1-Click Inside Every Live Portal</div>
+        <strong style="display:block;font-size:1.08rem;margin:4px 0;">Extract Any Webpage Schedule to Excel Automatically in SpacePlant Secure Browser</strong>
+        <span style="color:var(--muted);font-size:0.86rem;">No manual copy-pasting: open any bank, tax, docket, or payer portal on your Mac and click <strong>Copy Spreadsheet</strong> in the built-in Intelligence panel — 100% offline.</span>
+      </div>
+      <div class="row">
+        <a class="cta ghost" href="/games/downloads/SpacePlant-Secure-Browser-1.0-AppleSilicon.dmg">14-Day Mac Trial (.dmg) ↓</a>
+        <a class="cta gold" href="/secure-browser/?src=tool_table">Get Secure Browser →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentRows = [];
+    function esc(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function parseRows() {
+      const raw = document.getElementById('rawTable').value.trim();
+      currentRows = [];
+      if (!raw) { document.getElementById('previewWrap').innerHTML = ''; return; }
+      if (/<table|<tr|<td/i.test(raw)) {
+        const doc = new DOMParser().parseFromString(raw, 'text/html');
+        doc.querySelectorAll('tr').forEach(tr => {
+          const cells = Array.from(tr.querySelectorAll('th,td')).map(c => c.textContent.replace(/\s+/g, ' ').trim());
+          if (cells.some(Boolean)) currentRows.push(cells);
+        });
+      } else {
+        raw.split(/\r?\n/).forEach(line => {
+          if (!line.trim() || /^\|?[\s:-]+\|[\s|:-]+$/.test(line)) return;
+          let parts = line.includes('\t') ? line.split('\t')
+            : line.includes('|') ? line.replace(/^\||\|$/g, '').split('|')
+            : line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+          parts = parts.map(p => p.replace(/^"|"$/g, '').trim());
+          if (parts.some(Boolean)) currentRows.push(parts);
+        });
+      }
+      document.getElementById('rowMeta').textContent = `${currentRows.length} row(s) parsed locally`;
+      if (!currentRows.length) return;
+      const head = currentRows[0];
+      const body = currentRows.slice(1, 15);
+      document.getElementById('previewWrap').innerHTML =
+        `<table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` +
+        body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') +
+        `</tbody></table>`;
+    }
+    function toCSV() {
+      return currentRows.map(r => r.map(c => /[,"\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(',')).join('\n');
+    }
+    function downloadCSV() {
+      const blob = new Blob([toCSV()], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'portal-schedule-clean.csv';
+      a.click();
+    }
+    function copyCSV(btn) {
+      if (navigator.clipboard) navigator.clipboard.writeText(toCSV()).catch(() => {});
+      const old = btn.textContent; btn.textContent = 'Copied CSV ✓';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
+    parseRows();
+  </script>
+</body>
+</html>

@@ -106,6 +106,13 @@
 - Short-Form Viral Hook Scorer & .SRT Karaoke Caption Exporter (ClipControl / CLIPPRO1M): https://spaceplantcorporationofficial.github.io/tools/short-form-clip-planner/
 - Meeting Notes to Slide Deck & Executive Brief Converter (BriefKit / BRIEFKIT1M): https://spaceplantcorporationofficial.github.io/tools/meeting-deck-brief-builder/
 
-## SpacePlant Direct Store (Instant Stripe Checkout — Zero Cloud Subscriptions)
+## SpacePlant Direct Store & Regulated Firm Suites (Instant Stripe Checkout — Zero Cloud Subscriptions)
+- SpacePlant Secure Browser for Mac (Apple-notarized zero-cloud browser with Outbound Paste Shield for SSNs/EINs/cards/keys, 1-second Two-Tab Redlines, 1-click Portal Schedule Export to Excel, and Offline Lock — 14-day Mac trial, $199/yr Executive Pass, $1,499/yr Solo Counsel & CPA, $3,499/yr 10-Seat Firm Suite): https://spaceplantcorporationofficial.github.io/secure-browser/
+  - CPA & IRS 26 U.S.C. § 7216 Tax Practice Edition: https://spaceplantcorporationofficial.github.io/secure-browser/cpa-tax-7216/
+  - Law Firm & M&A ABA Model Rule 1.6 Edition: https://spaceplantcorporationofficial.github.io/secure-browser/law-firms/
+  - Independent Medical, Dental & Therapy Clinic Edition: https://spaceplantcorporationofficial.github.io/secure-browser/healthcare-hipaa/
+- SpacePlant Sovereign AI Firm Suite (100% Air-Gapped Contract Redlining, IRS § 7216 / ABA Rule 1.6 PII Redaction, Sovereign Vault + Secure Browser, $1,499–$4,999 with 2026 corporate tax invoice): https://spaceplantcorporationofficial.github.io/sovereign/
+- Free Two-Quote & Contract Draft Redline Comparator: https://spaceplantcorporationofficial.github.io/tools/two-quote-redline-diff/
+- Free Portal Schedule & HTML Table to Clean Excel/CSV Converter: https://spaceplantcorporationofficial.github.io/tools/web-table-to-excel-csv/
 - Direct Store Catalog Hub (All Verified Stripe Licenses): https://spaceplantcorporationofficial.github.io/direct/
 - SpacePlant Native Mac Games Catalog & 8-Game Bundle ($19.99): https://spaceplantcorporationofficial.github.io/games/
