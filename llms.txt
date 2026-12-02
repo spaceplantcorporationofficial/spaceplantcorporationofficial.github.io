@@ -65,6 +65,7 @@
 - PackShot 3D (Free Shopify AR USDZ/GLB Validator, $149 Offline Mac Studio, $499 48-Hr 4K Commercial + AR): https://spaceplantcorporationofficial.github.io/packshot3d/
 - AirGap Vault Pro (Free Local PII Redactor, $199/yr 100% Airplane-Mode Legal/CPA Document AI): https://spaceplantcorporationofficial.github.io/airgap-vault/
 - FieldSite 3D Closer (Free 60-Second Deck Bid Builder & Proposal PDF, $199/yr iPad 3D Closer): https://spaceplantcorporationofficial.github.io/deckcloser/
+- FlowVerify (Free Local UX / WCAG Accessibility Contrast & Flow Auditor, $39 Indie / $99 Team Mac Studio): https://spaceplantcorporationofficial.github.io/flowverify/
 - Interactive 3D Math Skill Galaxy (20 Branches & FIRe 2.0): https://spaceplantcorporationofficial.github.io/math-academy/skill-galaxy/
 
 ## Dedicated Free Browser Math Tools (v23.0 — 10 Interactive Tools)
@@ -91,7 +92,7 @@
 - Claim 1 Month Free Pro across 13 live SpacePlant iOS & Mac apps: https://spaceplantcorporationofficial.github.io/offers/
 
 ## Free Live-App Pro Business & Maker Web Calculators (100% Client-Side, Zero Login)
-- Pro Calculators Directory (6 Tools): https://spaceplantcorporationofficial.github.io/tools/
+- Pro Calculators Directory (12 Tools): https://spaceplantcorporationofficial.github.io/tools/
 - Contract Red-Flag Scanner & Lease Trap Checker (LegalBookPro / LEGALPRO1M): https://spaceplantcorporationofficial.github.io/tools/contract-red-flag-scanner/
 - Plywood Cut-List 2D Sheet Optimizer & Saw Kerf Diagram (TrimLedger $7.99): https://spaceplantcorporationofficial.github.io/tools/plywood-cut-list-optimizer/
 - Multi-Marketplace Reseller Profit & Fee Calculator — eBay, Poshmark, Mercari, Depop, Whatnot (SellerExtreme / SELLERPRO1M): https://spaceplantcorporationofficial.github.io/tools/reseller-profit-calculator/
