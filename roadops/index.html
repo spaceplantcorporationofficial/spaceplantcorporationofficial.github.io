@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoadOps: Freight &amp; Rate AI — Owner-Operator Dispatch &amp; True Net RPM Board</title>
+  <meta name="description" content="Paste any broker text for instant deadhead-adjusted net RPM, exact counter-offer math, hands-free cab dispatch, Vision OCR rate-con audits, and settlement PDFs — 100% offline in rural dead zones." />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/roadops/" />
+  <meta name="apple-itunes-app" content="app-id=6765711326, app-argument=https://spaceplantcorporationofficial.github.io/roadops/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SpacePlant Corporation" />
+  <meta property="og:title" content="RoadOps 2.3: Freight &amp; Rate AI for Owner-Operators" />
+  <meta property="og:description" content="Instant broker-text load parser, true fuel + deadhead + factoring + maintenance net-profit engine, hands-free cab dispatch, and 1-tap settlement PDFs — 100% private &amp; offline." />
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/roadops/" />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/roadops/shots/01.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RoadOps 2.3: Freight &amp; Rate AI for Owner-Operators" />
+  <meta name="twitter:description" content="Know in 2 seconds whether a load is BOOK IT, NEGOTIATE, or PASS — 100% offline on iPhone &amp; iPad." />
+  <meta name="twitter:image" content="https://spaceplantcorporationofficial.github.io/roadops/shots/01.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RoadOps: Freight & Rate AI",
+    "operatingSystem": "iOS, iPadOS",
+    "applicationCategory": "BusinessApplication",
+    "softwareVersion": "2.3",
+    "url": "https://spaceplantcorporationofficial.github.io/roadops/",
+    "downloadUrl": "https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SpacePlant Corporation"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b11;
+      --surface: #0e1621;
+      --surface-2: #141f2e;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f7fb;
+      --muted: #9aa7b8;
+      --emerald: #22c997;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 14% 0%, rgba(245, 158, 11, 0.16), transparent 44%),
+        radial-gradient(circle at 86% 12%, rgba(34, 201, 151, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 88px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding-bottom: 22px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+    .brand strong { font-size: 1.08rem; letter-spacing: -0.02em; display: block; }
+    .brand span { font-size: 0.8rem; color: var(--muted); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; transition: transform .16s ease, opacity .16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: var(--amber); color: #140d02; }
+    .btn-emerald { background: var(--emerald); color: #05130f; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .hero { text-align: center; padding: 60px 10px 42px; max-width: 840px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.34);
+      color: var(--amber); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.35rem, 5.4vw, 4.05rem); font-weight: 850; letter-spacing: -0.035em;
+      line-height: 1.06; margin: 20px 0 18px;
+    }
+    .hero p { font-size: 1.12rem; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .proof-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px;
+      margin: 42px 0 54px;
+    }
+    .proof-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; text-align: center;
+    }
+    .proof-card strong { display: block; font-size: 1.48rem; font-weight: 850; color: #fff; }
+    .proof-card span { font-size: 0.84rem; color: var(--muted); }
+    .section-head { margin-bottom: 22px; }
+    .section-head .kicker {
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber);
+    }
+    .section-head h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); letter-spacing: -0.025em; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 58px; }
+    .feature {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px;
+    }
+    .feature .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      background: rgba(245, 158, 11, 0.14); color: var(--amber);
+    }
+    .feature .tag.teal { background: rgba(34, 201, 151, 0.14); color: var(--emerald); }
+    .feature .tag.sky { background: rgba(56, 189, 248, 0.14); color: var(--sky); }
+    .feature h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .feature p { font-size: 0.94rem; color: var(--muted); }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 62px;
+    }
+    .shot {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 52px;
+    }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .plan.featured { border-color: rgba(245, 158, 11, 0.55); background: linear-gradient(180deg, rgba(245,158,11,0.10), var(--surface)); }
+    .plan .price { font-size: 1.85rem; font-weight: 850; letter-spacing: -0.03em; }
+    .plan .sub { font-size: 0.84rem; color: var(--muted); }
+    .banner {
+      background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(34,201,151,0.12));
+      border: 1px solid rgba(245,158,11,0.38); border-radius: 24px; padding: 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+      margin-bottom: 48px;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.86rem;
+    }
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <img src="./icon.png" alt="RoadOps icon" />
+        <div>
+          <strong>RoadOps: Freight &amp; Rate AI</strong>
+          <span>v2.3 Live on iPhone &amp; iPad · SpacePlant</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="/tools/trucking-rate-per-mile/">Free RPM Calculator</a>
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91" target="_blank" rel="noopener">Download Free on iOS</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">RoadOps 2.3 · Live Worldwide on the App Store</span>
+      <h1>Know Your True Net RPM Before You Say Yes to a Broker.</h1>
+      <p>Paste any messy broker text or scan a Rate Confirmation for instant deadhead-adjusted net profit, exact counter-offer scripts, detention protection, and load-to-cash settlement PDFs — 100% private and offline in rural dead zones.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91" target="_blank" rel="noopener">Get RoadOps 2.3 — Net RPM Board →</a>
+        <a class="btn btn-emerald" href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=cdb3a53d-077b-40b0-8f65-e951fea68471" target="_blank" rel="noopener">Hands-Free Cab Dispatch</a>
+        <a class="btn btn-ghost" href="/tools/trucking-rate-per-mile/">Try Free Web Calculator</a>
+      </div>
+    </section>
+
+    <section class="proof-strip">
+      <div class="proof-card">
+        <strong>2 Seconds</strong>
+        <span>BOOK IT / NEGOTIATE / PASS verdict</span>
+      </div>
+      <div class="proof-card">
+        <strong>100% Offline</strong>
+        <span>Zero cloud dependency in dead zones</span>
+      </div>
+      <div class="proof-card">
+        <strong>All-In Math</strong>
+        <span>Deadhead, diesel, factoring &amp; maint</span>
+      </div>
+      <div class="proof-card">
+        <strong>1-Tap PDFs</strong>
+        <span>Clean A/R settlements &amp; detention logs</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">Inside RoadOps 2.3</div>
+        <h2>Built for Owner-Operators &amp; Small Fleets</h2>
+      </div>
+      <div class="gallery">
+        <div class="shot"><img src="./shots/01.jpg" alt="RoadOps True Net RPM Board" loading="lazy" /></div>
+        <div class="shot"><img src="./shots/02.jpg" alt="RoadOps Broker Text Parser and Counter-Offer" loading="lazy" /></div>
+        <div class="shot"><img src="./shots/03.jpg" alt="RoadOps Cab Dispatch and Rate-Con Scanner" loading="lazy" /></div>
+        <div class="shot"><img src="./shots/04.jpg" alt="RoadOps Accounts Receivable and Settlement PDFs" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">Core Capabilities</div>
+        <h2>Stop Running Your Truck Out of Notes &amp; Your Camera Roll</h2>
+      </div>
+      <div class="grid">
+        <article class="feature">
+          <span class="tag">Load Parser</span>
+          <h3>Instant Broker-Text Extraction</h3>
+          <p>Paste any broker SMS or email to pull origin, destination, loaded miles, deadhead miles, weight, and gross rate automatically — with an instant BOOK IT, NEGOTIATE, or PASS call.</p>
+        </article>
+        <article class="feature">
+          <span class="tag teal">True Economics</span>
+          <h3>Real Rig Cost-Per-Mile Engine</h3>
+          <p>Models your truck's real MPG, diesel pump price, factoring fee %, maintenance reserve per mile, and billable detention pay so unpaid deadhead never hides a losing load.</p>
+        </article>
+        <article class="feature">
+          <span class="tag sky">Cab Ready</span>
+          <h3>Hands-Free Cab Dispatch &amp; Rate-Con OCR</h3>
+          <p>Scan Rate Confirmations for missing detention ($75/hr after 2 free hours), TONU ($250 min), and lumper reimbursement clauses — plus copy ready-to-send broker counter scripts.</p>
+        </article>
+        <article class="feature">
+          <span class="tag">Load to Cash</span>
+          <h3>A/R Dispatch Board &amp; Settlement PDFs</h3>
+          <p>Track every load from Quoted → Dispatched → Delivered → Paid, log detention timers offline, and export clean 1-tap settlement PDFs for your records or factoring packet.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div style="max-width:660px;">
+        <strong style="font-size:1.18rem;display:block;margin-bottom:6px;">Run Your Next Load Through Our Free Browser Calculators</strong>
+        <p style="color:var(--muted);font-size:0.94rem;">No login required. Check true all-in RPM, deadhead drag, and broker counter-offer scripts in seconds right in your browser, or claim 1 Month Free Pro inside RoadOps with code <code>ROADOPS1M</code>.</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="/tools/trucking-rate-per-mile/">All-In RPM Calculator</a>
+        <a class="btn btn-ghost" href="https://spaceplantcorporationofficial.github.io/legalbookpro-web/tools/freight-rate-con-cpm-calculator/">Rate-Con CPM Tool</a>
+        <a class="btn btn-emerald" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765711326&code=ROADOPS1M" target="_blank" rel="noopener">Redeem ROADOPS1M →</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="kicker">Transparent Pricing</div>
+        <h2>Start Free — Upgrade When One Counter-Offer Pays for the Year</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan">
+          <div>
+            <strong>Free Download</strong>
+            <div class="price">$0</div>
+            <p class="sub">Start evaluating loads offline on iPhone &amp; iPad right away.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91" target="_blank" rel="noopener">Download Free</a>
+        </div>
+        <div class="plan">
+          <div>
+            <strong>Freight Week Pass</strong>
+            <div class="price">$9.99<span style="font-size:0.9rem;color:var(--muted);">/wk</span></div>
+            <p class="sub">Full Pro dispatch &amp; counter-offer power for a busy spot-market week.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91" target="_blank" rel="noopener">View on App Store</a>
+        </div>
+        <div class="plan">
+          <div>
+            <strong>RoadOps Pro Monthly</strong>
+            <div class="price">$24.99<span style="font-size:0.9rem;color:var(--muted);">/mo</span></div>
+            <p class="sub">Unlimited rate-con scans, AI negotiations, A/R board &amp; settlement PDFs.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91" target="_blank" rel="noopener">View on App Store</a>
+        </div>
+        <div class="plan featured">
+          <div>
+            <strong>RoadOps Pro Lifetime</strong>
+            <div class="price">$149.99</div>
+            <p class="sub">One-time unlock (less than annual $199.99/yr). Zero recurring fees.</p>
+          </div>
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91" target="_blank" rel="noopener">Unlock Lifetime →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 SpacePlant Corporation · RoadOps: Freight &amp; Rate AI (iOS &amp; iPadOS)</span>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="/">SpacePlant Home</a>
+        <a href="/tools/trucking-rate-per-mile/">RPM Calculator</a>
+        <a href="https://spaceplantcorporationofficial.github.io/legalbookpro-web/tools/freight-rate-con-cpm-calculator/">Rate-Con CPM Tool</a>
+        <a href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91" target="_blank" rel="noopener">App Store</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
