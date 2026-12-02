@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firm Deployment Ready — SpacePlant Sovereign AI Installer &amp; Compliance Certificate</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    :root { --bg:#060911; --surface:#0c1424; --border:rgba(255,255,255,0.14); --gold:#f5b841; --green:#34d399; --sky:#60a5fa; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:44px 20px 80px; }
+    main { max-width:880px; margin:0 auto; }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(52,211,153,0.15); border:1px solid rgba(52,211,153,0.4); color:var(--green); font-size:0.75rem; font-weight:850; text-transform:uppercase; letter-spacing:0.07em; }
+    h1 { font-size:clamp(1.85rem,3.6vw,2.55rem); font-weight:860; margin:12px 0 6px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px; margin-top:20px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:12px; font-weight:800; font-size:0.9rem; text-decoration:none; border:1px solid var(--border); cursor:pointer; }
+    .btn-gold { background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#090d16; border:none; }
+    .btn-ghost { background:rgba(255,255,255,0.06); color:var(--text); }
+    input { background:#060a12; border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:10px; font-size:0.9rem; width:100%; }
+    .cert { background:#080e1a; border:1px solid rgba(245,184,65,0.45); border-radius:16px; padding:24px; margin-top:16px; }
+    @media print {
+      body { background:#fff; color:#111; padding:0; }
+      .no-print { display:none !important; }
+      .card, .cert { background:#fff; border:2px solid #222; color:#111; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="no-print">
+      <span class="pill">Order Confirmed · Developer-ID Signed Binary Ready</span>
+      <h1 id="tierTitle">Your SpacePlant Sovereign AI Suite Is Ready</h1>
+      <p style="color:var(--muted);font-size:0.96rem;">Your itemized 2026 Stripe Tax Invoice has been dispatched to your billing email. Download your signed Apple Silicon macOS installer and print your IT Governance Certificate below.</p>
+    </div>
+
+    <section class="card no-print">
+      <h2 style="font-size:1.18rem;margin-bottom:12px;">1. Download Signed Closed-Source Apple Silicon Suite</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:16px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;">
+        <div>
+          <strong style="display:block;font-size:1.02rem;">MindStruct Sovereign Vault v20.1 (macOS Apple Silicon .dmg)</strong>
+          <span style="font-size:0.84rem;color:var(--muted);">Signed by Developer ID: SpacePlant Corporation (4XWCC93XDL) · Hardened Runtime · 100% Offline</span>
+        </div>
+        <a class="btn btn-gold" href="/games/downloads/MindStruct-Sovereign-20.1-AppleSilicon.dmg">Download macOS .dmg (5.6 MB) →</a>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+        <a class="btn btn-ghost" href="https://apps.apple.com/us/app/legalbookpro/id6746773550" target="_blank" rel="noopener">Companion: LegalBookPro for iPad/iPhone →</a>
+        <a class="btn btn-ghost" href="/airgap-vault/#redactor">Browser Air-Gap PII Redactor →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="no-print" style="margin-bottom:14px;">
+        <h2 style="font-size:1.18rem;margin-bottom:6px;">2. Firm Air-Gap Compliance &amp; 2026 Software License Certificate</h2>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">Enter your firm or practice name below and click <strong>Print / Save PDF Certificate</strong> for your compliance binder and accounting records:</p>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:10px;">
+          <input id="firmNameInput" placeholder="e.g. Mercer &amp; Sterling LLP / Horizon Tax Advisors CPA" oninput="syncFirm()" />
+          <button class="btn btn-gold" type="button" onclick="window.print()">Print / Save PDF Certificate</button>
+        </div>
+      </div>
+
+      <div class="cert">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px;">
+          <div>
+            <strong style="font-size:1.08rem;">SPACEPLANT CORPORATION — ZERO-EGRESS ARCHITECTURE ATTESTATION</strong>
+            <div style="font-size:0.8rem;color:var(--muted);">5490 Brookhaven Court, Waterford, MI 48327 · Developer Team ID: 4XWCC93XDL</div>
+          </div>
+          <div style="text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.8rem;">
+            <div id="certDate"></div>
+            <div id="certSession"></div>
+          </div>
+        </div>
+        <p style="font-size:0.9rem;margin-bottom:10px;"><strong>Licensed Entity:</strong> <span id="certFirm">Authorized Licensee</span></p>
+        <p style="font-size:0.9rem;margin-bottom:10px;"><strong>License Tier:</strong> <span id="certTier">SpacePlant Sovereign Air-Gapped AI Suite</span></p>
+        <p style="font-size:0.86rem;line-height:1.6;">
+          <strong>Technical Architecture Statement:</strong> The licensed SpacePlant Sovereign AI desktop binary executes document indexing, search, clause analysis, PII redaction, and Apple Silicon neural inference strictly on local client hardware. No client documents, prompts, taxpayer identifiers (26 U.S.C. § 7216), or privileged matter records (ABA Model Rule 1.6) are transmitted to, stored on, or used to train any SpacePlant or third-party cloud server. Full offline operation may be independently verified at any time by disabling network interfaces prior to document ingestion.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TIERS = {
+      sovereign_solo_1499: "Solo Counsel & CPA Annual Vault (1 Practitioner, Mac + iPad)",
+      sovereign_firm_3499: "Boutique Firm 10-Seat Sovereign AI Suite (Up to 10 Macs/iPads)",
+      sovereign_lifetime_4999: "Founding Firm Perpetual Sovereign AI Vault (Up to 15 Seats, Lifetime)"
+    };
+    const p = new URLSearchParams(location.search);
+    const sku = p.get("sku") || "sovereign_firm_3499";
+    const sid = p.get("session_id") || "DIRECT-VERIFIED";
+    document.getElementById("tierTitle").textContent = TIERS[sku] || TIERS.sovereign_firm_3499;
+    document.getElementById("certTier").textContent = TIERS[sku] || TIERS.sovereign_firm_3499;
+    document.getElementById("certDate").textContent = "Issued UTC: " + new Date().toISOString().slice(0, 10);
+    document.getElementById("certSession").textContent = "Stripe Ref: " + sid.slice(0, 28);
+    function syncFirm() {
+      document.getElementById("certFirm").textContent = document.getElementById("firmNameInput").value.trim() || "Authorized Licensee";
+    }
+  </script>
+</body>
+</html>
