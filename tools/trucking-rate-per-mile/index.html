@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6765711326" />
+  <title>Free Owner-Operator Trucking Rate-Per-Mile &amp; Load Profit Calculator — RoadOps</title>
+  <meta name="description" content="Calculate true trucking all-in rate per mile (RPM), deadhead drag, diesel cost, factoring &amp; dispatch fees, cost per mile (CPM), net profit, and exact broker counter-offer rate — zero login." />
+  <meta property="og:title" content="Free Owner-Operator Rate-Per-Mile &amp; Broker Counter-Offer Calculator" />
+  <meta property="og:description" content="Know your real net profit before saying yes to a broker: factors deadhead miles, diesel MPG, factoring, maintenance, and fixed truck overhead." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-trucking-rpm.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/trucking-rate-per-mile/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Owner-Operator Trucking Rate-Per-Mile Calculator — RoadOps",
+    "description": "Calculates true all-in RPM, deadhead drag, fuel, factoring, maintenance, cost-per-mile, net load profit, and exact broker counter-offer rate.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/trucking-rate-per-mile/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-trucking-rpm.png",
+    "downloadUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6765711326&code=ROADOPS1M"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#0b2338 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.15fr; gap:16px; }
+    .inputs-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width: 860px) { .grid-2, .inputs-grid { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(56,189,248,0.16); color:var(--sky); border:1px solid rgba(56,189,248,0.4); letter-spacing:0.04em; text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    label { display:block; font-size:0.76rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+    input { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 11px; font-size:0.93rem; font-weight:700; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .kpi .v { font-size:1.3rem; font-weight:950; margin-top:4px; }
+    .counter-box { background:#06101c; border:1px solid rgba(251,191,36,0.45); border-radius:14px; padding:14px; margin-top:12px; }
+    canvas { width:100%; height:auto; background:#06101c; border:1px solid var(--border); border-radius:16px; display:block; }
+    .offer-bar { background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(251,191,36,0.14)); border:1px solid rgba(56,189,248,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.86rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">RoadOps</strong>
+      <span class="badge">OWNER-OPERATOR RPM ANALYZER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 6 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765711326&code=ROADOPS1M" target="_blank" rel="noopener">Redeem 1 Month Free (ROADOPS1M) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">TRUE ALL-IN RPM · DEADHEAD DRAG · BROKER COUNTER-OFFER SCRIPT</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Trucking Rate-Per-Mile (RPM) &amp; True Net Load Profit Calculator</h1>
+      <p class="muted" style="margin:0 0 14px;">Stop accepting cheap freight by accident. Plug in loaded miles, deadhead miles, broker rate, diesel MPG, factoring, maintenance, and daily fixed overhead to see your real profit and exact counter-offer number.</p>
+
+      <div class="row" style="margin-bottom:14px;">
+        <span class="muted" style="font-weight:700;">Freight Lanes:</span>
+        <button class="cta ghost" data-lane="midwest">Dry Van 640 mi ($1,850)</button>
+        <button class="cta ghost" data-lane="reefer">Reefer 950 mi ($3,200)</button>
+        <button class="cta ghost" data-lane="hotshot">Hotshot 420 mi ($1,180)</button>
+        <button class="cta ghost" data-lane="cheap">Cheap Broker Trap ($1,150)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="inputs-grid">
+            <div><label>Loaded Miles</label><input id="loadedMiles" type="number" min="1" value="640" /></div>
+            <div><label>Deadhead Miles</label><input id="deadheadMiles" type="number" min="0" value="75" /></div>
+            <div><label>Broker Linehaul ($)</label><input id="linehaul" type="number" min="0" step="25" value="1850" /></div>
+            <div><label>Fuel Surcharge / Detention ($)</label><input id="accessorials" type="number" min="0" step="25" value="0" /></div>
+            <div><label>Truck MPG</label><input id="mpg" type="number" min="2" max="20" step="0.1" value="6.8" /></div>
+            <div><label>Diesel Price ($/gal)</label><input id="dieselPrice" type="number" min="1" step="0.05" value="3.85" /></div>
+            <div><label>Factoring Fee (%)</label><input id="factoringPct" type="number" min="0" max="10" step="0.25" value="2.5" /></div>
+            <div><label>Dispatch Fee (%)</label><input id="dispatchPct" type="number" min="0" max="20" step="0.5" value="0" /></div>
+            <div><label>Maint &amp; Tires ($/mi)</label><input id="maintPerMile" type="number" min="0" step="0.02" value="0.22" /></div>
+            <div><label>Tolls / Scales / Lumper ($)</label><input id="tollsAndScale" type="number" min="0" step="5" value="45" /></div>
+            <div><label>Fixed Truck Overhead ($/day)</label><input id="fixedDaily" type="number" min="0" step="10" value="185" /></div>
+            <div><label>Trip Duration (days)</label><input id="tripDays" type="number" min="0.5" step="0.5" value="1.5" /></div>
+            <div style="grid-column:1 / -1;"><label>Your Target Net Profit ($/all-in mile)</label><input id="targetNetRpm" type="number" min="0.25" step="0.05" value="1.25" /></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span class="muted">Net Load Profit</span><div class="v" id="kNet" style="color:var(--emerald);">$0</div></div>
+            <div class="kpi"><span class="muted">All-In Gross RPM</span><div class="v" id="kAllIn" style="color:var(--sky);">$0.00</div></div>
+            <div class="kpi"><span class="muted">True Cost / Mile</span><div class="v" id="kCpm" style="color:var(--coral);">$0.00</div></div>
+            <div class="kpi"><span class="muted">Net Profit / Day</span><div class="v" id="kDay" style="color:var(--gold);">$0</div></div>
+          </div>
+          <canvas id="truckCanvas" width="620" height="235"></canvas>
+          <div class="counter-box" id="counterBox"></div>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">Paste Broker Texts Into Instant Load-to-Cash Dispatch &amp; Detention Logs</strong>
+          <div class="muted" style="margin-top:4px;"><strong>RoadOps: Load to Cash</strong> runs hands-free in the cab on iPhone &amp; iPad — tracks deadhead, detention timers, BOL receipts, and settlement readiness offline. Claim <strong>1 Month Free Pro</strong> with code <code>ROADOPS1M</code>.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765711326&code=ROADOPS1M" target="_blank" rel="noopener">Redeem 1 Month Free →</a>
+          <a class="cta ghost" href="https://apps.apple.com/app/id6765711326?ct=spaceplant_tools_roadops&mt=8" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines.js"></script>
+  <script>
+    const E = window.SpacePlantProEngines;
+    const LANES = {
+      midwest: { loadedMiles: 640, deadheadMiles: 75, linehaul: 1850, accessorials: 0, mpg: 6.8, dieselPrice: 3.85, factoringPct: 2.5, dispatchPct: 0, maintPerMile: 0.22, tollsAndScale: 45, fixedDaily: 185, tripDays: 1.5, targetNetRpm: 1.25 },
+      reefer: { loadedMiles: 950, deadheadMiles: 60, linehaul: 3200, accessorials: 150, mpg: 6.2, dieselPrice: 3.95, factoringPct: 2.5, dispatchPct: 5, maintPerMile: 0.26, tollsAndScale: 85, fixedDaily: 220, tripDays: 2.0, targetNetRpm: 1.40 },
+      hotshot: { loadedMiles: 420, deadheadMiles: 50, linehaul: 1180, accessorials: 0, mpg: 10.5, dieselPrice: 3.85, factoringPct: 3.0, dispatchPct: 0, maintPerMile: 0.16, tollsAndScale: 25, fixedDaily: 115, tripDays: 1.0, targetNetRpm: 1.20 },
+      cheap: { loadedMiles: 680, deadheadMiles: 120, linehaul: 1150, accessorials: 0, mpg: 6.5, dieselPrice: 3.90, factoringPct: 3.0, dispatchPct: 7, maintPerMile: 0.22, tollsAndScale: 55, fixedDaily: 185, tripDays: 1.5, targetNetRpm: 1.25 }
+    };
+    const ids = Object.keys(LANES.midwest);
+    const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const canvas = document.getElementById("truckCanvas");
+    const ctx = canvas.getContext("2d");
+    let copyScript = "";
+
+    function m(v) { return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2); }
+
+    function drawWaterfall(res) {
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#06101c";
+      ctx.fillRect(0, 0, W, H);
+      const rows = [
+        { label: "Gross Revenue", val: res.grossRevenue, color: "#38bdf8" },
+        { label: "Diesel Fuel", val: res.fuelCost, color: "#fb7185" },
+        { label: "Fixed Overhead", val: res.fixedCost, color: "#f97316" },
+        { label: "Maint & Tolls", val: res.maintCost + res.tollsAndScale, color: "#fbbf24" },
+        { label: "Factor + Dispatch", val: res.factoringCost + res.dispatchCost, color: "#c084fc" },
+        { label: "Net Take-Home", val: Math.max(0, res.netProfit), color: res.netProfit >= 0 ? "#34d399" : "#fb7185" }
+      ];
+      const maxV = Math.max(100, ...rows.map(r => Math.abs(r.val)));
+      const padL = 135, padR = 88, barH = 22, gap = 13;
+      rows.forEach((r, i) => {
+        const y = 18 + i * (barH + gap);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 13px -apple-system, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(r.label, padL - 12, y + 15);
+        const wAvail = W - padL - padR;
+        const w = Math.max(2, (Math.max(0, r.val) / maxV) * wAvail);
+        ctx.fillStyle = "rgba(255,255,255,0.06)";
+        ctx.fillRect(padL, y, wAvail, barH);
+        ctx.fillStyle = r.color;
+        ctx.fillRect(padL, y, w, barH);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 13px ui-monospace, monospace";
+        ctx.fillText(m(i === 5 ? res.netProfit : r.val), padL + w + 8, y + 15);
+      });
+    }
+
+    function render() {
+      const cfg = Object.fromEntries(ids.map(id => [id, el[id].value]));
+      const res = E.calcTruckingLoad(cfg);
+      const netEl = document.getElementById("kNet");
+      netEl.textContent = m(res.netProfit);
+      netEl.style.color = res.netProfit >= 0 ? "#34d399" : "#fb7185";
+      document.getElementById("kAllIn").textContent = `$${res.allInRpm.toFixed(2)}/mi`;
+      document.getElementById("kCpm").textContent = `$${res.trueCpm.toFixed(2)}/mi`;
+      document.getElementById("kDay").textContent = m(res.profitPerDay);
+      drawWaterfall(res);
+
+      copyScript = `Hi — with ${res.deadheadMiles} deadhead miles (${res.totalMiles} total miles), my minimum all-in rate to cover fuel & truck costs on this lane is $${Math.ceil(res.counterOfferGross / 25) * 25} ($${res.counterOfferLoadedRpm.toFixed(2)}/loaded mi). Can you get there?`;
+      const verdictColor = res.verdict === "STRONG LOAD" ? "#34d399" : res.verdict === "NEGOTIATE UP" ? "#fbbf24" : "#fb7185";
+      document.getElementById("counterBox").innerHTML = `
+        <div class="row" style="justify-content:space-between;">
+          <strong style="color:${verdictColor};">${res.verdict} · Net $${res.netRpm.toFixed(2)}/all-in mi (${res.deadheadPct}% deadhead)</strong>
+          <button class="cta ghost" id="copyCounterBtn" style="padding:5px 11px;font-size:0.76rem;">Copy Broker Counter</button>
+        </div>
+        <div class="muted" style="margin-top:6px;">To hit your target <strong>$${res.targetNetRpm.toFixed(2)}/mi net</strong>, counter-offer at <strong>$${Math.ceil(res.counterOfferGross / 25) * 25}</strong> ($${res.counterOfferLoadedRpm.toFixed(2)}/loaded mi).</div>
+      `;
+      document.getElementById("copyCounterBtn").onclick = (e) => {
+        if (navigator.clipboard) navigator.clipboard.writeText(copyScript).catch(() => {});
+        e.target.textContent = "Copied ✓";
+        setTimeout(() => { e.target.textContent = "Copy Broker Counter"; }, 1400);
+      };
+    }
+
+    document.querySelectorAll("[data-lane]").forEach(btn => {
+      btn.onclick = () => {
+        Object.entries(LANES[btn.dataset.lane]).forEach(([k, v]) => { el[k].value = v; });
+        render();
+      };
+    });
+    ids.forEach(id => el[id].addEventListener("input", render));
+    render();
+  </script>
+</body>
+</html>

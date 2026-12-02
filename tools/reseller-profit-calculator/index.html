@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6744349758" />
+  <title>Free eBay, Poshmark, Mercari, Depop &amp; Whatnot Reseller Profit Calculator — SellerExtreme</title>
+  <meta name="description" content="Compare exact net profit, seller fees, ROI %, profit margin, and break-even price side-by-side across eBay, Poshmark, Mercari, Depop, Whatnot, and Local Cash — zero login." />
+  <meta property="og:title" content="Free Multi-Marketplace Reseller Fee &amp; Profit Calculator" />
+  <meta property="og:description" content="See instantly which marketplace pays you the highest net cash after eBay, Poshmark, Mercari, Depop &amp; Whatnot fees, shipping, COGS, and tax reserves." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-reseller-profit.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/reseller-profit-calculator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Reseller Fee & Profit Calculator — SellerExtreme",
+    "description": "Compare eBay, Poshmark, Mercari, Depop, Whatnot, and local cash net payout, ROI, and break-even pricing instantaneously.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/reseller-profit-calculator/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-reseller-profit.png",
+    "downloadUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6744349758&code=SELLERPRO1M"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#291e09 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:0.95fr 1.25fr; gap:16px; }
+    .inputs-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width: 860px) { .grid-2, .inputs-grid { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(251,191,36,0.16); color:var(--gold); border:1px solid rgba(251,191,36,0.4); letter-spacing:0.04em; text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    label { display:block; font-size:0.78rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+    input { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.95rem; font-weight:700; }
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:12px; }
+    th, td { padding:10px 8px; text-align:right; border-bottom:1px solid var(--border); }
+    th:first-child, td:first-child { text-align:left; }
+    th { color:var(--muted); font-size:0.75rem; text-transform:uppercase; }
+    canvas { width:100%; height:auto; background:#06101c; border:1px solid var(--border); border-radius:16px; display:block; }
+    .offer-bar { background:linear-gradient(135deg,rgba(251,191,36,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(251,191,36,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.86rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">SellerExtreme</strong>
+      <span class="badge">MULTI-MARKETPLACE PROFIT ENGINE</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 6 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6744349758&code=SELLERPRO1M" target="_blank" rel="noopener">Redeem 1 Month Free (SELLERPRO1M) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">EBAY · POSHMARK · MERCARI · DEPOP · WHATNOT · LOCAL CASH</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Reseller Profit, Platform Fee &amp; Break-Even Calculator</h1>
+      <p class="muted" style="margin:0 0 14px;">Enter your target sale price, thrift/wholesale item cost, shipping, supplies, ad promotion, and tax reserve to compare true take-home profit across all 6 resale channels at once.</p>
+
+      <div class="row" style="margin-bottom:14px;">
+        <span class="muted" style="font-weight:700;">Quick Flip Presets:</span>
+        <button class="cta ghost" data-preset="sneakers">Vintage Sneakers ($110)</button>
+        <button class="cta ghost" data-preset="jacket">Thrift Jacket ($58)</button>
+        <button class="cta ghost" data-preset="electronics">Retro Handheld ($165)</button>
+        <button class="cta ghost" data-preset="low">Low-Ticket Tee ($14)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="inputs-grid">
+            <div><label>Target Sale Price ($)</label><input id="salePrice" type="number" min="0" step="1" value="65" /></div>
+            <div><label>Item Cost / COGS ($)</label><input id="itemCost" type="number" min="0" step="0.5" value="14" /></div>
+            <div><label>Seller-Paid Shipping ($)</label><input id="sellerShipping" type="number" min="0" step="0.5" value="7.50" /></div>
+            <div><label>Box / Poly Mailer / Labels ($)</label><input id="packaging" type="number" min="0" step="0.25" value="1.50" /></div>
+            <div><label>Promoted Ad Rate (%)</label><input id="promotedPct" type="number" min="0" max="30" step="0.5" value="2" /></div>
+            <div><label>Income Tax Reserve (%)</label><input id="taxReservePct" type="number" min="0" max="45" step="1" value="20" /></div>
+          </div>
+          <div id="winnerCard" style="margin-top:14px;background:#06101c;border:1px solid rgba(52,211,153,0.45);border-radius:14px;padding:14px;"></div>
+        </div>
+
+        <div>
+          <canvas id="resaleCanvas" width="640" height="230"></canvas>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Platform</th><th>Fees</th><th>Net Profit</th><th>Margin</th><th>ROI</th><th>Break-Even</th></tr>
+              </thead>
+              <tbody id="resaleRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">Snap Photos, Track Bins &amp; Generate Listings 5× Faster on iPhone</strong>
+          <div class="muted" style="margin-top:4px;"><strong>SellerExtreme</strong> tracks warehouse/closet SKUs, barcodes, and drafts clean item descriptions privately on-device with zero per-order fees. Redeem <strong>1 Month Free Pro</strong> with code <code>SELLERPRO1M</code>.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6744349758&code=SELLERPRO1M" target="_blank" rel="noopener">Redeem 1 Month Free →</a>
+          <a class="cta ghost" href="/sellerextreme/">SellerExtreme Page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines.js"></script>
+  <script>
+    const E = window.SpacePlantProEngines;
+    const PRESETS = {
+      sneakers: { salePrice: 110, itemCost: 28, sellerShipping: 11, packaging: 2, promotedPct: 2, taxReservePct: 20 },
+      jacket: { salePrice: 58, itemCost: 11, sellerShipping: 7.5, packaging: 1.25, promotedPct: 2, taxReservePct: 20 },
+      electronics: { salePrice: 165, itemCost: 55, sellerShipping: 10, packaging: 2.5, promotedPct: 0, taxReservePct: 22 },
+      low: { salePrice: 14, itemCost: 3, sellerShipping: 4.5, packaging: 0.75, promotedPct: 0, taxReservePct: 15 }
+    };
+    const ids = ["salePrice","itemCost","sellerShipping","packaging","promotedPct","taxReservePct"];
+    const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const canvas = document.getElementById("resaleCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function money(v) { return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2); }
+
+    function drawBars(results) {
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#06101c";
+      ctx.fillRect(0, 0, W, H);
+      const maxVal = Math.max(10, ...results.map(r => Math.abs(r.netProfit)));
+      const padL = 105, padR = 78, barH = 22, gap = 12;
+      results.forEach((r, i) => {
+        const y = 20 + i * (barH + gap);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 13px -apple-system, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(r.name, padL - 12, y + 15);
+        const wAvail = W - padL - padR;
+        const w = Math.max(2, (Math.max(0, r.netProfit) / maxVal) * wAvail);
+        ctx.fillStyle = "rgba(255,255,255,0.06)";
+        ctx.fillRect(padL, y, wAvail, barH);
+        ctx.fillStyle = r.netProfit >= 0 ? r.color : "#fb7185";
+        ctx.fillRect(padL, y, w, barH);
+        ctx.textAlign = "left";
+        ctx.fillStyle = r.netProfit >= 0 ? "#f8fafc" : "#fb7185";
+        ctx.font = "800 13px ui-monospace, monospace";
+        ctx.fillText(money(r.netProfit), padL + w + 8, y + 15);
+      });
+    }
+
+    function render() {
+      const res = E.calcResaleProfit(Object.fromEntries(ids.map(id => [id, el[id].value])));
+      const b = res.bestOnline;
+      document.getElementById("winnerCard").innerHTML = `
+        <div class="muted" style="font-size:0.75rem;text-transform:uppercase;font-weight:800;">Highest-Paying Online Marketplace</div>
+        <div style="font-size:1.35rem;font-weight:950;color:var(--emerald);margin:4px 0;">${b.name} — ${money(b.netProfit)} Net (${b.roiPct}% ROI)</div>
+        <div class="muted">Fees: ${money(b.fees)} · Break-Even Price: <strong>${money(b.breakEvenPrice)}</strong></div>
+      `;
+      document.getElementById("resaleRows").innerHTML = res.results.map(r => `
+        <tr>
+          <td><strong style="color:${r.color};">${r.name}</strong><div class="muted" style="font-size:0.72rem;">${r.note}</div></td>
+          <td>${money(r.fees)}</td>
+          <td style="font-weight:900;color:${r.netProfit >= 0 ? "#34d399" : "#fb7185"};">${money(r.netProfit)}</td>
+          <td>${r.marginPct.toFixed(1)}%</td>
+          <td>${r.roiPct.toFixed(0)}%</td>
+          <td>${money(r.breakEvenPrice)}</td>
+        </tr>
+      `).join("");
+      drawBars(res.results);
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.onclick = () => {
+        Object.entries(PRESETS[btn.dataset.preset]).forEach(([k, v]) => { el[k].value = v; });
+        render();
+      };
+    });
+    ids.forEach(id => el[id].addEventListener("input", render));
+    render();
+  </script>
+</body>
+</html>

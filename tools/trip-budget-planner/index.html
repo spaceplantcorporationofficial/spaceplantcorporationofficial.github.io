@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6761355505" />
+  <title>Free Multi-City Trip Budget &amp; Travel Cost Split Calculator — TripCraft</title>
+  <meta name="description" content="Calculate total vacation cost, per-person split, daily spending, local currency FX, and contingency buffer across flights, hotels, food, transit, and activities — zero login." />
+  <meta property="og:title" content="Free Trip Budget &amp; Vacation Cost Splitter (Zero Login)" />
+  <meta property="og:description" content="Plan Tokyo, Paris, Mexico City, or NYC travel budgets with live visual charts, FX conversion &amp; per-traveler splits — powered by TripCraft." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-trip-budget.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/trip-budget-planner/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Multi-City Trip Budget & Travel Cost Split Calculator — TripCraft",
+    "description": "Interactive travel budget planner that splits flights, lodging, food, transit, activities, and contingency across travelers with live local currency conversion.",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/trip-budget-planner/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-trip-budget.png",
+    "downloadUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6761355505&code=TRIPCRAFT1M"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --purple:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#0d2540 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.15fr; gap:16px; }
+    .inputs-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width: 860px) { .grid-2, .inputs-grid { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(56,189,248,0.16); color:var(--sky); border:1px solid rgba(56,189,248,0.4); letter-spacing:0.04em; text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    label { display:block; font-size:0.78rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+    input, select { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.95rem; font-weight:700; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .kpi .v { font-size:1.35rem; font-weight:950; margin-top:4px; }
+    canvas { width:100%; height:auto; background:#06101c; border:1px solid var(--border); border-radius:16px; display:block; }
+    .offer-bar { background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(56,189,248,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.86rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">TripCraft</strong>
+      <span class="badge">TRIP BUDGET &amp; FX PLANNER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 6 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6761355505&code=TRIPCRAFT1M" target="_blank" rel="noopener">Redeem 1 Month Free (TRIPCRAFT1M) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">INSTANT COST SPLIT &amp; LOCAL CURRENCY FX · ZERO LOGIN</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Multi-City Trip Budget &amp; Travel Cost Split Calculator</h1>
+      <p class="muted" style="margin:0 0 14px;">Dial in trip length, travelers, flights, nightly lodging, food, transit, activities, and a safety buffer. See your exact group total, per-person share, and local currency budget live.</p>
+
+      <div class="row" style="margin-bottom:14px;">
+        <span class="muted" style="font-weight:700;">City Presets:</span>
+        <button class="cta ghost" data-preset="tokyo">Tokyo (7d · JPY)</button>
+        <button class="cta ghost" data-preset="paris">Paris &amp; Lyon (6d · EUR)</button>
+        <button class="cta ghost" data-preset="cdmx">Mexico City (5d · MXN)</button>
+        <button class="cta ghost" data-preset="nyc">NYC Weekend (3d · USD)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="inputs-grid">
+            <div><label>Trip Days</label><input id="days" type="number" min="1" max="60" value="7" /></div>
+            <div><label>Travelers</label><input id="travelers" type="number" min="1" max="20" value="2" /></div>
+            <div><label>Flights ($ / person)</label><input id="flights" type="number" min="0" step="25" value="880" /></div>
+            <div><label>Lodging ($ / night total)</label><input id="lodging" type="number" min="0" step="10" value="220" /></div>
+            <div><label>Food &amp; Coffee ($ / person / day)</label><input id="food" type="number" min="0" step="5" value="65" /></div>
+            <div><label>Activities &amp; Tickets ($ / person / day)</label><input id="activities" type="number" min="0" step="5" value="40" /></div>
+            <div><label>Local Transit ($ / person / day)</label><input id="transit" type="number" min="0" step="2" value="18" /></div>
+            <div><label>Contingency Buffer (%)</label><input id="buffer" type="number" min="0" max="40" value="12" /></div>
+            <div style="grid-column:1 / -1;">
+              <label>Local Currency Preview</label>
+              <select id="currency">
+                <option value="JPY">JPY — Japanese Yen (¥)</option>
+                <option value="EUR">EUR — Euro (€)</option>
+                <option value="GBP">GBP — British Pound (£)</option>
+                <option value="MXN">MXN — Mexican Peso (MX$)</option>
+                <option value="CAD">CAD — Canadian Dollar (CA$)</option>
+                <option value="USD">USD — US Dollar ($)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px;">
+            <button class="cta" id="copySummary">Copy Budget Breakdown</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span class="muted">Total Group Cost</span><div class="v" id="kGrand" style="color:var(--emerald);">$0</div></div>
+            <div class="kpi"><span class="muted">Per Person</span><div class="v" id="kPerson" style="color:var(--sky);">$0</div></div>
+            <div class="kpi"><span class="muted">Per Person / Day</span><div class="v" id="kPersonDay" style="color:var(--gold);">$0</div></div>
+            <div class="kpi"><span class="muted">Local Currency</span><div class="v" id="kLocal" style="color:var(--purple);">$0</div></div>
+          </div>
+          <canvas id="tripCanvas" width="620" height="320"></canvas>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">Turn Your Saved Spots Into Walkable Day-by-Day Offline Itineraries</strong>
+          <div class="muted" style="margin-top:4px;"><strong>TripCraft</strong> maps your restaurants, museums, and transit routes into realistic neighborhood blocks that work completely offline on iPhone. Redeem <strong>1 Month Free Pro</strong> with code <code>TRIPCRAFT1M</code>.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6761355505&code=TRIPCRAFT1M" target="_blank" rel="noopener">Redeem 1 Month Free →</a>
+          <a class="cta ghost" href="/tripcraft/">TripCraft Page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines.js"></script>
+  <script>
+    const E = window.SpacePlantProEngines;
+    const PRESETS = {
+      tokyo: { days: 7, travelers: 2, flights: 920, lodging: 215, food: 65, activities: 42, transit: 18, buffer: 12, currency: "JPY" },
+      paris: { days: 6, travelers: 2, flights: 780, lodging: 265, food: 85, activities: 48, transit: 16, buffer: 12, currency: "EUR" },
+      cdmx: { days: 5, travelers: 2, flights: 380, lodging: 145, food: 45, activities: 32, transit: 12, buffer: 10, currency: "MXN" },
+      nyc: { days: 3, travelers: 2, flights: 290, lodging: 310, food: 95, activities: 60, transit: 15, buffer: 10, currency: "USD" }
+    };
+    const ids = ["days","travelers","flights","lodging","food","activities","transit","buffer","currency"];
+    const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const canvas = document.getElementById("tripCanvas");
+    const ctx = canvas.getContext("2d");
+    let lastRes = null;
+
+    function fmtUSD(n) { return "$" + Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 }); }
+
+    function drawChart(res) {
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#06101c";
+      ctx.fillRect(0, 0, W, H);
+
+      // Donut on left
+      const cx = 148, cy = 160, rOut = 104, rIn = 62;
+      let start = -Math.PI / 2;
+      res.categories.forEach(c => {
+        const frac = res.grandTotal > 0 ? c.amount / res.grandTotal : 0;
+        const end = start + frac * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rOut, start, end);
+        ctx.arc(cx, cy, rIn, end, start, true);
+        ctx.closePath();
+        ctx.fillStyle = c.color;
+        ctx.fill();
+        start = end;
+      });
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "900 22px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(fmtUSD(res.grandTotal), cx, cy + 2);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 12px -apple-system, sans-serif";
+      ctx.fillText(`${res.days}d · ${res.travelers} pax`, cx, cy + 22);
+
+      // Legend & horizontal bars on right
+      ctx.textAlign = "left";
+      let y = 44;
+      res.categories.forEach(c => {
+        ctx.fillStyle = c.color;
+        ctx.fillRect(295, y - 10, 12, 12);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 13px -apple-system, sans-serif";
+        ctx.fillText(c.label, 316, y);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(`${fmtUSD(c.amount)} (${c.sharePct}%)`, W - 24, y);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        ctx.fillRect(295, y + 8, W - 319, 8);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(295, y + 8, ((W - 319) * c.sharePct) / 100, 8);
+        y += 44;
+      });
+    }
+
+    function render() {
+      const res = E.planTripBudget({
+        days: el.days.value, travelers: el.travelers.value,
+        flightsPerPerson: el.flights.value, lodgingPerNight: el.lodging.value,
+        foodPerPersonDay: el.food.value, activitiesPerPersonDay: el.activities.value,
+        transitPerPersonDay: el.transit.value, bufferPct: el.buffer.value,
+        currency: el.currency.value
+      });
+      lastRes = res;
+      document.getElementById("kGrand").textContent = fmtUSD(res.grandTotal);
+      document.getElementById("kPerson").textContent = fmtUSD(res.perPerson);
+      document.getElementById("kPersonDay").textContent = fmtUSD(res.perPersonDay);
+      document.getElementById("kLocal").textContent = res.fxSymbol + Math.round(res.localTotal).toLocaleString();
+      drawChart(res);
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.onclick = () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.entries(p).forEach(([k, v]) => { el[k].value = v; });
+        render();
+      };
+    });
+    ids.forEach(id => el[id].addEventListener("input", render));
+    document.getElementById("copySummary").onclick = (e) => {
+      if (!lastRes) return;
+      const lines = [
+        `Trip Budget (${lastRes.days} days, ${lastRes.travelers} travelers)`,
+        `Total: $${lastRes.grandTotal.toLocaleString()} (${lastRes.fxSymbol}${Math.round(lastRes.localTotal).toLocaleString()} ${lastRes.currency})`,
+        `Per Person: $${lastRes.perPerson.toLocaleString()} ($${lastRes.perPersonDay}/day)`,
+        ...lastRes.categories.map(c => `- ${c.label}: $${c.amount.toLocaleString()} (${c.sharePct}%)`)
+      ];
+      if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n")).catch(() => {});
+      e.target.textContent = "Copied ✓";
+      setTimeout(() => { e.target.textContent = "Copy Budget Breakdown"; }, 1400);
+    };
+    render();
+  </script>
+</body>
+</html>

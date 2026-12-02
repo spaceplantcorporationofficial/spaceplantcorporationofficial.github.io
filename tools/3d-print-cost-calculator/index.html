@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6832800655" />
+  <title>Free 3D Print Cost, Filament &amp; Client Quote Calculator — FilamentBid</title>
+  <meta name="description" content="Calculate true 3D printing costs across PLA, PETG, ABS, TPU, PA-CF, and Resin including purge waste, electricity, machine wear, failure buffer, labor, and client quote margin — zero login." />
+  <meta property="og:title" content="Free 3D Print Cost &amp; Client Quote Builder (Zero Login)" />
+  <meta property="og:description" content="Stop underpricing prints: factor filament waste, watts, machine depreciation, failure rate, and labor to copy clean client quotes instantly." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-3d-print-cost.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/3d-print-cost-calculator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free 3D Print Cost & Client Quote Calculator — FilamentBid",
+    "description": "True 3D printing job cost calculator factoring spool weight, purge waste, energy, machine depreciation, failure buffer, labor, and batch pricing.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, iOS, iPadOS, macOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/3d-print-cost-calculator/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-3d-print-cost.png",
+    "downloadUrl": "https://apps.apple.com/app/id6832800655?ct=spaceplant_tools_3dprint&mt=8"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --purple:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#1f1236 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.1fr; gap:16px; }
+    .inputs-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width: 860px) { .grid-2, .inputs-grid { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(192,132,252,0.16); color:var(--purple); border:1px solid rgba(192,132,252,0.4); letter-spacing:0.04em; text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    label { display:block; font-size:0.78rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+    input, select { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.95rem; font-weight:700; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .kpi .v { font-size:1.35rem; font-weight:950; margin-top:4px; }
+    canvas { width:100%; height:auto; background:#06101c; border:1px solid var(--border); border-radius:16px; display:block; }
+    .quote-box { background:#06101c; border:1px dashed rgba(192,132,252,0.45); border-radius:14px; padding:14px; font-family:ui-monospace,monospace; font-size:0.82rem; white-space:pre-wrap; margin-top:12px; color:#e2e8f0; }
+    .offer-bar { background:linear-gradient(135deg,rgba(192,132,252,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(192,132,252,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.86rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">FilamentBid</strong>
+      <span class="badge">3D PRINT QUOTE BUILDER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 6 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/app/id6832800655?ct=spaceplant_tools_3dprint&mt=8" target="_blank" rel="noopener">Get FilamentBid Free →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">PLA · PETG · ABS/ASA · TPU · PA-CF NYLON · RESIN · BATCH PRICING</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">3D Print Cost &amp; Client Quote Calculator</h1>
+      <p class="muted" style="margin:0 0 14px;">Price FDM and resin jobs accurately. Accounts for slicer part weight, support/purge waste, power draw, machine depreciation, failure buffer, post-processing labor, hardware inserts, and batch volume discounts.</p>
+
+      <div class="row" style="margin-bottom:14px;">
+        <span class="muted" style="font-weight:700;">Material Presets:</span>
+        <button class="cta ghost" data-mat="PLA">PLA ($22/kg)</button>
+        <button class="cta ghost" data-mat="PETG">PETG ($26/kg)</button>
+        <button class="cta ghost" data-mat="ABS">ABS/ASA ($30/kg)</button>
+        <button class="cta ghost" data-mat="TPU">TPU ($36/kg)</button>
+        <button class="cta ghost" data-mat="PACF">PA-CF ($78/kg)</button>
+        <button class="cta ghost" data-mat="RESIN">Resin ($42/L)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="inputs-grid">
+            <div><label>Part Weight (grams)</label><input id="weightG" type="number" min="1" step="5" value="110" /></div>
+            <div><label>Spool / Resin Price ($/kg)</label><input id="spoolPricePerKg" type="number" min="1" step="1" value="26" /></div>
+            <div><label>Print Time (hours / unit)</label><input id="printHours" type="number" min="0.1" step="0.5" value="5.5" /></div>
+            <div><label>Batch Quantity (units)</label><input id="qty" type="number" min="1" max="500" value="4" /></div>
+            <div><label>Support &amp; Purge Waste (%)</label><input id="wastePct" type="number" min="0" max="80" value="12" /></div>
+            <div><label>Failure Rate Buffer (%)</label><input id="failurePct" type="number" min="0" max="50" value="8" /></div>
+            <div><label>Printer Power (Watts)</label><input id="watts" type="number" min="10" step="10" value="135" /></div>
+            <div><label>Electricity ($/kWh)</label><input id="kwhRate" type="number" min="0" step="0.01" value="0.16" /></div>
+            <div><label>Machine Wear ($/hr)</label><input id="machineHourly" type="number" min="0" step="0.1" value="1.25" /></div>
+            <div><label>Hardware / Inserts ($/unit)</label><input id="hardwareExtras" type="number" min="0" step="0.5" value="1.50" /></div>
+            <div><label>Labor Prep &amp; Cleanup (min)</label><input id="laborMinutes" type="number" min="0" step="5" value="15" /></div>
+            <div><label>Shop Labor Rate ($/hr)</label><input id="laborHourly" type="number" min="0" step="5" value="40" /></div>
+            <div style="grid-column:1 / -1;"><label>Target Profit Margin (%)</label><input id="marginPct" type="number" min="5" max="85" step="1" value="48" /></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span class="muted">Client Quote Total</span><div class="v" id="kTotal" style="color:var(--emerald);">$0</div></div>
+            <div class="kpi"><span class="muted">Unit Quote Price</span><div class="v" id="kUnit" style="color:var(--sky);">$0</div></div>
+            <div class="kpi"><span class="muted">True Unit Cost</span><div class="v" id="kCost" style="color:var(--coral);">$0</div></div>
+            <div class="kpi"><span class="muted">Net Batch Profit</span><div class="v" id="kProfit" style="color:var(--gold);">$0</div></div>
+          </div>
+          <canvas id="printCanvas" width="620" height="240"></canvas>
+          <div class="quote-box" id="quoteSheet"></div>
+          <div class="row" style="margin-top:10px;">
+            <button class="cta" id="copyQuote">Copy Client Quote Sheet</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">Save Printer Profiles, Spool Inventory &amp; Branded PDF Quotes on iPhone &amp; Mac</strong>
+          <div class="muted" style="margin-top:4px;"><strong>FilamentBid: 3D Print Quotes</strong> stores your printers, spools, and customer history offline so you quote custom prints in 15 seconds straight from the shop floor.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/app/id6832800655?ct=spaceplant_tools_3dprint&mt=8" target="_blank" rel="noopener">Get FilamentBid on App Store →</a>
+          <a class="cta ghost" href="/filamentbid/">FilamentBid Page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines.js"></script>
+  <script>
+    const E = window.SpacePlantProEngines;
+    const ids = ["weightG","spoolPricePerKg","printHours","qty","wastePct","failurePct","watts","kwhRate","machineHourly","hardwareExtras","laborMinutes","laborHourly","marginPct"];
+    const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const canvas = document.getElementById("printCanvas");
+    const ctx = canvas.getContext("2d");
+    let currentMat = "PETG";
+    let quoteText = "";
+
+    function m(v) { return "$" + Number(v).toFixed(2); }
+
+    function drawStack(res) {
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#06101c";
+      ctx.fillRect(0, 0, W, H);
+      const rows = [
+        { label: "Material + Waste", val: res.materialCostUnit, color: "#38bdf8" },
+        { label: "Machine Wear", val: res.machineCostUnit, color: "#c084fc" },
+        { label: "Shop Labor", val: res.laborCostUnit, color: "#fbbf24" },
+        { label: "Hardware + Power", val: res.hardwareExtras + res.energyCostUnit, color: "#2dd4bf" },
+        { label: "Failure Reserve", val: res.failureBufferUnit, color: "#fb7185" },
+        { label: "Net Unit Profit", val: Math.max(0, res.unitProfit), color: "#34d399" }
+      ];
+      const maxV = Math.max(1, ...rows.map(r => r.val));
+      const padL = 148, padR = 76, barH = 22, gap = 13;
+      rows.forEach((r, i) => {
+        const y = 20 + i * (barH + gap);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 13px -apple-system, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(r.label, padL - 12, y + 15);
+        const wAvail = W - padL - padR;
+        const w = Math.max(2, (r.val / maxV) * wAvail);
+        ctx.fillStyle = "rgba(255,255,255,0.06)";
+        ctx.fillRect(padL, y, wAvail, barH);
+        ctx.fillStyle = r.color;
+        ctx.fillRect(padL, y, w, barH);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 13px ui-monospace, monospace";
+        ctx.fillText(m(r.val), padL + w + 8, y + 15);
+      });
+    }
+
+    function render() {
+      const cfg = Object.fromEntries(ids.map(id => [id, el[id].value]));
+      const res = E.calc3DPrintQuote(cfg);
+      document.getElementById("kTotal").textContent = m(res.totalQuote);
+      document.getElementById("kUnit").textContent = m(res.unitPrice);
+      document.getElementById("kCost").textContent = m(res.trueUnitCost);
+      document.getElementById("kProfit").textContent = m(res.totalProfit);
+      drawStack(res);
+
+      quoteText = [
+        `3D PRINT JOB QUOTE — ${currentMat} (${res.qty} unit${res.qty > 1 ? "s" : ""})`,
+        `---------------------------------------------`,
+        `Unit Price:     ${m(res.unitPrice)}${res.batchDiscountPct ? ` (incl. ${res.batchDiscountPct}% batch discount)` : ""}`,
+        `Total Quote:    ${m(res.totalQuote)}`,
+        `Est. Material:  ${res.totalGrams} g total · Est. Print Time: ${res.totalPrintHours} hrs`,
+        `Internal Check: Cost ${m(res.totalCost)} · Net Profit ${m(res.totalProfit)} (${res.effectiveMarginPct}% margin)`
+      ].join("\n");
+      document.getElementById("quoteSheet").textContent = quoteText;
+    }
+
+    document.querySelectorAll("[data-mat]").forEach(btn => {
+      btn.onclick = () => {
+        currentMat = btn.dataset.mat;
+        const p = E.FILAMENT_PRESETS[currentMat];
+        el.spoolPricePerKg.value = p.pricePerKg;
+        el.watts.value = p.watts;
+        render();
+      };
+    });
+    ids.forEach(id => el[id].addEventListener("input", render));
+    document.getElementById("copyQuote").onclick = (e) => {
+      if (navigator.clipboard) navigator.clipboard.writeText(quoteText).catch(() => {});
+      e.target.textContent = "Quote Copied ✓";
+      setTimeout(() => { e.target.textContent = "Copy Client Quote Sheet"; }, 1400);
+    };
+    render();
+  </script>
+</body>
+</html>

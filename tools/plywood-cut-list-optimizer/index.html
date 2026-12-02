@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6832685564" />
+  <title>Free Plywood Cut-List 2D Sheet Optimizer &amp; Saw Kerf Diagram — TrimLedger</title>
+  <meta name="description" content="Optimize 4x8 plywood, MDF, and Baltic birch sheet layouts online with exact 1/8 inch saw kerf, optional grain-direction lock, waste percentage, and printable visual cut diagrams — zero login." />
+  <meta property="og:title" content="Free 4×8 Plywood Cut-List Optimizer &amp; Visual Saw Diagram" />
+  <meta property="og:description" content="Pack woodworking panels onto minimum plywood sheets with exact blade kerf and waste %. Built by TrimLedger ($7.99 one-time iOS cut-list studio)." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-cut-list.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/plywood-cut-list-optimizer/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Plywood Cut-List 2D Sheet Optimizer — TrimLedger",
+    "description": "Interactive 2D guillotine plywood and sheet-goods cut-list optimizer with saw kerf allowance, grain rotation toggle, and visual cutting diagrams.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/plywood-cut-list-optimizer/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-cut-list.png",
+    "downloadUrl": "https://apps.apple.com/app/id6832685564?ct=spaceplant_tools_cutlist&mt=8"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#0b2922 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1160px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:0.95fr 1.25fr; gap:16px; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--emerald); border:1px solid rgba(52,211,153,0.4); letter-spacing:0.04em; text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    label { display:block; font-size:0.76rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+    input, select { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:0.9rem; font-weight:700; }
+    .part-row { display:grid; grid-template-columns:1.5fr 0.7fr 0.7fr 0.55fr auto; gap:6px; align-items:center; margin-bottom:6px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .kpi .v { font-size:1.3rem; font-weight:950; margin-top:4px; }
+    .sheet-card { background:#06101c; border:1px solid var(--border); border-radius:16px; padding:12px; margin-bottom:12px; }
+    canvas { width:100%; height:auto; display:block; border-radius:10px; }
+    .offer-bar { background:linear-gradient(135deg,rgba(52,211,153,0.16),rgba(251,191,36,0.14)); border:1px solid rgba(52,211,153,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.85rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">TrimLedger</strong>
+      <span class="badge">2D PLYWOOD CUT-LIST OPTIMIZER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 6 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/app/id6832685564?ct=spaceplant_tools_cutlist&mt=8" target="_blank" rel="noopener">Get TrimLedger ($7.99 One-Time) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">GUILLOTINE PANEL NESTING · SAW KERF · GRAIN LOCK · ZERO LOGIN</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Plywood &amp; Sheet Goods Cut-List 2D Optimizer</h1>
+      <p class="muted" style="margin:0 0 14px;">Enter your sheet size, table-saw blade kerf, and required panels to generate minimum-waste 2D saw-cut diagrams instantly — runs offline in your browser.</p>
+
+      <div class="row" style="margin-bottom:14px;">
+        <span class="muted" style="font-weight:700;">Project Presets:</span>
+        <button class="cta ghost" data-preset="bookshelf">6ft Bookshelf</button>
+        <button class="cta ghost" data-preset="workbench">Garage Cabinet</button>
+        <button class="cta ghost" data-preset="drawers">5×5 Baltic Birch Drawers</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div><label>Sheet Width (in)</label><input id="sheetW" type="number" min="12" value="48" /></div>
+            <div><label>Sheet Length (in)</label><input id="sheetH" type="number" min="12" value="96" /></div>
+            <div><label>Saw Kerf (in)</label><input id="kerf" type="number" min="0" max="0.5" step="0.0625" value="0.125" /></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+            <div><label>Cost / Sheet ($)</label><input id="sheetCost" type="number" min="0" step="1" value="64" /></div>
+            <div>
+              <label>Grain Direction</label>
+              <select id="allowRotate">
+                <option value="true">Allow 90° Rotation (Min Waste)</option>
+                <option value="false">Lock Wood Grain Direction</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">Cut Parts List (inches)</strong>
+            <button class="cta" id="addPartBtn" style="padding:5px 12px;font-size:0.78rem;">+ Add Part</button>
+          </div>
+          <div class="part-row muted" style="font-size:0.72rem;font-weight:800;">
+            <span>Label</span><span>W"</span><span>H"</span><span>Qty</span><span></span>
+          </div>
+          <div id="partsContainer"></div>
+        </div>
+
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span class="muted">Sheets Needed</span><div class="v" id="kSheets" style="color:var(--emerald);">0</div></div>
+            <div class="kpi"><span class="muted">Total Parts</span><div class="v" id="kParts" style="color:var(--sky);">0</div></div>
+            <div class="kpi"><span class="muted">Yield / Waste</span><div class="v" id="kYield" style="color:var(--gold);">0%</div></div>
+            <div class="kpi"><span class="muted">Est. Plywood Cost</span><div class="v" id="kCost" style="color:var(--coral);">$0</div></div>
+          </div>
+          <div id="oversizedWarn" style="display:none;background:rgba(251,113,133,0.16);border:1px solid var(--coral);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:0.84rem;"></div>
+          <div id="sheetsOutput"></div>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">Prioritize Your Existing Garage Offcuts + Check Shelf Sag Offline</strong>
+          <div class="muted" style="margin-top:4px;"><strong>TrimLedger: Cut List Studio</strong> lives in your garage with zero Wi-Fi and zero subscription — track shop offcuts first, calculate beam/shelf sag, and export step-by-step rip cuts. <strong>One-time $7.99</strong> on the App Store.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/app/id6832685564?ct=spaceplant_tools_cutlist&mt=8" target="_blank" rel="noopener">Get TrimLedger ($7.99) →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/pro-tools-engines.js"></script>
+  <script>
+    const E = window.SpacePlantProEngines;
+    const PRESETS = {
+      bookshelf: {
+        sw: 48, sh: 96, cost: 64,
+        parts: [
+          { label: "Side Panel", w: 12, h: 72, qty: 2 },
+          { label: "Shelf", w: 12, h: 30, qty: 5 },
+          { label: "Top / Bottom", w: 12.5, h: 31.5, qty: 2 },
+          { label: "Back Panel", w: 31.5, h: 72, qty: 1 }
+        ]
+      },
+      workbench: {
+        sw: 48, sh: 96, cost: 68,
+        parts: [
+          { label: "Bench Top", w: 24, h: 60, qty: 2 },
+          { label: "Lower Shelf", w: 22, h: 56, qty: 1 },
+          { label: "Cabinet Side", w: 22, h: 32, qty: 3 },
+          { label: "Door Front", w: 18, h: 28, qty: 2 }
+        ]
+      },
+      drawers: {
+        sw: 60, sh: 60, cost: 72,
+        parts: [
+          { label: "Drawer Side", w: 6, h: 20, qty: 8 },
+          { label: "Front / Back", w: 6, h: 16, qty: 8 },
+          { label: "Drawer Bottom", w: 16, h: 20, qty: 4 }
+        ]
+      }
+    };
+
+    let parts = JSON.parse(JSON.stringify(PRESETS.bookshelf.parts));
+    const partsContainer = document.getElementById("partsContainer");
+    const sheetW = document.getElementById("sheetW");
+    const sheetH = document.getElementById("sheetH");
+    const kerf = document.getElementById("kerf");
+    const sheetCost = document.getElementById("sheetCost");
+    const allowRotate = document.getElementById("allowRotate");
+
+    function renderInputs() {
+      partsContainer.innerHTML = "";
+      parts.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "part-row";
+        row.innerHTML = `
+          <input type="text" value="${p.label}" data-f="label" />
+          <input type="number" step="0.25" min="0.5" value="${p.w}" data-f="w" />
+          <input type="number" step="0.25" min="0.5" value="${p.h}" data-f="h" />
+          <input type="number" step="1" min="1" value="${p.qty}" data-f="qty" />
+          <button class="cta ghost" style="padding:6px 10px;" title="Remove">×</button>
+        `;
+        row.querySelectorAll("input").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const f = inp.dataset.f;
+            parts[idx][f] = f === "label" ? inp.value : Number(inp.value);
+            compute();
+          });
+        });
+        row.querySelector("button").onclick = () => {
+          parts.splice(idx, 1);
+          renderInputs();
+          compute();
+        };
+        partsContainer.appendChild(row);
+      });
+    }
+
+    function drawSheetCanvas(canvas, sheet, SW, SH) {
+      // Draw horizontally (length SH along X axis, width SW along Y axis) for crisp wide view
+      const pad = 26;
+      const scale = Math.min((canvas.width - pad * 2) / SH, (canvas.height - pad * 2) / SW);
+      const drawW = SH * scale, drawH = SW * scale;
+      const ox = (canvas.width - drawW) / 2, oy = (canvas.height - drawH) / 2;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#040a13";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Raw plywood board background
+      ctx.fillStyle = "#162538";
+      ctx.fillRect(ox, oy, drawW, drawH);
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(ox, oy, drawW, drawH);
+
+      // Dimensions labels
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(`${SH}" Length`, ox + drawW / 2, oy - 8);
+      ctx.save();
+      ctx.translate(ox - 10, oy + drawH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(`${SW}" Width`, 0, 0);
+      ctx.restore();
+
+      sheet.rects.forEach(r => {
+        // Flip axes: y -> X (along length), x -> Y (along width)
+        const rx = ox + r.y * scale;
+        const ry = oy + r.x * scale;
+        const rw = r.h * scale;
+        const rh = r.w * scale;
+        ctx.fillStyle = r.color + "33";
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(rx + 1, ry + 1, Math.max(1, rw - 2), Math.max(1, rh - 2));
+
+        if (rw > 42 && rh > 22) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "800 11px -apple-system, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(r.label.slice(0, 14), rx + rw / 2, ry + rh / 2 - 2);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "700 10px ui-monospace, monospace";
+          ctx.fillText(`${r.w}×${r.h}"${r.rotated ? " ↻" : ""}`, rx + rw / 2, ry + rh / 2 + 12);
+        }
+      });
+    }
+
+    function compute() {
+      const res = E.packCutList2D(
+        sheetW.value, sheetH.value, kerf.value, parts,
+        allowRotate.value === "true", sheetCost.value
+      );
+      document.getElementById("kSheets").textContent = res.sheetCount;
+      document.getElementById("kParts").textContent = res.partCount;
+      document.getElementById("kYield").textContent = `${res.utilizationPct.toFixed(1)}% / ${res.wastePct.toFixed(1)}%`;
+      document.getElementById("kCost").textContent = `$${res.totalCost.toFixed(0)}`;
+
+      const warn = document.getElementById("oversizedWarn");
+      if (res.oversized.length) {
+        warn.style.display = "block";
+        warn.textContent = "Oversized parts exceed sheet stock: " + res.oversized.map(o => `${o.label} (${o.w}×${o.h}")`).join(", ");
+      } else {
+        warn.style.display = "none";
+      }
+
+      const out = document.getElementById("sheetsOutput");
+      out.innerHTML = "";
+      res.sheets.forEach(s => {
+        const box = document.createElement("div");
+        box.className = "sheet-card";
+        box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px;"><strong>Sheet #${s.index + 1} (${res.sheetW}" × ${res.sheetH}")</strong><span class="badge">${s.rects.length} cuts · ${s.usedPct}% used</span></div><canvas width="660" height="340"></canvas>`;
+        out.appendChild(box);
+        drawSheetCanvas(box.querySelector("canvas"), s, res.sheetW, res.sheetH);
+      });
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.onclick = () => {
+        const pr = PRESETS[btn.dataset.preset];
+        sheetW.value = pr.sw; sheetH.value = pr.sh; sheetCost.value = pr.cost;
+        parts = JSON.parse(JSON.stringify(pr.parts));
+        renderInputs();
+        compute();
+      };
+    });
+    document.getElementById("addPartBtn").onclick = () => {
+      parts.push({ label: `Panel ${parts.length + 1}`, w: 12, h: 24, qty: 1 });
+      renderInputs();
+      compute();
+    };
+    [sheetW, sheetH, kerf, sheetCost, allowRotate].forEach(i => i.addEventListener("input", compute));
+    renderInputs();
+    compute();
+  </script>
+</body>
+</html>

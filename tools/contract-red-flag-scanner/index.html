@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6746773550" />
+  <title>Free Contract Red-Flag Scanner &amp; Lease Trap Checker — LegalBookPro</title>
+  <meta name="description" content="Paste any apartment lease, NDA, freelance contract, or SaaS agreement to instantly detect auto-renewal traps, uncapped liability, IP grabs, and copy plain-English redlines — 100% private in your browser." />
+  <meta property="og:title" content="Free Contract Red-Flag Scanner &amp; Lease Trap Checker (100% Private)" />
+  <meta property="og:description" content="Spot hidden auto-renewals, unlimited liability, non-competes &amp; IP grabs locally in your browser with copy-ready redlines — powered by LegalBookPro." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-contract-scanner.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/contract-red-flag-scanner/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Contract Red-Flag Scanner & Lease Trap Checker — LegalBookPro",
+    "description": "Client-side contract risk analyzer that flags auto-renewals, uncapped liability, broad IP assignments, and generates counter-redline clauses locally with zero uploads.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://spaceplantcorporationofficial.github.io/tools/contract-red-flag-scanner/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-contract-scanner.png",
+    "downloadUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6746773550&code=LEGALPRO1M"
+  }
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102133; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#261124 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:22px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:16px; }
+    .grid-2 { display:grid; grid-template-columns:1.15fr 1fr; gap:16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns:1fr; } }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(251,113,133,0.16); color:var(--coral); border:1px solid rgba(251,113,133,0.4); letter-spacing:0.04em; text-transform:uppercase; }
+    .badge.ok { background:rgba(52,211,153,0.16); color:var(--emerald); border-color:rgba(52,211,153,0.4); }
+    .badge.warn { background:rgba(251,191,36,0.16); color:var(--gold); border-color:rgba(251,191,36,0.4); }
+    .cta { background:var(--emerald); color:#041019; padding:9px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-block; }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    textarea { width:100%; min-height:280px; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:14px; padding:14px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.88rem; line-height:1.5; resize:vertical; }
+    textarea:focus { outline:none; border-color:var(--coral); }
+    .score-box { display:flex; align-items:center; gap:16px; background:#06101c; border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:14px; }
+    .grade-circle { width:68px; height:68px; border-radius:50%; display:grid; place-items:center; font-size:1.8rem; font-weight:950; flex-shrink:0; border:3px solid var(--coral); color:var(--coral); }
+    .finding { background:var(--s2); border:1px solid var(--border); border-left:4px solid var(--coral); border-radius:14px; padding:14px; margin-bottom:10px; }
+    .finding.MED { border-left-color:var(--gold); }
+    .finding.INFO { border-left-color:var(--sky); }
+    .excerpt { font-family:ui-monospace,monospace; font-size:0.79rem; background:#06101c; padding:8px 10px; border-radius:8px; color:#fca5a5; margin:8px 0; }
+    .redline { font-size:0.83rem; background:rgba(52,211,153,0.08); border:1px solid rgba(52,211,153,0.3); padding:9px 11px; border-radius:10px; color:#d1fae5; margin-top:8px; }
+    .offer-bar { background:linear-gradient(135deg,rgba(251,191,36,0.16),rgba(52,211,153,0.14)); border:1px solid rgba(251,191,36,0.45); border-radius:18px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+    .muted { color:var(--muted); font-size:0.86rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong style="font-size:1.02rem;">LegalBookPro</strong>
+      <span class="badge">CONTRACT RED-FLAG SCANNER</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">All 6 Free Pro Tools</a>
+      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
+      <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6746773550&code=LEGALPRO1M" target="_blank" rel="noopener">Redeem 1 Month Free (LEGALPRO1M) →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge ok">100% PRIVATE CLIENT-SIDE SCAN · YOUR CONTRACT NEVER LEAVES THIS BROWSER</span>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Instant Contract Red-Flag Scanner &amp; Counter-Redline Builder</h1>
+      <p class="muted" style="margin:0 0 14px;">Paste any apartment lease, NDA, client SOW, or SaaS order form below. Automatically flags 14 high-risk legal traps (evergreen renewals, uncapped liability, background IP grabs, Net 90 delays, deposit forfeitures) with plain-English counter-language you can copy into your reply.</p>
+
+      <div class="row" style="margin-bottom:14px;">
+        <span class="muted" style="font-weight:700;">Load Sample:</span>
+        <button class="cta ghost" data-sample="lease">Apartment Lease Trap</button>
+        <button class="cta ghost" data-sample="freelance">Freelance IP Grab</button>
+        <button class="cta ghost" data-sample="nda">Aggressive NDA</button>
+        <button class="cta ghost" data-sample="saas">Evergreen SaaS Contract</button>
+        <button class="cta ghost" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="contractInput" style="display:block;font-weight:800;margin-bottom:6px;">Paste Contract Clauses or Full Excerpt</label>
+          <textarea id="contractInput" placeholder="Paste any lease, NDA, consulting agreement, or SaaS terms here..."></textarea>
+          <div class="row" style="justify-content:space-between;margin-top:10px;">
+            <span class="muted" id="wordCount">0 words · 0 bytes uploaded</span>
+            <button class="cta" id="copyAllRedlines">Copy All Redline Clauses</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="score-box">
+            <div class="grade-circle" id="gradeCircle">A</div>
+            <div>
+              <div class="row">
+                <strong style="font-size:1.25rem;" id="riskTitle">Risk Score: 0 / 100</strong>
+                <span class="badge ok" id="riskLevel">Low Risk</span>
+              </div>
+              <div class="muted" id="countsLine" style="margin-top:4px;">0 High · 0 Medium · 0 Info flags detected</div>
+            </div>
+          </div>
+          <div id="findingsList" style="max-height:460px;overflow-y:auto;padding-right:4px;"></div>
+        </div>
+      </div>
+
+      <div class="offer-bar">
+        <div style="max-width:650px;">
+          <strong style="font-size:1.05rem;">Need Full Multi-Page PDF Scanning, Clause Diffing &amp; Spoken Contract Q&amp;A?</strong>
+          <div class="muted" style="margin-top:4px;">Open <strong>LegalBookPro</strong> on iPhone or iPad to scan complete PDF leases &amp; MSAs privately on-device with zero cloud uploads. Claim <strong>1 Month Free Pro</strong> with official code <code>LEGALPRO1M</code>.</div>
+        </div>
+        <div class="row">
+          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6746773550&code=LEGALPRO1M" target="_blank" rel="noopener">Redeem 1 Month Free →</a>
+          <a class="cta ghost" href="https://apps.apple.com/app/id6746773550?ct=spaceplant_tools_legal&mt=8" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="muted" style="text-align:center;font-size:0.78rem;">Informational self-help screening tool — not formal legal representation. Always review major agreements with a licensed attorney in your jurisdiction.</p>
+  </main>
+
+  <script src="/pro-tools-engines.js"></script>
+  <script>
+    const E = window.SpacePlantProEngines;
+    const input = document.getElementById("contractInput");
+    const findingsList = document.getElementById("findingsList");
+    const gradeCircle = document.getElementById("gradeCircle");
+    const riskTitle = document.getElementById("riskTitle");
+    const riskLevel = document.getElementById("riskLevel");
+    const countsLine = document.getElementById("countsLine");
+    const wordCount = document.getElementById("wordCount");
+    let latestResult = null;
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function runScan() {
+      const res = E.scanContractClauses(input.value);
+      latestResult = res;
+      wordCount.textContent = `${res.wordCount} words scanned locally · 0 bytes uploaded`;
+      gradeCircle.textContent = res.grade;
+      const color = res.riskScore >= 45 ? "#fb7185" : res.riskScore >= 20 ? "#fbbf24" : "#34d399";
+      gradeCircle.style.borderColor = color;
+      gradeCircle.style.color = color;
+      riskTitle.textContent = `Risk Score: ${res.riskScore} / 100`;
+      riskLevel.textContent = res.level;
+      riskLevel.className = "badge " + (res.riskScore >= 45 ? "" : res.riskScore >= 20 ? "warn" : "ok");
+      countsLine.textContent = `${res.highCount} High · ${res.medCount} Medium · ${res.infoCount} Info flags detected`;
+
+      if (!res.findings.length) {
+        findingsList.innerHTML = `<div class="finding INFO" style="border-left-color:#34d399;"><strong>No common trap clauses detected in this excerpt.</strong><p class="muted" style="margin:6px 0 0;">Try loading a sample contract above, or scan multi-page PDFs with LegalBookPro on iOS.</p></div>`;
+        return;
+      }
+      findingsList.innerHTML = res.findings.map((f, idx) => `
+        <article class="finding ${f.severity}">
+          <div class="row" style="justify-content:space-between;">
+            <strong>${esc(f.title)}</strong>
+            <span class="badge ${f.severity === "HIGH" ? "" : f.severity === "MED" ? "warn" : "ok"}">${f.severity} (+${f.weight})</span>
+          </div>
+          <p class="muted" style="margin:6px 0 4px;">${esc(f.summary)}</p>
+          <div class="excerpt">Matched: "${esc(f.excerpt)}"</div>
+          <div class="redline">
+            <strong>Suggested Redline:</strong> ${esc(f.redline)}
+            <div style="margin-top:6px;"><button class="cta ghost" style="padding:4px 10px;font-size:0.74rem;" data-copy-idx="${idx}">Copy Redline</button></div>
+          </div>
+        </article>
+      `).join("");
+
+      findingsList.querySelectorAll("[data-copy-idx]").forEach(btn => {
+        btn.onclick = () => {
+          const f = res.findings[Number(btn.dataset.copyIdx)];
+          if (navigator.clipboard) navigator.clipboard.writeText(`${f.title}:\n${f.redline}`).catch(() => {});
+          btn.textContent = "Copied ✓";
+          setTimeout(() => { btn.textContent = "Copy Redline"; }, 1300);
+        };
+      });
+    }
+
+    document.querySelectorAll("[data-sample]").forEach(btn => {
+      btn.onclick = () => {
+        input.value = E.CONTRACT_SAMPLES[btn.dataset.sample];
+        runScan();
+      };
+    });
+    document.getElementById("clearBtn").onclick = () => { input.value = ""; runScan(); };
+    document.getElementById("copyAllRedlines").onclick = (e) => {
+      if (!latestResult || !latestResult.findings.length) return;
+      const txt = latestResult.findings.map((f, i) => `${i + 1}. ${f.title} (${f.severity})\n${f.redline}`).join("\n\n");
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      e.target.textContent = "All Redlines Copied ✓";
+      setTimeout(() => { e.target.textContent = "Copy All Redline Clauses"; }, 1500);
+    };
+    input.addEventListener("input", runScan);
+    input.value = E.CONTRACT_SAMPLES.lease;
+    runScan();
+  </script>
+</body>
+</html>
