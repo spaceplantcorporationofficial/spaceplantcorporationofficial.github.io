@@ -3,192 +3,486 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Pro Business, Maker &amp; Legal Web Calculators — SpacePlant Tools</title>
-  <meta name="description" content="6 free, 100% private client-side web tools built by SpacePlant: Contract Red-Flag Scanner, Plywood Cut-List Optimizer, Reseller Profit Calculator, 3D Print Quote Builder, Trucking RPM Analyzer, and Trip Budget Planner." />
-  <meta property="og:title" content="6 Free Private Pro Calculators — Zero Login, Zero Tracking" />
-  <meta property="og:description" content="Contract Scanner · Plywood Cut-List 2D Optimizer · eBay/Poshmark/Mercari Reseller Fees · 3D Print Cost Builder · Owner-Operator Trucking RPM · Multi-City Trip Budget." />
+  <meta name="apple-itunes-app" content="app-id=6761636919" />
+  <title>20+ Free Interactive Pro, Maker &amp; STEM Web Calculators — SpacePlant Tools</title>
+  <meta name="description" content="Explore 20+ free, 100% private client-side web calculators by SpacePlant: 3D Print Margin, Plywood Kerf, Room Modes RT60, Freight RPM, PDF PII Checker, Golf Wind Yardage, Horology BPH, Orbital Delta-V & more." />
+  <meta property="og:title" content="20+ Free Private Interactive Calculators — Zero Login, Zero Cloud Uploads" />
+  <meta property="og:description" content="Instant reactive calculators with live SVG charts — paired with native Apple Silicon apps and one-time Desktop Pro studios." />
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/tools/" />
   <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-tools-hub.png" />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "SpacePlant Free Interactive Web Micro-Calculators Hub",
+  "description": "20+ free, 100% client-side interactive calculators for makers, engineers, freelancers, CPAs, attorneys, resellers, golfers, and STEM students.",
+  "url": "https://spaceplantcorporationofficial.github.io/tools/"
+}
+  </script>
   <style>
     :root { --bg:#050d16; --surface:#0c1928; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --purple:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif; background:radial-gradient(circle at top right,#0f273c 0%,var(--bg) 62%); color:var(--text); min-height:100vh; }
-    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); position:sticky; top:0; z-index:20; }
-    main { max-width:1140px; margin:0 auto; padding:26px 20px 64px; }
-    .hero { background:linear-gradient(135deg,rgba(52,211,153,0.14),rgba(56,189,248,0.10)); border:1px solid rgba(52,211,153,0.38); border-radius:24px; padding:28px; margin-bottom:24px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif; background:radial-gradient(circle at top right,#0f273c 0%,var(--bg) 62%); color:var(--text); min-height:100vh; -webkit-font-smoothing:antialiased; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); backdrop-filter:blur(12px); position:sticky; top:0; z-index:20; }
+    main { max-width:1180px; margin:0 auto; padding:26px 20px 68px; }
+    .hero { background:linear-gradient(135deg,rgba(52,211,153,0.14),rgba(56,189,248,0.10)); border:1px solid rgba(52,211,153,0.38); border-radius:24px; padding:28px; margin-bottom:22px; }
+    .search-bar { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; align-items:center; }
+    .search-bar input { flex:1; min-width:250px; padding:13px 16px; border-radius:13px; border:1px solid var(--border); background:#06101c; color:var(--text); font-size:0.95rem; font-weight:600; }
+    .cat-strip { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .cat-btn { padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--muted); font-weight:800; font-size:0.8rem; cursor:pointer; font-family:inherit; }
+    .cat-btn.active { background:var(--emerald); color:#041019; border-color:transparent; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; display:flex; flex-direction:column; gap:10px; }
     .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-    .badge { font-size:0.72rem; font-weight:900; padding:4px 10px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--emerald); border:1px solid rgba(52,211,153,0.38); text-transform:uppercase; letter-spacing:0.05em; }
-    .cta { background:var(--emerald); color:#041019; padding:10px 16px; border-radius:999px; font-weight:900; text-decoration:none; font-size:0.84rem; text-align:center; display:inline-block; }
-    .cta.gold { background:var(--gold); }
+    .badge { font-size:0.71rem; font-weight:900; padding:4px 10px; border-radius:999px; background:rgba(52,211,153,0.14); color:var(--emerald); border:1px solid rgba(255,255,255,0.15); text-transform:uppercase; letter-spacing:0.05em; }
+    .cta { background:var(--emerald); color:#041019; padding:10px 16px; border-radius:999px; font-weight:900; text-decoration:none; font-size:0.83rem; text-align:center; display:inline-block; }
+    .cta.gold { background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#080c14; }
     .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
     .muted { color:var(--muted); font-size:0.87rem; line-height:1.48; }
+    .pro-strip { margin-top:30px; background:linear-gradient(135deg,rgba(251,191,36,0.13),rgba(52,211,153,0.10)); border:1px solid rgba(251,191,36,0.42); border-radius:22px; padding:22px 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:14px; }
   </style>
 </head>
 <body>
   <header>
     <div class="row">
       <strong style="font-size:1.05rem;">SpacePlant Pro Tools</strong>
-      <span class="badge">12 FREE LIVE CALCULATORS</span>
+      <span class="badge" id="countBadge">20 FLAGSHIP + 14 COMPANION TOOLS</span>
     </div>
     <nav class="row">
       <a class="cta ghost" href="/">Home</a>
-      <a class="cta" href="/direct/">Direct Store (Instant Buy)</a>
-      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
-      <a class="cta ghost" href="/math-academy/">16 STEM Labs</a>
+      <a class="cta ghost" href="/sovereign/">Sovereign Firm AI</a>
+      <a class="cta ghost" href="/studio/preview/">60fps 3D Studio</a>
+      <a class="cta gold" href="/games/">Desktop Pro Vault ($249)</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <span class="badge">100% CLIENT-SIDE · ZERO LOGIN · ZERO DATA UPLOADED</span>
-      <h1 style="margin:10px 0 8px;font-size:clamp(26px,4vw,42px);">Free Private Pro Business &amp; Maker Calculators</h1>
-      <p class="muted" style="margin:0;max-width:780px;">Every calculator below runs completely inside your browser with zero accounts and zero ads — paired directly with our live iPhone, iPad, and Mac App Store studios (with instant 1-Month Free Pro offer codes).</p>
+      <span class="badge">100% CLIENT-SIDE · ZERO CLOUD UPLOADS · INSTANT SVG CHARTS</span>
+      <h1 style="margin:10px 0 8px;font-size:clamp(26px,4vw,42px);letter-spacing:-0.03em;">20 Free Interactive Maker, Business &amp; STEM Micro-Calculators</h1>
+      <p class="muted" style="margin:0;max-width:820px;">Every calculator below runs 100% locally in your browser with live visual gauges, zero accounts, and zero tracking — paired directly with our native iPhone, iPad, and Mac studios.</p>
+      <div class="search-bar">
+        <input type="search" id="hubSearch" placeholder="Search 34 tools (e.g., 3D print, kerf, RT60, freight RPM, golf wind, K-1 PII, orbital, titration...)" oninput="applyFilter()" aria-label="Search calculators" />
+      </div>
     </section>
 
-    <div class="grid">
-      <article class="card" style="border-color:rgba(52,211,153,0.5);">
-        <span class="badge">New · Vendor Quotes &amp; Deals</span>
-        <h2 style="margin:0;font-size:1.22rem;">Two-Quote &amp; Contract Redliner</h2>
-        <p class="muted" style="margin:0;flex:1;">Compare original vs. revised quotes or contract drafts side-by-side locally — catches fee hikes, annualized monthly traps &amp; altered clauses.</p>
+    <div class="cat-strip" role="tablist" aria-label="Calculator categories">
+      <button type="button" class="cat-btn active" data-cat="All" onclick="filterHub('All', this)">All</button>
+<button type="button" class="cat-btn" data-cat="Maker &amp; 3D" onclick="filterHub('Maker &amp; 3D', this)">Maker &amp; 3D</button>
+<button type="button" class="cat-btn" data-cat="Business &amp; Finance" onclick="filterHub('Business &amp; Finance', this)">Business &amp; Finance</button>
+<button type="button" class="cat-btn" data-cat="Privacy &amp; Legal" onclick="filterHub('Privacy &amp; Legal', this)">Privacy &amp; Legal</button>
+<button type="button" class="cat-btn" data-cat="Audio &amp; Design" onclick="filterHub('Audio &amp; Design', this)">Audio &amp; Design</button>
+<button type="button" class="cat-btn" data-cat="Sports &amp; Outdoors" onclick="filterHub('Sports &amp; Outdoors', this)">Sports &amp; Outdoors</button>
+<button type="button" class="cat-btn" data-cat="STEM &amp; Horology" onclick="filterHub('STEM &amp; Horology', this)">STEM &amp; Horology</button>
+<button type="button" class="cat-btn" data-cat="Home &amp; Holiday" onclick="filterHub('Home &amp; Holiday', this)">Home &amp; Holiday</button>
+    </div>
+
+    <div class="grid" id="toolsGrid">
+      
+      <article class="card tool-item" data-cat="Maker &amp; 3D" data-q="3d print profit margin &amp; batch pricing calculator calculate true fdm &amp; resin unit cogs, purge waste, machine wear, labor, and net profit margins. filamentbid maker &amp; 3d">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#c084fc;">Maker &amp; 3D</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: FilamentBid</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">3D Print Profit Margin &amp; Batch Pricing Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Calculate true FDM &amp; resin unit COGS, purge waste, machine wear, labor, and net profit margins.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/two-quote-redline-diff/">Open Redliner →</a>
-          <a class="cta gold" href="/secure-browser/?src=tools_hub">Mac Browser</a>
+          <a class="cta" style="flex:1;" href="/tools/3d-print-margin-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6832800655?ct=web_calc_3d-print-margin-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card" style="border-color:rgba(56,189,248,0.45);">
-        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">New · Tax, Bank &amp; EOB Portals</span>
-        <h2 style="margin:0;font-size:1.22rem;">Portal Table to Clean Excel (.CSV)</h2>
-        <p class="muted" style="margin:0;flex:1;">Convert messy copied portal schedules or HTML tables into clean downloadable Excel spreadsheets 100% locally with zero uploads.</p>
+      <article class="card tool-item" data-cat="Maker &amp; 3D" data-q="plywood sheet &amp; saw kerf cut-list optimizer compute exact 4×8 sheet yield, saw blade kerf loss, best grain orientation, and live 2d nesting. trimledger maker &amp; 3d">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#34d399;">Maker &amp; 3D</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: TrimLedger</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Plywood Sheet &amp; Saw Kerf Cut-List Optimizer</h2>
+        <p class="muted" style="margin:0;flex:1;">Compute exact 4×8 sheet yield, saw blade kerf loss, best grain orientation, and live 2D nesting.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/web-table-to-excel-csv/">Open Converter →</a>
-          <a class="cta gold" href="/secure-browser/?src=tools_hub">Mac Browser</a>
+          <a class="cta" style="flex:1;" href="/tools/plywood-kerf-cut-optimizer/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6832685564?ct=web_calc_plywood-kerf-cut-optimizer&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--coral);border-color:rgba(251,113,133,0.4);background:rgba(251,113,133,0.14);">Legal &amp; Contracts</span>
-        <h2 style="margin:0;font-size:1.22rem;">Contract Red-Flag Scanner</h2>
-        <p class="muted" style="margin:0;flex:1;">Paste any apartment lease, NDA, freelance SOW, or SaaS form to catch 14 hidden traps and copy plain-English counter-redlines locally.</p>
+      <article class="card tool-item" data-cat="Audio &amp; Design" data-q="studio room modes, standing waves &amp; sabine rt60 calculator map axial bass resonances (20–300 hz), schroeder frequency, and sabine rt60 decay time. waveroom pro audio &amp; design">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#38bdf8;">Audio &amp; Design</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: WaveRoom Pro</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Studio Room Modes, Standing Waves &amp; Sabine RT60 Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Map axial bass resonances (20–300 Hz), Schroeder frequency, and Sabine RT60 decay time.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/contract-red-flag-scanner/">Open Scanner →</a>
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6746773550&code=LEGALPRO1M" target="_blank" rel="noopener">LegalBookPro 1M Free</a>
+          <a class="cta" style="flex:1;" href="/tools/room-modes-rt60-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6839919346?ct=web_calc_room-modes-rt60-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge">Woodworking &amp; CNC</span>
-        <h2 style="margin:0;font-size:1.22rem;">Plywood Cut-List 2D Optimizer</h2>
-        <p class="muted" style="margin:0;flex:1;">Real guillotine 2D sheet nesting for 4×8 plywood, MDF, and 5×5 Baltic birch with exact 1/8&quot; saw kerf, grain lock, and live cutting diagrams.</p>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="freight rate-per-mile (rpm), deadhead &amp; broker counter calculator analyze true all-in rpm, empty deadhead drag, diesel burn, net profit, and minimum counter-offer. roadops business &amp; finance">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#38bdf8;">Business &amp; Finance</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: RoadOps</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Freight Rate-Per-Mile (RPM), Deadhead &amp; Broker Counter Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Analyze true all-in RPM, empty deadhead drag, diesel burn, net profit, and minimum counter-offer.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/plywood-cut-list-optimizer/">Open Optimizer →</a>
-          <a class="cta gold" href="https://apps.apple.com/app/id6832685564?ct=spaceplant_tools_hub&mt=8" target="_blank" rel="noopener">TrimLedger ($7.99)</a>
+          <a class="cta" style="flex:1;" href="/tools/freight-rpm-deadhead-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6765711326?ct=web_calc_freight-rpm-deadhead-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.4);background:rgba(251,191,36,0.14);">Reselling &amp; E-Commerce</span>
-        <h2 style="margin:0;font-size:1.22rem;">Reseller Profit &amp; Fee Calculator</h2>
-        <p class="muted" style="margin:0;flex:1;">Compare exact net payout, ROI %, and break-even pricing side-by-side across eBay, Poshmark, Mercari, Depop, Whatnot, and Local Cash.</p>
+      <article class="card tool-item" data-cat="Privacy &amp; Legal" data-q="pdf &amp; contract text pii redaction preflight checker scan pasted pdf text locally for ssns, tins/eins, aba routing, accounts, emails, and phones. avalon privacy &amp; legal">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#fb7185;">Privacy &amp; Legal</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: Avalon</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">PDF &amp; Contract Text PII Redaction Preflight Checker</h2>
+        <p class="muted" style="margin:0;flex:1;">Scan pasted PDF text locally for SSNs, TINs/EINs, ABA routing, accounts, emails, and phones.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/reseller-profit-calculator/">Open Calculator →</a>
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6744349758&code=SELLERPRO1M" target="_blank" rel="noopener">SellerExtreme 1M Free</a>
+          <a class="cta" style="flex:1;" href="/tools/pdf-pii-redaction-checker/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6762163636?ct=web_calc_pdf-pii-redaction-checker&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--purple);border-color:rgba(192,132,252,0.4);background:rgba(192,132,252,0.14);">3D Printing &amp; Makers</span>
-        <h2 style="margin:0;font-size:1.22rem;">3D Print Cost &amp; Quote Builder</h2>
-        <p class="muted" style="margin:0;flex:1;">Factor PLA/PETG/ABS/TPU/PA-CF/Resin weight, purge waste, watts, machine wear, failure buffer, labor &amp; batch discounts into clean quotes.</p>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="freelance scope creep &amp; change-order pricing calculator quantify out-of-scope hours, rush multipliers, eroded hourly rate, and exact change-order value. scopeguard business &amp; finance">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#fbbf24;">Business &amp; Finance</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: ScopeGuard</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Freelance Scope Creep &amp; Change-Order Pricing Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Quantify out-of-scope hours, rush multipliers, eroded hourly rate, and exact Change-Order value.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/3d-print-cost-calculator/">Open Quote Builder →</a>
-          <a class="cta gold" href="https://apps.apple.com/app/id6832800655?ct=spaceplant_tools_hub&mt=8" target="_blank" rel="noopener">FilamentBid App</a>
+          <a class="cta" style="flex:1;" href="/tools/freelance-scope-change-order-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6799328660?ct=web_calc_freelance-scope-change-order-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">Owner-Operator Freight</span>
-        <h2 style="margin:0;font-size:1.22rem;">Trucking Rate-Per-Mile &amp; Profit</h2>
-        <p class="muted" style="margin:0;flex:1;">Calculate true all-in RPM, deadhead drag, diesel, factoring, maintenance, cost-per-mile, and copy an exact broker counter-offer script.</p>
+      <article class="card tool-item" data-cat="Sports &amp; Outdoors" data-q="golf wind, elevation, temperature &amp; altitude &#x27;plays-like&#x27; yardage calculator tour-calibrated caddie yardage adjustments for headwind/tailwind, slope, air temp, and altitude. golfer pro ai sports &amp; outdoors">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#34d399;">Sports &amp; Outdoors</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: Golfer Pro AI</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Golf Wind, Elevation, Temperature &amp; Altitude &#x27;Plays-Like&#x27; Yardage Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Tour-calibrated caddie yardage adjustments for headwind/tailwind, slope, air temp, and altitude.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/trucking-rate-per-mile/">Open RPM Analyzer →</a>
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765711326&code=ROADOPS1M" target="_blank" rel="noopener">RoadOps 1M Free</a>
+          <a class="cta" style="flex:1;" href="/tools/golf-wind-elevation-yardage-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6761638099?ct=web_calc_golf-wind-elevation-yardage-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">Travel Planning</span>
-        <h2 style="margin:0;font-size:1.22rem;">Multi-City Trip Budget Planner</h2>
-        <p class="muted" style="margin:0;flex:1;">Split flights, hotels, daily food, transit, activities &amp; contingency buffer per traveler with live donut chart and local currency FX.</p>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="salary, equity &amp; counter-offer total compensation calculator model 4-year total compensation across base, bonus, rsus, signing bonus, and negotiation uplift. offercraft business &amp; finance">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#34d399;">Business &amp; Finance</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: OfferCraft</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Salary, Equity &amp; Counter-Offer Total Compensation Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Model 4-year total compensation across base, bonus, RSUs, signing bonus, and negotiation uplift.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/trip-budget-planner/">Open Planner →</a>
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6761355505&code=TRIPCRAFT1M" target="_blank" rel="noopener">TripCraft 1M Free</a>
+          <a class="cta" style="flex:1;" href="/tools/salary-counter-offer-comp-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6765620302?ct=web_calc_salary-counter-offer-comp-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.4);background:rgba(251,191,36,0.14);">Freelance &amp; Agencies</span>
-        <h2 style="margin:0;font-size:1.22rem;">Scope Creep &amp; Change-Order Diff</h2>
-        <p class="muted" style="margin:0;flex:1;">Compare client extra requests against your signed SOW, see margin erosion, and copy a polite Change-Order email instantly.</p>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="reseller ebay, poshmark, mercari &amp; depop fee profit calculator compare exact net payout, platform fees, shipping drag, and roi % across 4 marketplaces instantly. sellerextreme business &amp; finance">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#fbbf24;">Business &amp; Finance</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: SellerExtreme</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Reseller eBay, Poshmark, Mercari &amp; Depop Fee Profit Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Compare exact net payout, platform fees, shipping drag, and ROI % across 4 marketplaces instantly.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/scope-creep-change-order/">Open Diff Tool →</a>
-          <a class="cta gold" href="https://apps.apple.com/app/id6799328660?ct=spaceplant_tools_hub&mt=8" target="_blank" rel="noopener">ScopeGuard ($4.99)</a>
+          <a class="cta" style="flex:1;" href="/tools/reseller-ebay-poshmark-profit-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6744349758?ct=web_calc_reseller-ebay-poshmark-profit-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--coral);border-color:rgba(251,113,133,0.4);background:rgba(251,113,133,0.14);">Privacy &amp; Security</span>
-        <h2 style="margin:0;font-size:1.22rem;">AI Prompt PII &amp; Secret Scrubber</h2>
-        <p class="muted" style="margin:0;flex:1;">Strip emails, phones, SSNs, credit cards, API keys, JWTs &amp; client names locally with reversible tokens and zero uploads.</p>
+      <article class="card tool-item" data-cat="Home &amp; Holiday" data-q="holiday roofline light strand, clips &amp; breaker amp calculator size c9/mini led strands, gable pitch footage, gutter clips, and safe 15a circuit wattage. lightcraft home &amp; holiday">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#fbbf24;">Home &amp; Holiday</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: LightCraft</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Holiday Roofline Light Strand, Clips &amp; Breaker Amp Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Size C9/mini LED strands, gable pitch footage, gutter clips, and safe 15A circuit wattage.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/ai-prompt-pii-scrubber/">Open Scrubber →</a>
-          <a class="cta gold" href="https://apps.apple.com/app/id6762163636?ct=spaceplant_tools_hub&mt=8" target="_blank" rel="noopener">Avalon ($2.99)</a>
+          <a class="cta" style="flex:1;" href="/tools/holiday-roofline-light-strand-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6839872449?ct=web_calc_holiday-roofline-light-strand-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--purple);border-color:rgba(192,132,252,0.4);background:rgba(192,132,252,0.14);">Voice &amp; Video Creators</span>
-        <h2 style="margin:0;font-size:1.22rem;">Voiceover Script Timer &amp; Pacer</h2>
-        <p class="muted" style="margin:0;flex:1;">Pause-adjusted Reels, Shorts &amp; Podcast read timing at Slow/Normal/Fast WPM with beat-by-beat teleprompter timestamps.</p>
+      <article class="card tool-item" data-cat="Home &amp; Holiday" data-q="christmas gift list &amp; secret santa tier budget calculator split total holiday spend cleanly across family, friends, secret santa caps, and shipping buffer. giftvault home &amp; holiday">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#34d399;">Home &amp; Holiday</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: GiftVault</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Christmas Gift List &amp; Secret Santa Tier Budget Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Split total holiday spend cleanly across family, friends, Secret Santa caps, and shipping buffer.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/voiceover-script-timer/">Open Timer →</a>
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6766645034&code=VOXPRO1M" target="_blank" rel="noopener">VoxStudio 1M Free</a>
+          <a class="cta" style="flex:1;" href="/tools/christmas-gift-secret-santa-budget-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6839881813?ct=web_calc_christmas-gift-secret-santa-budget-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge">Career &amp; Compensation</span>
-        <h2 style="margin:0;font-size:1.22rem;">Job Offer &amp; Equity Comparator</h2>
-        <p class="muted" style="margin:0;flex:1;">Compare base, bonus, signing bonus, 4-year equity, 401(k) match &amp; commute costs side-by-side plus counter-offer script.</p>
+      <article class="card tool-item" data-cat="STEM &amp; Horology" data-q="mechanical watch bph, beat error &amp; cosc timegrapher calculator evaluate escapement hz, tick-tock asymmetry, cosc -4/+6 s/d compliance, and 30-day drift. chronolab 3d stem &amp; horology">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#fbbf24;">STEM &amp; Horology</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: ChronoLab 3D</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Mechanical Watch BPH, Beat Error &amp; COSC Timegrapher Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Evaluate escapement Hz, tick-tock asymmetry, COSC -4/+6 s/d compliance, and 30-day drift.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/salary-offer-negotiator/">Compare Offers →</a>
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765620302&code=OFFERPRO1M" target="_blank" rel="noopener">OfferCraft 1M Free</a>
+          <a class="cta" style="flex:1;" href="/tools/watch-beat-error-bph-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6839907188?ct=web_calc_watch-beat-error-bph-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">Shorts &amp; Streamers</span>
-        <h2 style="margin:0;font-size:1.22rem;">Viral Hook &amp; .SRT Caption Planner</h2>
-        <p class="muted" style="margin:0;flex:1;">Score short-form hook retention, pace 3–5 word 9:16 karaoke captions, and download clean `.SRT` subtitles locally.</p>
+      <article class="card tool-item" data-cat="STEM &amp; Horology" data-q="airfoil reynolds number, lift, drag &amp; glide ratio calculator compute chord reynolds number, thin-airfoil lift/drag forces, induced drag, and l/d ratio. aerotunnel 3d stem &amp; horology">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#38bdf8;">STEM &amp; Horology</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: AeroTunnel 3D</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Airfoil Reynolds Number, Lift, Drag &amp; Glide Ratio Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Compute chord Reynolds number, thin-airfoil lift/drag forces, induced drag, and L/D ratio.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/short-form-clip-planner/">Open Planner →</a>
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6761507577&code=CLIPPRO1M" target="_blank" rel="noopener">ClipControl 1M Free</a>
+          <a class="cta" style="flex:1;" href="/tools/airfoil-reynolds-lift-drag-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6839915431?ct=web_calc_airfoil-reynolds-lift-drag-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
         </div>
       </article>
-
-      <article class="card">
-        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">Executive Briefings</span>
-        <h2 style="margin:0;font-size:1.22rem;">Meeting Notes to Slide Deck</h2>
-        <p class="muted" style="margin:0;flex:1;">Turn raw meeting notes into structured slides, locked decisions, action owners &amp; downloadable Markdown decks offline.</p>
+      <article class="card tool-item" data-cat="STEM &amp; Horology" data-q="orbital hohmann transfer delta-v &amp; rocket propellant calculator compute perigee/apogee burn δv, transfer coast time, and tsiolkovsky propellant mass. orbitlab stem &amp; horology">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#c084fc;">STEM &amp; Horology</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: OrbitLab</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Orbital Hohmann Transfer Delta-V &amp; Rocket Propellant Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Compute perigee/apogee burn Δv, transfer coast time, and Tsiolkovsky propellant mass.</p>
         <div class="row">
-          <a class="cta" style="flex:1;" href="/tools/meeting-deck-brief-builder/">Build Deck →</a>
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6762632623&code=BRIEFKIT1M" target="_blank" rel="noopener">BriefKit 1M Free</a>
+          <a class="cta" style="flex:1;" href="/tools/orbital-hohmann-transfer-deltav-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6839837638?ct=web_calc_orbital-hohmann-transfer-deltav-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="STEM &amp; Horology" data-q="rlc circuit resonance &amp; ballistic projectile physics lab interactive resonant frequency f₀, q-factor bandwidth, and 2d projectile range &amp; apex solver. spaceplant physics academy stem &amp; horology">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#38bdf8;">STEM &amp; Horology</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: SpacePlant Physics Academy</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">RLC Circuit Resonance &amp; Ballistic Projectile Physics Lab</h2>
+        <p class="muted" style="margin:0;flex:1;">Interactive resonant frequency f₀, Q-factor bandwidth, and 2D projectile range &amp; apex solver.</p>
+        <div class="row">
+          <a class="cta" style="flex:1;" href="/tools/rlc-resonance-projectile-lab/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6841817371?ct=web_calc_rlc-resonance-projectile-lab&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="STEM &amp; Horology" data-q="molarity, stoichiometry &amp; acid-base titration ph curve calculator compute solution molarity, equivalence volume, and henderson-hasselbalch ph titration curves. spaceplant chemistry academy stem &amp; horology">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#c084fc;">STEM &amp; Horology</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: SpacePlant Chemistry Academy</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Molarity, Stoichiometry &amp; Acid-Base Titration pH Curve Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Compute solution molarity, equivalence volume, and Henderson-Hasselbalch pH titration curves.</p>
+        <div class="row">
+          <a class="cta" style="flex:1;" href="/tools/molarity-titration-ph-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6841817953?ct=web_calc_molarity-titration-ph-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Home &amp; Holiday" data-q="multi-dish holiday oven timing &amp; reverse dinner countdown planner back-calculate exact oven start and rest clock times so 4 dishes hit the table hot together. chef time home &amp; holiday">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#fbbf24;">Home &amp; Holiday</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: Chef Time</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Multi-Dish Holiday Oven Timing &amp; Reverse Dinner Countdown Planner</h2>
+        <p class="muted" style="margin:0;flex:1;">Back-calculate exact oven start and rest clock times so 4 dishes hit the table hot together.</p>
+        <div class="row">
+          <a class="cta" style="flex:1;" href="/tools/multi-dish-oven-timing-planner/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6839764537?ct=web_calc_multi-dish-oven-timing-planner&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Audio &amp; Design" data-q="room daylight factor &amp; ergonomic furniture clearance calculator verify glazing-to-floor natural light %, ada 36&quot; walkway clearances, and scaled room layout. roomcraft audio &amp; design">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#34d399;">Audio &amp; Design</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: RoomCraft</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Room Daylight Factor &amp; Ergonomic Furniture Clearance Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Verify glazing-to-floor natural light %, ADA 36&quot; walkway clearances, and scaled room layout.</p>
+        <div class="row">
+          <a class="cta" style="flex:1;" href="/tools/room-daylight-furniture-clearance-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6839824778?ct=web_calc_room-daylight-furniture-clearance-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="event run-of-show timeline, guest transition &amp; overtime buffer calculator model ceremony, cocktail, dinner, and crowd transition buffers to eliminate venue overtime fees. muse business &amp; finance">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#c084fc;">Business &amp; Finance</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: Muse</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Event Run-of-Show Timeline, Guest Transition &amp; Overtime Buffer Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Model ceremony, cocktail, dinner, and crowd transition buffers to eliminate venue overtime fees.</p>
+        <div class="row">
+          <a class="cta" style="flex:1;" href="/tools/event-run-of-show-buffer-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6761396044?ct=web_calc_event-run-of-show-buffer-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Privacy &amp; Legal" data-q="deep work &amp; recurring meeting payroll burn calculator quantify direct meeting payroll + 23-minute context-switch drag vs. async written briefs. cadence privacy &amp; legal">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" style="color:#34d399;">Privacy &amp; Legal</span>
+          <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">App: Cadence</span>
+        </div>
+        <h2 style="margin:2px 0 0;font-size:1.15rem;">Deep Work &amp; Recurring Meeting Payroll Burn Calculator</h2>
+        <p class="muted" style="margin:0;flex:1;">Quantify direct meeting payroll + 23-minute context-switch drag vs. async written briefs.</p>
+        <div class="row">
+          <a class="cta" style="flex:1;" href="/tools/deep-work-meeting-cost-calculator/">Launch Calculator →</a>
+          <a class="cta ghost" href="https://apps.apple.com/us/app/id6756789453?ct=web_calc_deep-work-meeting-cost-calculator&amp;mt=8" target="_blank" rel="noopener">iOS / Mac App ↗</a>
+        </div>
+      </article>
+      
+      <article class="card tool-item" data-cat="Privacy &amp; Legal" data-q="two-quote &amp; contract redliner compare original vs. revised vendor quotes side-by-side locally. privacy &amp; legal">
+        <span class="badge" style="width:fit-content;">Privacy &amp; Legal · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Two-Quote &amp; Contract Redliner</h2>
+        <p class="muted" style="margin:0;flex:1;">Compare original vs. revised vendor quotes side-by-side locally.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/two-quote-redline-diff/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="portal table to clean excel (.csv) convert copied portal html schedules into clean downloadable csvs. business &amp; finance">
+        <span class="badge" style="width:fit-content;">Business &amp; Finance · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Portal Table to Clean Excel (.CSV)</h2>
+        <p class="muted" style="margin:0;flex:1;">Convert copied portal HTML schedules into clean downloadable CSVs.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/web-table-to-excel-csv/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Privacy &amp; Legal" data-q="contract red-flag scanner scan leases, ndas, and saas agreements for 14 common clause traps. privacy &amp; legal">
+        <span class="badge" style="width:fit-content;">Privacy &amp; Legal · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Contract Red-Flag Scanner</h2>
+        <p class="muted" style="margin:0;flex:1;">Scan leases, NDAs, and SaaS agreements for 14 common clause traps.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/contract-red-flag-scanner/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Maker &amp; 3D" data-q="plywood cut-list 2d nesting studio multi-part 2d guillotine sheet nesting for cabinetmakers. maker &amp; 3d">
+        <span class="badge" style="width:fit-content;">Maker &amp; 3D · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Plywood Cut-List 2D Nesting Studio</h2>
+        <p class="muted" style="margin:0;flex:1;">Multi-part 2D guillotine sheet nesting for cabinetmakers.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/plywood-cut-list-optimizer/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="6-platform reseller fee comparator extended whatnot, local cash &amp; break-even pricing matrix. business &amp; finance">
+        <span class="badge" style="width:fit-content;">Business &amp; Finance · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">6-Platform Reseller Fee Comparator</h2>
+        <p class="muted" style="margin:0;flex:1;">Extended Whatnot, Local Cash &amp; break-even pricing matrix.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/reseller-profit-calculator/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Maker &amp; 3D" data-q="3d print client quote builder material presets for pla, petg, abs, tpu, pa-cf &amp; resin. maker &amp; 3d">
+        <span class="badge" style="width:fit-content;">Maker &amp; 3D · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">3D Print Client Quote Builder</h2>
+        <p class="muted" style="margin:0;flex:1;">Material presets for PLA, PETG, ABS, TPU, PA-CF &amp; Resin.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/3d-print-cost-calculator/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="owner-operator rpm &amp; broker script factoring percentage &amp; ready-to-read broker counter script. business &amp; finance">
+        <span class="badge" style="width:fit-content;">Business &amp; Finance · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Owner-Operator RPM &amp; Broker Script</h2>
+        <p class="muted" style="margin:0;flex:1;">Factoring percentage &amp; ready-to-read broker counter script.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/trucking-rate-per-mile/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Home &amp; Holiday" data-q="multi-city trip budget planner split flights, hotels, food, and transit per traveler. home &amp; holiday">
+        <span class="badge" style="width:fit-content;">Home &amp; Holiday · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Multi-City Trip Budget Planner</h2>
+        <p class="muted" style="margin:0;flex:1;">Split flights, hotels, food, and transit per traveler.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/trip-budget-planner/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="sow vs. client email diff tool flag scope creep keywords and draft polite change-order emails. business &amp; finance">
+        <span class="badge" style="width:fit-content;">Business &amp; Finance · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">SOW vs. Client Email Diff Tool</h2>
+        <p class="muted" style="margin:0;flex:1;">Flag scope creep keywords and draft polite Change-Order emails.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/scope-creep-change-order/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Privacy &amp; Legal" data-q="ai prompt reversible secret scrubber strip api keys, jwts, emails, and names before using web chat. privacy &amp; legal">
+        <span class="badge" style="width:fit-content;">Privacy &amp; Legal · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">AI Prompt Reversible Secret Scrubber</h2>
+        <p class="muted" style="margin:0;flex:1;">Strip API keys, JWTs, emails, and names before using web chat.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/ai-prompt-pii-scrubber/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Audio &amp; Design" data-q="voiceover script timer &amp; teleprompter pause-adjusted shorts, reels &amp; podcast read-time pacer. audio &amp; design">
+        <span class="badge" style="width:fit-content;">Audio &amp; Design · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Voiceover Script Timer &amp; Teleprompter</h2>
+        <p class="muted" style="margin:0;flex:1;">Pause-adjusted Shorts, Reels &amp; Podcast read-time pacer.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/voiceover-script-timer/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="two-job offer side-by-side comparator compare two competing job offers including commute &amp; 401(k). business &amp; finance">
+        <span class="badge" style="width:fit-content;">Business &amp; Finance · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Two-Job Offer Side-by-Side Comparator</h2>
+        <p class="muted" style="margin:0;flex:1;">Compare two competing job offers including commute &amp; 401(k).</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/salary-offer-negotiator/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Audio &amp; Design" data-q="viral hook &amp; .srt caption pacer pace 3–5 word 9:16 captions and export clean .srt files. audio &amp; design">
+        <span class="badge" style="width:fit-content;">Audio &amp; Design · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Viral Hook &amp; .SRT Caption Pacer</h2>
+        <p class="muted" style="margin:0;flex:1;">Pace 3–5 word 9:16 captions and export clean .SRT files.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/short-form-clip-planner/">Open Utility →</a>
+        </div>
+      </article>
+      <article class="card tool-item" data-cat="Business &amp; Finance" data-q="meeting notes to markdown slide deck structure raw notes into action owners and slide outlines. business &amp; finance">
+        <span class="badge" style="width:fit-content;">Business &amp; Finance · Companion Utility</span>
+        <h2 style="margin:2px 0 0;font-size:1.1rem;">Meeting Notes to Markdown Slide Deck</h2>
+        <p class="muted" style="margin:0;flex:1;">Structure raw notes into action owners and slide outlines.</p>
+        <div class="row">
+          <a class="cta ghost" style="flex:1;" href="/tools/meeting-deck-brief-builder/">Open Utility →</a>
         </div>
       </article>
     </div>
+
+    <section class="pro-strip" aria-label="Desktop Pro Lifetime Studios">
+      <div>
+        <span class="badge" style="color:var(--gold);">Mac Golf Sim · $199</span>
+        <h3 style="margin:6px 0 4px;font-size:1.02rem;">FairwayForge Pro</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:0.8rem;">18 championship holes, Open Connect TCP &amp; 1m LiDAR.</p>
+        <a class="cta gold" href="https://buy.stripe.com/6oU8wQdnIgkG4CU0ks7ok2z">Buy $199 →</a>
+      </div>
+      <div>
+        <span class="badge" style="color:var(--sky);">4K PBR &amp; Turntables · $99</span>
+        <h3 style="margin:6px 0 4px;font-size:1.02rem;">PrismForge Studio</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:0.8rem;">Seamless 4K PBR maps &amp; 1-second 3D MP4 turntables.</p>
+        <a class="cta gold" href="https://buy.stripe.com/5kQ00k4Rc9Wib1ic3a7ok2A">Buy $99 →</a>
+      </div>
+      <div>
+        <span class="badge" style="color:var(--coral);">Law &amp; CPA Air-Gap · $1,499</span>
+        <h3 style="margin:6px 0 4px;font-size:1.02rem;">Sovereign AI Vault</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:0.8rem;">Zero-network redlining, PII scrub &amp; Dec 31 § 179 invoice.</p>
+        <a class="cta gold" href="https://buy.stripe.com/7sY28sbfAb0m9Xe0ks7ok2C">License $1,499 →</a>
+      </div>
+      <div>
+        <span class="badge">5 Mac Studios + 8 Games · $249</span>
+        <h3 style="margin:6px 0 4px;font-size:1.02rem;">Complete Pro Vault</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:0.8rem;">All 5 Developer-ID Mac Pro apps + 8 games in one key.</p>
+        <a class="cta gold" href="https://buy.stripe.com/aFaeVe0AW2tQ6L2ffm7ok2B">Unlock $249 →</a>
+      </div>
+    </section>
   </main>
+
+  <script>
+    let activeCat = 'All';
+    function filterHub(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+      applyFilter();
+    }
+    function applyFilter() {
+      const q = (document.getElementById('hubSearch').value || '').toLowerCase().trim();
+      let shown = 0;
+      document.querySelectorAll('.tool-item').forEach(card => {
+        const matchCat = (activeCat === 'All') || (card.dataset.cat === activeCat);
+        const matchQ = !q || (card.dataset.q || '').includes(q);
+        const vis = matchCat && matchQ;
+        card.style.display = vis ? 'flex' : 'none';
+        if (vis) shown++;
+      });
+      document.getElementById('countBadge').textContent = shown + ' LIVE CLIENT-SIDE TOOLS';
+    }
+  </script>
 </body>
 </html>

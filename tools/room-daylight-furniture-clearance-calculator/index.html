@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6839824778" />
+  <title>Room Daylight Factor &amp; Ergonomic Furniture Clearance Calculator — Free Private Tool by SpacePlant</title>
+  <meta name="description" content="Verify glazing-to-floor natural light %, ADA 36&quot; walkway clearances, and scaled room layout. 100% client-side in your browser with zero cloud uploads. Companion tool to RoomCraft on the App Store." />
+  <meta property="og:title" content="Room Daylight Factor &amp; Ergonomic Furniture Clearance Calculator" />
+  <meta property="og:description" content="Verify glazing-to-floor natural light %, ADA 36&quot; walkway clearances, and scaled room layout. Zero login · Zero cloud uploads · Instant Apple Silicon companion app." />
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/tools/room-daylight-furniture-clearance-calculator/" />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-tools-hub.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/room-daylight-furniture-clearance-calculator/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Room Daylight Factor & Ergonomic Furniture Clearance Calculator \u2014 RoomCraft by SpacePlant",
+  "description": "Verify glazing-to-floor natural light %, ADA 36\" walkway clearances, and scaled room layout.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web, iOS, iPadOS, macOS",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://spaceplantcorporationofficial.github.io/tools/room-daylight-furniture-clearance-calculator/",
+  "downloadUrl": "https://apps.apple.com/us/app/id6839824778?ct=web_calc_room-daylight-furniture-clearance-calculator&mt=8",
+  "author": {
+    "@type": "Organization",
+    "name": "SpacePlant Corporation",
+    "url": "https://spaceplantcorporationofficial.github.io"
+  }
+}
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102235; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --purple:#c084fc; --accent:#34d399; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif; background:radial-gradient(circle at top right,#122940 0%,var(--bg) 60%); color:var(--text); min-height:100vh; line-height:1.52; -webkit-font-smoothing:antialiased; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); backdrop-filter:blur(12px); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:24px 18px 68px; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .badge { font-size:0.72rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.15); color:var(--accent); border:1px solid rgba(255,255,255,0.18); letter-spacing:0.05em; text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:10px 16px; border-radius:999px; font-weight:850; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-flex; align-items:center; gap:6px; }
+    .cta.gold { background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#080c14; }
+    .cta.ghost { background:rgba(255,255,255,0.07); color:var(--text); border:1px solid var(--border); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:22px; margin-bottom:18px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.12fr; gap:18px; align-items:start; }
+    .inputs-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:860px) { .grid-2, .inputs-grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:0.77rem; color:var(--muted); font-weight:750; margin-bottom:5px; }
+    input[type="number"], select, textarea { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.93rem; font-weight:700; font-family:inherit; }
+    input[type="range"] { width:calc(100% - 76px); vertical-align:middle; accent-color:var(--accent); }
+    .val-pill { display:inline-block; min-width:68px; text-align:right; font-size:0.8rem; font-weight:850; color:var(--accent); }
+    .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:13px; }
+    .kpi .k { font-size:0.74rem; color:var(--muted); font-weight:700; }
+    .kpi .v { font-size:1.26rem; font-weight:900; margin-top:3px; font-variant-numeric:tabular-nums; }
+    .viz-box { background:#06101c; border:1px solid var(--border); border-radius:16px; padding:12px; }
+    .viz-box svg { width:100%; height:auto; display:block; }
+    .app-banner { background:linear-gradient(135deg,rgba(52,211,153,0.15),rgba(56,189,248,0.11)); border:1px solid rgba(52,211,153,0.42); border-radius:20px; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; }
+    .pro-cross { background:linear-gradient(135deg,rgba(251,191,36,0.13),rgba(12,25,40,0.95)); border:1px solid rgba(251,191,36,0.44); border-radius:20px; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .muted { color:var(--muted); font-size:0.87rem; }
+    footer { max-width:1120px; margin:0 auto; padding:20px 18px 48px; color:var(--muted); font-size:0.81rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--border); }
+    footer a { color:var(--sky); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <a href="/tools/" style="color:var(--text);text-decoration:none;font-weight:900;">SpacePlant Tools</a>
+      <span class="badge">Audio &amp; Design · 0 Cloud Uploads</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">← All 20+ Calculators</a>
+      <a class="cta" href="https://apps.apple.com/us/app/id6839824778?ct=web_calc_room-daylight-furniture-clearance-calculator&amp;mt=8" target="_blank" rel="noopener">Download RoomCraft on App Store ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">100% On-Device Browser Math · Instant Reactive Results</span>
+      <h1 style="margin:10px 0 6px;font-size:clamp(23px,3.5vw,34px);letter-spacing:-0.025em;">Room Daylight Factor &amp; Ergonomic Furniture Clearance Calculator</h1>
+      <p class="muted" style="margin:0 0 18px;max-width:820px;">Verify glazing-to-floor natural light %, ADA 36&quot; walkway clearances, and scaled room layout. Adjust any input or slider below — every calculation and visual chart updates immediately in local memory with zero accounts or server calls.</p>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="inputs-grid">
+            <div><label>Room Length (ft)</label><input id="rmL" type="number" min="8" step="0.5" value="15" oninput="calc()" /></div>
+          <div><label>Room Width (ft)</label><input id="rmW" type="number" min="8" step="0.5" value="12" oninput="calc()" /></div>
+          <div><label>Total Window Glass Area (sq ft)</label><input id="glass" type="number" min="4" step="2" value="28" oninput="calc()" /></div>
+          <div><label>Center Furniture Length (ft)</label><input id="fL" type="number" min="2" step="0.5" value="7.5" oninput="calc()" /></div>
+          <div><label>Center Furniture Depth (ft)</label><input id="fW" type="number" min="2" step="0.5" value="3.5" oninput="calc()" /></div>
+          <div><label>Window Exposure</label><select id="exp" onchange="calc()"><option value="1.25" selected>South-Facing (Peak Sun)</option><option value="1.0">East / West</option><option value="0.78">North Soft Light</option></select></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpis" id="kpiGrid"></div>
+          <div class="viz-box" id="svgStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-banner">
+      <div style="max-width:650px;">
+        <span class="badge" style="margin-bottom:6px;display:inline-block;">Official iOS, iPadOS &amp; macOS Companion</span>
+        <h2 style="margin:0 0 4px;font-size:1.22rem;">Want Full Saved Projects &amp; 100% Offline Private AI? Get RoomCraft</h2>
+        <p class="muted" style="margin:0;">Plan 3D room layouts and preview natural sun paths by hour and season offline in RoomCraft.</p>
+      </div>
+      <div class="row">
+        <a class="cta" href="https://apps.apple.com/us/app/id6839824778?ct=web_calc_room-daylight-furniture-clearance-calculator&amp;mt=8" target="_blank" rel="noopener">Open RoomCraft on App Store ↗</a>
+        
+      </div>
+    </section>
+
+    <section class="pro-cross">
+      <div style="max-width:650px;">
+        <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.14);margin-bottom:6px;display:inline-block;">Native Mac Desktop Studio · $99 Once</span>
+        <h3 style="margin:0 0 4px;font-size:1.15rem;">PrismForge Studio — 4K PBR Materials &amp; 1-Second 3D Turntables</h3>
+        <p class="muted" style="margin:0;">Render unlimited 4K PBR textures, studio IBL lighting, and 1080p hardware turntables 100% locally on Apple Silicon with zero cloud subscriptions.</p>
+      </div>
+      <div class="row">
+        <a class="cta gold buy-pro" href="https://buy.stripe.com/5kQ00k4Rc9Wib1ic3a7ok2A">Unlock PrismForge Pro — $99 →</a>
+        <a class="cta ghost" href="/prismforge/">Learn More</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 SpacePlant Corporation · 100% On-Device Private AI &amp; Zero Cloud Uploads</span>
+    <div class="row">
+      <a href="/tools/">All Web Calculators</a>
+      <a href="/sovereign/">Sovereign Firm AI</a>
+      <a href="/studio/preview/">3D Studio Showcase</a>
+      <a href="/games/">Mac Pro Vault</a>
+    </div>
+  </footer>
+
+  <script>
+    function val(id) { const el = document.getElementById(id); return el ? el.value : 0; }
+    function setTxt(id, t) { const el = document.getElementById(id); if (el) el.textContent = t; }
+    function setKpis(items) {
+      const g = document.getElementById('kpiGrid');
+      g.innerHTML = items.map(([k, v, col]) =>
+        `<div class="kpi"><div class="k">${k}</div><div class="v" style="color:${col}">${v}</div></div>`
+      ).join('');
+    }
+    function setSvg(markup) { document.getElementById('svgStage').innerHTML = markup; }
+    
+          function calc() {
+            const rmL = +val('rmL'), rmW = +val('rmW'), glass = +val('glass');
+            const fL = +val('fL'), fW = +val('fW'), exp = +val('exp');
+            const area = rmL * rmW;
+            const gfr = (glass / Math.max(1, area)) * 100;
+            const df = gfr * 0.22 * exp;
+            const clearSideIn = Math.max(0, ((rmW - fW) / 2) * 12);
+            const clearEndIn = Math.max(0, ((rmL - fL) / 2) * 12);
+            const minClear = Math.min(clearSideIn, clearEndIn);
+            setKpis([
+              ['Glazing-to-Floor Ratio', gfr.toFixed(1) + '%', gfr >= 12 ? '#34d399' : '#fbbf24'],
+              ['Avg Daylight Factor', df.toFixed(1) + '%', '#38bdf8'],
+              ['Walkway Clearance', `${clearSideIn.toFixed(0)}" × ${clearEndIn.toFixed(0)}"`, minClear >= 36 ? '#34d399' : '#fb7185'],
+              ['Circulation Verdict', minClear >= 36 ? 'ADA 36" Clear ✓' : (minClear >= 30 ? 'Tight (30"+)' : 'Cramped <30"'), '#c084fc']
+            ]);
+            const sc = Math.min(340 / rmL, 138 / rmW);
+            const rw = rmL * sc, rh = rmW * sc, fw = Math.min(rw, fL * sc), fh = Math.min(rh, fW * sc);
+            const ox = (560 - rw)/2, oy = (172 - rh)/2;
+            setSvg(`<svg viewBox="0 0 560 172" role="img" aria-label="Scaled architectural clearance plan">
+              <rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" rx="4" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="${ox+rw*0.25}" y1="${oy}" x2="${ox+rw*0.75}" y2="${oy}" stroke="#fbbf24" stroke-width="5"/>
+              <rect x="${ox+(rw-fw)/2}" y="${oy+(rh-fh)/2}" width="${fw}" height="${fh}" rx="5" fill="rgba(52,211,153,0.28)" stroke="#34d399" stroke-width="2"/>
+              <text x="280" y="164" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">Gold Bar = ${glass} sq ft Glazing · Min Walkway = ${minClear.toFixed(0)}"</text>
+            </svg>`);
+          }
+        
+    (function init() {
+      document.querySelectorAll('.buy-pro').forEach(a => {
+        try {
+          const u = new URL(a.href);
+          u.searchParams.set('client_reference_id', 'calc_room-daylight-furniture-clearance-calculator'.slice(0, 48));
+          a.href = u.toString();
+        } catch (_) {}
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>

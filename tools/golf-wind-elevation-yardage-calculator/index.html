@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6761638099" />
+  <title>Golf Wind, Elevation, Temperature &amp; Altitude &#x27;Plays-Like&#x27; Yardage Calculator — Free Private Tool by SpacePlant</title>
+  <meta name="description" content="Tour-calibrated caddie yardage adjustments for headwind/tailwind, slope, air temp, and altitude. 100% client-side in your browser with zero cloud uploads. Companion tool to Golfer Pro AI on the App Store." />
+  <meta property="og:title" content="Golf Wind, Elevation, Temperature &amp; Altitude &#x27;Plays-Like&#x27; Yardage Calculator" />
+  <meta property="og:description" content="Tour-calibrated caddie yardage adjustments for headwind/tailwind, slope, air temp, and altitude. Zero login · Zero cloud uploads · Instant Apple Silicon companion app." />
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/tools/golf-wind-elevation-yardage-calculator/" />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-tools-hub.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/golf-wind-elevation-yardage-calculator/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Golf Wind, Elevation, Temperature & Altitude 'Plays-Like' Yardage Calculator \u2014 Golfer Pro AI by SpacePlant",
+  "description": "Tour-calibrated caddie yardage adjustments for headwind/tailwind, slope, air temp, and altitude.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web, iOS, iPadOS, macOS",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://spaceplantcorporationofficial.github.io/tools/golf-wind-elevation-yardage-calculator/",
+  "downloadUrl": "https://apps.apple.com/us/app/id6761638099?ct=web_calc_golf-wind-elevation-yardage-calculator&mt=8",
+  "author": {
+    "@type": "Organization",
+    "name": "SpacePlant Corporation",
+    "url": "https://spaceplantcorporationofficial.github.io"
+  }
+}
+  </script>
+  <style>
+    :root { --bg:#050d16; --surface:#0c1928; --s2:#102235; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --coral:#fb7185; --purple:#c084fc; --accent:#34d399; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif; background:radial-gradient(circle at top right,#122940 0%,var(--bg) 60%); color:var(--text); min-height:100vh; line-height:1.52; -webkit-font-smoothing:antialiased; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,13,22,0.92); backdrop-filter:blur(12px); position:sticky; top:0; z-index:20; }
+    main { max-width:1120px; margin:0 auto; padding:24px 18px 68px; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .badge { font-size:0.72rem; font-weight:900; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.15); color:var(--accent); border:1px solid rgba(255,255,255,0.18); letter-spacing:0.05em; text-transform:uppercase; }
+    .cta { background:var(--emerald); color:#041019; padding:10px 16px; border-radius:999px; font-weight:850; text-decoration:none; border:none; cursor:pointer; font-size:0.84rem; display:inline-flex; align-items:center; gap:6px; }
+    .cta.gold { background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#080c14; }
+    .cta.ghost { background:rgba(255,255,255,0.07); color:var(--text); border:1px solid var(--border); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:22px; margin-bottom:18px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.12fr; gap:18px; align-items:start; }
+    .inputs-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:860px) { .grid-2, .inputs-grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:0.77rem; color:var(--muted); font-weight:750; margin-bottom:5px; }
+    input[type="number"], select, textarea { width:100%; background:#06101c; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.93rem; font-weight:700; font-family:inherit; }
+    input[type="range"] { width:calc(100% - 76px); vertical-align:middle; accent-color:var(--accent); }
+    .val-pill { display:inline-block; min-width:68px; text-align:right; font-size:0.8rem; font-weight:850; color:var(--accent); }
+    .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+    .kpi { background:#06101c; border:1px solid var(--border); border-radius:14px; padding:13px; }
+    .kpi .k { font-size:0.74rem; color:var(--muted); font-weight:700; }
+    .kpi .v { font-size:1.26rem; font-weight:900; margin-top:3px; font-variant-numeric:tabular-nums; }
+    .viz-box { background:#06101c; border:1px solid var(--border); border-radius:16px; padding:12px; }
+    .viz-box svg { width:100%; height:auto; display:block; }
+    .app-banner { background:linear-gradient(135deg,rgba(52,211,153,0.15),rgba(56,189,248,0.11)); border:1px solid rgba(52,211,153,0.42); border-radius:20px; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; }
+    .pro-cross { background:linear-gradient(135deg,rgba(251,191,36,0.13),rgba(12,25,40,0.95)); border:1px solid rgba(251,191,36,0.44); border-radius:20px; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .muted { color:var(--muted); font-size:0.87rem; }
+    footer { max-width:1120px; margin:0 auto; padding:20px 18px 48px; color:var(--muted); font-size:0.81rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--border); }
+    footer a { color:var(--sky); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <a href="/tools/" style="color:var(--text);text-decoration:none;font-weight:900;">SpacePlant Tools</a>
+      <span class="badge">Sports &amp; Outdoors · 0 Cloud Uploads</span>
+    </div>
+    <nav class="row">
+      <a class="cta ghost" href="/tools/">← All 20+ Calculators</a>
+      <a class="cta" href="https://apps.apple.com/us/app/id6761638099?ct=web_calc_golf-wind-elevation-yardage-calculator&amp;mt=8" target="_blank" rel="noopener">Download Golfer Pro AI on App Store ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">100% On-Device Browser Math · Instant Reactive Results</span>
+      <h1 style="margin:10px 0 6px;font-size:clamp(23px,3.5vw,34px);letter-spacing:-0.025em;">Golf Wind, Elevation, Temperature &amp; Altitude &#x27;Plays-Like&#x27; Yardage Calculator</h1>
+      <p class="muted" style="margin:0 0 18px;max-width:820px;">Tour-calibrated caddie yardage adjustments for headwind/tailwind, slope, air temp, and altitude. Adjust any input or slider below — every calculation and visual chart updates immediately in local memory with zero accounts or server calls.</p>
+
+      <div class="grid-2">
+        <div class="card" style="background:var(--s2);margin:0;">
+          <div class="inputs-grid">
+            <div><label>Laser Flag Distance (yds)</label><input id="yds" type="number" min="40" max="320" step="1" value="165" oninput="calc()" /></div>
+          <div><label>Slope Elevation (+/- ft)</label><input id="elev" type="number" min="-150" max="150" step="5" value="24" oninput="calc()" /></div>
+          <div><label>Wind (-Tailwind / +Headwind mph)</label><input id="wind" type="range" min="-25" max="30" step="1" value="12" oninput="calc()" /><span class="val-pill" id="windLbl">+12 mph Headwind</span></div>
+          <div><label>Temperature (°F)</label><input id="temp" type="number" min="32" max="110" step="2" value="58" oninput="calc()" /></div>
+          <div style="grid-column:1/-1"><label>Course Altitude Above Sea Level (ft)</label><input id="alt" type="range" min="0" max="8000" step="250" value="1000" oninput="calc()" /><span class="val-pill" id="altLbl">1,000 ft</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpis" id="kpiGrid"></div>
+          <div class="viz-box" id="svgStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-banner">
+      <div style="max-width:650px;">
+        <span class="badge" style="margin-bottom:6px;display:inline-block;">Official iOS, iPadOS &amp; macOS Companion</span>
+        <h2 style="margin:0 0 4px;font-size:1.22rem;">Want Full Saved Projects &amp; 100% Offline Private AI? Get Golfer Pro AI</h2>
+        <p class="muted" style="margin:0;">Track live GPS distances, dispersion patterns, and instant club recommendations on the course with Golfer Pro AI.</p>
+      </div>
+      <div class="row">
+        <a class="cta" href="https://apps.apple.com/us/app/id6761638099?ct=web_calc_golf-wind-elevation-yardage-calculator&amp;mt=8" target="_blank" rel="noopener">Open Golfer Pro AI on App Store ↗</a>
+        
+      </div>
+    </section>
+
+    <section class="pro-cross">
+      <div style="max-width:650px;">
+        <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.14);margin-bottom:6px;display:inline-block;">Native Mac Golf Simulator · $199 Once</span>
+        <h3 style="margin:0 0 4px;font-size:1.15rem;">FairwayForge Pro — 18 Championship Holes, Open Connect TCP &amp; 1m LiDAR</h3>
+        <p class="muted" style="margin:0;">Connect Garmin R10, Square Golf, Rapsodo MLM2PRO, or SkyTrak directly to your Mac with zero $300+/yr simulator subscriptions.</p>
+      </div>
+      <div class="row">
+        <a class="cta gold buy-pro" href="https://buy.stripe.com/6oU8wQdnIgkG4CU0ks7ok2z">Unlock FairwayForge Pro — $199 →</a>
+        <a class="cta ghost" href="/fairwayforge/">Learn More</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 SpacePlant Corporation · 100% On-Device Private AI &amp; Zero Cloud Uploads</span>
+    <div class="row">
+      <a href="/tools/">All Web Calculators</a>
+      <a href="/sovereign/">Sovereign Firm AI</a>
+      <a href="/studio/preview/">3D Studio Showcase</a>
+      <a href="/games/">Mac Pro Vault</a>
+    </div>
+  </footer>
+
+  <script>
+    function val(id) { const el = document.getElementById(id); return el ? el.value : 0; }
+    function setTxt(id, t) { const el = document.getElementById(id); if (el) el.textContent = t; }
+    function setKpis(items) {
+      const g = document.getElementById('kpiGrid');
+      g.innerHTML = items.map(([k, v, col]) =>
+        `<div class="kpi"><div class="k">${k}</div><div class="v" style="color:${col}">${v}</div></div>`
+      ).join('');
+    }
+    function setSvg(markup) { document.getElementById('svgStage').innerHTML = markup; }
+    
+          function calc() {
+            const yds = +val('yds'), elev = +val('elev'), wind = +val('wind'), temp = +val('temp'), alt = +val('alt');
+            setTxt('windLbl', (wind >= 0 ? '+' + wind + ' mph Headwind' : Math.abs(wind) + ' mph Tailwind'));
+            setTxt('altLbl', alt.toLocaleString() + ' ft');
+            const slopeAdj = elev / 3.0;
+            const windPct = wind >= 0 ? (wind <= 15 ? wind * 0.01 : 0.15 + (wind - 15) * 0.0125) : (wind * 0.005);
+            const windAdj = yds * windPct;
+            const tempAdj = ((70 - temp) / 10.0) * 2.0;
+            const altAdj = -yds * (alt / 1000.0) * 0.0116;
+            const playsLike = Math.round(yds + slopeAdj + windAdj + tempAdj + altAdj);
+            const clubs = [[105,'SW'],[120,'GW'],[135,'PW'],[148,'9-Iron'],[160,'8-Iron'],[172,'7-Iron'],[184,'6-Iron'],[196,'5-Iron'],[212,'4-Hybrid'],[232,'3-Wood'],[999,'Driver']];
+            const club = clubs.find(c => playsLike <= c[0])[1];
+            setKpis([
+              ['Plays-Like Yardage', playsLike + ' yds', '#34d399'],
+              ['Suggested Club', club, '#fbbf24'],
+              ['Wind + Slope Delta', ((windAdj + slopeAdj >= 0 ? '+' : '') + (windAdj + slopeAdj).toFixed(1)) + ' yds', '#38bdf8'],
+              ['Temp + Altitude Delta', ((tempAdj + altAdj >= 0 ? '+' : '') + (tempAdj + altAdj).toFixed(1)) + ' yds', '#c084fc']
+            ]);
+            const endFlat = 460, endAdj = Math.max(120, Math.min(525, 460 * (yds / Math.max(60, playsLike))));
+            setSvg(`<svg viewBox="0 0 560 175" role="img" aria-label="Golf shot trajectory comparison">
+              <line x1="36" y1="145" x2="532" y2="145" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+              <path d="M 42 145 Q 245 18 ${endFlat} 145" fill="none" stroke="#94a3b8" stroke-dasharray="5,5" stroke-width="2"/>
+              <path d="M 42 145 Q ${(42+endAdj)*0.52} ${wind>0?8:30} ${endAdj} 145" fill="none" stroke="#34d399" stroke-width="3.5"/>
+              <circle cx="${endAdj}" cy="145" r="5" fill="#fbbf24"/>
+              <text x="42" y="28" fill="#34d399" font-size="12" font-weight="700">Solid: Adjusted Ball Flight · Dashed: Sea-Level Calm (${yds} yds → Plays ${playsLike} yds)</text>
+            </svg>`);
+          }
+        
+    (function init() {
+      document.querySelectorAll('.buy-pro').forEach(a => {
+        try {
+          const u = new URL(a.href);
+          u.searchParams.set('client_reference_id', 'calc_golf-wind-elevation-yardage-calculator'.slice(0, 48));
+          a.href = u.toString();
+        } catch (_) {}
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>
