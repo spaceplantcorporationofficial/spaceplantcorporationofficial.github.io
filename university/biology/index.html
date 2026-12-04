@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacePlant University: School of Biology — DNA Codon Lab, Enzyme Kinetics &amp; Hardy-Weinberg</title>
+  <meta name="description" content="Interactive 100% offline AP &amp; University Biology labs: Live DNA→mRNA→Protein Codon Translator, Hardy-Weinberg Equilibrium Simulator, Michaelis-Menten Enzyme Kinetics, Logistic Growth &amp; 3-Min Biology QR Study Jam." />
+  <meta property="og:title" content="SpacePlant University — School of Biology &amp; Life Sciences" />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/university/og/og-university.png" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/university/biology/" />
+  <style>
+    :root { --bg:#050a14; --surface:#0c1728; --pink:#f472b6; --emerald:#34d399; --sky:#38bdf8; --gold:#fbbf24; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#26112d 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:15px 24px; border-bottom:1px solid var(--border); background:rgba(5,10,20,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1080px; margin:0 auto; padding:24px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:18px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 10px; border-radius:999px; background:rgba(244,114,182,0.16); color:var(--pink); border:1px solid rgba(244,114,182,0.42); display:inline-block; }
+    .cta { background:var(--pink); color:#041019; padding:10px 17px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.86rem; display:inline-block; }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    canvas { width:100%; height:175px; background:#040a12; border-radius:14px; border:1px solid var(--border); display:block; margin:10px 0; }
+    input[type="text"] { width:100%; background:#040a12; color:var(--text); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; font-size:0.95rem; }
+    input[type="range"] { width:100%; accent-color:var(--pink); }
+    .muted { color:var(--muted); font-size:0.9rem; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:900;">
+      <span>School of Biology &amp; Life Sciences</span>
+      <span class="badge">12 Branches · 72 Topics · 4 Live Labs</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="cta ghost" href="/university/">← University</a>
+      <a class="cta ghost" href="/chemistry-academy/">Chemistry</a>
+      <a class="cta ghost" href="/university/cs/">Comp Sci</a>
+      <a class="cta" href="/university/#enroll">All-Access Pass ($49/yr) →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" style="background:linear-gradient(135deg,rgba(244,114,182,0.16),rgba(52,211,153,0.10));">
+      <span class="badge">DEPARTMENT #4 · AP BIOLOGY · CLEP BIOLOGY · PRE-MED CORE</span>
+      <h1 style="margin:10px 0 8px;">DNA Codon Translation, Michaelis-Menten Enzymes &amp; Hardy-Weinberg Live.</h1>
+      <p class="muted" style="margin:0;">100% client-side offline simulation labs aligned to BIO-101 through BIO-240 (12 university credit-hour equivalents) with zero student accounts.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <span class="badge">LAB 1 · DNA (3'→5') → mRNA → PROTEIN CODON TRANSLATOR</span>
+        <p class="muted" style="margin:8px 0;">Edit the 3'→5' DNA template strand to test point mutations &amp; nonsense STOP codons live:</p>
+        <input id="dnaIn" type="text" value="TAC-GGC-AAA-CCG-TGG-ATT" />
+        <div style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(52,211,153,0.10);border:1px solid rgba(52,211,153,0.35);">
+          <div class="muted" style="font-size:0.78rem;">TRANSCRIBED 5'→3' mRNA</div>
+          <div id="mrnaOut" class="mono" style="color:var(--emerald);font-size:1rem;margin:4px 0 8px;"></div>
+          <div class="muted" style="font-size:0.78rem;">POLYPEPTIDE AMINO ACID SEQUENCE</div>
+          <div id="aaOut" class="mono" style="color:var(--pink);font-size:1rem;margin-top:4px;"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--emerald);border-color:rgba(52,211,153,0.4);">LAB 2 · MICHAELIS-MENTEN ENZYME KINETICS</span>
+        <p id="mmOut" class="mono" style="color:var(--emerald);margin:10px 0 4px;"></p>
+        <canvas id="mmCanvas" width="460" height="175"></canvas>
+        <label class="muted">Vmax: <strong id="vmVal">100 µM/s</strong></label>
+        <input id="vmSl" type="range" min="40" max="200" step="10" value="100" />
+        <label class="muted">Km (Michaelis Constant): <strong id="kmVal">20 mM</strong></label>
+        <input id="kmSl" type="range" min="5" max="60" step="5" value="20" />
+        <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:0.85rem;color:var(--muted);">
+          <input id="inhChk" type="checkbox" checked /> Show Competitive Inhibitor Curve (2× apparent Km, same Vmax)
+        </label>
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);">LAB 3 · HARDY-WEINBERG POPULATION GENETICS (p² + 2pq + q² = 1)</span>
+        <p id="hwOut" class="mono" style="color:var(--sky);margin:10px 0 4px;"></p>
+        <canvas id="hwCanvas" width="460" height="175"></canvas>
+        <label class="muted">Recessive Allele Frequency q: <strong id="qVal">0.30</strong></label>
+        <input id="qSl" type="range" min="5" max="95" value="30" />
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.4);">LAB 4 · LOGISTIC POPULATION GROWTH (dN/dt = rN(1 − N/K))</span>
+        <p id="lgOut" class="mono" style="color:var(--gold);margin:10px 0 4px;"></p>
+        <canvas id="lgCanvas" width="460" height="175"></canvas>
+        <label class="muted">Carrying Capacity K: <strong id="kVal">1000</strong> · Current N: <strong id="nVal">500</strong></label>
+        <input id="nSl" type="range" min="20" max="980" step="20" value="500" />
+      </section>
+    </div>
+
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <span class="badge">3-MIN ZERO-SERVER BIOLOGY SPRINT</span>
+          <h2 id="bioQTitle" style="margin:8px 0 4px;">AP Biology &amp; Pre-Med Rapid Mastery Check</h2>
+        </div>
+        <button class="cta ghost" onclick="resetBioJam()">Fresh Sprint</button>
+      </div>
+      <div id="bioJamBox" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <script>
+    const CODONS = { AUG:"Met(Start)", UUU:"Phe", UUC:"Phe", UUA:"Leu", UUG:"Leu", CUU:"Leu", CUC:"Leu", CUA:"Leu", CUG:"Leu", AUU:"Ile", AUC:"Ile", AUA:"Ile", GUU:"Val", GUC:"Val", GUA:"Val", GUG:"Val", UCU:"Ser", UCC:"Ser", UCA:"Ser", UCG:"Ser", CCU:"Pro", CCC:"Pro", CCA:"Pro", CCG:"Pro", ACU:"Thr", ACC:"Thr", ACA:"Thr", ACG:"Thr", GCU:"Ala", GCC:"Ala", GCA:"Ala", GCG:"Ala", UAU:"Tyr", UAC:"Tyr", UAA:"STOP", UAG:"STOP", CAU:"His", CAC:"His", CAA:"Gln", CAG:"Gln", AAU:"Asn", AAC:"Asn", AAA:"Lys", AAG:"Lys", GAU:"Asp", GAC:"Asp", GAA:"Glu", GAG:"Glu", UGU:"Cys", UGC:"Cys", UGA:"STOP", UGG:"Trp", CGU:"Arg", CGC:"Arg", CGA:"Arg", CGG:"Arg", AGU:"Ser", AGC:"Ser", AGA:"Arg", AGG:"Arg", GGU:"Gly", GGC:"Gly", GGA:"Gly", GGG:"Gly" };
+    function drawDNA() {
+      const cleaned = dnaIn.value.toUpperCase().replace(/[^ATCG]/g, "");
+      const map = { A:"U", T:"A", C:"G", G:"C" };
+      const mrna = [...cleaned].map(c => map[c]).join("");
+      mrnaOut.textContent = mrna.match(/.{1,3}/g)?.join("-") || "(enter A, T, C, G)";
+      const aas = [];
+      for (let i = 0; i + 2 < mrna.length; i += 3) {
+        const aa = CODONS[mrna.slice(i, i+3)] || "?";
+        aas.push(aa);
+        if (aa === "STOP") break;
+      }
+      aaOut.textContent = aas.join(" — ") || "Waiting for 3-base codon...";
+    }
+    dnaIn.oninput = drawDNA; drawDNA();
+
+    function drawMM() {
+      const vm = Number(vmSl.value), km = Number(kmSl.value), inh = inhChk.checked;
+      vmVal.textContent = vm + " µM/s"; kmVal.textContent = km + " mM";
+      mmOut.textContent = `At [S] = Km (${km} mM): v = ${(vm/2).toFixed(0)} µM/s (½ Vmax)`;
+      const c = mmCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      const drawCurve = (kEff, col) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const s = i * 1.5, v = (vm * s) / (kEff + s);
+          const px = 16 + (i/100)*(c.width-32), py = c.height - 16 - (v/210)*(c.height-32);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      };
+      drawCurve(km, "#34d399");
+      if (inh) drawCurve(km * 2, "#fbbf24");
+    }
+    [vmSl, kmSl, inhChk].forEach(e => e.oninput = drawMM); drawMM();
+
+    function drawHW() {
+      const q = Number(qSl.value) / 100, p = 1 - q;
+      qVal.textContent = q.toFixed(2) + ` (p = ${p.toFixed(2)})`;
+      hwOut.textContent = `AA (p²) = ${(p*p*100).toFixed(1)}% · Aa (2pq) = ${(2*p*q*100).toFixed(1)}% · aa (q²) = ${(q*q*100).toFixed(1)}%`;
+      const c = hwCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      const plot = (fn, col) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const qi = i/100, pi = 1-qi, y = fn(pi, qi);
+          const px = 16 + qi*(c.width-32), py = c.height - 16 - y*(c.height-32);
+          if (i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+      };
+      plot((pi,qi)=>pi*pi, "#38bdf8"); plot((pi,qi)=>2*pi*qi, "#34d399"); plot((pi,qi)=>qi*qi, "#f472b6");
+      const mx = 16 + q*(c.width-32);
+      ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.beginPath(); ctx.moveTo(mx, 10); ctx.lineTo(mx, c.height-10); ctx.stroke();
+    }
+    qSl.oninput = drawHW; drawHW();
+
+    function drawLG() {
+      const K = 1000, r = 0.4, N = Number(nSl.value), rate = r * N * (1 - N/K);
+      nVal.textContent = N;
+      lgOut.textContent = `Growth Rate dN/dt = ${rate.toFixed(1)} / yr  ${Math.abs(N-500)<=20 ? "· Peak Yield (N = K/2) ✓" : ""}`;
+      const c = lgCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const ni = i * 10, ri = r * ni * (1 - ni/K);
+        const px = 16 + (i/100)*(c.width-32), py = c.height - 16 - (ri / 110)*(c.height-32);
+        if (i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+      const dx = 16 + (N/K)*(c.width-32), dy = c.height - 16 - (rate/110)*(c.height-32);
+      ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(dx, dy, 7, 0, Math.PI*2); ctx.fill();
+    }
+    nSl.oninput = drawLG; drawLG();
+
+    const BIO_QS = [
+      { q:"DNA contains 28% Adenine (A). By Chargaff's rule, % Cytosine (C) is:", c:["22%","28%","44%","56%"], a:0 },
+      { q:"If recessive allele frequency q = 0.2, heterozygous carrier frequency 2pq is:", c:["0.32 (32%)","0.04 (4%)","0.64 (64%)","0.16 (16%)"], a:0 },
+      { q:"Starting from 1 target DNA duplex, copies after 5 PCR cycles:", c:["32","10","25","64"], a:0 },
+      { q:"Competitive inhibitor shifts enzyme kinetics by:", c:["Raising apparent Km, Vmax unchanged","Lowering Vmax","Raising Vmax","Lowering Km"], a:0 },
+      { q:"Action potential depolarization upstroke is driven by:", c:["Voltage-gated Na⁺ influx","K⁺ efflux","Cl⁻ influx","ATP synthase"], a:0 }
+    ];
+    let bIdx = 0, bScore = 0;
+    function renderBioJam() {
+      const box = document.getElementById("bioJamBox");
+      if (bIdx >= BIO_QS.length) {
+        box.innerHTML = `<strong style="color:var(--emerald);font-size:1.1rem;">Sprint Complete: ${bScore}/${BIO_QS.length} ✓</strong> <span class="muted">Ready for BIO-101/102 mastery exam!</span>`;
+        return;
+      }
+      const item = BIO_QS[bIdx];
+      box.innerHTML = `<div class="muted" style="font-size:0.8rem;">Q${bIdx+1}/${BIO_QS.length} · Score ${bScore}</div><p style="font-weight:800;margin:8px 0 10px;">${item.q}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">${item.c.map((x,i)=>`<button class="cta ghost" onclick="ansBio(${i})">${x}</button>`).join("")}</div>`;
+    }
+    window.ansBio = i => { if (i === BIO_QS[bIdx].a) bScore++; bIdx++; renderBioJam(); };
+    window.resetBioJam = () => { bIdx = 0; bScore = 0; renderBioJam(); };
+    renderBioJam();
+  </script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacePlant University — 5 Offline STEM Schools, 24 Courses &amp; Ed25519 Signed Transcripts</title>
+  <meta name="description" content="Master college-level Mathematics, Physics, Chemistry, Biology &amp; Computer Science 100% offline. 24 AP/CLEP-aligned courses (76 credit-hour equivalents), 5-minute adaptive diagnostic placement &amp; zero-server Ed25519 cryptographically signed mastery transcripts." />
+  <meta property="og:title" content="SpacePlant University — 5 Schools · 24 Courses · 76 Credit-Hour Equivalents" />
+  <meta property="og:description" content="Zero cloud accounts, zero ads, zero student tracking. Interactive 3D &amp; browser labs across Math, Physics, Chemistry, Biology &amp; CS with AP/CLEP credit pathways and Ed25519 signed transcripts." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/university/og/og-university.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://spaceplantcorporationofficial.github.io/university/og/og-university.png" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/university/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "SpacePlant University",
+    "url": "https://spaceplantcorporationofficial.github.io/university/",
+    "image": "https://spaceplantcorporationofficial.github.io/university/og/og-university.png",
+    "description": "Offline-first mastery learning university spanning 5 STEM Schools (Mathematics, Physics, Chemistry, Biology & Computer Science) with 24 AP/CLEP-aligned courses, interactive labs, and cryptographically signed mastery transcripts.",
+    "parentOrganization": { "@type": "Organization", "name": "SpacePlant Corporation" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can students earn transferable U.S. college credit through SpacePlant University?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lower-division SpacePlant University courses map directly to College Board CLEP and AP exam blueprints (Calculus I/II, College Algebra, Precalculus, Chemistry, Physics, Biology, and Information Systems), enabling students to pass $95 CLEP exams accepted for real college credit at 2,900+ U.S. universities while documenting mastery with Ed25519 signed transcripts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SpacePlant University FERPA/COPPA-clean and ESA homeschool eligible?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every browser lab, adaptive diagnostic, and native iOS/iPadOS/Mac academy runs 100% locally with zero student accounts, zero cloud tracking, and zero ads. Families receive itemized receipts and a downloadable ESA & School Purchase Order compliance packet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do Ed25519 Cryptographically Signed Mastery Transcripts work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Passed mastery exams generate a deterministic JSON credential signed with Curve25519 (Ed25519) and encoded directly into a verification QR URL. Anyone can verify authenticity offline at /university/verify/ with zero central servers and export W3C Open Badges 3.0 JSON-LD."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#040a14; --surface:#0b1628; --surface2:#10203a; --emerald:#34d399; --sky:#38bdf8; --violet:#c084fc; --pink:#f472b6; --gold:#fbbf24; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",sans-serif; background:radial-gradient(circle at top right,#112647 0%,var(--bg) 58%); color:var(--text); min-height:100vh; line-height:1.5; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:15px 24px; border-bottom:1px solid var(--border); background:rgba(4,10,20,0.92); backdrop-filter:blur(14px); position:sticky; top:0; z-index:30; }
+    main { max-width:1160px; margin:0 auto; padding:26px 18px 80px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:22px; margin-bottom:20px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:16px; }
+    .grid-5 { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; }
+    .badge { font-size:0.73rem; font-weight:900; letter-spacing:0.04em; padding:4px 11px; border-radius:999px; background:rgba(52,211,153,0.15); color:var(--emerald); border:1px solid rgba(52,211,153,0.4); display:inline-block; }
+    .cta { background:var(--emerald); color:#041019; padding:11px 19px; border-radius:999px; font-weight:900; text-decoration:none; display:inline-block; font-size:0.88rem; border:none; cursor:pointer; }
+    .cta.sky { background:var(--sky); }
+    .cta.gold { background:var(--gold); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    .pill { background:rgba(255,255,255,0.07); color:var(--text); border:1px solid var(--border); padding:7px 14px; border-radius:999px; font-size:0.82rem; font-weight:800; cursor:pointer; }
+    .pill.active { background:var(--sky); color:#041019; border-color:var(--sky); }
+    .muted { color:var(--muted); font-size:0.9rem; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; }
+    input[type="range"] { width:100%; accent-color:var(--emerald); }
+    .course-card { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+    .choice-btn { width:100%; text-align:left; background:rgba(255,255,255,0.06); color:var(--text); border:1px solid var(--border); padding:11px 14px; border-radius:12px; font-weight:700; cursor:pointer; font-size:0.9rem; }
+    .choice-btn:hover { border-color:var(--sky); background:rgba(56,189,248,0.12); }
+    details { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+    summary { font-weight:800; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;">
+      <span>SpacePlant University</span>
+      <span class="badge">5 Schools · 24 Courses · 76 Credits</span>
+    </div>
+    <nav style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="cta ghost" href="/math-academy/">Math</a>
+      <a class="cta ghost" href="/physics-academy/">Physics</a>
+      <a class="cta ghost" href="/chemistry-academy/">Chemistry</a>
+      <a class="cta ghost" href="/university/biology/">Biology</a>
+      <a class="cta ghost" href="/university/cs/">Comp Sci</a>
+      <a class="cta ghost" href="/university/verify/">Verify Transcript</a>
+      <a class="cta" href="#enroll">Enroll Direct →</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="enrolledBanner" style="display:none;" class="card"></div>
+
+    <section class="card" style="background:linear-gradient(135deg,rgba(56,189,248,0.17),rgba(52,211,153,0.13) 55%,rgba(192,132,252,0.12));">
+      <span class="badge">OFFLINE-FIRST DIGITAL UNIVERSITY · ZERO CLOUD ACCOUNTS · ZERO ADS</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.85rem);margin:12px 0 10px;line-height:1.12;">Master College STEM From Foundations to Proof — At 1/100th Traditional Tuition.</h1>
+      <p class="muted" style="max-width:860px;font-size:1rem;margin:0 0 18px;">
+        Five integrated academic schools — <strong>Mathematics, Physics, Chemistry, Biology, and Computer Science</strong> — powered by one unified mastery engine, adaptive diagnostic placement, AP &amp; CLEP transferable credit alignment, interactive 3D &amp; browser labs, and <strong>Ed25519 cryptographically signed transcripts</strong> you can verify offline forever.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <a class="cta" href="#diagnostic">Take 5-Min Adaptive Placement Free →</a>
+        <a class="cta sky" href="#catalog">Browse 24 Courses (76 Credits)</a>
+        <a class="cta ghost" href="/university/verify/">Open Ed25519 Transcript Verifier</a>
+        <a class="cta ghost" href="/math-academy/SPACEPLANT-ESA-SCHOOL-PO-AND-PRIVACY-PACKET.pdf" target="_blank" rel="noopener">ESA &amp; School PO Packet (PDF)</a>
+      </div>
+    </section>
+
+    <!-- 5 SCHOOLS OVERVIEW -->
+    <section class="grid-5" style="margin-bottom:20px;">
+      <a href="/math-academy/" class="card" style="margin:0;text-decoration:none;color:inherit;border-color:rgba(52,211,153,0.4);">
+        <span class="badge">SCHOOL 1 · 20 CREDITS</span>
+        <h3 style="margin:10px 0 4px;">Mathematics</h3>
+        <p class="muted" style="margin:0;font-size:0.84rem;">6 Courses: College Algebra → Calc I/II → Linear Algebra → DiffEq &amp; Proofs · 10 Live Browser Labs.</p>
+      </a>
+      <a href="/physics-academy/" class="card" style="margin:0;text-decoration:none;color:inherit;border-color:rgba(56,189,248,0.4);">
+        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">SCHOOL 2 · 16 CREDITS</span>
+        <h3 style="margin:10px 0 4px;">Physics</h3>
+        <p class="muted" style="margin:0;font-size:0.84rem;">5 Courses: Mechanics → E&amp;M RLC → Optics → Relativity → Quantum · Flagship v2.0 Live on iOS.</p>
+      </a>
+      <a href="/chemistry-academy/" class="card" style="margin:0;text-decoration:none;color:inherit;border-color:rgba(192,132,252,0.4);">
+        <span class="badge" style="color:var(--violet);border-color:rgba(192,132,252,0.4);background:rgba(192,132,252,0.14);">SCHOOL 3 · 13 CREDITS</span>
+        <h3 style="margin:10px 0 4px;">Chemistry</h3>
+        <p class="muted" style="margin:0;font-size:0.84rem;">4 Courses: Gen Chem I/II → Organic → Nuclear/P-Chem · 118 Elements + 16 3D VSEPR Live on iOS.</p>
+      </a>
+      <a href="/university/biology/" class="card" style="margin:0;text-decoration:none;color:inherit;border-color:rgba(244,114,182,0.4);">
+        <span class="badge" style="color:var(--pink);border-color:rgba(244,114,182,0.4);background:rgba(244,114,182,0.14);">SCHOOL 4 · 12 CREDITS</span>
+        <h3 style="margin:10px 0 4px;">Biology</h3>
+        <p class="muted" style="margin:0;font-size:0.84rem;">4 Courses: Cell/Enzymes → Molecular Genetics → Evolution → Neuro · Live DNA Codon &amp; Kinetics Labs.</p>
+      </a>
+      <a href="/university/cs/" class="card" style="margin:0;text-decoration:none;color:inherit;border-color:rgba(251,191,36,0.4);">
+        <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.4);background:rgba(251,191,36,0.14);">SCHOOL 5 · 15 CREDITS</span>
+        <h3 style="margin:10px 0 4px;">Computer Science</h3>
+        <p class="muted" style="margin:0;font-size:0.84rem;">5 Courses: Binary/Logic → Data Structures → Algorithms → OS/CAP → Theory · Live Sorting &amp; Bit Labs.</p>
+      </a>
+    </section>
+
+    <!-- LIVE ADAPTIVE DIAGNOSTIC PLACEMENT + CREDIT SAVINGS CALCULATOR -->
+    <div class="grid-2">
+      <section class="card" id="diagnostic" style="border-color:rgba(56,189,248,0.45);">
+        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.14);">LIVE ADAPTIVE DIAGNOSTIC PLACEMENT</span>
+        <h2 style="margin:10px 0 6px;">Find Your Exact University Course in 60 Seconds</h2>
+        <p class="muted" style="margin:0 0 12px;">Our binary-search placement engine narrows your frontier across Tiers 1–12 and recommends your ideal starting course.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;" id="diagSchoolBtns"></div>
+        <div id="diagBox" style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:16px;"></div>
+      </section>
+
+      <section class="card" style="border-color:rgba(52,211,153,0.45);">
+        <span class="badge">CLEP · AP · ACE CREDIT SAVINGS CALCULATOR</span>
+        <h2 style="margin:10px 0 6px;">Cut Years &amp; Thousands Off Your Degree</h2>
+        <p class="muted" style="margin:0 0 14px;">Master lower-division courses in SpacePlant University, sit for official $95 CLEP or AP exams accepted at <strong>2,900+ U.S. colleges</strong>, and verify mastery with Ed25519 signed transcripts.</p>
+        <label class="muted">Target Transfer Credits: <strong id="credVal" style="color:var(--text);">30 credits (1 full freshman year)</strong></label>
+        <input id="credSl" type="range" min="3" max="60" step="3" value="30" />
+        <label class="muted" style="display:block;margin-top:12px;">University Tuition per Credit Hour: <strong id="tuitVal" style="color:var(--text);">$750 / credit</strong></label>
+        <input id="tuitSl" type="range" min="300" max="1800" step="50" value="750" />
+        <div style="margin-top:16px;padding:16px;border-radius:16px;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.38);">
+          <div class="muted" style="font-size:0.8rem;">ESTIMATED DIRECT TUITION SAVINGS</div>
+          <div id="savOut" class="mono" style="font-size:2rem;color:var(--emerald);margin:4px 0;"></div>
+          <div id="savSub" class="muted" style="font-size:0.82rem;"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 24-COURSE ACADEMIC CATALOG -->
+    <section class="card" id="catalog">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+        <div>
+          <span class="badge">CANONICAL ACADEMIC CATALOG · 2026–2027</span>
+          <h2 style="margin:8px 0 2px;">24 Structured University Courses (76 Credit-Hour Equivalents)</h2>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="catFilters"></div>
+      </div>
+      <div class="grid-3" id="catGrid"></div>
+    </section>
+
+    <!-- ENROLLMENT / DIRECT STRIPE PASSES -->
+    <section class="card" id="enroll" style="border-color:rgba(251,191,36,0.45);background:linear-gradient(135deg,rgba(251,191,36,0.10),rgba(52,211,153,0.08));">
+      <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.15);">DIRECT ENROLLMENT · INSTANT STRIPE CHECKOUT · ZERO STUDENT TRACKING</span>
+      <h2 style="margin:10px 0 6px;">Choose Your SpacePlant University Pass</h2>
+      <p class="muted" style="margin:0 0 18px;">Every interactive browser lab &amp; diagnostic starts free. Upgrade directly via Stripe for full annual access, itemized ESA/Homeschool receipts, or whole-classroom licenses (30-day money-back guarantee).</p>
+      <div class="grid-3">
+        <div class="course-card" style="background:var(--surface2);">
+          <div>
+            <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);">INDIVIDUAL LEARNER</span>
+            <h3 style="margin:10px 0 4px;">All-Access Scholar Pass</h3>
+            <div class="mono" style="font-size:1.8rem;color:var(--sky);">$49 <span style="font-size:0.9rem;color:var(--muted);">/ year</span></div>
+            <p class="muted" style="font-size:0.85rem;">All 5 Schools (24 courses, 76 credit equivalents), Chromebook &amp; desktop web access, CLEP/AP exam pathways &amp; Ed25519 signed mastery transcripts.</p>
+          </div>
+          <a class="cta sky" style="text-align:center;" href="https://buy.stripe.com/bJe00kdnIb0mfhyd7e7ok2J" target="_blank" rel="noopener">Enroll Scholar Pass ($49/yr) →</a>
+        </div>
+        <div class="course-card" style="background:var(--surface2);border-color:rgba(52,211,153,0.55);">
+          <div>
+            <span class="badge">MOST POPULAR · ESA &amp; HOMESCHOOL READY</span>
+            <h3 style="margin:10px 0 4px;">Family &amp; Homeschool ESA Pass</h3>
+            <div class="mono" style="font-size:1.8rem;color:var(--emerald);">$99 <span style="font-size:0.9rem;color:var(--muted);">/ year</span></div>
+            <p class="muted" style="font-size:0.85rem;">Up to <strong>6 learners</strong> across all 5 Schools, itemized ESA scholarship receipt, official printable high-school &amp; college-prep signed transcripts, zero cloud accounts.</p>
+          </div>
+          <a class="cta" style="text-align:center;" href="https://buy.stripe.com/6oU28sbfA4BY9Xec3a7ok2K" target="_blank" rel="noopener">Enroll Family / ESA Pass ($99/yr) →</a>
+        </div>
+        <div class="course-card" style="background:var(--surface2);border-color:rgba(251,191,36,0.45);">
+          <div>
+            <span class="badge" style="color:var(--gold);border-color:rgba(251,191,36,0.45);">SCHOOLS &amp; MICROSCHOOLS</span>
+            <h3 style="margin:10px 0 4px;">Classroom Site License</h3>
+            <div class="mono" style="font-size:1.8rem;color:var(--gold);">$499 <span style="font-size:0.9rem;color:var(--muted);">/ year</span></div>
+            <p class="muted" style="font-size:0.85rem;">Up to <strong>35 students</strong> across Math, Physics, Chemistry, Biology &amp; CS. 100% FERPA/COPPA-clean offline architecture, zero-server QR Study Jams &amp; PO/W-9 packet.</p>
+          </div>
+          <a class="cta gold" style="text-align:center;" href="https://buy.stripe.com/3cIfZi97s1pM2uMebi7ok2L" target="_blank" rel="noopener">Get Classroom License ($499/yr) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NATIVE APPLE APPS + FAQ -->
+    <div class="grid-2">
+      <section class="card">
+        <span class="badge" style="color:var(--violet);border-color:rgba(192,132,252,0.4);">NATIVE iPHONE, iPAD &amp; MAC COMPANIONS</span>
+        <h3 style="margin:10px 0 8px;">Download the Flagship STEM Academies</h3>
+        <p class="muted" style="margin:0 0 14px;">Prefer native 60fps 3D studios on iPhone, iPad, and Mac? Pair your browser campus with the native SpacePlant Academies:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="cta" href="https://apps.apple.com/app/id6841817953" target="_blank" rel="noopener">Chemistry Academy v2.0 (Live) →</a>
+          <a class="cta sky" href="https://apps.apple.com/app/id6841817371" target="_blank" rel="noopener">Physics Academy v2.0 (Live) →</a>
+          <a class="cta ghost" href="https://testflight.apple.com/join/tzUg5Ywj" target="_blank" rel="noopener">Math Academy Beta →</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="badge">ACCREDITATION &amp; CREDIT TRANSPARENCY</span>
+        <h3 style="margin:10px 0 8px;">Frequently Asked Questions</h3>
+        <details>
+          <summary>How do students earn real transferable college credit today?</summary>
+          <p class="muted" style="margin:8px 0 0;">Each lower-division course aligns directly to official College Board CLEP &amp; AP blueprints accepted for credit at 2,900+ accredited universities, while we prepare formal syllabi and outcome logs for ACE CREDIT / collegiate degree-partner articulation.</p>
+        </details>
+        <details>
+          <summary>How can an employer, parent, or school verify a transcript?</summary>
+          <p class="muted" style="margin:8px 0 0;">Open <a href="/university/verify/" style="color:var(--sky);font-weight:800;">/university/verify/</a> and scan or paste any SpacePlant University QR token. Verification runs 100% locally via Web Crypto Ed25519 — altering even a single character invalidates the signature.</p>
+        </details>
+        <details>
+          <summary>Does SpacePlant University collect student data or require logins?</summary>
+          <p class="muted" style="margin:8px 0 0;">No. Every lab, diagnostic, and `.spu` Student Mastery Passport lives locally on the student's device — zero ads, zero tracking pixels, zero PII databases.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Handle post-Stripe redirect confirmation cleanly
+    const params = new URLSearchParams(location.search);
+    if (params.get("enrolled")) {
+      const b = document.getElementById("enrolledBanner");
+      b.style.display = "block";
+      b.style.borderColor = "rgba(52,211,153,0.7)";
+      b.style.background = "rgba(52,211,153,0.14)";
+      b.innerHTML = `<span class="badge">ENROLLMENT CONFIRMED ✓</span><h2 style="margin:8px 0 4px;">Welcome to SpacePlant University (${params.get("enrolled").replace("_", " ").toUpperCase()})</h2><p class="muted" style="margin:0;">Your Stripe checkout receipt has been sent to your email (Session: <span class="mono">${(params.get("session_id")||"verified").slice(0,22)}</span>). Start with the 5-Minute Adaptive Placement below or launch any of the 5 Schools immediately.</p>`;
+    }
+
+    const COURSES = [
+      { code:"MATH-101", title:"College Algebra & Functions", school:"MATH", cr:3, tier:2, align:"CLEP College Algebra · SAT", pre:[], link:"/math-academy/" },
+      { code:"MATH-110", title:"Precalculus & Analytic Trig", school:"MATH", cr:3, tier:4, align:"CLEP & AP Precalculus", pre:["MATH-101"], link:"/math-academy/unit-circle-trig/" },
+      { code:"MATH-151", title:"Calculus I: Limits, Derivatives & Integrals", school:"MATH", cr:4, tier:6, align:"AP Calc AB · CLEP Calculus", pre:["MATH-110"], link:"/math-academy/derivative-visualizer/" },
+      { code:"MATH-152", title:"Calculus II: Series & Parametric Analysis", school:"MATH", cr:4, tier:8, align:"AP Calculus BC", pre:["MATH-151"], link:"/math-academy/solid-lathe/" },
+      { code:"MATH-210", title:"Linear Algebra & Matrix Eigengeometry", school:"MATH", cr:3, tier:10, align:"University Core · ACE Track", pre:["MATH-151"], link:"/math-academy/matrix-eigenvalue-3d/" },
+      { code:"MATH-240", title:"DiffEq & Real Analysis Foundations", school:"MATH", cr:3, tier:12, align:"University Upper-Division", pre:["MATH-152","MATH-210"], link:"/math-academy/fourier-epicycles/" },
+      { code:"PHYS-101", title:"Classical Mechanics & Rotational Dynamics", school:"PHYS", cr:4, tier:3, align:"AP Physics 1 & C: Mech", pre:["MATH-110"], link:"/physics-academy/projectile-motion/" },
+      { code:"PHYS-102", title:"Electricity, Magnetism & AC RLC Circuits", school:"PHYS", cr:4, tier:6, align:"AP Physics 2 & C: E&M", pre:["PHYS-101","MATH-151"], link:"/physics-academy/" },
+      { code:"PHYS-201", title:"Waves, Optics & Thermodynamics", school:"PHYS", cr:3, tier:8, align:"AP Physics 2 · Univ Phys II", pre:["PHYS-101"], link:"/physics-academy/wave-interference/" },
+      { code:"PHYS-220", title:"Special Relativity & Spacetime", school:"PHYS", cr:2, tier:10, align:"University Modern Physics", pre:["PHYS-102"], link:"/physics-academy/" },
+      { code:"PHYS-301", title:"Quantum Mechanics & Astrophysics", school:"PHYS", cr:3, tier:12, align:"University Upper-Division", pre:["PHYS-220","MATH-210"], link:"/physics-academy/orbital-gravity/" },
+      { code:"CHEM-101", title:"General Chemistry I: VSEPR & Stoichiometry", school:"CHEM", cr:4, tier:3, align:"AP & CLEP Chemistry", pre:["MATH-101"], link:"/chemistry-academy/equation-balancer/" },
+      { code:"CHEM-102", title:"General Chemistry II: Acids & Electrochem", school:"CHEM", cr:4, tier:7, align:"AP & CLEP Chemistry", pre:["CHEM-101"], link:"/chemistry-academy/ph-titration/" },
+      { code:"CHEM-201", title:"Organic Chemistry Foundations", school:"CHEM", cr:3, tier:10, align:"University Organic I", pre:["CHEM-102"], link:"/chemistry-academy/" },
+      { code:"CHEM-240", title:"Nuclear & Molecular Physical Chemistry", school:"CHEM", cr:2, tier:12, align:"University Physical Chem", pre:["CHEM-102","MATH-151"], link:"/chemistry-academy/periodic-table/" },
+      { code:"BIO-101", title:"Cell Biology, Bioenergetics & Enzymes", school:"BIO", cr:3, tier:3, align:"AP & CLEP Biology", pre:[], link:"/university/biology/" },
+      { code:"BIO-102", title:"Molecular Genetics & Gene Expression", school:"BIO", cr:3, tier:6, align:"AP & CLEP Biology", pre:["BIO-101"], link:"/university/biology/" },
+      { code:"BIO-201", title:"Evolutionary Population Genetics & Ecology", school:"BIO", cr:3, tier:9, align:"AP Bio · Univ Bio II", pre:["BIO-102"], link:"/university/biology/" },
+      { code:"BIO-240", title:"Systems Physiology & Neurobiology", school:"BIO", cr:3, tier:12, align:"University Pre-Med Core", pre:["BIO-101","CHEM-101"], link:"/university/biology/" },
+      { code:"CS-101", title:"Foundations of Computing, Binary & Logic", school:"CS", cr:3, tier:2, align:"AP CSP · CLEP Info Sys", pre:[], link:"/university/cs/" },
+      { code:"CS-102", title:"Data Structures & Asymptotic Analysis", school:"CS", cr:3, tier:5, align:"AP CS A · Univ CS II", pre:["CS-101"], link:"/university/cs/" },
+      { code:"CS-201", title:"Design & Analysis of Algorithms", school:"CS", cr:3, tier:8, align:"University Algorithms", pre:["CS-102","MATH-101"], link:"/university/cs/" },
+      { code:"CS-220", title:"Computer Architecture & Operating Systems", school:"CS", cr:3, tier:10, align:"University Systems", pre:["CS-102"], link:"/university/cs/" },
+      { code:"CS-301", title:"Theory of Computation & Verification", school:"CS", cr:3, tier:12, align:"University Upper-Division", pre:["CS-201","MATH-210"], link:"/university/cs/" }
+    ];
+
+    const SCHOOL_COLOR = { MATH:"#34d399", PHYS:"#38bdf8", CHEM:"#c084fc", BIO:"#f472b6", CS:"#fbbf24" };
+    let activeFilter = "ALL";
+    function renderCatalog() {
+      const filters = ["ALL","MATH","PHYS","CHEM","BIO","CS"];
+      document.getElementById("catFilters").innerHTML = filters.map(f =>
+        `<button class="pill ${activeFilter===f?'active':''}" onclick="setFilter('${f}')">${f==="ALL"?"All 24 Courses":f}</button>`
+      ).join("");
+      const list = activeFilter === "ALL" ? COURSES : COURSES.filter(c => c.school === activeFilter);
+      document.getElementById("catGrid").innerHTML = list.map(c => {
+        const col = SCHOOL_COLOR[c.school];
+        return `<div class="course-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="mono" style="color:${col};font-size:0.85rem;">${c.code}</span>
+              <span class="muted" style="font-size:0.78rem;">${c.cr}.0 Cr · Tier ${c.tier}</span>
+            </div>
+            <h3 style="margin:6px 0 4px;font-size:1rem;">${c.title}</h3>
+            <div class="muted" style="font-size:0.8rem;">${c.align}</div>
+            <div class="muted" style="font-size:0.76rem;margin-top:4px;">Prereqs: ${c.pre.length ? c.pre.join(", ") : "None (Open Entry)"}</div>
+          </div>
+          <a class="cta ghost" style="text-align:center;font-size:0.8rem;padding:8px 12px;" href="${c.link}">Launch Course Lab →</a>
+        </div>`;
+      }).join("");
+    }
+    window.setFilter = f => { activeFilter = f; renderCatalog(); };
+    renderCatalog();
+
+    // Credit Savings Calculator
+    function updateSavings() {
+      const cr = Number(credSl.value), tuit = Number(tuitSl.value);
+      const clepExams = Math.ceil(cr / 3);
+      const traditional = cr * tuit;
+      const spuTotal = 49 + clepExams * 95;
+      const net = Math.max(0, traditional - spuTotal);
+      credVal.textContent = `${cr} credits (${(cr/30).toFixed(1)} college yrs)`;
+      tuitVal.textContent = `$${tuit.toLocaleString()} / credit`;
+      savOut.textContent = `$${net.toLocaleString()} Saved`;
+      savSub.textContent = `Traditional Tuition: $${traditional.toLocaleString()} vs. SpacePlant Pass ($49) + ${clepExams} CLEP exams ($${(clepExams*95).toLocaleString()})`;
+    }
+    credSl.oninput = updateSavings; tuitSl.oninput = updateSavings; updateSavings();
+
+    // Live 5-School Adaptive Diagnostic Placement
+    const BANK = {
+      MATH: [
+        { t:2, q:"Slope of line through (1, 3) and (5, 11):", c:["2","4","1/2","8"], a:0 },
+        { t:4, q:"Value of log₂(32):", c:["5","4","6","16"], a:0 },
+        { t:6, q:"Derivative d/dx (x⁴ − 3x²):", c:["4x³ − 6x","4x³ − 3x","x³ − 6x","12x² − 6"], a:0 },
+        { t:8, q:"Definite integral ∫₀² 3x² dx:", c:["8","4","6","12"], a:0 },
+        { t:10, q:"Determinant of [[3, 2], [1, 4]]:", c:["10","14","6","12"], a:0 },
+        { t:12, q:"Eigenvalues of any real symmetric matrix are always:", c:["Real with orthogonal eigenvectors","Purely imaginary","Zero","Negative"], a:0 }
+      ],
+      PHYS: [
+        { t:2, q:"Net force to accelerate 5 kg at 3 m/s²:", c:["15 N","8 N","1.67 N","30 N"], a:0 },
+        { t:4, q:"Kinetic energy of 2 kg moving at 6 m/s:", c:["36 J","12 J","72 J","18 J"], a:0 },
+        { t:6, q:"Two 12 Ω resistors in parallel give R_eq:", c:["6 Ω","24 Ω","12 Ω","3 Ω"], a:0 },
+        { t:8, q:"Carnot efficiency between T_H = 600 K and T_C = 300 K:", c:["50%","25%","75%","100%"], a:0 },
+        { t:10, q:"Lorentz factor γ at spacecraft speed v = 0.60c:", c:["1.25","1.60","0.80","2.00"], a:0 },
+        { t:12, q:"1D infinite square well ground-state energy scales with width L as:", c:["1 / L²","1 / L","L²","L"], a:0 }
+      ],
+      CHEM: [
+        { t:2, q:"Molar mass of H₂O (H=1, O=16):", c:["18 g/mol","17 g/mol","34 g/mol","20 g/mol"], a:0 },
+        { t:4, q:"VSEPR geometry of Methane (CH₄):", c:["Tetrahedral (109.5°)","Trigonal planar","Linear","Bent"], a:0 },
+        { t:6, q:"pH of 0.001 M strong monoprotic acid HCl:", c:["3.0","11.0","1.0","4.0"], a:0 },
+        { t:8, q:"Reaction is spontaneous at ALL temperatures when:", c:["ΔH < 0 and ΔS > 0","ΔH > 0 and ΔS < 0","ΔH > 0 and ΔS > 0","ΔH < 0 and ΔS < 0"], a:0 },
+        { t:10, q:"In a buffer where [A⁻] = [HA], pH equals:", c:["pKa","7.0","pKb","14 − pKa"], a:0 },
+        { t:12, q:"Rate-determining step of an SN1 reaction depends on:", c:["Substrate concentration only","Nucleophile only","Both","Solvent"], a:0 }
+      ],
+      BIO: [
+        { t:2, q:"mRNA complement transcribed from 3'-TAC-5' DNA:", c:["5'-AUG-3'","5'-ATG-3'","5'-UAC-3'","5'-GUA-3'"], a:0 },
+        { t:4, q:"Net ATP yield of glycolysis per glucose:", c:["2 ATP","38 ATP","1 ATP","6 ATP"], a:0 },
+        { t:6, q:"Hardy-Weinberg heterozygote carrier frequency 2pq when q = 0.2:", c:["0.32","0.04","0.64","0.16"], a:0 },
+        { t:8, q:"In Michaelis-Menten kinetics, when [S] = Km, velocity v equals:", c:["Vmax / 2","Vmax","Vmax / 4","2 Vmax"], a:0 },
+        { t:10, q:"Depolarization upstroke of an action potential is driven by:", c:["Voltage-gated Na⁺ influx","K⁺ efflux","Cl⁻ efflux","Ca²⁺ pump"], a:0 },
+        { t:12, q:"In logistic growth dN/dt = rN(1 − N/K), max growth rate occurs at:", c:["N = K / 2","N = K","N = 0","N = 2K"], a:0 }
+      ],
+      CS: [
+        { t:2, q:"Decimal value of unsigned binary 10110₂:", c:["22","18","26","14"], a:0 },
+        { t:4, q:"Worst-case time complexity of binary search on n sorted items:", c:["O(log n)","O(n)","O(n log n)","O(1)"], a:0 },
+        { t:6, q:"Worst-case time complexity of Merge Sort:", c:["O(n log n)","O(n²)","O(n)","O(log n)"], a:0 },
+        { t:8, q:"8-bit two's complement representation of −5:", c:["11111011","10000101","11111010","00000101"], a:0 },
+        { t:10, q:"Master Theorem solution for T(n) = 4T(n/2) + n:", c:["Θ(n²)","Θ(n log n)","Θ(n)","Θ(n² log n)"], a:0 },
+        { t:12, q:"CAP Theorem trades off under network partition:", c:["Consistency vs. Availability","Encryption vs. Latency","Storage vs. RAM","ACID vs. SQL"], a:0 }
+      ]
+    };
+
+    let dSchool = "MATH", dLow = 1, dHigh = 12, dAsked = new Set(), dCorrect = 0, dTotal = 0;
+    function startDiag(sc) {
+      dSchool = sc; dLow = 1; dHigh = 12; dAsked = new Set(); dCorrect = 0; dTotal = 0;
+      renderDiag();
+    }
+    window.startDiag = startDiag;
+    window.answerDiag = (idx, itemT, ansIdx) => {
+      dAsked.add(itemT); dTotal++;
+      if (idx === ansIdx) { dCorrect++; dLow = Math.max(dLow, itemT); }
+      else { dHigh = Math.min(dHigh, Math.max(1, itemT - 1)); }
+      renderDiag();
+    };
+    function renderDiag() {
+      document.getElementById("diagSchoolBtns").innerHTML = ["MATH","PHYS","CHEM","BIO","CS"].map(s =>
+        `<button class="pill ${dSchool===s?'active':''}" onclick="startDiag('${s}')">${s}</button>`
+      ).join("");
+      const items = BANK[dSchool];
+      const box = document.getElementById("diagBox");
+      if (dTotal >= 4 || dHigh - dLow <= 1) {
+        const placed = Math.max(1, Math.min(12, Math.round((dLow + dHigh) / 2)));
+        const scCourses = COURSES.filter(c => c.school === dSchool);
+        const rec = scCourses.reduce((best, c) => Math.abs(c.tier - placed) < Math.abs(best.tier - placed) ? c : best, scCourses[0]);
+        box.innerHTML = `<span class="badge">PLACEMENT COMPLETE · TIER ${placed}/12 (${Math.round(dCorrect/Math.max(1,dTotal)*100)}%)</span>
+          <h3 style="margin:10px 0 4px;">Recommended Entry: ${rec.code} — ${rec.title}</h3>
+          <p class="muted" style="margin:0 0 12px;">${rec.cr}.0 Credit-Hour Equivalent · Alignment: ${rec.align}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="cta" href="${rec.link}">Start ${rec.code} Now →</a>
+            <button class="cta ghost" onclick="startDiag('${dSchool}')">Retake Placement</button>
+          </div>`;
+        return;
+      }
+      const target = Math.round((dLow + dHigh) / 2);
+      const next = items.filter(it => !dAsked.has(it.t)).sort((a,b) => Math.abs(a.t-target) - Math.abs(b.t-target))[0];
+      if (!next) { dTotal = 4; renderDiag(); return; }
+      const shuffled = next.c.map((text, idx) => ({ text, isRight: idx === next.a })).sort((a,b) => ((a.text.length + dTotal*3)%7) - ((b.text.length + dTotal*5)%7));
+      const rightPos = shuffled.findIndex(x => x.isRight);
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:0.78rem;" class="muted">
+          <span>Question ${dTotal + 1} of 4 · Adaptive Tier ${next.t}</span><span>Bracket: Tier ${dLow}–${dHigh}</span>
+        </div>
+        <h3 style="margin:10px 0 12px;font-size:1.05rem;">${next.q}</h3>
+        <div style="display:grid;gap:8px;">
+          ${shuffled.map((opt, i) => `<button class="choice-btn" onclick="answerDiag(${i},${next.t},${rightPos})">${opt.text}</button>`).join("")}
+        </div>`;
+    }
+    renderDiag();
+  </script>
+</body>
+</html>

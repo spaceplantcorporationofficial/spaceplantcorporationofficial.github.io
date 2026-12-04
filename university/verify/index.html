@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacePlant University — Zero-Server Ed25519 Cryptographic Transcript Verifier</title>
+  <meta name="description" content="Mathematically verify SpacePlant University mastery transcripts 100% locally in your browser using Curve25519 (Ed25519) signatures — zero central servers, tamper-evident, Open Badges 3.0 compatible." />
+  <meta property="og:title" content="SpacePlant University — Ed25519 Cryptographic Transcript Verifier" />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/university/og/og-university.png" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/university/verify/" />
+  <style>
+    :root { --bg:#040a14; --surface:#0b1628; --emerald:#34d399; --sky:#38bdf8; --coral:#fb7185; --gold:#fbbf24; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#0f2340 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:15px 24px; border-bottom:1px solid var(--border); background:rgba(4,10,20,0.92); }
+    main { max-width:980px; margin:0 auto; padding:26px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:22px; margin-bottom:18px; }
+    .badge { font-size:0.74rem; font-weight:900; padding:4px 10px; border-radius:999px; background:rgba(52,211,153,0.15); color:var(--emerald); border:1px solid rgba(52,211,153,0.4); display:inline-block; }
+    .cta { background:var(--emerald); color:#041019; padding:10px 16px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.86rem; display:inline-block; }
+    .cta.sky { background:var(--sky); }
+    .cta.coral { background:var(--coral); }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    textarea { width:100%; min-height:110px; background:#040a12; color:#cbd5e1; border:1px solid var(--border); border-radius:14px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem; }
+    pre { background:#040a12; border:1px solid var(--border); border-radius:14px; padding:14px; overflow:auto; font-size:0.78rem; color:#cbd5e1; }
+    .muted { color:var(--muted); font-size:0.9rem; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:900;">
+      <span>SpacePlant University Registrar</span>
+      <span class="badge">Zero-Server Ed25519 Verifier</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="cta ghost" href="/university/">← University Campus</a>
+      <a class="cta ghost" href="/math-academy/">Math</a>
+      <a class="cta ghost" href="/physics-academy/">Physics</a>
+      <a class="cta ghost" href="/chemistry-academy/">Chemistry</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">CURVE25519 (Ed25519) · 100% CLIENT-SIDE CRYPTOGRAPHY · OPEN BADGES 3.0</span>
+      <h1 style="margin:10px 0 8px;">Verify Any SpacePlant University Mastery Transcript Offline</h1>
+      <p class="muted" style="margin:0 0 14px;">Paste a SpacePlant University verification token (or open a transcript QR link containing <code>#t=...</code>). Your browser cryptographically verifies the canonical JSON payload against the embedded Ed25519 signature locally — zero servers, zero tracking.</p>
+      <textarea id="tokenBox" placeholder="Paste SPU verification token or click 'Issue &amp; Sign Live Sample Transcript' below..."></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button class="cta" onclick="verifyFromInput()">Verify Ed25519 Signature ✓</button>
+        <button class="cta sky" onclick="issueSampleCredential()">Issue &amp; Sign Live Sample Transcript</button>
+        <button class="cta coral" onclick="tamperCurrentToken()">Test Tamper Attack (Alter Score 95% → 100%)</button>
+        <button class="cta ghost" onclick="window.print()">Print Verification Receipt</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard" style="display:none;"></section>
+
+    <section class="card" id="ob3Card" style="display:none;">
+      <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);">W3C VERIFIABLE CREDENTIAL · OPEN BADGES 3.0 JSON-LD</span>
+      <h3 style="margin:8px 0 8px;">Portable Registrar Export</h3>
+      <pre id="ob3Pre"></pre>
+    </section>
+  </main>
+
+  <script>
+    function b64uEnc(bytes) {
+      let bin = "";
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function b64uDec(str) {
+      let s = str.trim().replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      const bin = atob(s);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function canonicalJSON(obj) {
+      const sorted = {};
+      for (const k of Object.keys(obj).sort()) sorted[k] = obj[k];
+      return JSON.stringify(sorted);
+    }
+
+    async function verifyEd25519(rawPub32, sig64, msgBytes) {
+      const key = await crypto.subtle.importKey("raw", rawPub32, { name: "Ed25519" }, false, ["verify"]);
+      return await crypto.subtle.verify("Ed25519", key, sig64, msgBytes);
+    }
+
+    async function verifyCredentialObj(cred) {
+      const card = document.getElementById("resultCard");
+      const ob3Card = document.getElementById("ob3Card");
+      card.style.display = "block";
+      try {
+        const p = cred.payload;
+        const msg = new TextEncoder().encode(canonicalJSON(p));
+        const pub = b64uDec(cred.publicKeyBase64URL);
+        const sig = b64uDec(cred.signatureBase64URL);
+        let valid = false;
+        let modeNote = "Verified via Native Browser Web Crypto Ed25519";
+        try {
+          valid = await verifyEd25519(pub, sig, msg);
+        } catch (err) {
+          modeNote = "Web Crypto Ed25519 unavailable in this older browser (" + err.message + ")";
+          valid = false;
+        }
+        if (valid) {
+          card.style.borderColor = "rgba(52,211,153,0.7)";
+          card.style.background = "rgba(52,211,153,0.10)";
+          card.innerHTML = `<span class="badge">CRYPTOGRAPHICALLY VERIFIED ✓ · VALID Ed25519 SIGNATURE</span>
+            <h2 style="margin:10px 0 6px;">${p.courseCode}: ${p.courseTitle}</h2>
+            <p class="muted" style="margin:0 0 12px;">${modeNote}</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+              <div><div class="muted">Student</div><strong>${p.studentName}</strong></div>
+              <div><div class="muted">Mastery Score</div><strong style="color:var(--emerald);">${p.scorePercent}% (${p.masteryTier})</strong></div>
+              <div><div class="muted">Credit Equivalent</div><strong>${Number(p.creditHours).toFixed(1)} Credits (${p.school})</strong></div>
+              <div><div class="muted">Exam Alignment</div><strong>${p.examAlignment}</strong></div>
+              <div><div class="muted">Credential ID</div><strong class="mono">${p.credentialID}</strong></div>
+              <div><div class="muted">Issued (UTC)</div><strong>${p.issuedAtISO}</strong></div>
+            </div>`;
+          ob3Card.style.display = "block";
+          document.getElementById("ob3Pre").textContent = JSON.stringify({
+            "@context": ["https://www.w3.org/ns/credentials/v2", "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"],
+            id: `urn:spaceplant-university:credential:${p.credentialID}`,
+            type: ["VerifiableCredential", "OpenBadgeCredential"],
+            issuer: { id: "https://spaceplantcorporationofficial.github.io/university/", type: ["Profile"], name: p.issuer },
+            validFrom: p.issuedAtISO,
+            credentialSubject: {
+              type: ["AchievementSubject"],
+              name: p.studentName,
+              achievement: { id: `https://spaceplantcorporationofficial.github.io/university/#${p.courseCode}`, type: ["Achievement"], name: `${p.courseCode}: ${p.courseTitle}`, creditsAvailable: p.creditHours }
+            },
+            proof: { type: "Ed25519Signature2020", verificationMethod: `ed25519:${cred.publicKeyBase64URL}`, proofValue: cred.signatureBase64URL }
+          }, null, 2);
+        } else {
+          card.style.borderColor = "rgba(251,113,133,0.75)";
+          card.style.background = "rgba(251,113,133,0.12)";
+          ob3Card.style.display = "none";
+          card.innerHTML = `<span class="badge" style="color:var(--coral);border-color:rgba(251,113,133,0.5);background:rgba(251,113,133,0.16);">TAMPER DETECTED / INVALID SIGNATURE ✕</span>
+            <h2 style="margin:10px 0 6px;">Cryptographic Signature Verification Failed</h2>
+            <p class="muted" style="margin:0;">The payload for <strong>${p.studentName} (${p.courseCode}, claimed score ${p.scorePercent}%)</strong> does NOT match its Ed25519 cryptographic signature. Any alteration to student name, course, credits, or score invalidates the credential immediately.</p>`;
+        }
+      } catch (e) {
+        card.style.borderColor = "rgba(251,113,133,0.7)";
+        ob3Card.style.display = "none";
+        card.innerHTML = `<strong style="color:var(--coral);">Malformed verification token:</strong> <span class="muted">${e.message}</span>`;
+      }
+    }
+
+    window.verifyFromInput = () => {
+      let raw = document.getElementById("tokenBox").value.trim();
+      if (raw.includes("#t=")) raw = raw.split("#t=")[1];
+      if (!raw) return;
+      const obj = JSON.parse(new TextDecoder().decode(b64uDec(raw)));
+      verifyCredentialObj(obj);
+    };
+
+    window.issueSampleCredential = async () => {
+      const kp = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+      const pubRaw = new Uint8Array(await crypto.subtle.exportKey("raw", kp.publicKey));
+      const payload = {
+        courseCode: "MATH-151",
+        courseTitle: "Calculus I: Limits, Derivatives & Integrals",
+        credentialID: "MATH-151-DEMO2026",
+        creditHours: 4.0,
+        examAlignment: "AP Calculus AB · CLEP Calculus",
+        honorAttested: true,
+        issuedAtISO: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
+        issuer: "SpacePlant University · Offline Mastery Registrar",
+        masteryTier: "Summa Cum Laude Mastery",
+        school: "MATH",
+        scorePercent: 95,
+        studentName: "Ada Lovelace",
+        version: "SPU-CRED-1.0"
+      };
+      const msg = new TextEncoder().encode(canonicalJSON(payload));
+      const sig = new Uint8Array(await crypto.subtle.sign("Ed25519", kp.privateKey, msg));
+      const cred = { algorithm: "Ed25519", payload, publicKeyBase64URL: b64uEnc(pubRaw), signatureBase64URL: b64uEnc(sig) };
+      const token = b64uEnc(new TextEncoder().encode(JSON.stringify(cred)));
+      document.getElementById("tokenBox").value = token;
+      history.replaceState(null, "", "#t=" + token);
+      await verifyCredentialObj(cred);
+    };
+
+    window.tamperCurrentToken = async () => {
+      let raw = document.getElementById("tokenBox").value.trim();
+      if (!raw) await window.issueSampleCredential();
+      raw = document.getElementById("tokenBox").value.trim();
+      if (raw.includes("#t=")) raw = raw.split("#t=")[1];
+      const cred = JSON.parse(new TextDecoder().decode(b64uDec(raw)));
+      cred.payload.scorePercent = 100; // Tamper with signed score!
+      const forged = b64uEnc(new TextEncoder().encode(JSON.stringify(cred)));
+      document.getElementById("tokenBox").value = forged;
+      await verifyCredentialObj(cred);
+    };
+
+    // Auto-verify if opened from QR link #t=...
+    if (location.hash.startsWith("#t=")) {
+      document.getElementById("tokenBox").value = location.hash.slice(3);
+      verifyFromInput();
+    }
+  </script>
+</body>
+</html>

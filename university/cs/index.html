@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacePlant University: School of Computer Science — Sorting Big-O, Binary Bits &amp; Logic Gates</title>
+  <meta name="description" content="Interactive 100% offline Computer Science &amp; Algorithms labs: Animated Big-O Sorting Visualizer, 8-Bit Binary/Hex/Two's Complement Strip, Logic Gate Truth Tables &amp; 3-Min CS Sprint." />
+  <meta property="og:title" content="SpacePlant University — School of Computer Science &amp; Algorithms" />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/university/og/og-university.png" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/university/cs/" />
+  <style>
+    :root { --bg:#050a14; --surface:#0c1728; --gold:#fbbf24; --emerald:#34d399; --sky:#38bdf8; --violet:#c084fc; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:radial-gradient(circle at top right,#26200b 0%,var(--bg) 58%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:15px 24px; border-bottom:1px solid var(--border); background:rgba(5,10,20,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1080px; margin:0 auto; padding:24px 18px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:18px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .badge { font-size:0.73rem; font-weight:900; padding:4px 10px; border-radius:999px; background:rgba(251,191,36,0.16); color:var(--gold); border:1px solid rgba(251,191,36,0.42); display:inline-block; }
+    .cta { background:var(--gold); color:#041019; padding:10px 17px; border-radius:999px; font-weight:900; text-decoration:none; border:none; cursor:pointer; font-size:0.86rem; display:inline-block; }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    canvas { width:100%; height:175px; background:#040a12; border-radius:14px; border:1px solid var(--border); display:block; margin:10px 0; }
+    .bit-btn { width:44px; height:52px; border-radius:12px; border:1px solid var(--border); font-family:ui-monospace,monospace; font-size:1.25rem; font-weight:900; cursor:pointer; background:rgba(255,255,255,0.06); color:var(--muted); }
+    .bit-btn.on { background:var(--gold); color:#041019; border-color:var(--gold); }
+    .muted { color:var(--muted); font-size:0.9rem; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:900;">
+      <span>School of Computer Science &amp; Algorithms</span>
+      <span class="badge">12 Branches · 72 Topics · 4 Live Labs</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="cta ghost" href="/university/">← University</a>
+      <a class="cta ghost" href="/math-academy/">Math</a>
+      <a class="cta ghost" href="/university/biology/">Biology</a>
+      <a class="cta" href="/university/#enroll">All-Access Pass ($49/yr) →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" style="background:linear-gradient(135deg,rgba(251,191,36,0.16),rgba(56,189,248,0.10));">
+      <span class="badge">DEPARTMENT #5 · AP CS A / CSP · ALGORITHMS · SYSTEMS &amp; THEORY</span>
+      <h1 style="margin:10px 0 8px;">Interactive Sorting Big-O, Two's Complement Bits &amp; Logic Circuits Live.</h1>
+      <p class="muted" style="margin:0;">100% client-side interactive labs aligned to CS-101 through CS-301 (15 university credit-hour equivalents) with zero cloud accounts.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <span class="badge">LAB 1 · 8-BIT BINARY, HEX &amp; TWO'S COMPLEMENT STRIP</span>
+        <p class="muted" style="margin:8px 0 10px;">Click any bit to flip 0/1 and inspect unsigned, signed two's complement &amp; hex live:</p>
+        <div id="bitRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;"></div>
+        <div id="bitOut" class="mono" style="background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.35);border-radius:12px;padding:12px;color:var(--gold);line-height:1.7;"></div>
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.4);">LAB 2 · LIVE BIG-O SORTING &amp; COMPARISON COUNTER</span>
+        <p id="sortOut" class="mono" style="color:var(--sky);margin:10px 0 4px;"></p>
+        <canvas id="sortCanvas" width="460" height="175"></canvas>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="cta" onclick="runSort('merge')">Merge Sort O(n log n)</button>
+          <button class="cta ghost" onclick="runSort('bubble')">Bubble Sort O(n²)</button>
+          <button class="cta ghost" onclick="shuffleSort()">Shuffle 28 Bars</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--emerald);border-color:rgba(52,211,153,0.4);">LAB 3 · BOOLEAN LOGIC GATE &amp; HALF-ADDER SANDBOX</span>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0;">
+          <button class="cta ghost" id="btnA" onclick="toggleGate('A')">Input A = 1</button>
+          <button class="cta ghost" id="btnB" onclick="toggleGate('B')">Input B = 0</button>
+        </div>
+        <div id="gateOut" class="mono" style="background:#040a12;border:1px solid var(--border);border-radius:12px;padding:14px;line-height:1.8;font-size:0.9rem;"></div>
+      </section>
+
+      <section class="card">
+        <span class="badge" style="color:var(--violet);border-color:rgba(192,132,252,0.4);">LAB 4 · ASYMPTOTIC COMPLEXITY GROWTH (n = 4..64)</span>
+        <p id="bigOut" class="mono" style="color:var(--violet);margin:10px 0 4px;"></p>
+        <canvas id="bigCanvas" width="460" height="175"></canvas>
+        <label class="muted">Input Size n: <strong id="nVal">32</strong></label>
+        <input id="nSl" type="range" min="4" max="64" step="4" value="32" style="width:100%;accent-color:var(--violet);" />
+      </section>
+    </div>
+
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <span class="badge">3-MIN ZERO-SERVER CS SPRINT</span>
+          <h2 style="margin:8px 0 4px;">Algorithms, Binary &amp; Systems Rapid Check</h2>
+        </div>
+        <button class="cta ghost" onclick="resetCSJam()">Fresh Sprint</button>
+      </div>
+      <div id="csJamBox" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <script>
+    // Lab 1: 8-bit interactive strip (default -5 = 11111011)
+    let bits = [1,1,1,1,1,0,1,1];
+    function renderBits() {
+      const weights = [128,64,32,16,8,4,2,1];
+      document.getElementById("bitRow").innerHTML = bits.map((b,i) =>
+        `<div style="text-align:center;"><button class="bit-btn ${b?'on':''}" onclick="flipBit(${i})">${b}</button><div class="muted" style="font-size:0.68rem;margin-top:3px;">${i===0?'-128':weights[i]}</div></div>`
+      ).join("");
+      const unsigned = bits.reduce((acc,b,i)=>acc + b*weights[i], 0);
+      const signed = bits[0] === 1 ? unsigned - 256 : unsigned;
+      const binStr = bits.join("");
+      bitOut.innerHTML = `Binary: ${binStr}₂ · Hex: 0x${unsigned.toString(16).toUpperCase().padStart(2,"0")}<br/>Unsigned: ${unsigned} · Signed Two's Complement: ${signed}`;
+    }
+    window.flipBit = i => { bits[i] = bits[i] ? 0 : 1; renderBits(); };
+    renderBits();
+
+    // Lab 2: Sorting visualizer
+    let arr = [], sortTimer = null;
+    function shuffleSort() {
+      if (sortTimer) clearInterval(sortTimer);
+      arr = Array.from({length:28}, (_,i)=>i+2).sort(()=>Math.random()-0.5);
+      drawBars(-1, -1);
+      sortOut.textContent = "28 unsorted bars ready — compare Merge Sort vs. Bubble Sort";
+    }
+    function drawBars(hi1, hi2) {
+      const c = sortCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      const bw = (c.width - 24) / arr.length;
+      arr.forEach((v, i) => {
+        const h = (v / 31) * (c.height - 24);
+        ctx.fillStyle = (i===hi1 || i===hi2) ? "#fbbf24" : "#38bdf8";
+        ctx.fillRect(12 + i*bw + 1, c.height - 12 - h, bw - 2, h);
+      });
+    }
+    function runSort(kind) {
+      if (sortTimer) clearInterval(sortTimer);
+      const frames = [];
+      const a = [...arr];
+      let comps = 0;
+      if (kind === "bubble") {
+        for (let i = 0; i < a.length; i++) {
+          for (let j = 0; j < a.length - 1 - i; j++) {
+            comps++;
+            if (a[j] > a[j+1]) { [a[j], a[j+1]] = [a[j+1], a[j]]; frames.push({ snap:[...a], x:j, y:j+1, comps }); }
+          }
+        }
+      } else {
+        function msort(l, r) {
+          if (r - l <= 1) return;
+          const m = (l + r) >> 1;
+          msort(l, m); msort(m, r);
+          const tmp = []; let i = l, j = m;
+          while (i < m && j < r) { comps++; tmp.push(a[i] <= a[j] ? a[i++] : a[j++]); }
+          while (i < m) tmp.push(a[i++]);
+          while (j < r) tmp.push(a[j++]);
+          for (let k = 0; k < tmp.length; k++) { a[l+k] = tmp[k]; frames.push({ snap:[...a], x:l+k, y:m, comps }); }
+        }
+        msort(0, a.length);
+      }
+      let f = 0;
+      sortTimer = setInterval(() => {
+        if (f >= frames.length) { clearInterval(sortTimer); drawBars(-1,-1); sortOut.textContent = `${kind==="merge"?"Merge Sort O(n log n)":"Bubble Sort O(n²)"} complete in ${comps} comparisons ✓`; return; }
+        const st = frames[f++]; arr = st.snap; drawBars(st.x, st.y);
+        sortOut.textContent = `${kind==="merge"?"Merge Sort":"Bubble Sort"} · Comparisons: ${st.comps}`;
+      }, 28);
+    }
+    shuffleSort();
+
+    // Lab 3: Logic gates
+    let gA = 1, gB = 0;
+    function renderGates() {
+      btnA.textContent = `Input A = ${gA}`; btnB.textContent = `Input B = ${gB}`;
+      const and = gA & gB, or = gA | gB, xor = gA ^ gB, nand = and ? 0 : 1, nor = or ? 0 : 1;
+      gateOut.innerHTML = `AND = <span style="color:${and?'#34d399':'#94a3b8'}">${and}</span> · OR = <span style="color:${or?'#34d399':'#94a3b8'}">${or}</span> · XOR (Half-Adder Sum) = <span style="color:${xor?'#34d399':'#94a3b8'}">${xor}</span><br/>NAND = ${nand} · NOR = ${nor} · Half-Adder Carry (A·B) = ${and} · Binary Sum = ${and}${xor}₂`;
+    }
+    window.toggleGate = w => { if (w==='A') gA = 1-gA; else gB = 1-gB; renderGates(); };
+    renderGates();
+
+    // Lab 4: Big-O curves
+    function drawBigO() {
+      const n = Number(nSl.value); nVal.textContent = n;
+      const lg = Math.ceil(Math.log2(n)), nlg = Math.round(n * Math.log2(n)), sq = n * n;
+      bigOut.textContent = `At n=${n}: O(log n)≈${lg} · O(n)=${n} · O(n log n)≈${nlg} · O(n²)=${sq}`;
+      const c = bigCanvas, ctx = c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height);
+      const maxY = 64 * 64;
+      const plot = (fn, col) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 2; i <= 64; i++) {
+          const px = 16 + ((i-2)/62)*(c.width-32), py = c.height - 16 - Math.min(1, fn(i)/maxY)*(c.height-32);
+          if (i===2) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+      };
+      plot(x=>Math.log2(x)*40, "#34d399"); plot(x=>x*10, "#38bdf8"); plot(x=>x*Math.log2(x), "#fbbf24"); plot(x=>x*x, "#c084fc");
+      const mx = 16 + ((n-2)/62)*(c.width-32);
+      ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.beginPath(); ctx.moveTo(mx, 10); ctx.lineTo(mx, c.height-10); ctx.stroke();
+    }
+    nSl.oninput = drawBigO; drawBigO();
+
+    const CS_QS = [
+      { q:"Max probes for binary search on 1,024 sorted elements:", c:["11","512","1024","64"], a:0 },
+      { q:"Minimum edges in any Minimum Spanning Tree of 12 routers:", c:["11","12","66","24"], a:0 },
+      { q:"Master Theorem solution for T(n) = 4T(n/2) + n:", c:["Θ(n²)","Θ(n log n)","Θ(n)","Θ(log n)"], a:0 },
+      { q:"Minimum Raft consensus quorum on a 5-node cluster:", c:["3 nodes","2 nodes","4 nodes","5 nodes"], a:0 },
+      { q:"8-bit two's complement representation of −5:", c:["11111011","10000101","00000101","11111010"], a:0 }
+    ];
+    let cIdx = 0, cScore = 0;
+    function renderCSJam() {
+      const box = document.getElementById("csJamBox");
+      if (cIdx >= CS_QS.length) {
+        box.innerHTML = `<strong style="color:var(--emerald);font-size:1.1rem;">Sprint Complete: ${cScore}/${CS_QS.length} ✓</strong> <span class="muted">Ready for CS-101/201 mastery exam!</span>`;
+        return;
+      }
+      const item = CS_QS[cIdx];
+      box.innerHTML = `<div class="muted" style="font-size:0.8rem;">Q${cIdx+1}/${CS_QS.length} · Score ${cScore}</div><p style="font-weight:800;margin:8px 0 10px;">${item.q}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">${item.c.map((x,i)=>`<button class="cta ghost" onclick="ansCS(${i})">${x}</button>`).join("")}</div>`;
+    }
+    window.ansCS = i => { if (i === CS_QS[cIdx].a) cScore++; cIdx++; renderCSJam(); };
+    window.resetCSJam = () => { cIdx = 0; cScore = 0; renderCSJam(); };
+    renderCSJam();
+  </script>
+</body>
+</html>
