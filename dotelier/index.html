@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dotelier — Universal Offline 3D Dot Art Studio (Works on Every iPad)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+html,body{width:100%;height:100%;overflow:hidden;background:#101319;color:#f5f0e6;font-family:-apple-system,Helvetica Neue,Arial,sans-serif;}
+#top{position:fixed;top:0;left:0;right:0;height:52px;background:rgba(16,19,26,0.92);border-bottom:1px solid rgba(245,208,97,0.22);display:flex;align-items:center;justify-content:space-between;padding:0 10px;z-index:10;}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;}
+.btn{background:#232936;color:#f5f0e6;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+.btn.on{background:#f5d061;color:#12141a;border-color:#f5d061;}
+.btn.teal{background:#2bb3a3;color:#0c1415;border-color:#2bb3a3;}
+#stageWrap{position:fixed;top:52px;bottom:84px;left:0;right:0;display:flex;align-items:center;justify-content:center;background:#0c0e13;}
+#cv{touch-action:none;box-shadow:0 14px 44px rgba(0,0,0,0.65);border-radius:6px;cursor:crosshair;}
+#bot{position:fixed;bottom:0;left:0;right:0;height:84px;background:rgba(16,19,26,0.94);border-top:1px solid rgba(245,208,97,0.22);padding:7px 10px;display:flex;flex-direction:column;justify-content:space-between;z-index:10;}
+.row{display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,0.3);flex:0 0 auto;cursor:pointer;}
+.sw.sel{border-color:#fff;transform:scale(1.14);}
+label{font-size:11px;color:#c9c0b1;font-weight:600;white-space:nowrap;}
+input[type=range]{width:78px;}
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="grp">
+    <strong style="color:#f5d061;font-size:14px;margin-right:4px;">Dotelier</strong>
+    <button class="btn" id="btnLotus">Lotus</button>
+    <button class="btn" id="btnSun">Sunflower</button>
+    <button class="btn" id="btnClear">Clear</button>
+    <button class="btn" id="btnUndo">Undo</button>
+  </div>
+  <div class="grp">
+    <button class="btn on" id="btnSym">12x Mirror</button>
+    <button class="btn" id="btnLamp">Lamp</button>
+    <button class="btn teal" id="btnSave">Save PNG</button>
+  </div>
+</div>
+<div id="stageWrap"><canvas id="cv"></canvas></div>
+<div id="bot">
+  <div class="row" id="toolRow">
+    <button class="btn on" data-mode="walk">Walk Dots</button>
+    <button class="btn" data-mode="single">Stylus</button>
+    <button class="btn" data-mode="spiral">Golden Spiral</button>
+    <button class="btn" data-mode="ring">Ring</button>
+    <button class="btn on" data-mat="acrylic">Acrylic</button>
+    <button class="btn" data-mat="gold">Gold</button>
+    <button class="btn" data-mat="glass">Glass</button>
+    <button class="btn" data-mat="neon">Neon</button>
+    <label>Size <input type="range" id="szRange" min="6" max="36" value="18"></label>
+    <button class="btn" id="btnSurf">Stone</button>
+  </div>
+  <div class="row" id="palRow"></div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var cv = document.getElementById("cv");
+  var ctx = cv.getContext("2d");
+  var S = 640;
+  var dots = [];
+  var undoCounts = [];
+  var mode = "walk";
+  var mat = "acrylic";
+  var surfIdx = 0;
+  var surfs = [
+    { name: "Stone", bg1: "#1c2029", bg2: "#0e1016", guide: "rgba(245,208,97,0.16)" },
+    { name: "Paper", bg1: "#f3eee2", bg2: "#dfd6c5", guide: "rgba(45,55,70,0.16)" },
+    { name: "Obsidian", bg1: "#0c0f16", bg2: "#050609", guide: "rgba(0,245,212,0.18)" },
+    { name: "Walnut", bg1: "#3e2a1d", bg2: "#22160f", guide: "rgba(245,208,97,0.18)" }
+  ];
+  var syms = [1, 6, 8, 12, 16];
+  var symIdx = 3;
+  var mirror = true;
+  var lampMode = false;
+  var lx = -0.6, ly = -0.65;
+  var colors = ["#F5D061","#D89E28","#2BB3A3","#1A759F","#FAF3E0","#E85D3F","#9B5DE5","#00F5D4","#F15BB5","#181A20"];
+  var selColor = colors[0];
+  var drawing = false, lastPt = null, walkStep = 0, strokeStart = 0;
+
+  function resize(){
+    var wrap = document.getElementById("stageWrap");
+    var side = Math.min(wrap.clientWidth - 16, wrap.clientHeight - 16);
+    if (side < 240) side = 240;
+    S = Math.floor(side);
+    cv.width = S; cv.height = S;
+    cv.style.width = S + "px"; cv.style.height = S + "px";
+    render();
+  }
+
+  function hexToRgb(h){
+    var v = parseInt(h.replace("#",""), 16);
+    return { r: (v >> 16) & 255, g: (v >> 8) & 255, b: v & 255 };
+  }
+
+  function drawOneDot(d){
+    var x = (d.x * 0.5 + 0.5) * S;
+    var y = (d.y * 0.5 + 0.5) * S;
+    var r = d.r * S * 0.5;
+    if (r < 1) r = 1;
+    var rgb = hexToRgb(d.c);
+
+    // Directional soft shadow opposite studio lamp
+    ctx.save();
+    if (d.m === "neon") {
+      ctx.fillStyle = "rgba(" + rgb.r + "," + rgb.g + "," + rgb.b + ",0.32)";
+      ctx.beginPath(); ctx.arc(x, y, r * 1.55, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = "rgba(4,5,8,0.44)";
+      ctx.beginPath(); ctx.arc(x - lx * r * 0.34, y - ly * r * 0.34, r * 1.06, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Analytical 3D radial dome gradient
+    var g = ctx.createRadialGradient(x + lx * r * 0.32, y + ly * r * 0.32, r * 0.08, x, y, r);
+    if (d.m === "gold") {
+      g.addColorStop(0, "#fffbe6");
+      g.addColorStop(0.45, d.c);
+      g.addColorStop(1, "rgb(" + Math.floor(rgb.r*0.42) + "," + Math.floor(rgb.g*0.36) + "," + Math.floor(rgb.b*0.24) + ")");
+    } else if (d.m === "glass") {
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.35, d.c);
+      g.addColorStop(0.85, "rgb(" + Math.floor(rgb.r*0.55) + "," + Math.floor(rgb.g*0.55) + "," + Math.floor(rgb.b*0.65) + ")");
+      g.addColorStop(1, "rgba(" + Math.min(255,rgb.r+60) + "," + Math.min(255,rgb.g+60) + "," + Math.min(255,rgb.b+60) + ",0.95)");
+    } else if (d.m === "neon") {
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.45, d.c);
+      g.addColorStop(1, "rgba(" + rgb.r + "," + rgb.g + "," + rgb.b + ",0.65)");
+    } else {
+      g.addColorStop(0, "rgb(" + Math.min(255,rgb.r+55) + "," + Math.min(255,rgb.g+55) + "," + Math.min(255,rgb.b+55) + ")");
+      g.addColorStop(0.55, d.c);
+      g.addColorStop(1, "rgb(" + Math.floor(rgb.r*0.52) + "," + Math.floor(rgb.g*0.52) + "," + Math.floor(rgb.b*0.58) + ")");
+    }
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+
+    // Wet specular glint
+    if (d.m !== "neon" && r > 3.5) {
+      ctx.fillStyle = "rgba(255,253,248,0.68)";
+      ctx.beginPath();
+      ctx.arc(x + lx * r * 0.38, y + ly * r * 0.38, r * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function render(){
+    var sf = surfs[surfIdx];
+    var bg = ctx.createRadialGradient(S*(0.5 + lx*0.35), S*(0.5 + ly*0.35), S*0.05, S*0.5, S*0.5, S*0.75);
+    bg.addColorStop(0, sf.bg1);
+    bg.addColorStop(1, sf.bg2);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, S, S);
+
+    // Subtle compass guide
+    ctx.save();
+    ctx.strokeStyle = sf.guide;
+    ctx.lineWidth = 1;
+    var n = syms[symIdx];
+    if (n > 1) {
+      for (var k = 0; k < n; k++) {
+        var a = k * Math.PI * 2 / n;
+        ctx.beginPath(); ctx.moveTo(S*0.5, S*0.5); ctx.lineTo(S*0.5 + Math.cos(a)*S*0.49, S*0.5 + Math.sin(a)*S*0.49); ctx.stroke();
+      }
+      for (var ring = 1; ring <= 4; ring++) {
+        ctx.beginPath(); ctx.arc(S*0.5, S*0.5, ring * S * 0.11, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    for (var i = 0; i < dots.length; i++) drawOneDot(dots[i]);
+  }
+
+  function stampSym(nx, ny, nr){
+    var n = syms[symIdx];
+    var rad = Math.sqrt(nx*nx + ny*ny);
+    var baseA = Math.atan2(ny, nx);
+    for (var k = 0; k < n; k++) {
+      var da = k * Math.PI * 2 / n;
+      var a = baseA + da;
+      dots.push({ x: Math.cos(a)*rad, y: Math.sin(a)*rad, r: nr, c: selColor, m: mat });
+      if (mirror && n > 1 && rad > nr * 0.4) {
+        var ma = da - baseA;
+        dots.push({ x: Math.cos(ma)*rad, y: Math.sin(ma)*rad, r: nr, c: selColor, m: mat });
+      }
+    }
+    render();
+  }
+
+  function loadLotus(){
+    dots = []; undoCounts = []; surfIdx = 0;
+    document.getElementById("btnSurf").textContent = surfs[surfIdx].name;
+    dots.push({x:0,y:0,r:0.085,c:"#F5D061",m:"gold"});
+    dots.push({x:0,y:0,r:0.045,c:"#2BB3A3",m:"glass"});
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI * 2 / 12;
+      dots.push({x:Math.cos(a)*0.15,y:Math.sin(a)*0.15,r:0.028,c:"#FAF3E0",m:"acrylic"});
+      dots.push({x:Math.cos(a)*0.32,y:Math.sin(a)*0.32,r:0.052,c:"#E85D3F",m:"acrylic"});
+      dots.push({x:Math.cos(a)*0.32,y:Math.sin(a)*0.32,r:0.022,c:"#F5D061",m:"gold"});
+      for (var side = -1; side <= 1; side += 2) {
+        for (var st = 0; st < 6; st++) {
+          var t = st / 5;
+          var pa = a + side * (0.10 + t * 0.16);
+          var pr = 0.25 + Math.sin(t * Math.PI) * 0.16 + t * 0.14;
+          dots.push({x:Math.cos(pa)*pr,y:Math.sin(pa)*pr,r:0.024*(1-t*0.62),c:st%2===0?"#FAF3E0":"#F5D061",m:st%2===0?"acrylic":"gold"});
+        }
+      }
+      var a2 = a + Math.PI / 12;
+      dots.push({x:Math.cos(a2)*0.64,y:Math.sin(a2)*0.64,r:0.056,c:"#2BB3A3",m:"glass"});
+      dots.push({x:Math.cos(a2)*0.64,y:Math.sin(a2)*0.64,r:0.024,c:"#F5D061",m:"gold"});
+    }
+    for (var j = 0; j < 48; j++) {
+      var a3 = j * Math.PI * 2 / 48;
+      dots.push({x:Math.cos(a3)*0.84,y:Math.sin(a3)*0.84,r:0.019,c:"#D89E28",m:"gold"});
+    }
+    undoCounts.push(dots.length);
+    render();
+  }
+
+  function loadSunflower(){
+    dots = []; undoCounts = []; surfIdx = 3;
+    document.getElementById("btnSurf").textContent = surfs[surfIdx].name;
+    var ga = 2.39996323;
+    for (var i = 0; i < 320; i++) {
+      var f = i / 320;
+      var r = Math.sqrt(f) * 0.86;
+      var a = i * ga;
+      var c = f < 0.22 ? "#C8553D" : (f < 0.65 ? "#F5D061" : "#FAF3E0");
+      var m = f < 0.65 && i % 2 === 0 ? "gold" : "acrylic";
+      dots.push({x:Math.cos(a)*r,y:Math.sin(a)*r,r:0.014+f*0.032,c:c,m:m});
+    }
+    undoCounts.push(dots.length);
+    render();
+  }
+
+  function ptFromEv(e){
+    var rect = cv.getBoundingClientRect();
+    var t = e.touches ? e.touches[0] : e;
+    return { x: ((t.clientX - rect.left) / rect.width) * 2 - 1, y: ((t.clientY - rect.top) / rect.height) * 2 - 1 };
+  }
+
+  function onDown(e){
+    e.preventDefault();
+    var p = ptFromEv(e);
+    if (lampMode) { lx = p.x; ly = p.y; render(); return; }
+    drawing = true; lastPt = p; walkStep = 0; strokeStart = dots.length;
+    var r = parseFloat(document.getElementById("szRange").value) / 520.0;
+    if (mode === "spiral") {
+      for (var i = 0; i < 72; i++) {
+        var f = i / 71, rad = Math.sqrt(f) * 0.34, a = i * 2.39996323;
+        dots.push({x:p.x+Math.cos(a)*rad,y:p.y+Math.sin(a)*rad,r:r*(0.45+f*0.65),c:selColor,m:mat});
+      }
+      render();
+    } else if (mode === "ring") {
+      for (var k = 0; k < 24; k++) {
+        var ang = k * Math.PI * 2 / 24;
+        dots.push({x:p.x+Math.cos(ang)*0.24,y:p.y+Math.sin(ang)*0.24,r:r,c:selColor,m:mat});
+      }
+      render();
+    } else {
+      stampSym(p.x, p.y, r);
+      walkStep = 1;
+    }
+  }
+
+  function onMove(e){
+    if (!drawing && !lampMode) return;
+    e.preventDefault();
+    var p = ptFromEv(e);
+    if (lampMode) { lx = p.x; ly = p.y; render(); return; }
+    if (!lastPt || mode === "spiral" || mode === "ring") return;
+    var baseR = parseFloat(document.getElementById("szRange").value) / 520.0;
+    var r = mode === "walk" ? Math.max(0.006, baseR * Math.pow(0.84, Math.min(walkStep, 11))) : baseR;
+    var dx = p.x - lastPt.x, dy = p.y - lastPt.y;
+    var dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist >= r * 2.1) {
+      stampSym(p.x, p.y, r);
+      lastPt = p;
+      walkStep++;
+    }
+  }
+
+  function onUp(){
+    if (drawing) {
+      var added = dots.length - strokeStart;
+      if (added > 0) undoCounts.push(added);
+    }
+    drawing = false; lastPt = null;
+  }
+
+  cv.addEventListener("mousedown", onDown);
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("mouseup", onUp);
+  cv.addEventListener("touchstart", onDown, false);
+  cv.addEventListener("touchmove", onMove, false);
+  cv.addEventListener("touchend", onUp, false);
+
+  // Build palette bar
+  var palRow = document.getElementById("palRow");
+  for (var ci = 0; ci < colors.length; ci++) {
+    (function(hex){
+      var el = document.createElement("div");
+      el.className = "sw" + (hex === selColor ? " sel" : "");
+      el.style.background = hex;
+      el.onclick = function(){
+        selColor = hex;
+        var all = palRow.querySelectorAll(".sw");
+        for (var j = 0; j < all.length; j++) all[j].className = "sw";
+        el.className = "sw sel";
+      };
+      palRow.appendChild(el);
+    })(colors[ci]);
+  }
+
+  // Bind controls
+  var toolRow = document.getElementById("toolRow");
+  var modeBtns = toolRow.querySelectorAll("[data-mode]");
+  for (var mi = 0; mi < modeBtns.length; mi++) {
+    modeBtns[mi].onclick = function(){
+      mode = this.getAttribute("data-mode");
+      lampMode = false; document.getElementById("btnLamp").className = "btn";
+      for (var j = 0; j < modeBtns.length; j++) modeBtns[j].className = "btn";
+      this.className = "btn on";
+    };
+  }
+  var matBtns = toolRow.querySelectorAll("[data-mat]");
+  for (var ti = 0; ti < matBtns.length; ti++) {
+    matBtns[ti].onclick = function(){
+      mat = this.getAttribute("data-mat");
+      for (var j = 0; j < matBtns.length; j++) matBtns[j].className = "btn";
+      this.className = "btn on";
+    };
+  }
+  document.getElementById("btnLotus").onclick = loadLotus;
+  document.getElementById("btnSun").onclick = loadSunflower;
+  document.getElementById("btnClear").onclick = function(){ dots = []; undoCounts = []; render(); };
+  document.getElementById("btnUndo").onclick = function(){
+    var n = undoCounts.pop();
+    if (n && n > 0) { dots.splice(dots.length - n, n); render(); }
+  };
+  document.getElementById("btnSym").onclick = function(){
+    symIdx = (symIdx + 1) % syms.length;
+    var n = syms[symIdx];
+    this.textContent = n === 1 ? "Freehand" : (n + "x Mirror");
+    render();
+  };
+  document.getElementById("btnSurf").onclick = function(){
+    surfIdx = (surfIdx + 1) % surfs.length;
+    this.textContent = surfs[surfIdx].name;
+    render();
+  };
+  document.getElementById("btnLamp").onclick = function(){
+    lampMode = !lampMode;
+    this.className = lampMode ? "btn on" : "btn";
+  };
+  document.getElementById("btnSave").onclick = function(){
+    var a = document.createElement("a");
+    a.download = "dotelier-artwork.png";
+    a.href = cv.toDataURL("image/png");
+    a.click();
+  };
+
+  window.addEventListener("resize", resize);
+  resize();
+  loadLotus();
+})();
+</script>
+</body>
+</html>
