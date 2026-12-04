@@ -13,20 +13,6 @@ const words = es ? {
 };
 const rounds = [[0,1,2,1,3,4,5,0,1],[4,0,3,1,4,2,4,5,3],[2,5,3,0,1,5,3,3,4]];
 const board = document.querySelector('#board'), feedback = document.querySelector('#feedback'), next = document.querySelector('#next');
-const params = new URLSearchParams(location.search);
-const known = ['studio','games','press','x','youtube','reddit','bluesky','instagram','facebook','share','hub','embed','indexnow','news','social','playnewt','openplayer','qa'];
-const raw = params.get('utm_source') || '';
-const referrals = {
-  'spaceplant-hub.spaceplant-roadops.workers.dev':'hub', 'openplayer.one':'openplayer', 'playnewt.com':'playnewt',
-  'x.com':'x', 't.co':'x', 'youtube.com':'youtube', 'www.youtube.com':'youtube'
-};
-const referrerHost = document.referrer ? new URL(document.referrer).hostname : '';
-const source = known.includes(raw) ? raw : raw === 'spaceplant-hub' ? 'hub' : referrals[referrerHost] || 'direct';
-function measure(event) {
-  if (source === 'qa' || location.hostname !== 'spaceplantcorporationofficial.github.io' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
-  const body = JSON.stringify({site:'happy-little-pile',event,path:location.pathname,source:'hlp_dec4_'+source,medium:'organic',campaign:'find_the_trio'});
-  fetch('https://spaceplant-hub.spaceplant-roadops.workers.dev/api/t', {method:'POST',body,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
-}
 let round = 0;
 function showRound() {
   document.querySelector('#round').textContent = words.round+' '+(round+1)+' / '+rounds.length;
@@ -56,8 +42,6 @@ board.addEventListener('click', e=>{
   next.focus({preventScroll:true});
 });
 next.addEventListener('click',()=>{round=(round+1)%rounds.length;showRound();board.firstElementChild.focus({preventScroll:true});});
-document.querySelectorAll('[data-store]').forEach(a=>a.addEventListener('click',()=>measure('app_store_click')));
-const language=document.querySelector('.lang'); if(source!=='direct')language.search='?utm_source='+source;
 const share=document.querySelector('#share');
 share.hidden=false;
 share.addEventListener('click',async()=>{
