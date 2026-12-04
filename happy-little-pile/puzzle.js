@@ -13,6 +13,7 @@ const words = es ? {
 };
 const rounds = [[0,1,2,1,3,4,5,0,1],[4,0,3,1,4,2,4,5,3],[2,5,3,0,1,5,3,3,4]];
 const board = document.querySelector('#board'), feedback = document.querySelector('#feedback'), next = document.querySelector('#next');
+const instagramFollow = document.querySelector('#instagram-follow');
 let round = 0;
 function showRound() {
   document.querySelector('#round').textContent = words.round+' '+(round+1)+' / '+rounds.length;
@@ -25,6 +26,7 @@ function showRound() {
     board.append(btn);
   });
   feedback.textContent=words.start;next.hidden=true;
+  if (instagramFollow) instagramFollow.hidden = true;
 }
 board.addEventListener('click', e=>{
   const tile=e.target.closest('button');
@@ -38,7 +40,10 @@ board.addEventListener('click', e=>{
   for(const b of board.children)b.disabled=true;
   const last=round===rounds.length-1;
   feedback.textContent=last?words.end:words.win;next.textContent=last?words.retry:words.next;next.hidden=false;
-  if(last)measure('challenge_complete');
+  if (last) {
+    if (instagramFollow) instagramFollow.hidden = false;
+    measure('challenge_complete');
+  }
   next.focus({preventScroll:true});
 });
 next.addEventListener('click',()=>{round=(round+1)%rounds.length;showRound();board.firstElementChild.focus({preventScroll:true});});
