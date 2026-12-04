@@ -12,7 +12,9 @@ const referrerHost = document.referrer ? new URL(document.referrer).hostname : '
 const source = known.includes(raw) ? raw : raw === 'spaceplant-hub' ? 'hub' : referrals[referrerHost] || 'direct';
 function measure(event) {
   if (source === 'qa' || location.hostname !== 'spaceplantcorporationofficial.github.io' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
-  const body = JSON.stringify({site:'happy-little-pile',event,path:location.pathname,source:'hlp_dec4_'+source,medium:'organic',campaign:'find_the_trio'});
+  const watchCut = document.querySelector('#choose-cut')?.value;
+  const measurementPath = watchCut ? location.pathname + '?cut=' + encodeURIComponent(watchCut) : location.pathname;
+  const body = JSON.stringify({site:'happy-little-pile',event,path:measurementPath,source:'hlp_dec4_'+source,medium:'organic',campaign:'find_the_trio'});
   fetch('https://spaceplant-hub.spaceplant-roadops.workers.dev/api/t', {method:'POST',body,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
 }
 

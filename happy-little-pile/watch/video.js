@@ -2,12 +2,12 @@
 
 const cuts = {
   tiktok: {file:'find-the-trio', poster:'poster', question:'Can you spot', subject:'the trio?', prompt:'Three of these toys match. See if you can spot them before the reveal.'},
-  tiktok_b: {file:'two-ducks', question:'Two ducks.', subject:'Where’s the third?', prompt:'Look closely at the little ducks. Can you pick out the matching three?'},
+  tiktok_b: {file:'two-ducks', question:'Two ducks.', subject:'Three of what?', prompt:'Look past the pair of ducks. Which toy appears three times?'},
   x: {file:'spot-the-trio', question:'Nine seconds.', subject:'One trio.', prompt:'Look for three identical toys in this nine-second puzzle.'},
   youtube: {file:'double-round', question:'Two rounds.', subject:'Two trios.', prompt:'Find one matching set, then watch the toys change. Can you catch the second trio too?'},
   instagram: {file:'tea-break', question:'Take a little', subject:'tea break.', prompt:'Look for the matching teacups in this little toy puzzle.'}
 };
-const requested = params.get('cut');
+const requested = params.get('cut') || source;
 const cut = Object.hasOwn(cuts, requested) ? requested : 'tiktok';
 const current = cuts[cut];
 const video = document.querySelector('video');
