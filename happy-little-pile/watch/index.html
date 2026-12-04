@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spot the trio in 12 seconds · Happy Little Pile</title>
+<title>Watch the toy puzzles · Happy Little Pile</title>
 <meta name="description" content="Can you find the three matching toys before the reveal? Watch the short puzzle, play another round in your browser, or download Happy Little Pile on iPhone and iPad.">
 <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/happy-little-pile/watch/">
 <meta name="apple-itunes-app" content="app-id=6824304641">
@@ -13,7 +13,7 @@
 <style>
 main .hero{grid-template-columns:minmax(0,1.1fr) minmax(180px,.75fr)}
 video{display:block;width:min(100%,340px);height:auto;aspect-ratio:9/16;border-radius:20px;background:#402e29;margin:auto}
-.watchlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cut-controls{margin:24px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cut-controls select{min-height:44px;padding:8px 12px;font:inherit;background:white;color:inherit;border:1px solid var(--edge);border-radius:8px}.cut-controls[hidden]{display:none}.download{display:inline-block;margin:12px 0 0;font-size:15px}.watchlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 @media(max-width:690px){main .hero{display:flex;flex-direction:column;align-items:stretch;gap:25px}.hero video{width:min(82%,300px)}h1{font-size:clamp(52px,13vw,72px)}}
 </style>
 <script src="../campaign.js" defer></script><script src="./video.js" defer></script>
@@ -21,10 +21,13 @@ video{display:block;width:min(100%,340px);height:auto;aspect-ratio:9/16;border-r
 <body>
 <header><nav aria-label="Navigation"><a class="brand" data-campaign-link href="../"><span class="flower" aria-hidden="true">✿</span>Happy Little Pile</a><a data-campaign-link href="../es/" hreflang="es" lang="es">Jugar en español</a></nav></header>
 <main><section class="hero"><div>
-<h1>Can you spot <em>the trio?</em></h1>
-<p class="lede">Three of these toys match. See if you can spot them before the reveal.</p>
+<h1><span id="question">Can you spot</span> <em id="subject">the trio?</em></h1>
+<p id="prompt" class="lede">Three of these toys match. See if you can spot them before the reveal.</p>
 <div class="watchlinks"><a class="cta" data-store href="https://apps.apple.com/app/id6824304641?ppid=86401dd7-a9e4-447b-8afa-e9262fb3eebb">Download on the App Store</a><a data-campaign-link href="../">Play the browser challenge</a></div>
 <p class="device">Free for iPhone and iPad · Optional in-app purchases</p>
+<div id="cut-controls" class="cut-controls" hidden><label for="choose-cut">Choose a puzzle</label><select id="choose-cut">
+<option value="tiktok">Find the trio · 12 sec</option><option value="tiktok_b">Two ducks · 11 sec</option><option value="x">Spot the trio · 9 sec</option><option value="youtube">Double round · 17 sec</option><option value="instagram">Tea break · 12 sec</option></select></div>
+<a id="download-clip" class="download" href="./find-the-trio.mp4" download>Download this video</a>
 </div><video controls playsinline preload="metadata" poster="./poster.jpg" width="1080" height="1920" aria-label="Find three matching toys before the reveal"><source src="./find-the-trio.mp4" type="video/mp4"><a href="./find-the-trio.mp4">Open the puzzle video</a></video></section></main>
 <footer><span>© 2026 SpacePlant Corporation</span><a href="https://happy-little-pile-jg.garbarz.chatgpt.site/">Official game site</a></footer>
 </body></html>
