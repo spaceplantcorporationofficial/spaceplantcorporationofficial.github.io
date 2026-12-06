@@ -3,21 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pacific Links Golf — App Preview &amp; Demo</title>
+  <title>Pacific Links Golf — 100 World Courses · 900 Unique Holes on iPhone &amp; iPad</title>
+  <meta name="description" content="Tee off across 100 iconic world golf courses and 900 unique holes on iPhone &amp; iPad. Live Northern Lights, real 3D aerodynamics, 2P Pass-and-Play Shootout, shareable 3D Ghost Codes, and Home Launch Monitor Sim Bay. Play 10 courses free." />
   <meta name="apple-itunes-app" content="app-id=6841866411" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pacific Links Golf — 100 World Courses &amp; Live 3D Ghost Races" />
+  <meta property="og:description" content="900 unique holes across 10 global circuits, 2P Pass-and-Play Shootout, live Northern Lights, and Open Connect v1 Home Sim support. Free on App Store." />
+  <meta property="og:image" content="https://spaceplant.ai/pacificlinks/assets/og_preview.jpg" />
+  <meta property="og:url" content="https://spaceplant.ai/pacificlinks/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pacific Links Golf — 100 World Courses · 900 Unique Holes" />
+  <meta name="twitter:description" content="Play 10 world courses FREE, race friends' 3D Ghost Codes, or connect your real launch monitor over Wi-Fi." />
+  <meta name="twitter:image" content="https://spaceplant.ai/pacificlinks/assets/og_preview.jpg" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #07141c; color: #f4f7fb; margin: 0; padding: 48px 24px; text-align: center; }
-    .wrap { max-width: 900px; margin: 0 auto; }
-    video { width: 100%; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); margin-top: 24px; }
-    a.btn { display: inline-block; margin-top: 24px; background: #22c997; color: #061218; font-weight: 800; padding: 14px 26px; border-radius: 14px; text-decoration: none; }
+    :root {
+      --bg: #040b12;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #ffdc48;
+      --mint: #52fcc4;
+      --cyan: #48eeff;
+      --text: #f3f7fb;
+      --muted: #9eb5c8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #092431 0%, var(--bg) 52%);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 64px 24px 56px;
+      background:
+        linear-gradient(180deg, rgba(4,11,18,0.45) 0%, rgba(4,11,18,0.18) 42%, rgba(4,11,18,0.96) 100%),
+        url("assets/hero_aurora_ai.jpg") center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; width: 100%; }
+    .eyebrow {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      background: rgba(4,11,18,0.72);
+      border: 1px solid rgba(255,220,72,0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.04;
+      margin: 0 0 14px;
+      text-shadow: 0 12px 34px rgba(0,0,0,0.65);
+    }
+    .lead {
+      max-width: 680px;
+      font-size: clamp(1.02rem, 2vw, 1.24rem);
+      color: #dbe8f3;
+      margin: 0 0 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #ffeb6e, #f7b529);
+      color: #071018; font-weight: 900; font-size: 16px;
+      padding: 15px 28px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 12px 34px rgba(255,220,72,0.32);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.10); backdrop-filter: blur(12px);
+      color: #fff; font-weight: 800; font-size: 15px;
+      padding: 14px 24px; border-radius: 999px; text-decoration: none;
+      border: 1px solid rgba(82,252,196,0.55);
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin-top: 34px;
+    }
+    .stat {
+      background: rgba(4,11,18,0.72); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px 18px; backdrop-filter: blur(10px);
+    }
+    .stat strong { display: block; font-size: 26px; font-weight: 900; color: var(--mint); }
+    .stat span { font-size: 13px; color: var(--muted); }
+    section { padding: 64px 24px; }
+    h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 900; margin: 0 0 10px; }
+    .sub { color: var(--muted); max-width: 720px; margin: 0 0 32px; font-size: 16px; }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .shot-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; overflow: hidden;
+    }
+    .shot-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .shot-card .cap { padding: 16px 18px; }
+    .shot-card h3 { margin: 0 0 6px; font-size: 17px; color: #fff; }
+    .shot-card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .feat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px;
+    }
+    .feat .tag {
+      font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800;
+      color: var(--cyan); letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    .feat h3 { margin: 0 0 8px; font-size: 19px; }
+    .feat p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .video-box video {
+      width: 100%; border-radius: 22px; border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+    }
+    .ghost-box {
+      background: linear-gradient(135deg, rgba(72,238,255,0.14), rgba(82,252,196,0.08));
+      border: 1px solid rgba(82,252,196,0.42);
+      border-radius: 24px; padding: 30px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .code-pill {
+      font-family: ui-monospace, monospace; font-size: 20px; font-weight: 900;
+      color: var(--gold); background: rgba(4,11,18,0.82);
+      padding: 12px 20px; border-radius: 14px; border: 1px solid rgba(255,220,72,0.5);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 24px; text-align: center; color: var(--muted); font-size: 13.5px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; margin: 0 10px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Pacific Links Golf</h1>
-    <p style="color:#9eb5c8">Real 6-DOF ball flight aerodynamics, living coastal turf, and 100% offline play on iPhone &amp; iPad.</p>
-    <video controls playsinline autoplay muted loop src="demo.mp4"></video>
-    <div><a class="btn" href="https://apps.apple.com/app/id6841866411">View on the App Store</a></div>
-  </div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">100 WORLD COURSES · 900 UNIQUE HOLES · ZERO SUBSCRIPTION REQUIRED</div>
+      <h1>Pacific Links Golf</h1>
+      <p class="lead">Tee off under live Northern Lights, across California ocean cliffs, Scottish dunes, and desert canyons—with real 3D aerodynamics, 2-Player Pass-and-Play Shootout, 1-tap Viral Shot Postcards, and Home Launch Monitor Sim support.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://apps.apple.com/app/id6841866411">Download Free on App Store</a>
+        <a class="btn-secondary" href="#live-gameplay">Watch Real 60 FPS Gameplay</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>100 Courses</strong><span>900 mathematically unique holes across 10 Global Circuits</span></div>
+        <div class="stat"><strong>10 Free Courses</strong><span>90 full holes + Daily Free Featured Pro World Stop</span></div>
+        <div class="stat"><strong>4 Shootout Modes</strong><span>Pass-and-Play Skins, CTP Blitz, G-O-L-F Horse &amp; Long Drive</span></div>
+        <div class="stat"><strong>Real Home Sim</strong><span>Open Connect v1 Wi-Fi for Garmin R10, Mevo+, Bushnell &amp; SkyTrak+</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="live-gameplay">
+    <div class="wrap">
+      <h2>Real Live Gameplay Gallery</h2>
+      <p class="sub">Unedited in-engine Retina captures featuring Cinema Post-FX bloom, soaring coastal wildlife, curved 3D aim arcs, live Northern Lights, and 3D parallax clubhouses.</p>
+      <div class="gallery">
+        <div class="shot-card">
+          <img src="assets/shot_01_monterey.jpg" alt="Monterey Coast live 3D ball tracers and lighthouse" loading="lazy" />
+          <div class="cap"><h3>#1 Pacific Links Championship</h3><p>Live 3D broadcast tracers, soaring coastal seagulls, ocean swells, and rival ghost flights.</p></div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_02_lofoten.jpg" alt="Lofoten Arctic Midnight under live Northern Lights" loading="lazy" />
+          <div class="cap"><h3>#81 Lofoten Arctic Midnight</h3><p>Shape curved draws &amp; fades under animated emerald Aurora Borealis above the Arctic fjord.</p></div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_03_azalea.jpg" alt="Azalea Cathedral National Stimpmeter 12+ putting green" loading="lazy" />
+          <div class="cap"><h3>#21 Azalea Cathedral National</h3><p>Stimpmeter 12+ slope grids, blooming azalea hedges, grandstands, and 3D parallax manor windows.</p></div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_04_golfer.jpg" alt="Tour Pro golfer close-up with curved aim arc" loading="lazy" />
+          <div class="cap"><h3>True Lie-Slope &amp; Spin Shaping</h3><p>Interactive 2D ball-strike spin pad, rough flyers, zip-back wedges, and 28ms pure-strike hitstop.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 12px;">
+    <div class="wrap">
+      <div class="ghost-box">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 10px;">VIRAL 100-COURSE GHOST CHALLENGE</div>
+          <h2 style="margin-bottom: 6px;">Beat a Friend's Live 3D Ball Tracer</h2>
+          <p style="margin: 0; color: #dbe8f3; max-width: 580px;">Every great shot generates a 1-tap Retina Shot Postcard and compact <strong>PLG3</strong> challenge code. Paste any code in-game to drop onto the exact same course and hole and race their ghost!</p>
+        </div>
+        <div class="code-pill">PLG3-081-1-034-0318-2-41</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 12px;">
+    <div class="wrap">
+      <h2>Built For Every Kind of Golfer</h2>
+      <p class="sub">Zero pay-to-win physics on ranked leaderboards, 100% offline play on flights, and any in-app purchase removes all ads forever.</p>
+      <div class="features">
+        <div class="feat"><div class="tag">NEW IN V3.0</div><h3>Shotmaker Style-Chain Combos</h3><p>Chain Pure Flush drives, Curve Architect draws, Zip-Back spin, and Pin Darts up to 5.0× multipliers and ON FIRE streaks.</p></div>
+        <div class="feat"><div class="tag">PASS &amp; PLAY</div><h3>High-Stakes 2P Shootout</h3><p>Press 2×, Counter-Press 4×, Call-Your-Shot bets, and 180° Tabletop Flip for unforgettable couch &amp; clubhouse rivalries.</p></div>
+        <div class="feat"><div class="tag">MULTIPLAYER</div><h3>Online &amp; Nearby Wi-Fi / BT</h3><p>Play 2–4P Game Center matches, async turn-based club tournaments, or zero-internet nearby LAN matches with live rival tracers.</p></div>
+        <div class="feat"><div class="tag">HOME SIMULATOR</div><h3>Open Connect v1 TCP Port 921</h3><p>Point your Garmin R10, FlightScope Mevo+, Bushnell Launch Pro, SkyTrak+, Rapsodo MLM2PRO, or Square Golf right to your iPad.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 12px;">
+    <div class="wrap video-box">
+      <h2>In-Game Broadcast Preview</h2>
+      <p class="sub">Real-time gameplay running natively on Apple Silicon at 60 FPS.</p>
+      <video controls playsinline muted loop poster="assets/shot_01_monterey.jpg" src="demo.mp4"></video>
+      <div style="text-align:center; margin-top: 28px;">
+        <a class="btn-primary" href="https://apps.apple.com/app/id6841866411">Get Pacific Links Golf Free on App Store</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 SpacePlant Corporation · Pacific Links Golf · All Rights Reserved</p>
+      <p>
+        <a href="https://apps.apple.com/app/id6841866411">App Store</a>
+        <a href="https://sites.google.com/view/spaceplantcorporationapps/home">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>
