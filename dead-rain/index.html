@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MrBlast: Dead Rain — Playable NYC Physics Stunt Challenge</title>
+<meta name="description" content="Drop into NYC Physics-Gore HDR Survival across 6 Manhattan Biomes: Grand Central Subway 40kV, Frozen Central Park, USS Vesper Aircraft Carrier, Times Sq & Harbor Bridge.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; background: radial-gradient(circle at 50% 15%, #0c2238 0%, #05080f 70%); color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .card { max-width: 540px; width: 100%; background: rgba(10, 16, 28, 0.92); border: 1.5px solid rgba(34, 224, 255, 0.45); border-radius: 24px; padding: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); text-align: center; }
+  .eyebrow { color: #22e0ff; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+  h1 { font-size: 34px; font-weight: 900; margin: 8px 0 6px; letter-spacing: 2px; }
+  .sub { color: rgba(255,255,255,0.8); font-size: 15px; line-height: 1.45; margin-bottom: 20px; }
+  .code-box { background: #04070d; border: 2px dashed #ffd43b; border-radius: 16px; padding: 16px; margin: 18px 0; }
+  .code-label { font-size: 11px; font-weight: 800; color: #ffd43b; letter-spacing: 1.4px; }
+  .code-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 28px; font-weight: 900; color: #fff; margin: 6px 0 10px; }
+  .copy-btn { background: #ffd43b; color: #000; border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 800; font-size: 13px; cursor: pointer; }
+  .cta { display: inline-block; width: 100%; box-sizing: border-box; margin-top: 10px; background: linear-gradient(90deg, #3ef2b8, #22e0ff); color: #000; text-decoration: none; font-weight: 900; font-size: 16px; padding: 15px 22px; border-radius: 999px; }
+  .biomes { margin-top: 18px; font-size: 12px; color: rgba(255,255,255,0.68); line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="eyebrow">NYC Physics-Gore HDR Survival</div>
+    <h1>DEAD RAIN</h1>
+    <div class="sub">You were challenged to beat a live physics stunt in Manhattan. Copy the Stunt Code below and enter it under <b>VIRAL CODES</b> in-game!</div>
+    <div class="code-box">
+      <div class="code-label">PLAYABLE NYC STUNT CODE</div>
+      <div class="code-val" id="stuntCode">DR-SUB-40KV</div>
+      <button class="copy-btn" id="copyBtn" onclick="copyCode()">COPY STUNT CODE</button>
+    </div>
+    <a class="cta" id="storeLink" href="https://apps.apple.com/us/app/mrblast-dead-rain/id6744286067">PLAY FREE ON APP STORE →</a>
+    <div class="biomes">6 Signature Biomes: Harbor Bridge · ConEd 40kV · Times Sq Plaza · Grand Central Subway · Frozen Central Park · USS Vesper Aircraft Carrier</div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawCode = (params.get("code") || "DR-SUB-40KV").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 18);
+    document.getElementById("stuntCode").textContent = rawCode || "DR-SUB-40KV";
+    function copyCode() {
+      navigator.clipboard.writeText(document.getElementById("stuntCode").textContent);
+      document.getElementById("copyBtn").textContent = "COPIED! LAUNCH GAME →";
+    }
+  </script>
+</body>
+</html>
