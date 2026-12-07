@@ -1,0 +1,29 @@
+{
+  "version": 3300,
+  "eventBadge": "LIVE NYC EVENT",
+  "eventHeadline": "NEW BIOMES LIVE: SUBWAY 40kV · FROZEN CENTRAL PARK · USS VESPER CARRIER (+25% HAUL BONUS)",
+  "cashBonusMultiplier": 1.25,
+  "featuredCodeOfTheDay": "DR-SUB-40KV",
+  "extraViralCodes": [
+    {
+      "code": "DR-MTA-ICE8",
+      "title": "80MPH MTA BUS ON CENTRAL PARK ICE",
+      "subtitle": "Live Event · 15-Ton Bus + 2 Juggernauts + 55 Infected on Black Ice!",
+      "districtIndex": 4,
+      "hordeCount": 55,
+      "juggernauts": 2,
+      "startRigRaw": 5,
+      "presetKey": "icedrft"
+    },
+    {
+      "code": "DR-CVN-JUMP",
+      "title": "C4 SPYDER CARRIER SKI-JUMP",
+      "subtitle": "Live Event · Bail out off USS Vesper's bow ramp into 48 infected!",
+      "districtIndex": 5,
+      "hordeCount": 48,
+      "juggernauts": 1,
+      "startRigRaw": 3,
+      "presetKey": "ussbrrt"
+    }
+  ]
+}
