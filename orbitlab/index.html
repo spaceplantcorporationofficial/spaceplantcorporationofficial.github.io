@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitLab 3.0 — 1M-Particle Black Hole, Cosmology &amp; Planetarium Studio for Apple Silicon</title>
+  <meta name="description" content="Evolve a 1,048,576-particle Metal 4 Cosmic Web, ray-trace polarized Kerr black holes (Stokes I, Q, U, V), solve 5-ms differentiable Penrose slingshots, and project 4K 180° planetarium domes on iPhone, iPad, and Mac. 100% offline. Zero subscriptions." />
+  <meta name="apple-itunes-app" content="app-id=6839837638" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/orbitlab/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OrbitLab 3.0 — 1M-Particle Metal 4 Black Hole &amp; Cosmology Studio" />
+  <meta property="og:description" content="1,048,576 GPU particles, polarized Kerr black hole Stokes I/Q/U/V, 5-ms differentiable Penrose slingshot solver, 4K 180° Planetarium Fulldome master, and on-device Apple Intelligence Co-Discoverer." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/orbitlab/media/og_orbitlab_v3.jpg" />
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/orbitlab/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OrbitLab 3.0 — 1M-Particle Metal 4 Black Hole &amp; Cosmology Studio" />
+  <meta name="twitter:description" content="Real-time Kerr black holes, 1M-particle Cosmic Web, 5-ms adjoint Penrose slingshots &amp; 4K 180° Planetarium Fulldome on Apple Silicon." />
+  <meta name="twitter:image" content="https://spaceplantcorporationofficial.github.io/orbitlab/media/og_orbitlab_v3.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OrbitLab: 3D Gravity Studio",
+    "applicationCategory": "EducationApplication",
+    "applicationSubCategory": "Astrophysics & Relativistic Simulation",
+    "operatingSystem": "iOS 26, iPadOS 26, macOS 26",
+    "softwareVersion": "3.0",
+    "url": "https://spaceplantcorporationofficial.github.io/orbitlab/",
+    "downloadUrl": "https://apps.apple.com/app/id6839837638",
+    "image": "https://spaceplantcorporationofficial.github.io/orbitlab/media/og_orbitlab_v3.jpg",
+    "author": {
+      "@type": "Organization",
+      "name": "SpacePlant Corporation",
+      "url": "https://spaceplantcorporationofficial.github.io/"
+    },
+    "offers": [
+      { "@type": "Offer", "name": "Free Core Observatory", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Astrophysics Pro (Lifetime)", "price": "4.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Research Observatory Edition (Lifetime)", "price": "19.99", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #03060d;
+      --surface: rgba(13, 19, 34, 0.86);
+      --card: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.11);
+      --cyan: #38e4ff;
+      --emerald: #34f5b8;
+      --gold: #ffbe42;
+      --magenta: #f06ee0;
+      --text: #f4f8ff;
+      --muted: #9eb0c8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% -10%, rgba(56, 228, 255, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 88% 22%, rgba(52, 245, 184, 0.10), transparent 55%),
+        radial-gradient(ellipse 55% 40% at 10% 42%, rgba(255, 190, 66, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(20px); background: rgba(3, 6, 13, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 15px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 17px; letter-spacing: -0.02em; }
+    .brand-dot {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--cyan) 36%, #0c2340 80%);
+      box-shadow: 0 0 24px rgba(56, 228, 255, 0.5);
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+    .nav-cta {
+      padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      background: linear-gradient(110deg, var(--cyan), var(--emerald)); color: #031018;
+    }
+
+    .hero { padding: 62px 0 44px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cyan); background: rgba(56, 228, 255, 0.10);
+      border: 1px solid rgba(56, 228, 255, 0.36); padding: 6px 15px; border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5.8vw, 4.5rem); font-weight: 900;
+      letter-spacing: -0.036em; line-height: 1.04; max-width: 980px; margin: 0 auto 18px;
+    }
+    .grad {
+      background: linear-gradient(92deg, #ffffff 12%, var(--cyan) 54%, var(--emerald) 92%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      font-size: clamp(1.04rem, 1.9vw, 1.24rem); color: #cbd9ec;
+      max-width: 780px; margin: 0 auto 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 34px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: linear-gradient(120deg, var(--cyan), var(--emerald));
+      color: #031018; font-weight: 900; font-size: 15.5px; padding: 15px 28px;
+      border-radius: 999px; box-shadow: 0 14px 36px rgba(56, 228, 255, 0.28);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(255, 255, 255, 0.07); color: #fff; font-weight: 800; font-size: 15px;
+      padding: 14px 24px; border-radius: 999px; border: 1px solid rgba(255, 190, 66, 0.5);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.04); color: #dce8f8; font-weight: 700; font-size: 14.5px;
+      padding: 14px 22px; border-radius: 999px; border: 1px solid var(--border);
+    }
+
+    .video-stage {
+      position: relative; border-radius: 26px; overflow: hidden;
+      border: 1px solid rgba(56, 228, 255, 0.34);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 80px rgba(56, 228, 255, 0.12);
+      background: #02040a; margin-bottom: 28px;
+    }
+    .video-stage video { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+    .video-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 20px; background: rgba(6, 12, 24, 0.92); border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .sound-btn {
+      cursor: pointer; border: 1px solid rgba(56, 228, 255, 0.45);
+      background: rgba(56, 228, 255, 0.12); color: #fff; font-weight: 800; font-size: 12.5px;
+      padding: 7px 14px; border-radius: 999px;
+    }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; text-align: left;
+    }
+    @media (max-width: 860px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+    }
+    .metric strong {
+      display: block; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .metric span { font-size: 13px; color: var(--muted); }
+
+    section { padding: 62px 0; }
+    .sec-eyebrow {
+      font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.11em; color: var(--emerald); text-transform: uppercase; margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); font-weight: 900; letter-spacing: -0.028em; margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 760px; font-size: 16px; margin-bottom: 32px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 920px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-tag {
+      font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.08em; color: var(--cyan);
+    }
+    .card h3 { font-size: 19px; font-weight: 850; letter-spacing: -0.015em; }
+    .card p { font-size: 14.2px; color: var(--muted); }
+
+    .proof-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
+    .proof-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .proof-card img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: #040812; }
+    .proof-body { padding: 18px 20px; }
+    .proof-body h3 { font-size: 17.5px; margin-bottom: 6px; }
+    .proof-body p { font-size: 13.8px; color: var(--muted); }
+
+    .dome-feature {
+      background: linear-gradient(135deg, rgba(56, 228, 255, 0.09), rgba(240, 110, 224, 0.06));
+      border: 1px solid rgba(56, 228, 255, 0.34); border-radius: 26px; padding: 30px;
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 30px; align-items: center;
+    }
+    @media (max-width: 860px) { .dome-feature { grid-template-columns: 1fr; } }
+    .dome-feature img {
+      width: 100%; max-width: 440px; margin: 0 auto; display: block;
+      border-radius: 50%; border: 2px solid rgba(56, 228, 255, 0.45);
+      box-shadow: 0 0 60px rgba(56, 228, 255, 0.22);
+    }
+
+    .challenge-box {
+      background: linear-gradient(135deg, rgba(52, 245, 184, 0.13), rgba(56, 228, 255, 0.08));
+      border: 1px solid rgba(52, 245, 184, 0.45); border-radius: 26px; padding: 32px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+    }
+    .code-box {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 900;
+      color: var(--gold); background: rgba(3, 6, 13, 0.88);
+      padding: 13px 20px; border-radius: 14px; border: 1px solid rgba(255, 190, 66, 0.55);
+    }
+    .copy-btn {
+      cursor: pointer; padding: 13px 18px; border-radius: 14px; border: none;
+      background: var(--gold); color: #0a1018; font-weight: 900; font-size: 14px;
+    }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .tier {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px;
+      display: flex; flex-direction: column;
+    }
+    .tier.featured {
+      border-color: rgba(255, 190, 66, 0.65);
+      background: linear-gradient(180deg, rgba(255, 190, 66, 0.09), rgba(13, 19, 34, 0.94));
+      box-shadow: 0 24px 64px rgba(255, 190, 66, 0.12);
+    }
+    .tier-badge {
+      display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 900;
+      letter-spacing: 0.09em; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      background: rgba(255, 190, 66, 0.18); color: var(--gold); border: 1px solid rgba(255, 190, 66, 0.45);
+    }
+    .price { font-size: 40px; font-weight: 900; letter-spacing: -0.03em; margin: 8px 0 4px; }
+    .price small { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .tier ul { list-style: none; display: grid; gap: 9px; margin: 18px 0 24px; font-size: 14px; color: #dbe7f5; flex: 1; }
+    .tier ul li::before { content: "✦ "; color: var(--emerald); font-weight: 900; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 38px 24px 52px; text-align: center;
+      color: var(--muted); font-size: 13.5px;
+    }
+    footer a { color: var(--cyan); margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="/orbitlab/"><span class="brand-dot"></span> OrbitLab 3.0</a>
+      <div class="nav-links">
+        <a href="#frontiers">6 Frontiers</a>
+        <a href="#proofs">Visual Proofs</a>
+        <a href="#fulldome">4K Fulldome</a>
+        <a href="#challenge">Challenge Code</a>
+        <a href="#pricing">Pricing &amp; Edu VPP</a>
+        <a href="/orbitlab/press-kit/">Press &amp; Awards Kit</a>
+      </div>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6839837638">Get on App Store</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">APPLE SILICON METAL 4 · 1,048,576 GPU PARTICLES · 100% ON-DEVICE</div>
+      <h1>A <span class="grad">Supercomputer Observatory</span> in Your Hand.</h1>
+      <p class="lead">OrbitLab 3.0 evolves a 1-million-particle Cosmic Web in unified memory, ray-traces polarized Kerr black holes in full Stokes <em>I, Q, U, V</em>, solves 5-millisecond differentiable Penrose slingshots, and outputs 4K 180° Planetarium Fulldome masters—natively on iPhone, iPad, and Mac with zero cloud servers and zero subscriptions.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://apps.apple.com/app/id6839837638">Download OrbitLab on the App Store</a>
+        <a class="btn-secondary" href="#challenge">Beat OL-K998-PENROSE Challenge</a>
+        <a class="btn-ghost" href="/orbitlab/press-kit/">Apple Design Award &amp; Press Kit →</a>
+      </div>
+
+      <div class="video-stage">
+        <video id="heroVideo" autoplay muted loop playsinline poster="media/hero_cosmic_1m.jpg">
+          <source src="media/orbitlab_v3_showcase_16x9.mp4" type="video/mp4" />
+        </video>
+        <div class="video-bar">
+          <span>Captured natively in-engine at 60 FPS with 48 kHz relativistic gravitational-wave &amp; black-hole audio</span>
+          <button class="sound-btn" id="soundToggle" type="button">Enable 48 kHz Audio</button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><strong>1,048,576</strong><span>Unified-memory GPU Cosmic Web particles (262K on iPad/iPhone)</span></div>
+        <div class="metric"><strong>5.6 ms</strong><span>Differentiable adjoint Kerr Penrose solver (0.004 r<sub>g</sub> hit error)</span></div>
+        <div class="metric"><strong>4096×4096</strong><span>180° Azimuthal-Equidistant Planetarium Domemaster export</span></div>
+        <div class="metric"><strong>0 Cloud</strong><span>100% offline physics &amp; on-device Apple Intelligence · One-time Pro</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="frontiers">
+    <div class="wrap">
+      <div class="sec-eyebrow">SIX BREAKTHROUGH FRONTIERS IN ORBITLAB 3.0</div>
+      <h2>Built Exclusively for Apple Silicon Unified Memory.</h2>
+      <p class="sub">Every equation—from Boyer–Lindquist Kerr geodesics and Walker–Penrose parallel-transported polarization to 32³ particle-mesh gravity and SPH shock heating—executes live on your GPU with zero pre-baked animations.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">FRONTIER 01 · METAL 4 COSMOLOGY</div>
+          <h3>1-Million-Particle Cosmic Web</h3>
+          <p>A 3D particle-mesh multipole solver paired with Smoothed-Particle Hydrodynamics (SPH) shock heating collapses primordial dark-matter filaments into glowing galaxy clusters at interactive frame rates.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">FRONTIER 02 · POLARIZED RELATIVITY</div>
+          <h3>Kerr Black Holes in Stokes I, Q, U, V</h3>
+          <p>Inspect magnetic field spirals around spinning black holes with Walker–Penrose EVPA polarization ticks, relativistic Doppler beaming, and 4 spectral bands: 230 GHz VLBI, Optical, X-Ray, and 1.4 GHz Radio.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">FRONTIER 03 · DIFFERENTIABLE SPACETIME</div>
+          <h3>5 ms Adjoint Penrose Slingshot</h3>
+          <p>Tap any destination around a spinning a* = 0.998 Kerr horizon. OrbitLab backpropagates through 170 curved-spacetime geodesic steps in ~5 ms to extract ergosphere energy and cut transfer Δv by over 500 km/s.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">FRONTIER 04 · MULTI-MESSENGER TWIN</div>
+          <h3>Real LIGO / Virgo Alerts &amp; Chirps</h3>
+          <p>Load real gravitational-wave detections including GW150914 and GW230529 alongside Gaia DR3 starfields. Watch 2.5PN spacetime strain ripple across the sky while hearing 48 kHz chirps and feeling CoreHaptics pulses.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">FRONTIER 05 · PLANETARIUM &amp; AR</div>
+          <h3>4K 180° Fulldome &amp; Twin-Clock HUD</h3>
+          <p>Switch instantly into 180° azimuthal-equidistant Fulldome mode for lecture halls and planetarium domes over HDMI/AirPlay, export 4096×4096 PNG masters, or compare observer vs. infalling clocks side by side.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">FRONTIER 06 · ON-DEVICE APPLE INTELLIGENCE</div>
+          <h3>Private AI Co-Discoverer &amp; TTV Hunter</h3>
+          <p>Run 100-orbit symplectic resonance sweeps, Lomb–Scargle transit timing variation (TTV) exoplanet hunts, 4 ms CSV curve fitting, and voice/text experiment synthesis—100% private on your device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proofs">
+    <div class="wrap">
+      <div class="sec-eyebrow">VERIFIED ENGINE CAPTURES · ZERO MOCKUPS</div>
+      <h2>Unedited Before &amp; After Physics Proofs.</h2>
+      <p class="sub">Every image below was rendered directly by OrbitLab 3.0's Metal 4 engine on Apple Silicon—comparing classic scalar views against OrbitLab 3.0's polarized Stokes, 1M-particle cosmology, adjoint solver, and 180° Fulldome shaders.</p>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <img src="media/proof_kerr_stokes.jpg" alt="Polarized Kerr black hole Stokes I/Q/U/V comparison" loading="lazy" />
+          <div class="proof-body">
+            <h3>Scalar Intensity vs. Polarized Stokes Q/U + EVPA Spiral Ticks</h3>
+            <p>Full parallel-transported polarization around a spinning a* = 0.94 Kerr black hole, reproducing the Event Horizon Telescope magnetic spiral signature.</p>
+          </div>
+        </article>
+        <article class="proof-card">
+          <img src="media/proof_cosmic_web.jpg" alt="32K vs 1,048,576 GPU Particle Cosmic Web comparison" loading="lazy" />
+          <div class="proof-body">
+            <h3>32K Spiral Disk vs. 1,048,576-Particle Metal 4 Cosmic Web</h3>
+            <p>32× scale leap in unified memory: primordial dark-matter density fluctuations collapse into filaments, voids, and 34,000 K SPH shock-heated nodes.</p>
+          </div>
+        </article>
+        <article class="proof-card">
+          <img src="media/proof_penrose_solver.jpg" alt="Differentiable Adjoint Kerr Penrose Slingshot Solver comparison" loading="lazy" />
+          <div class="proof-body">
+            <h3>Manual Launch vs. 5.6 ms Differentiable Adjoint Penrose Slingshot</h3>
+            <p>Reverse-mode geodesic optimization finds the exact ergosphere skim path hitting the target within 0.004 r<sub>g</sub> while saving 530 km/s of Δv.</p>
+          </div>
+        </article>
+        <article class="proof-card">
+          <img src="media/proof_fulldome_ab.jpg" alt="Perspective vs 180 degree Planetarium Fulldome comparison" loading="lazy" />
+          <div class="proof-body">
+            <h3>Standard Perspective vs. 180° Azimuthal-Equidistant Planetarium Dome</h3>
+            <p>Real-time spherical projection maps the black hole shadow, relativistic jets, and Gaia DR3 Milky Way straight onto any hemispheric planetarium dome.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fulldome">
+    <div class="wrap">
+      <div class="dome-feature">
+        <div>
+          <div class="sec-eyebrow">FOR UNIVERSITIES, PLANETARIUMS &amp; EDUCATORS</div>
+          <h2>Turn Any Mac or iPad Into a Live 4K Planetarium Projector.</h2>
+          <p class="sub" style="margin-bottom: 20px;">Traditional planetarium simulation clusters cost tens of thousands of dollars and rely on pre-rendered movie loops. OrbitLab 3.0 renders interactive 180° azimuthal-equidistant Domemasters live on Apple Silicon—letting professors answer student "what if?" questions on a 60-foot dome in real time.</p>
+          <ul style="list-style: none; display: grid; gap: 8px; color: #dbe8f7; font-size: 14.5px; margin-bottom: 24px;">
+            <li>✦ Native 4096×4096 180° PNG Domemaster export for Digistar &amp; Sky-Skan pipelines</li>
+            <li>✦ 1-tap AirPlay / HDMI clean fulldome output with separate instructor telemetry controls</li>
+            <li>✦ Publication-ready SVG vector plots, LaTeX equations &amp; CSV telemetry tables</li>
+            <li>✦ 50% Education Volume Discount via Apple School Manager (VPP) · Zero student accounts</li>
+          </ul>
+          <a class="btn-primary" href="/orbitlab/press-kit/#education">University &amp; Planetarium Desk Copy Info →</a>
+        </div>
+        <div>
+          <img src="media/domemaster_kerr_preview.jpg" alt="OrbitLab 3.0 4096x4096 180 degree Kerr Black Hole Domemaster" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenge" style="padding-top: 12px;">
+    <div class="wrap">
+      <div class="challenge-box">
+        <div style="max-width: 620px;">
+          <div class="sec-eyebrow" style="color: var(--gold);">1-TAP RELATIVISTIC CHALLENGE CODE</div>
+          <h2 style="margin-bottom: 8px;">Can You Beat the Ergosphere Slingshot?</h2>
+          <p style="color: #dce9f8; font-size: 15px;">Every black hole experiment, spin parameter, and Penrose trajectory in OrbitLab 3.0 encodes into a compact zero-server <strong>OL-XXXX</strong> Challenge Code. Tap below on iPhone, iPad, or Mac to drop straight into the <em>a* = 0.998 Cygnus X-1</em> Penrose extraction benchmark—or share your own 60 FPS facecam reaction reel.</p>
+        </div>
+        <div>
+          <div class="code-box">
+            <span class="code-pill" id="challengeCode">OL-K998-PENROSE</span>
+            <button class="copy-btn" id="copyCodeBtn" type="button">Copy Code</button>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn-primary" id="openAppChallenge" href="orbitlab://challenge/OL-K998-PENROSE" style="padding: 11px 20px; font-size: 14px;">Open in OrbitLab</a>
+            <a class="btn-ghost" href="https://apps.apple.com/app/id6839837638" style="padding: 11px 18px; font-size: 13.5px;">Get OrbitLab Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-eyebrow">TRANSPARENT ONE-TIME OWNERSHIP · ZERO SUBSCRIPTIONS</div>
+      <h2>Buy Once. Explore Forever.</h2>
+      <p class="sub">Start free with real relativistic physics, then unlock Pro or Research Observatory Edition once across your Apple devices—no cloud accounts, no recurring fees, and zero ads.</p>
+      <div class="pricing-grid">
+        <div class="tier">
+          <div class="tier-badge" style="background: rgba(56,228,255,0.14); color: var(--cyan); border-color: rgba(56,228,255,0.4);">FREE CORE</div>
+          <h3>Observatory Core</h3>
+          <div class="price">$0 <small>free forever</small></div>
+          <ul>
+            <li>Interactive Kerr &amp; Schwarzschild black hole viewer</li>
+            <li>Solar System, exoplanet &amp; Lagrange sandboxes</li>
+            <li>Live OL-XXXX Challenge Code playback</li>
+            <li>100% offline, zero accounts, zero tracking</li>
+          </ul>
+          <a class="btn-ghost" style="justify-content: center;" href="https://apps.apple.com/app/id6839837638">Download Free</a>
+        </div>
+
+        <div class="tier">
+          <div class="tier-badge" style="background: rgba(52,245,184,0.14); color: var(--emerald); border-color: rgba(52,245,184,0.4);">MOST ACCESSIBLE</div>
+          <h3>Astrophysics Pro</h3>
+          <div class="price">$4.99 <small>one-time lifetime</small></div>
+          <ul>
+            <li>All 4 Nobel Missions &amp; Polarized Stokes I/Q/U/V bands</li>
+            <li>32K Galaxy NFW dark-matter &amp; TDE star-shredding labs</li>
+            <li>Differentiable Penrose slingshot solver &amp; Twin-Clock HUD</li>
+            <li>100% private on-device AI Co-Discoverer &amp; 60fps Reels</li>
+          </ul>
+          <a class="btn-secondary" style="justify-content: center;" href="https://apps.apple.com/app/id6839837638">Unlock in App ($4.99)</a>
+        </div>
+
+        <div class="tier featured">
+          <div class="tier-badge">FLAGSHIP · RESEARCH &amp; 4K DOME</div>
+          <h3>Research Observatory</h3>
+          <div class="price">$19.99 <small>one-time lifetime</small></div>
+          <ul>
+            <li>Everything in Astrophysics Pro included forever</li>
+            <li>1,048,576-Particle Metal 4 Cosmic Web &amp; SPH Shock Mesh</li>
+            <li>4K 4096×4096 180° Planetarium Domemaster export &amp; live dome output</li>
+            <li>Publication-grade SVG, LaTeX, CSV &amp; 4 ms Survey Curve Fitter</li>
+          </ul>
+          <a class="btn-primary" style="justify-content: center;" href="https://apps.apple.com/app/id6839837638">Unlock Research Edition ($19.99)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin-bottom: 8px;">© 2026 SpacePlant Corporation · OrbitLab: 3D Gravity Studio (v3.0) · All Rights Reserved</p>
+      <p>
+        <a href="/">SpacePlant Home</a>
+        <a href="/orbitlab/press-kit/">Press &amp; Apple Design Award Kit</a>
+        <a href="https://apps.apple.com/app/id6839837638">App Store (iOS · iPadOS · macOS)</a>
+        <a href="https://spaceplant-privacy.garbarz.chatgpt.site/">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (EULA)</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("challenge");
+      if (code && /^[A-Z0-9\-]{4,32}$/i.test(code)) {
+        const clean = code.toUpperCase();
+        document.getElementById("challengeCode").textContent = clean;
+        document.getElementById("openAppChallenge").href = "orbitlab://challenge/" + encodeURIComponent(clean);
+      }
+      document.getElementById("copyCodeBtn").addEventListener("click", function () {
+        const val = document.getElementById("challengeCode").textContent;
+        navigator.clipboard.writeText(val).then(() => {
+          this.textContent = "Copied!";
+          setTimeout(() => { this.textContent = "Copy Code"; }, 1800);
+        });
+      });
+      const vid = document.getElementById("heroVideo");
+      const btn = document.getElementById("soundToggle");
+      btn.addEventListener("click", function () {
+        vid.muted = !vid.muted;
+        if (!vid.muted) { vid.play().catch(() => {}); }
+        btn.textContent = vid.muted ? "Enable 48 kHz Audio" : "Mute Audio";
+      });
+    })();
+  </script>
+</body>
+</html>

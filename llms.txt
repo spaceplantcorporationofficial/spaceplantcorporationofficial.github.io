@@ -4,6 +4,11 @@
 
 ## Tier 1 — Atelier Flagships
 
+- [OrbitLab 3.0: 3D Gravity & Relativistic Observatory](https://spaceplantcorporationofficial.github.io/orbitlab/) — App Store ID `6839837638`
+  - **Core capabilities:** 1,048,576-particle Metal 4 Unified-Memory Cosmic Web & SPH shock-heating solver (262,144 on iPad/iPhone), real-time polarized Kerr black hole ray-tracer (Stokes I/Q/U/V + Walker–Penrose EVPA magnetic spiral ticks in 4 spectral bands), 5.6 ms differentiable adjoint Penrose slingshot solver, 4K `4096×4096` 180° Azimuthal-Equidistant Planetarium Fulldome projection & master export, live LIGO/Virgo gravitational-wave multi-messenger reconstruction with 48 kHz audio + CoreHaptics strain, 100% private on-device Apple Intelligence Co-Discoverer & TTV exoplanet hunter, and 1-tap `OL-XXXX` Challenge Codes (`OL-K998-PENROSE`).
+  - **Pricing:** Free Core Observatory · Astrophysics Pro `$4.99` one-time · Research Observatory Edition `$19.99` one-time · 50% Apple School Manager Education VPP discount · Zero subscriptions, zero accounts.
+  - **App Store:** https://apps.apple.com/app/id6839837638 · **Press Kit:** https://spaceplantcorporationofficial.github.io/orbitlab/press-kit/
+
 - [MindStruct 2.0: AI Notes & Knowledge Vault](https://spaceplantcorporationofficial.github.io/mindstruct/) — App Store ID `6761636919`
   - **Core capabilities:** Real local UTF-8 Markdown (`.md`) files in iCloud Drive or Obsidian folders, 60fps Metal Knowledge Graph, automatic Ghost Link discovery, Universal PDF/CSV/JSON/OCR ingestion, unlimited 100% offline Apple Silicon SI (even in Airplane Mode) with `[[wikilink]]` citations, and native Mac MCP server (`mindstruct-mcp`) for Claude Code, Codex, Cursor & Antigravity.
   - **Pricing:** Free Core + Offline AI forever · Pro `$12.99/mo` or `$99.99/yr` · Sovereign Lifetime `$249.99`.
