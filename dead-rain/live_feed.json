@@ -1,29 +1,59 @@
 {
-  "version": 3300,
-  "eventBadge": "LIVE NYC EVENT",
-  "eventHeadline": "NEW BIOMES LIVE: SUBWAY 40kV · FROZEN CENTRAL PARK · USS VESPER CARRIER (+25% HAUL BONUS)",
+  "version": "34.0",
+  "updatedAt": "2026-12-07T11:08:00Z",
+  "bannerTitle": "v34.0 LIVE \u00b7 8 NYC BIOMES + AI CHALLENGE FORGE",
+  "bannerSubtitle": "Play Brooklyn Navy Yard, Wall St 24K Gold Vault (2x Cash) & MAP-Elites Discovered Codes!",
   "cashBonusMultiplier": 1.25,
-  "featuredCodeOfTheDay": "DR-SUB-40KV",
-  "extraViralCodes": [
+  "featuredCodes": [
     {
-      "code": "DR-MTA-ICE8",
-      "title": "80MPH MTA BUS ON CENTRAL PARK ICE",
-      "subtitle": "Live Event · 15-Ton Bus + 2 Juggernauts + 55 Infected on Black Ice!",
-      "districtIndex": 4,
-      "hordeCount": 55,
+      "code": "DR-GOLD-40KV",
+      "title": "WALL ST 24K GOLD VAULT",
+      "subtitle": "Federal Reserve Bullion Hall \u00b7 2x Extraction Cash + Brick Vault Smash!",
+      "districtIndex": 7,
+      "hordeCount": 46,
       "juggernauts": 2,
       "startRigRaw": 5,
-      "presetKey": "icedrft"
+      "presetKey": "gold40kv"
     },
     {
-      "code": "DR-CVN-JUMP",
-      "title": "C4 SPYDER CARRIER SKI-JUMP",
-      "subtitle": "Live Event · Bail out off USS Vesper's bow ramp into 48 infected!",
-      "districtIndex": 5,
+      "code": "DR-YARD-CRAN",
+      "title": "NAVY YARD GANTRY CRANE PIT",
+      "subtitle": "Brooklyn Battleship Drydock \u00b7 Water Tower + 40kV + A-10 vs 48 infected!",
+      "districtIndex": 6,
       "hordeCount": 48,
       "juggernauts": 1,
-      "startRigRaw": 3,
-      "presetKey": "ussbrrt"
+      "startRigRaw": 5,
+      "presetKey": "yardcran"
+    },
+    {
+      "code": "DR-SPE-F06",
+      "title": "MAP-ELITES SPECTACLE \u00b7 NAVY YARD",
+      "subtitle": "AI-Forged Gen-4 Spectacle Elite \u00b7 59 kills & 5-law chain reaction!",
+      "districtIndex": 6,
+      "hordeCount": 56,
+      "juggernauts": 1,
+      "startRigRaw": 0,
+      "presetKey": "discovered_spectacle"
+    },
+    {
+      "code": "DR-DRI-CD6",
+      "title": "MAP-ELITES DRIVING \u00b7 NAVY YARD DRIFT",
+      "subtitle": "AI-Forged Gen-2 Driving Elite \u00b7 73 MPH drift & 49-kill rampage!",
+      "districtIndex": 6,
+      "hordeCount": 50,
+      "juggernauts": 1,
+      "startRigRaw": 5,
+      "presetKey": "discovered_driving"
+    },
+    {
+      "code": "DR-SUS-563",
+      "title": "MAP-ELITES SUSPENSE \u00b7 SUBWAY AMBUSH",
+      "subtitle": "AI-Forged Gen-3 Suspense Elite \u00b7 Grand Central 2-Boss underground pressure!",
+      "districtIndex": 3,
+      "hordeCount": 46,
+      "juggernauts": 2,
+      "startRigRaw": 0,
+      "presetKey": "discovered_suspense"
     }
   ]
 }
