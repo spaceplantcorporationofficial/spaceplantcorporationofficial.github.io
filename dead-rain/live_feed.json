@@ -1,29 +1,39 @@
 {
-  "version": "36.0",
-  "updatedAt": "2026-12-07T12:10:00Z",
-  "bannerTitle": "v36.0 COMBINATORIAL REALITY \u00b7 TETHER, TOW-CABLE, SLIDE & NEMESIS",
-  "bannerSubtitle": "Zero Mid-Play Pop-Ups \u00b7 100 Verified Extreme Drops \u00b7 Persistent Manhattan Scars & 3-Beat Arcs!",
+  "version": "37.0",
+  "updatedAt": "2026-12-07T13:14:00Z",
+  "bannerTitle": "v37.0 STUDIO SCALE \u00b7 20Hz CO-OP, 256\u00d7256 HI-RES PDE & 100 DROPS",
+  "bannerSubtitle": "Join DR-COOP-NYC \u00b7 8 Autonomous Blueprints \u00b7 100 Verified Playable Extreme Drops \u00b7 Zero Pop-Ups!",
   "cashBonusMultiplier": 1.25,
   "featuredCodes": [
     {
-      "code": "DR-GOLD-40KV",
-      "title": "WALL ST 24K GOLD VAULT (2x CASH)",
-      "subtitle": "Slide under crimson lasers \u00b7 2x Extraction Cash + Vault Smash!",
-      "districtIndex": 7,
-      "hordeCount": 46,
-      "juggernauts": 2,
+      "code": "DR-COOP-NYC",
+      "title": "20Hz LIVE CO-OP DUO \u00b7 BUS + JETPACK",
+      "subtitle": "Partner #2 VIPER-2 arcs 40kV lightning from overhead while you plow Manhattan!",
+      "districtIndex": 0,
+      "hordeCount": 42,
+      "juggernauts": 1,
       "startRigRaw": 5,
-      "presetKey": "gold40kv"
+      "presetKey": "buswall"
     },
     {
       "code": "DR-YARD-CRAN",
-      "title": "NAVY YARD 40kV TOW-CABLE PIT",
-      "subtitle": "Tow a live 40kV core behind your MTA Bus & whip a 180\u00b0 J-Turn!",
+      "title": "NAVY YARD 40kV TOW-CABLE + J-TURN",
+      "subtitle": "Cable a live 40kV transformer to your MTA Bus & whip a 180\u00b0 J-Turn!",
       "districtIndex": 6,
       "hordeCount": 48,
       "juggernauts": 1,
       "startRigRaw": 5,
       "presetKey": "yardcran"
+    },
+    {
+      "code": "DR-GOLD-40KV",
+      "title": "WALL ST 24K GOLD VAULT (2x CASH)",
+      "subtitle": "Bullet-time slide (-0.85m) under crimson lasers + 2\u00d7 Extraction Cash!",
+      "districtIndex": 7,
+      "hordeCount": 46,
+      "juggernauts": 2,
+      "startRigRaw": 5,
+      "presetKey": "gold40kv"
     },
     {
       "code": "DR-DRI-731",
@@ -74,16 +84,6 @@
       "juggernauts": 1,
       "startRigRaw": 6,
       "presetKey": "discovered_driving"
-    },
-    {
-      "code": "DR-SPE-707",
-      "title": "SPECTACLE \u00b7 BROOKLYN NAVY YARD",
-      "subtitle": "SPECTACLE \u00b7 61 kills \u00b7 4 laws \u00b7 Tactical",
-      "districtIndex": 6,
-      "hordeCount": 59,
-      "juggernauts": 2,
-      "startRigRaw": 2,
-      "presetKey": "discovered_spectacle"
     }
   ]
 }
