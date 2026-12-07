@@ -3,90 +3,363 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hyzerline: Pro Disc Golf — 120 Courses · Wild Putt-Putt Arcade &amp; Pro Tour</title>
-  <meta name="description" content="Carve 4-number S-curve hyzer-flips across 120 world &amp; wild putt-putt arcade courses (1,080 unique holes) with spinning neon windmills, quantum warp portals, pinball pop-bumpers, volcanic sky-ramps, 2P Chain Clash, and HYZ1 Ghost Codes." />
+  <title>Hyzerline: Pro Disc Golf — Black Hole Slingshots, 120 Courses &amp; True 4-Number Flight</title>
+  <meta name="description" content="Curve real 4-number disc golf lines around live spinning black holes, colliding binary horizons, spinning neon windmills, quantum warp portals, and 100 pro world courses (1,080 unique holes) on iPhone &amp; iPad." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Hyzerline: Pro Disc Golf — 120 Courses &amp; Wild Putt-Putt Arcade Worlds" />
-  <meta property="og:description" content="Real 4-number disc physics meets wild putt-putt arcade chaos: spinning windmills, warp portals, pinball bumpers, Mach-2 boost rings, 24-chain steel baskets, and 3D fireworks." />
+  <meta property="og:title" content="Hyzerline: Pro Disc Golf — Curve Discs Around Spinning Black Holes" />
+  <meta property="og:description" content="Real computational relativistic gravity slingshots meet 4-number disc golf aerodynamics across 120 courses (1,080 unique holes), 24 pro molds, 24-chain steel baskets, and 3D fireworks." />
   <meta property="og:image" content="https://spaceplant.ai/hyzerline/assets/og_preview.jpg" />
   <meta property="og:url" content="https://spaceplant.ai/hyzerline/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hyzerline: Pro Disc Golf — 120 World &amp; Wild Putt-Putt Courses" />
+  <meta name="twitter:title" content="Hyzerline: Pro Disc Golf — Black Hole Slingshots &amp; 120 Courses" />
+  <meta name="twitter:description" content="We put a real spinning black hole &amp; binary gravitational-wave merger in a pro disc golf game. 120 courses · 1,080 holes · Free on iOS &amp; iPad." />
   <meta name="twitter:image" content="https://spaceplant.ai/hyzerline/assets/og_preview.jpg" />
   <style>
-    :root { --bg: #040910; --card: rgba(255,255,255,0.05); --border: rgba(255,255,255,0.12); --lime: #6bff70; --cyan: #40f0ff; --gold: #ffdc48; --text: #f3f8fc; --muted: #9eb6c9; }
+    :root {
+      --bg: #03060d;
+      --surface: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.13);
+      --gold: #ffcf4d;
+      --cyan: #3ef2ff;
+      --mint: #54ff9d;
+      --pink: #ff55d4;
+      --text: #f4f8ff;
+      --muted: #9db2c8;
+    }
     * { box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; background: radial-gradient(circle at 20% 0%, #092622 0%, var(--bg) 52%); color: var(--text); margin: 0; line-height: 1.5; }
-    .hero { min-height: 84vh; display: flex; align-items: flex-end; padding: 64px 24px 56px; background: linear-gradient(180deg, rgba(4,9,16,0.42) 0%, rgba(4,9,16,0.18) 42%, rgba(4,9,16,0.96) 100%), url("assets/hero_hyzerline_ai.jpg") center/cover no-repeat; border-bottom: 1px solid var(--border); }
-    .wrap { max-width: 1120px; margin: 0 auto; width: 100%; }
-    .eyebrow { display: inline-block; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--lime); background: rgba(4,9,16,0.75); border: 1px solid rgba(107,255,112,0.48); padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
-    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1.04; margin: 0 0 14px; text-shadow: 0 12px 34px rgba(0,0,0,0.7); }
-    .lead { max-width: 680px; font-size: clamp(1.04rem, 2vw, 1.24rem); color: #dcebf5; margin: 0 0 28px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn-primary { display: inline-flex; align-items: center; background: linear-gradient(135deg, var(--lime), var(--cyan)); color: #041016; font-weight: 900; font-size: 16px; padding: 15px 28px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 34px rgba(107,255,112,0.32); }
-    .btn-secondary { display: inline-flex; align-items: center; background: rgba(255,255,255,0.10); color: #fff; font-weight: 800; font-size: 15px; padding: 14px 24px; border-radius: 999px; text-decoration: none; border: 1px solid rgba(255,220,72,0.55); }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-top: 34px; }
-    .stat { background: rgba(4,9,16,0.74); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; backdrop-filter: blur(10px); }
-    .stat strong { display: block; font-size: 26px; font-weight: 900; color: var(--lime); }
-    .stat span { font-size: 13px; color: var(--muted); }
-    section { padding: 64px 24px; }
-    h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 900; margin: 0 0 10px; }
-    .sub { color: var(--muted); max-width: 720px; margin: 0 0 32px; font-size: 16px; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .shot-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; }
-    .shot-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
-    .shot-card .cap { padding: 16px 18px; }
-    .shot-card h3 { margin: 0 0 6px; font-size: 17px; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #161132 0%, var(--bg) 56%);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(3, 6, 13, 0.78);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .brand { font-weight: 900; font-size: 16px; letter-spacing: 0.04em; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--cyan)); box-shadow: 0 0 14px var(--gold); }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; font-weight: 700; }
+    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: #fff; }
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 58px 24px 68px;
+      background:
+        linear-gradient(180deg, rgba(3,6,13,0.48) 0%, rgba(3,6,13,0.72) 55%, rgba(3,6,13,0.98) 100%),
+        url("assets/shot_07_kerr.jpg") center 28%/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 360px);
+      gap: 44px; align-items: center;
+    }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .cta-row { justify-content: center; } .lead { margin-left: auto; margin-right: auto; } }
+    .eyebrow {
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.12em;
+      color: var(--gold); background: rgba(3, 6, 13, 0.80);
+      border: 1px solid rgba(255, 207, 77, 0.52);
+      padding: 7px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.6rem); font-weight: 900;
+      letter-spacing: -0.03em; line-height: 1.02; margin: 0 0 16px;
+      text-shadow: 0 14px 40px rgba(0, 0, 0, 0.78);
+    }
+    .grad-text { background: linear-gradient(110deg, #fff 10%, var(--gold) 52%, var(--cyan) 95%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { max-width: 640px; font-size: clamp(1.04rem, 1.8vw, 1.22rem); color: #dce9f8; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: linear-gradient(135deg, var(--gold), #ff9f2e);
+      color: #090c14; font-weight: 900; font-size: 16px;
+      padding: 15px 28px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 12px 36px rgba(255, 207, 77, 0.36);
+      border: none; cursor: pointer;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(255, 255, 255, 0.10); color: #fff;
+      font-weight: 800; font-size: 15px; padding: 14px 24px;
+      border-radius: 999px; text-decoration: none;
+      border: 1px solid rgba(62, 242, 255, 0.55);
+      backdrop-filter: blur(12px);
+    }
+    .phone-frame {
+      position: relative; margin: 0 auto; width: 100%; max-width: 340px;
+      border-radius: 36px; padding: 10px;
+      background: linear-gradient(155deg, rgba(255, 207, 77, 0.55), rgba(62, 242, 255, 0.45));
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.78), 0 0 60px rgba(62, 242, 255, 0.18);
+    }
+    .phone-frame video {
+      width: 100%; display: block; border-radius: 28px; background: #000;
+    }
+    .video-badge {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: rgba(3, 6, 13, 0.82); color: var(--mint);
+      border: 1px solid rgba(84, 255, 157, 0.5);
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      padding: 5px 12px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-top: 38px;
+    }
+    .stat {
+      background: rgba(5, 10, 22, 0.80); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px 20px; backdrop-filter: blur(12px);
+    }
+    .stat strong { display: block; font-size: 27px; font-weight: 900; color: var(--gold); }
+    .stat span { font-size: 13.5px; color: var(--muted); }
+    section { padding: 72px 24px; }
+    h2 { font-size: clamp(1.85rem, 3.8vw, 2.7rem); font-weight: 900; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 740px; margin: 0 0 34px; font-size: 16.5px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; overflow: hidden; transition: transform 0.2s, border-color 0.2s;
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: rgba(255, 207, 77, 0.5); }
+    .shot-card.featured { border-color: rgba(255, 207, 77, 0.55); box-shadow: 0 18px 46px rgba(255, 207, 77, 0.10); }
+    .shot-card img { width: 100%; display: block; aspect-ratio: 16/10; object-fit: cover; }
+    .shot-card .cap { padding: 18px 20px; }
+    .shot-tag { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; margin-bottom: 6px; display: block; }
+    .shot-card h3 { margin: 0 0 6px; font-size: 18px; }
     .shot-card p { margin: 0; font-size: 14px; color: var(--muted); }
-    .ghost-box { background: linear-gradient(135deg, rgba(107,255,112,0.14), rgba(64,240,255,0.08)); border: 1px solid rgba(107,255,112,0.45); border-radius: 24px; padding: 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
-    .code-pill { font-family: ui-monospace, monospace; font-size: 20px; font-weight: 900; color: var(--gold); background: rgba(4,9,16,0.86); padding: 12px 20px; border-radius: 14px; border: 1px solid rgba(255,220,72,0.55); }
-    footer { border-top: 1px solid var(--border); padding: 36px 24px; text-align: center; color: var(--muted); font-size: 13.5px; }
+    .challenge-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;
+    }
+    .challenge-card {
+      background: linear-gradient(145deg, rgba(255, 207, 77, 0.09), rgba(62, 242, 255, 0.06));
+      border: 1px solid rgba(62, 242, 255, 0.35); border-radius: 22px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 19px; font-weight: 900;
+      color: var(--gold); background: rgba(3, 6, 13, 0.88);
+      padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255, 207, 77, 0.45);
+      text-align: center;
+    }
+    .challenge-actions { display: flex; gap: 10px; }
+    .btn-mini {
+      flex: 1; text-align: center; padding: 10px 12px; border-radius: 12px;
+      font-weight: 800; font-size: 13px; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-launch { background: linear-gradient(135deg, var(--mint), var(--cyan)); color: #041017; }
+    .btn-copy { background: rgba(255, 255, 255, 0.10); color: #fff; border: 1px solid var(--border); }
+    .compare-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px;
+    }
+    .compare-box img { width: 100%; border-radius: 16px; display: block; border: 1px solid var(--border); }
+    .cross-banner {
+      background: linear-gradient(135deg, rgba(84, 255, 157, 0.12), rgba(255, 207, 77, 0.10));
+      border: 1px solid rgba(84, 255, 157, 0.42); border-radius: 26px; padding: 32px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px;
+    }
+    footer { border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; color: var(--muted); font-size: 13.5px; }
     footer a { color: var(--cyan); text-decoration: none; margin: 0 10px; }
   </style>
 </head>
 <body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/hyzerline/"><span class="brand-dot"></span>HYZERLINE: PRO DISC GOLF</a>
+      <div class="nav-links">
+        <a href="#orbital">Orbital Maps</a>
+        <a href="#challenges">Challenge Codes</a>
+        <a href="#compare">Ultra Visuals</a>
+        <a href="/pacificlinks/">Pacific Links Golf</a>
+      </div>
+    </div>
+  </nav>
+
   <header class="hero">
     <div class="wrap">
-      <div class="eyebrow">120 COURSES · 1,080 HOLES · 20 WILD PUTT-PUTT &amp; COSMIC ARCADE WORLDS</div>
-      <h1>Hyzerline: Pro Disc Golf</h1>
-      <p class="lead">True 4-number disc flight meets out-of-this-world putt-putt arcade magic: thread spinning neon windmills, smash Mach-2 boost rings, teleport through Quantum Warp Portals, bank off pinball bumpers, and splash 24-chain steel baskets with 3D fireworks—on iPhone &amp; iPad at silky 60 FPS.</p>
-      <div class="cta-row">
-        <a class="btn-primary" href="#gallery">Explore 120 Pro &amp; Wild Arcade Courses</a>
-        <a class="btn-secondary" href="#ghost">Race a HYZ1 Ghost Code</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">REAL COMPUTATIONAL ORBITAL PHYSICS · 120 COURSES · 1,080 HOLES</div>
+          <h1><span class="grad-text">Curve Discs Around Spinning Black Holes.</span></h1>
+          <p class="lead">True 4-number disc golf aerodynamics meets real general-relativistic orbital slingshots and wild putt-putt arcade worlds. Bend hyzer-flips through spinning black-hole gravity wells, binary gravitational-wave canyons, giant neon windmills, quantum warp portals, and 100 real pro world courses—at silky 60 FPS on iPhone &amp; iPad.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="#challenges">Launch a Live Challenge Code</a>
+            <a class="btn-secondary" href="#orbital">Explore Orbital &amp; Pro Worlds</a>
+          </div>
+        </div>
+        <div class="phone-frame">
+          <video autoplay muted loop playsinline controls poster="assets/og_preview.jpg" src="assets/orbital_preview_web.mp4"></video>
+          <div class="video-badge">LIVE 60 FPS IN-ENGINE CAPTURE</div>
+        </div>
       </div>
+
       <div class="stats">
-        <div class="stat"><strong>120 Courses</strong><span>1,080 mathematically unique holes across 12 pro &amp; arcade tours</span></div>
-        <div class="stat"><strong>20 Wild Arcade</strong><span>Spinning windmills, warp portals, pinball bumpers &amp; lava sky-ramps</span></div>
-        <div class="stat"><strong>24 Pro Molds</strong><span>True Speed | Glide | Turn | Fade + Edge Rollers &amp; Flare Skips</span></div>
-        <div class="stat"><strong>2P Chain Clash</strong><span>Skins, Putting Duel, D-I-S-C Trick &amp; Long-Bomb Derby</span></div>
+        <div class="stat"><strong>Real Kerr Gravity</strong><span>Live spinning black-hole slingshots &amp; binary gravitational-wave lensing</span></div>
+        <div class="stat"><strong>120 Courses</strong><span>1,080 unique holes: 100 pro tour stops + 20 wild arcade &amp; cosmic worlds</span></div>
+        <div class="stat"><strong>24 Pro Molds</strong><span>True Speed · Glide · Turn · Fade flight physics + edge rollers &amp; flare skips</span></div>
+        <div class="stat"><strong>Zero Pay-to-Win</strong><span>100% offline play, on-device AI Spotter, 2P Chain Clash &amp; ad-free with any pack</span></div>
       </div>
     </div>
   </header>
 
-  <section id="gallery">
+  <section id="orbital">
     <div class="wrap">
-      <h2>Real Live Gameplay — Wild Putt-Putt Arcade &amp; Pro Tour</h2>
-      <p class="sub">Unedited live gameplay captures running natively on iPhone &amp; iPad with interactive 3D arcade gadgets, real 24-chain steel baskets, exploding 3D neon fireworks, and electric arcade synth audio.</p>
+      <h2>Live In-Engine Gameplay — Orbital Physics, Wild Arcade &amp; Pro Tour</h2>
+      <p class="sub">Every image below is captured directly from the live game engine on iPhone and iPad—complete with real relativistic ray-bent black hole horizons, wet mirror fairway reflections, 24-chain steel basket acoustics, and 3D fireworks.</p>
       <div class="gallery">
-        <div class="shot-card"><img src="assets/shot_05_windmill.jpg" alt="Neon Windmill Carnival Wild Putt-Putt Course" loading="lazy" /><div class="cap"><h3>#101 Neon Windmill Carnival</h3><p>Time your release through giant spinning carnival windmill blades, Mach-2 boost rings, and neon pop-bumpers.</p></div></div>
-        <div class="shot-card"><img src="assets/shot_06_cybertokyo.jpg" alt="Cyber-Tokyo Rooftop Warp Portal Course" loading="lazy" /><div class="cap"><h3>#111 Cyber-Tokyo Rooftop Warp</h3><p>Fire through glowing Cyan-to-Magenta Quantum Warp Portals across skyscraper skylines straight at the chains.</p></div></div>
-        <div class="shot-card"><img src="assets/shot_07_volcano.jpg" alt="Dino Volcano Island Molten Lava Sky-Ramp" loading="lazy" /><div class="cap"><h3>#102 Dino Volcano Island</h3><p>Hit glowing sky-ramps to vault blazing molten lava rivers beneath an erupting obsidian volcano.</p></div></div>
-        <div class="shot-card"><img src="assets/shot_08_saturn.jpg" alt="Saturn Ring Highway Cosmic Arcade Disc Golf" loading="lazy" /><div class="cap"><h3>#112 Saturn Ring Highway</h3><p>Crush 1,000-foot low-gravity drives past Saturn's golden rings, shooting comets, and cosmic pinball bumpers.</p></div></div>
-        <div class="shot-card"><img src="assets/shot_02_chains.jpg" alt="24-Chain Steel Disc Golf Basket Fireworks" loading="lazy" /><div class="cap"><h3>Real 24-Chain Basket &amp; 3D Fireworks</h3><p>Center-chain splash-ins trigger 18-hit steel chain chorus audio, shockwave rings, and exploding 3D neon fireworks.</p></div></div>
-        <div class="shot-card"><img src="assets/shot_01_glow.jpg" alt="Neon Pine UV Glow-Bowl Night Course" loading="lazy" /><div class="cap"><h3>#61 Neon Pine UV Glow-Bowl</h3><p>45 UV Glow-Night &amp; Arcade courses with illuminated baskets, twin-core plasma ribbons, and live Northern Lights.</p></div></div>
+        <div class="shot-card featured">
+          <img src="assets/shot_07_kerr.jpg" alt="Spinning Kerr Black Hole disc golf slingshot course" loading="lazy" />
+          <div class="cap">
+            <span class="shot-tag">NEW · REAL COMPUTATIONAL RELATIVITY</span>
+            <h3>#113 Event Horizon Singularity</h3>
+            <p>Thread Mach-2 rings beneath a live Doppler-beamed spinning black hole and use real relativistic frame-dragging gravity wells to whip 600-foot ace lines.</p>
+          </div>
+        </div>
+        <div class="shot-card featured">
+          <img src="assets/shot_08_binary.jpg" alt="Binary Kilonova Canyon dual black holes and gravitational waves" loading="lazy" />
+          <div class="cap">
+            <span class="shot-tag">NEW · DUAL-HORIZON MERGER</span>
+            <h3>#116 Binary Kilonova Canyon</h3>
+            <p>Two orbiting event horizons warp light and radiate quadrupole gravitational-wave spirals across the sky while your disc carves a glowing mirror canyon.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_04_saturn.jpg" alt="Saturn Ring Highway low-gravity cosmic disc golf" loading="lazy" />
+          <div class="cap">
+            <span class="shot-tag">COSMIC LOW-GRAVITY</span>
+            <h3>#112 Saturn Ring Highway</h3>
+            <p>Launch 1,000-foot low-gravity bombs past Saturn's golden rings, shooting comets, gravity wells, and neon pinball bumpers.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_03_volcano.jpg" alt="Dino Volcano Island molten lava sky-ramp" loading="lazy" />
+          <div class="cap">
+            <span class="shot-tag">WILD PUTT-PUTT ARCADE</span>
+            <h3>#102 Dino Volcano Island</h3>
+            <p>Hit glowing sky-ramps to vault blazing molten lava rivers beneath an erupting obsidian volcano.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_01_windmill.jpg" alt="Neon Windmill Carnival wild putt-putt course" loading="lazy" />
+          <div class="cap">
+            <span class="shot-tag">CLASSIC PUTT-PUTT REIMAGINED</span>
+            <h3>#101 Neon Windmill Carnival</h3>
+            <p>Time your release through giant spinning carnival windmill blades, Mach-2 boost rings, and chrome pop-bumpers.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_05_chains.jpg" alt="24-chain steel disc golf basket fireworks ace" loading="lazy" />
+          <div class="cap">
+            <span class="shot-tag">REAL STEEL ACOUSTICS</span>
+            <h3>24-Chain Basket &amp; 3D Fireworks</h3>
+            <p>Center-chain splash-ins trigger multi-hit steel chain chorus audio, shockwave rings, and exploding 3D neon fireworks.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_02_cybertokyo.jpg" alt="Cyber-Tokyo Rooftop Warp Portal course" loading="lazy" />
+          <div class="cap">
+            <span class="shot-tag">QUANTUM PORTALS</span>
+            <h3>#111 Cyber-Tokyo Rooftop Warp</h3>
+            <p>Fire straight into Cyan-to-Magenta Quantum Warp Portals that teleport your disc across skyline gaps toward the chains.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shot_06_redwood.jpg" alt="Redwood Cathedral Pro Tour disc golf course" loading="lazy" />
+          <div class="cap">
+            <span class="shot-tag">100 REAL PRO WORLD COURSES</span>
+            <h3>Redwood Cathedral Pro Tour</h3>
+            <p>Carve tight wooded hyzer-flips through towering Pacific Northwest redwoods with wind-reading guidance from your private on-device AI Spotter.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="ghost" style="padding-top: 10px;">
+  <section id="challenges" style="padding-top: 12px;">
     <div class="wrap">
-      <div class="ghost-box">
-        <div>
-          <div class="eyebrow" style="margin-bottom: 10px;">VIRAL 120-COURSE GHOST RACE</div>
-          <h2 style="margin-bottom: 6px;">Share Ace Postcards &amp; Race Friends' Lines</h2>
-          <p style="margin: 0; color: #dcebf5; max-width: 580px;">Every big throw generates a 1-tap Retina Ace Postcard with your disc's 4 flight numbers and compact <strong>HYZ1</strong> challenge code. Paste any friend's code in-game to drop onto the exact same hole and race their live 3D flight line!</p>
+      <h2>1-Tap Playable Challenge Codes</h2>
+      <p class="sub">Copy any code or tap <strong>Open in Hyzerline</strong> on iPhone or iPad to drop straight onto the tee pad and race the featured pro line.</p>
+      <div class="challenge-grid">
+        <div class="challenge-card">
+          <div>
+            <span class="shot-tag" style="color:var(--gold);">BLACK HOLE SLINGSHOT</span>
+            <h3 style="margin:0 0 6px;">Event Horizon Ace Run</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">#113 Event Horizon Singularity · Beat a 420-ft orbital gravity-slingshot ace.</p>
+          </div>
+          <div class="code-badge">HYZ1-KERR-ACE</div>
+          <div class="challenge-actions">
+            <a class="btn-mini btn-launch" href="hyzerline://challenge/HYZ1-KERR-ACE">Open in App</a>
+            <button class="btn-mini btn-copy" onclick="copyCode('HYZ1-KERR-ACE', this)">Copy Code</button>
+          </div>
         </div>
-        <div class="code-pill">HYZ1-101-1-000-0410-1-08</div>
+        <div class="challenge-card">
+          <div>
+            <span class="shot-tag" style="color:var(--cyan);">COLLIDING HORIZONS</span>
+            <h3 style="margin:0 0 6px;">Binary Kilonova Line</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">#116 Binary Kilonova Canyon · Thread the Mach-2 ring under twin horizons.</p>
+          </div>
+          <div class="code-badge">HYZ1-BINARY-GW</div>
+          <div class="challenge-actions">
+            <a class="btn-mini btn-launch" href="hyzerline://challenge/HYZ1-BINARY-GW">Open in App</a>
+            <button class="btn-mini btn-copy" onclick="copyCode('HYZ1-BINARY-GW', this)">Copy Code</button>
+          </div>
+        </div>
+        <div class="challenge-card">
+          <div>
+            <span class="shot-tag" style="color:var(--pink);">WILD ARCADE</span>
+            <h3 style="margin:0 0 6px;">Neon Windmill Ace</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">#101 Neon Windmill Carnival · Split the spinning blades at 70 MPH.</p>
+          </div>
+          <div class="code-badge">HYZ1-NEON-ACE</div>
+          <div class="challenge-actions">
+            <a class="btn-mini btn-launch" href="hyzerline://challenge/HYZ1-NEON-ACE">Open in App</a>
+            <button class="btn-mini btn-copy" onclick="copyCode('HYZ1-NEON-ACE', this)">Copy Code</button>
+          </div>
+        </div>
+        <div class="challenge-card">
+          <div>
+            <span class="shot-tag" style="color:var(--mint);">LOW-GRAVITY BOMB</span>
+            <h3 style="margin:0 0 6px;">Saturn Ring Crush</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">#112 Saturn Ring Highway · Smash a 980-ft cosmic low-gravity eagle.</p>
+          </div>
+          <div class="code-badge">HYZ1-SATURN-RING</div>
+          <div class="challenge-actions">
+            <a class="btn-mini btn-launch" href="hyzerline://challenge/HYZ1-SATURN-RING">Open in App</a>
+            <button class="btn-mini btn-copy" onclick="copyCode('HYZ1-SATURN-RING', this)">Copy Code</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" style="padding-top: 12px;">
+    <div class="wrap">
+      <h2>Next-Gen Visual Leap — Before vs. After</h2>
+      <p class="sub">Sculpted multi-tier conifers, mirror-wet neon floor reflections, volumetric sunshafts, horizon-based ambient shadowing, and cinema lens flares running live at 60+ FPS.</p>
+      <div class="compare-box">
+        <img src="assets/before_after_ultra.jpg" alt="Hyzerline Before vs After Ultra Visual Overhaul" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 12px;">
+    <div class="wrap">
+      <div class="cross-banner">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;color:var(--mint);border-color:rgba(84,255,157,0.45);">ALSO BY SPACEPLANT SPORTS</div>
+          <h2 style="margin:0 0 6px;font-size:clamp(1.5rem,3vw,2.1rem);">Love Real Ball-Flight Golf Too?</h2>
+          <p style="margin:0;color:#d6e9f8;max-width:600px;">Tee off across 100 iconic world golf courses &amp; 900 unique holes with 495,000 live grass blades, Northern Lights, 2P Shootout, and Home Launch Monitor Sim support in <strong>Pacific Links Golf</strong>.</p>
+        </div>
+        <a class="btn-primary" href="/pacificlinks/">Explore Pacific Links Golf &rarr;</a>
       </div>
     </div>
   </section>
@@ -95,11 +368,24 @@
     <div class="wrap">
       <p>© 2026 SpacePlant Corporation · Hyzerline: Pro Disc Golf · All Rights Reserved</p>
       <p>
-        <a href="https://sites.google.com/view/spaceplantcorporationapps/home">Privacy Policy</a>
+        <a href="https://sites.google.com/view/spaceplantcorporationapps/home">Privacy Policy &amp; Support</a>
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
+        <a href="/pacificlinks/">Pacific Links Golf</a>
         <a href="/app-ads.txt">app-ads.txt</a>
       </p>
     </div>
   </footer>
+
+  <script>
+    function copyCode(code, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      }
+    }
+  </script>
 </body>
 </html>

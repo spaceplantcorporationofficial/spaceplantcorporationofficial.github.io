@@ -46,6 +46,36 @@
             "comment": "Equation Balancer, Periodic Table & pH Titration Labs"
           }
         ]
+      },
+      {
+        "appIDs": [
+          "4XWCC93XDL.com.spaceplant.hyzerline"
+        ],
+        "components": [
+          {
+            "/": "/hyzerline",
+            "comment": "Hyzerline: Pro Disc Golf root Universal Link"
+          },
+          {
+            "/": "/hyzerline/*",
+            "comment": "Hyzerline 1-Tap Orbital & Pro Challenge Deep Links"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "4XWCC93XDL.com.spaceplant.pacificlinksgolf"
+        ],
+        "components": [
+          {
+            "/": "/pacificlinks",
+            "comment": "Pacific Links Golf root Universal Link"
+          },
+          {
+            "/": "/pacificlinks/*",
+            "comment": "Pacific Links 1-Tap Ghost Challenge Deep Links"
+          }
+        ]
       }
     ]
   },
