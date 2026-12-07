@@ -1,14 +1,14 @@
 {
-  "version": "35.0",
-  "updatedAt": "2026-12-07T11:27:00Z",
-  "bannerTitle": "v35.0 WHOLESALE EXTREME \u00b7 100 VERIFIED PLAYABLE DROPS",
-  "bannerSubtitle": "Zero Mid-Play Pop-Ups \u00b7 3-Min Free Biome Drops \u00b7 100 Factory-Derived NYC Challenges!",
+  "version": "36.0",
+  "updatedAt": "2026-12-07T12:10:00Z",
+  "bannerTitle": "v36.0 COMBINATORIAL REALITY \u00b7 TETHER, TOW-CABLE, SLIDE & NEMESIS",
+  "bannerSubtitle": "Zero Mid-Play Pop-Ups \u00b7 100 Verified Extreme Drops \u00b7 Persistent Manhattan Scars & 3-Beat Arcs!",
   "cashBonusMultiplier": 1.25,
   "featuredCodes": [
     {
       "code": "DR-GOLD-40KV",
       "title": "WALL ST 24K GOLD VAULT (2x CASH)",
-      "subtitle": "Federal Reserve Bullion Hall \u00b7 2x Extraction Cash + Brick Vault Smash!",
+      "subtitle": "Slide under crimson lasers \u00b7 2x Extraction Cash + Vault Smash!",
       "districtIndex": 7,
       "hordeCount": 46,
       "juggernauts": 2,
@@ -17,8 +17,8 @@
     },
     {
       "code": "DR-YARD-CRAN",
-      "title": "NAVY YARD GANTRY CRANE PIT",
-      "subtitle": "Brooklyn Battleship Drydock \u00b7 Water Tower + 40kV + A-10 vs 48 infected!",
+      "title": "NAVY YARD 40kV TOW-CABLE PIT",
+      "subtitle": "Tow a live 40kV core behind your MTA Bus & whip a 180\u00b0 J-Turn!",
       "districtIndex": 6,
       "hordeCount": 48,
       "juggernauts": 1,
@@ -26,51 +26,11 @@
       "presetKey": "yardcran"
     },
     {
-      "code": "DR-EXT-076",
-      "title": "EXTREME FUSION #12 \u00b7 TIMES SQUARE PLAZA",
-      "subtitle": "DRIVING \u00b7 40 kills \u00b7 5 laws \u00b7 Tactical",
-      "districtIndex": 2,
-      "hordeCount": 40,
-      "juggernauts": 3,
-      "startRigRaw": 4,
-      "presetKey": "discovered_driving"
-    },
-    {
-      "code": "DR-DRI-226",
-      "title": "DRIVING \u00b7 CONED KILLBOX",
-      "subtitle": "DRIVING \u00b7 56 kills \u00b7 3 laws \u00b7 Tactical",
-      "districtIndex": 1,
-      "hordeCount": 54,
-      "juggernauts": 2,
-      "startRigRaw": 4,
-      "presetKey": "discovered_driving"
-    },
-    {
-      "code": "DR-EXT-084",
-      "title": "EXTREME FUSION #20 \u00b7 TIMES SQUARE PLAZA",
-      "subtitle": "DRIVING \u00b7 55 kills \u00b7 4 laws \u00b7 Tactical",
-      "districtIndex": 2,
-      "hordeCount": 54,
-      "juggernauts": 1,
-      "startRigRaw": 4,
-      "presetKey": "discovered_driving"
-    },
-    {
       "code": "DR-DRI-731",
       "title": "DRIVING \u00b7 BROOKLYN NAVY YARD",
-      "subtitle": "DRIVING \u00b7 33 kills \u00b7 4 laws \u00b7 Tactical",
+      "subtitle": "DRIVING \u00b7 25 kills \u00b7 3 laws \u00b7 Tactical",
       "districtIndex": 6,
-      "hordeCount": 40,
-      "juggernauts": 2,
-      "startRigRaw": 6,
-      "presetKey": "discovered_driving"
-    },
-    {
-      "code": "DR-DRI-125",
-      "title": "DRIVING \u00b7 HARBOR BRIDGE",
-      "subtitle": "DRIVING \u00b7 40 kills \u00b7 4 laws \u00b7 Tactical",
-      "districtIndex": 0,
-      "hordeCount": 38,
+      "hordeCount": 41,
       "juggernauts": 2,
       "startRigRaw": 6,
       "presetKey": "discovered_driving"
@@ -78,12 +38,52 @@
     {
       "code": "DR-DRI-428",
       "title": "DRIVING \u00b7 GRAND CENTRAL SUBWAY",
-      "subtitle": "DRIVING \u00b7 20 kills \u00b7 2 laws \u00b7 Accessible",
+      "subtitle": "DRIVING \u00b7 23 kills \u00b7 4 laws \u00b7 Accessible",
       "districtIndex": 3,
       "hordeCount": 24,
       "juggernauts": 1,
       "startRigRaw": 6,
       "presetKey": "discovered_driving"
+    },
+    {
+      "code": "DR-EXP-638",
+      "title": "EXPLORATION \u00b7 USS VESPER CARRIER",
+      "subtitle": "EXPLORATION \u00b7 39 kills \u00b7 3 laws \u00b7 Tactical",
+      "districtIndex": 5,
+      "hordeCount": 45,
+      "juggernauts": 3,
+      "startRigRaw": 4,
+      "presetKey": "discovered_exploration"
+    },
+    {
+      "code": "DR-DRI-832",
+      "title": "DRIVING \u00b7 WALL ST GOLD VAULT",
+      "subtitle": "DRIVING \u00b7 21 kills \u00b7 2 laws \u00b7 Tactical",
+      "districtIndex": 7,
+      "hordeCount": 27,
+      "juggernauts": 2,
+      "startRigRaw": 4,
+      "presetKey": "discovered_driving"
+    },
+    {
+      "code": "DR-DRI-125",
+      "title": "DRIVING \u00b7 HARBOR BRIDGE",
+      "subtitle": "DRIVING \u00b7 16 kills \u00b7 3 laws \u00b7 Accessible",
+      "districtIndex": 0,
+      "hordeCount": 33,
+      "juggernauts": 1,
+      "startRigRaw": 6,
+      "presetKey": "discovered_driving"
+    },
+    {
+      "code": "DR-SPE-707",
+      "title": "SPECTACLE \u00b7 BROOKLYN NAVY YARD",
+      "subtitle": "SPECTACLE \u00b7 61 kills \u00b7 4 laws \u00b7 Tactical",
+      "districtIndex": 6,
+      "hordeCount": 59,
+      "juggernauts": 2,
+      "startRigRaw": 2,
+      "presetKey": "discovered_spectacle"
     }
   ]
 }
