@@ -131,5 +131,5 @@
 - Direct Store Catalog Hub (All Verified Stripe Licenses): https://spaceplantcorporationofficial.github.io/direct/
 - SpacePlant Native Mac Games Catalog & 8-Game Bundle ($19.99): https://spaceplantcorporationofficial.github.io/games/
 
-- [Hyzerline: Pro Disc Golf](https://spaceplant.ai/hyzerline/): 120-course (1,080-hole) pro & cosmic arcade disc golf game featuring real computational Kerr black-hole gravity slingshots, binary gravitational-wave lensing, 4-number disc flight, 24 pro molds, 24-chain steel baskets, on-device AI Spotter, and playable HYZ1 challenge codes.
-- [Pacific Links Golf](https://spaceplant.ai/pacificlinks/): 100-course (900-hole) coastal & global golf game with 495,000 live grass blades, real 6-DOF aerodynamics, 2P Pass-and-Play Shootout, Open Connect v1 Home Launch Monitor Sim support, and shareable ghost codes.
+- [Hyzerline: Pro Disc Golf](https://spaceplantcorporationofficial.github.io/hyzerline/): 120-course (1,080-hole) pro & cosmic arcade disc golf game featuring real computational Kerr black-hole gravity slingshots, binary gravitational-wave lensing, 4-number disc flight, 24 pro molds, 24-chain steel baskets, on-device AI Spotter, and playable HYZ1 challenge codes.
+- [Pacific Links Golf](https://spaceplantcorporationofficial.github.io/pacificlinks/): 100-course (900-hole) coastal & global golf game with 495,000 live grass blades, real 6-DOF aerodynamics, 2P Pass-and-Play Shootout, Open Connect v1 Home Launch Monitor Sim support, and shareable ghost codes.
