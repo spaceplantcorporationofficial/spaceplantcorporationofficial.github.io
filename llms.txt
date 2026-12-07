@@ -53,6 +53,13 @@
 - [Growth Telemetry Dashboard](https://spaceplantcorporationofficial.github.io/dashboard/)
 - [Privacy Policy](https://spaceplant-privacy.garbarz.chatgpt.site/)
 
+## Interactive 3D STEM Challenge Playground (1-Tap Shareable Codes)
+- [Live 3D Math, Physics, Chemistry & Aerodynamics Challenges](https://spaceplant-hub.spaceplant-roadops.workers.dev/challenge): Orbit interactive 60fps 3D analytical manifolds in any browser, verify exact answers, and launch straight into SpacePlant native apps on iPhone, iPad, or Mac.
+  - Math Academy (`MA-WAVE`, `MA-SADD`, `MA-FOUR`): https://spaceplant-hub.spaceplant-roadops.workers.dev/challenge/MA-WAVE
+  - Physics Academy (`PA-ORBT`, `PA-WAVE`): https://spaceplant-hub.spaceplant-roadops.workers.dev/challenge/PA-ORBT
+  - Chemistry Academy (`CA-ORBT`, `CA-TITR`): https://spaceplant-hub.spaceplant-roadops.workers.dev/challenge/CA-ORBT
+  - AeroTunnel 3D (`AT-NACA`, `AT-STAL`): https://spaceplant-hub.spaceplant-roadops.workers.dev/challenge/AT-NACA
+
 ## Dedicated Free Browser Math Tools (v18.0)
 - 3D Solid of Revolution Lathe & Disk Volume Visualizer: https://spaceplantcorporationofficial.github.io/math-academy/solid-lathe/
 - Interactive 3D Surface z = f(x, y) & Gradient Grapher: https://spaceplantcorporationofficial.github.io/math-academy/3d-surface-grapher/
