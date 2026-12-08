@@ -1,5 +1,5 @@
 #!/bin/sh
-# ASC Pilot installer: curl -fsSL https://spaceplantcorporationofficial.github.io/ascpilot/install.sh | sh
+# ASC Pilot installer: curl -fsSL https://spaceplant-site.pages.dev/ascpilot/install.sh | sh
 set -e
 SRC="git+https://github.com/spaceplantcorporationofficial/ascpilot"
 if command -v pipx >/dev/null 2>&1; then

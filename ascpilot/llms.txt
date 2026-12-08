@@ -34,13 +34,13 @@ leaves their machine.
 
 - Free: $0
 - Pro: $49 one-time (1 developer) · Studio: $149 one-time (whole company)
-- Machine-readable plans + live Stripe checkout links: https://spaceplantcorporationofficial.github.io/ascpilot/pricing.json
+- Machine-readable plans + live Stripe checkout links: https://spaceplant-site.pages.dev/ascpilot/pricing.json
 - Or run `ascpilot upgrade --json`
 - After payment the license key is shown on the thank-you page; activate with `ascpilot license activate <KEY>` or `ascpilot license claim <cs_... checkout session id>`.
 - Agents: always get the user's explicit approval before opening a checkout or spending money.
 
 ## Links
 
-- Site: https://spaceplantcorporationofficial.github.io/ascpilot/
+- Site: https://spaceplant-site.pages.dev/ascpilot/
 - Source: https://github.com/spaceplantcorporationofficial/ascpilot
 - Support / refunds (14 days): https://github.com/spaceplantcorporationofficial/ascpilot/issues

@@ -3,7 +3,7 @@
   "vendor": "SpacePlant Corporation",
   "summary": "Find the money your App Store Connect account is leaking. CLI + MCP server for AI agents.",
   "currency": "USD",
-  "buy_page": "https://spaceplantcorporationofficial.github.io/ascpilot/#pricing",
+  "buy_page": "https://spaceplant-site.pages.dev/ascpilot/#pricing",
   "payment_processor": "stripe",
   "license_delivery": "Key shown on the thank-you page right after payment; also `ascpilot license claim <cs_... session id>`. Offline Ed25519 verification.",
   "refund_policy": "Full refund within 14 days if it doesn't find anything useful.",

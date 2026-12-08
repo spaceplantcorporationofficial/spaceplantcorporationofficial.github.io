@@ -3,7 +3,7 @@
 # Verifies Apple Notarization Ticket + Developer Team ID (4XWCC93XDL) before installing to /Applications.
 set -euo pipefail
 
-DMG_URL="https://spaceplantcorporationofficial.github.io/games/downloads/SpacePlant-Secure-Browser-1.0-AppleSilicon.dmg"
+DMG_URL="https://spaceplant-site.pages.dev/games/downloads/SpacePlant-Secure-Browser-1.0-AppleSilicon.dmg"
 TMP_DMG="$(mktemp -t sp-secure-browser).dmg"
 MNT_DIR="$(mktemp -d -t sp-sb-mnt)"
 

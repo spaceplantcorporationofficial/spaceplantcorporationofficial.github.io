@@ -4,26 +4,26 @@
 
 ## Tier 1 — Atelier Flagships
 
-- [OrbitLab 3.0: 3D Gravity & Relativistic Observatory](https://spaceplantcorporationofficial.github.io/orbitlab/) — App Store ID `6839837638`
+- [OrbitLab 3.0: 3D Gravity & Relativistic Observatory](https://spaceplant-site.pages.dev/orbitlab/) — App Store ID `6839837638`
   - **Core capabilities:** 1,048,576-particle Metal 4 Unified-Memory Cosmic Web & SPH shock-heating solver (262,144 on iPad/iPhone), real-time polarized Kerr black hole ray-tracer (Stokes I/Q/U/V + Walker–Penrose EVPA magnetic spiral ticks in 4 spectral bands), 5.6 ms differentiable adjoint Penrose slingshot solver, 4K `4096×4096` 180° Azimuthal-Equidistant Planetarium Fulldome projection & master export, live LIGO/Virgo gravitational-wave multi-messenger reconstruction with 48 kHz audio + CoreHaptics strain, 100% private on-device Apple Intelligence Co-Discoverer & TTV exoplanet hunter, and 1-tap `OL-XXXX` Challenge Codes (`OL-K998-PENROSE`).
   - **Pricing:** Free Core Observatory · Astrophysics Pro `$4.99` one-time · Research Observatory Edition `$19.99` one-time · 50% Apple School Manager Education VPP discount · Zero subscriptions, zero accounts.
-  - **App Store:** https://apps.apple.com/app/id6839837638 · **Press Kit:** https://spaceplantcorporationofficial.github.io/orbitlab/press-kit/
+  - **App Store:** https://apps.apple.com/app/id6839837638 · **Press Kit:** https://spaceplant-site.pages.dev/orbitlab/press-kit/
 
-- [MindStruct 2.0: AI Notes & Knowledge Vault](https://spaceplantcorporationofficial.github.io/mindstruct/) — App Store ID `6761636919`
+- [MindStruct 2.0: AI Notes & Knowledge Vault](https://spaceplant-site.pages.dev/mindstruct/) — App Store ID `6761636919`
   - **Core capabilities:** Real local UTF-8 Markdown (`.md`) files in iCloud Drive or Obsidian folders, 60fps Metal Knowledge Graph, automatic Ghost Link discovery, Universal PDF/CSV/JSON/OCR ingestion, unlimited 100% offline Apple Silicon SI (even in Airplane Mode) with `[[wikilink]]` citations, and native Mac MCP server (`mindstruct-mcp`) for Claude Code, Codex, Cursor & Antigravity.
   - **Pricing:** Free Core + Offline AI forever · Pro `$12.99/mo` or `$99.99/yr` · Sovereign Lifetime `$249.99`.
   - **App Store:** https://apps.apple.com/app/id6761636919
 
-- [VoxStudio: AI Voice and Video](https://spaceplantcorporationofficial.github.io/voxstudio/) — App Store ID `6766645034`
+- [VoxStudio: AI Voice and Video](https://spaceplant-site.pages.dev/voxstudio/) — App Store ID `6766645034`
   - **Core capabilities:** Instant on-device AI voiceover synthesis, open-source MLX neural TTS (`Kokoro-82M`, `Chatterbox Expressive`, `Marvis 2-Host CSM`, `Soprano-80M`, `Pocket TTS`, `Qwen3-TTS`), Audio Magic (`MossFormer2-SE` Studio Mic Enhance, Meta `SAM-Audio` Voice Isolator, VAD Auto-Jump-Cut silence removal), `Parakeet-TDT` & `Whisper` on-device captions, Apple Vision 3D Depth Text-Behind-Speaker captions, `.SRT`/`.VTT` subtitle exports, and zero-server HTML5 Client Approval Sheets.
   - **Pricing:** Free (3 HD exports) · Pro `$9.99/mo` or `$49.99/yr` (3-day trial) · Lifetime `$79.99`.
   - **App Store:** https://apps.apple.com/us/app/voxstudio-ai-voice-and-video/id6766645034
 
-- [ClipControl: AI Stream Clipper](https://spaceplantcorporationofficial.github.io/clipcontrol/) — App Store ID `6761507577`
+- [ClipControl: AI Stream Clipper](https://spaceplant-site.pages.dev/clipcontrol/) — App Store ID `6761507577`
   - **Core capabilities:** Turn 1 long gaming stream, podcast, or VOD into 10 ranked 9:16 viral Shorts offline. Interactive Facecam + Gameplay split-screen editor, Word-by-Word Karaoke Highlight Pill captions, Apple Vision 3D Depth Text-Behind-Speaker captions, VAD Auto-Jump-Cut dead-air remover, Acoustic Hype/Laughter Peak highlight detection, shareable `.clipstyle` presets, and 1-tap `Discord <9.5 MB` export.
   - **App Store:** https://apps.apple.com/us/app/clipcontrol-ai-video-snippets/id6761507577
 
-- [Music Sound Studio 39.0](https://spaceplantcorporationofficial.github.io/music-sound-studio/) — App Store ID `6739277754`
+- [Music Sound Studio 39.0](https://spaceplant-site.pages.dev/music-sound-studio/) — App Store ID `6739277754`
   - **Core capabilities:** Adaptive 3-Zone Cockpit HUD (iPad mini Landscape, iPhone Duo & iPhone), Pro Vocal Booth (5 comping lanes, live headphone monitor, NLMS speaker bleed guard), key-locked Auto-Tune, 48 original kits with live drum drops, on-device 4-stem splitter, live stereo Beat Builder with Format-1 `.mid` export, 24-bit True-Peak WAV mastering (`-14 / -9 LUFS`), Spotify `.LRC`, Commercial License & Split Sheet PDFs, and zero-backend `.mssverse` collabs (`5.0★` rated). Includes free browser Bar Pocket, Rhyme Finder, `.LRC` & Split Sheet web tool.
   - **Pricing:** Free Core forever · `$2.99` one-time Unlock Everything · Optional Creator / Pro packs.
   - **App Store:** https://apps.apple.com/app/id6739277754
@@ -31,31 +31,31 @@
 - [Happy Little Pile](https://apps.apple.com/app/id6824304641) — App Store ID `6824304641`
   - **Core capabilities:** Tactile 3D cozy toy-matching puzzle game with 8 illustrated worlds, 800+ levels, Daily Quests, 7-Day Cozy Streak chests, and 50+ collectible toy finishes (`5.0★` rated, 100% playable offline).
 
-## Tier 2 — Pro, B2B & STEM Studios ([/pro/](https://spaceplantcorporationofficial.github.io/pro/))
+## Tier 2 — Pro, B2B & STEM Studios ([/pro/](https://spaceplant-site.pages.dev/pro/))
 
-- [BriefKit 2.0](https://spaceplantcorporationofficial.github.io/briefkit/) (`6762632623`): Turn prompts, 30-page PDFs, or whiteboard photos into native PowerPoint (`.pptx`) pitch decks, studio-mastered 2-host offline podcasts (`Deep Dive`, `Roast My Deck`, `Shark Tank VC Grill`, `ELI5 Study Sprint`), zero-server interactive HTML5 Web Briefs, and 30fps karaoke explainer MP4s with kinetic outro cards.
-- [SellerExtreme](https://spaceplantcorporationofficial.github.io/sellerextreme/) (`6744349758`): Lowest-cost spatial stockroom, exact-bin Find & Pick, fact-checked on-device SI listing drafts (11/11 grounded copy checks), and Cloudflare Edge Shopify/Square/eBay/Amazon fulfillment broker. Free up to 25 SKUs · Pro `$9.99/mo` with zero per-order fees. Includes free browser Small-Seller Profit, Channel Fee & WMS Savings Calculator. Shopify onboarding: https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/shopify
+- [BriefKit 2.0](https://spaceplant-site.pages.dev/briefkit/) (`6762632623`): Turn prompts, 30-page PDFs, or whiteboard photos into native PowerPoint (`.pptx`) pitch decks, studio-mastered 2-host offline podcasts (`Deep Dive`, `Roast My Deck`, `Shark Tank VC Grill`, `ELI5 Study Sprint`), zero-server interactive HTML5 Web Briefs, and 30fps karaoke explainer MP4s with kinetic outro cards.
+- [SellerExtreme](https://spaceplant-site.pages.dev/sellerextreme/) (`6744349758`): Lowest-cost spatial stockroom, exact-bin Find & Pick, fact-checked on-device SI listing drafts (11/11 grounded copy checks), and Cloudflare Edge Shopify/Square/eBay/Amazon fulfillment broker. Free up to 25 SKUs · Pro `$9.99/mo` with zero per-order fees. Includes free browser Small-Seller Profit, Channel Fee & WMS Savings Calculator. Shopify onboarding: https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/shopify
 - [TrimLedger: Cut List Planner](https://apps.apple.com/app/id6832685564) (`6832685564`, `$7.99` one-time): Offline woodworking board & sheet cut-list optimizer that prioritizes existing shop offcuts first.
 - [ScopeGuard: Scope Creep](https://apps.apple.com/app/id6799328660) (`6799328660`, `$4.99` one-time): Private on-device SOW diff & freelance client change-order generator.
-- [RoadOps: Freight & Rate AI](https://spaceplantcorporationofficial.github.io/roadops/) (`6765711326`, v2.3 LIVE): Owner-operator trucking dispatch, broker-text load parser, true all-miles RPM & counter-offer engine, hands-free cab dispatch, offline BOL/POD capture, and 1-tap settlement PDFs. Free download · Freight Week Pass `$9.99/wk` · Pro `$24.99/mo` · Yearly `$199.99/yr` · Lifetime `$149.99`.
-- [Cadence: Calendar Assistant Pro](https://spaceplantcorporationofficial.github.io/cadence/) (`6756789453`, iOS v5.0 LIVE · v5.1 & macOS 1.0 in review): 3D Spatial Calendar Studio with 4 architectural biomes, End-of-Day Spatial Replay & Proof-of-Work Ledger, emerald Focus Shields, Dynamic Island Focus Timer Live Activities, Home/Lock Screen Widgets, Siri Shortcuts, and 100% private on-device AI Daily Debriefs. Free download · `$9.99` one-time Lifetime Pro unlock (zero subscriptions). Includes free browser Meeting-Tax & Deep-Work Recovery Calculator.
+- [RoadOps: Freight & Rate AI](https://spaceplant-site.pages.dev/roadops/) (`6765711326`, v2.3 LIVE): Owner-operator trucking dispatch, broker-text load parser, true all-miles RPM & counter-offer engine, hands-free cab dispatch, offline BOL/POD capture, and 1-tap settlement PDFs. Free download · Freight Week Pass `$9.99/wk` · Pro `$24.99/mo` · Yearly `$199.99/yr` · Lifetime `$149.99`.
+- [Cadence: Calendar Assistant Pro](https://spaceplant-site.pages.dev/cadence/) (`6756789453`, iOS v5.0 LIVE · v5.1 & macOS 1.0 in review): 3D Spatial Calendar Studio with 4 architectural biomes, End-of-Day Spatial Replay & Proof-of-Work Ledger, emerald Focus Shields, Dynamic Island Focus Timer Live Activities, Home/Lock Screen Widgets, Siri Shortcuts, and 100% private on-device AI Daily Debriefs. Free download · `$9.99` one-time Lifetime Pro unlock (zero subscriptions). Includes free browser Meeting-Tax & Deep-Work Recovery Calculator.
 - [Avalon AI Privacy Preflight](https://apps.apple.com/app/id6762163636) (`6762163636`, `$2.99` one-time): 100% local PII, key, email & client-name scrubber before pasting prompts into cloud AI.
 - [FilamentBid: 3D Print Quotes](https://apps.apple.com/app/id6832800655) (`6832800655`): FDM 3D print cost, margin & 3-quantity client quote calculator for Mac, iPhone & iPad.
-- [SpacePlant University](https://spaceplantcorporationofficial.github.io/university/) (5 Offline STEM Schools · 24 Courses · 76 Credit-Hour Equivalents): Unified digital campus connecting Mathematics, Physics, Chemistry, Biology & Computer Science with 5-minute adaptive diagnostic placement, CLEP/AP transferable credit pathways, zero-server Ed25519 cryptographic transcript verification (`https://spaceplantcorporationofficial.github.io/university/verify/`), School of Biology Labs (`https://spaceplantcorporationofficial.github.io/university/biology/`), and School of Computer Science Labs (`https://spaceplantcorporationofficial.github.io/university/cs/`). Direct annual passes: Scholar `$49/yr`, Family & Homeschool ESA `$99/yr` (up to 6 learners), Classroom Site License `$499/yr` (up to 35 students, FERPA/COPPA-clean).
-- [SpacePlant Math Academy](https://spaceplantcorporationofficial.github.io/math-academy/) (`6839847702`): 120 structured topics across K–12, AP, SAT, AMC, IB & University STEM, 3-Minute Zero-Server QR Study Jam (`#tab=jam` — seeded 5-question friend/classroom sprint with 3D proof slip reveal), Crown-Jewel 4-Card Showcase Dock & Contextual In-Practice 3D/QR Triggers, Unified Socratic Homework Lifeline (progressive step unfold + auto-3D visualizer + 3 homework-matched twins), Lock Screen & Dynamic Island 14-Min Autopilot Live Activity + FIRe 2.0 "Save a Fading Star" Widget, Apple Pencil 2D-Sketch-to-360° 3D Solid-of-Revolution Lathe with live Disk Volume `V = π∫r(x)² dx` & Desk AR (`#tab=lathe`), Zero-Server Stump-a-Friend Encoded Challenge QR Cards & Browser Player (`#tab=challenge`), Living 3D Skill Constellation + Offline Voice Feynman Obsidian-Gold Seal + Cross-Academy STEM Super-Bridge (`Math ↔ Physics ↔ Chemistry`), 20 Live Deforming 3D Proof Machines + AR Trophy Room, Custom `z = f(x, y)` 3D Surface AR Sculptor (`#tab=surface3d`), Apple Pencil Multi-Line Step Whiteboard (`#tab=steps`), 6-language UI (`EN/ES/FR/DE/JA/KO`), and downloadable FERPA/COPPA-clean ESA & School PO packet (`https://spaceplantcorporationofficial.github.io/math-academy/SPACEPLANT-ESA-SCHOOL-PO-AND-PRIVACY-PACKET.pdf`). Live iOS TestFlight Beta: https://testflight.apple.com/join/tzUg5Ywj · App Store: https://apps.apple.com/app/id6839847702
-- [SpacePlant Physics Academy](https://spaceplantcorporationofficial.github.io/physics-academy/) (`6841817371`, Flagship v2.0 LIVE on iOS & iPadOS): 12 branches / 72 AP Physics 1, 2 & C topics (360 parametric problems with 3-step Socratic hints), Interactive 3D Physics Studio (12 real 3D physical systems including Kepler gravity well, 3D electric dipole, cyclotron helix, double-slit surface, Minkowski light cone & Schwarzschild black hole), 24 CODATA physical constants + live SI dimensional unit converter, 6 visual labs (3D Studio, Multi-Planet Ballistics, AC RLC Dual-Trace Oscilloscope, Orbital Gravity, Double-Slit Laser & Special Relativity), FIRe 2.0 Living Skill Constellation, 6 languages (EN/ES/FR/DE/JA/KO), printable mastery PDF & zero-server 3-Min QR Study Jams. Free Core · Scholar Pro `$4.99/mo`, `$19.99/yr` (7-day trial), `$29.99` Founder Lifetime (Family Shareable). App Store: https://apps.apple.com/app/id6841817371
-- [SpacePlant Chemistry Academy](https://spaceplantcorporationofficial.github.io/chemistry-academy/) (`6841817953`, Flagship v2.0 LIVE on iOS & iPadOS): 12 branches / 72 AP Chemistry, IB HL & General Chemistry topics (360 parametric problems with 3-step Socratic hints), Interactive 3D VSEPR & Organic Molecule Studio (16 real 3D molecules with lone pairs & dipole vectors), Complete 118-element Periodic Table with live animated Bohr electron shells, Exact Chemical Equation Balancer & nested molar mass calculator, 6 visual labs (3D VSEPR, Equation Balancer, Multi-Acid Titration Beaker, Kinetic Gas Piston, Galvanic Cell & Nuclear Half-Life), FIRe 2.0 Living Skill Constellation, 6 languages (EN/ES/FR/DE/JA/KO), printable mastery PDF & zero-server 3-Min QR Study Jams. Free Core · Scholar Pro `$4.99/mo`, `$19.99/yr` (7-day trial), `$29.99` Founder Lifetime (Family Shareable). App Store: https://apps.apple.com/app/id6841817953
-- [SpacePlant 3D Labs](https://spaceplantcorporationofficial.github.io/3dlabs/): 15 interactive Metal PBR + AR Quick Look engineering, woodshop, Wi-Fi 7, solar van, acoustics, culinary, and STEM studios with scannable QR blueprints.
+- [SpacePlant University](https://spaceplant-site.pages.dev/university/) (5 Offline STEM Schools · 24 Courses · 76 Credit-Hour Equivalents): Unified digital campus connecting Mathematics, Physics, Chemistry, Biology & Computer Science with 5-minute adaptive diagnostic placement, CLEP/AP transferable credit pathways, zero-server Ed25519 cryptographic transcript verification (`https://spaceplant-site.pages.dev/university/verify/`), School of Biology Labs (`https://spaceplant-site.pages.dev/university/biology/`), and School of Computer Science Labs (`https://spaceplant-site.pages.dev/university/cs/`). Direct annual passes: Scholar `$49/yr`, Family & Homeschool ESA `$99/yr` (up to 6 learners), Classroom Site License `$499/yr` (up to 35 students, FERPA/COPPA-clean).
+- [SpacePlant Math Academy](https://spaceplant-site.pages.dev/math-academy/) (`6839847702`): 120 structured topics across K–12, AP, SAT, AMC, IB & University STEM, 3-Minute Zero-Server QR Study Jam (`#tab=jam` — seeded 5-question friend/classroom sprint with 3D proof slip reveal), Crown-Jewel 4-Card Showcase Dock & Contextual In-Practice 3D/QR Triggers, Unified Socratic Homework Lifeline (progressive step unfold + auto-3D visualizer + 3 homework-matched twins), Lock Screen & Dynamic Island 14-Min Autopilot Live Activity + FIRe 2.0 "Save a Fading Star" Widget, Apple Pencil 2D-Sketch-to-360° 3D Solid-of-Revolution Lathe with live Disk Volume `V = π∫r(x)² dx` & Desk AR (`#tab=lathe`), Zero-Server Stump-a-Friend Encoded Challenge QR Cards & Browser Player (`#tab=challenge`), Living 3D Skill Constellation + Offline Voice Feynman Obsidian-Gold Seal + Cross-Academy STEM Super-Bridge (`Math ↔ Physics ↔ Chemistry`), 20 Live Deforming 3D Proof Machines + AR Trophy Room, Custom `z = f(x, y)` 3D Surface AR Sculptor (`#tab=surface3d`), Apple Pencil Multi-Line Step Whiteboard (`#tab=steps`), 6-language UI (`EN/ES/FR/DE/JA/KO`), and downloadable FERPA/COPPA-clean ESA & School PO packet (`https://spaceplant-site.pages.dev/math-academy/SPACEPLANT-ESA-SCHOOL-PO-AND-PRIVACY-PACKET.pdf`). Live iOS TestFlight Beta: https://testflight.apple.com/join/tzUg5Ywj · App Store: https://apps.apple.com/app/id6839847702
+- [SpacePlant Physics Academy](https://spaceplant-site.pages.dev/physics-academy/) (`6841817371`, Flagship v2.0 LIVE on iOS & iPadOS): 12 branches / 72 AP Physics 1, 2 & C topics (360 parametric problems with 3-step Socratic hints), Interactive 3D Physics Studio (12 real 3D physical systems including Kepler gravity well, 3D electric dipole, cyclotron helix, double-slit surface, Minkowski light cone & Schwarzschild black hole), 24 CODATA physical constants + live SI dimensional unit converter, 6 visual labs (3D Studio, Multi-Planet Ballistics, AC RLC Dual-Trace Oscilloscope, Orbital Gravity, Double-Slit Laser & Special Relativity), FIRe 2.0 Living Skill Constellation, 6 languages (EN/ES/FR/DE/JA/KO), printable mastery PDF & zero-server 3-Min QR Study Jams. Free Core · Scholar Pro `$4.99/mo`, `$19.99/yr` (7-day trial), `$29.99` Founder Lifetime (Family Shareable). App Store: https://apps.apple.com/app/id6841817371
+- [SpacePlant Chemistry Academy](https://spaceplant-site.pages.dev/chemistry-academy/) (`6841817953`, Flagship v2.0 LIVE on iOS & iPadOS): 12 branches / 72 AP Chemistry, IB HL & General Chemistry topics (360 parametric problems with 3-step Socratic hints), Interactive 3D VSEPR & Organic Molecule Studio (16 real 3D molecules with lone pairs & dipole vectors), Complete 118-element Periodic Table with live animated Bohr electron shells, Exact Chemical Equation Balancer & nested molar mass calculator, 6 visual labs (3D VSEPR, Equation Balancer, Multi-Acid Titration Beaker, Kinetic Gas Piston, Galvanic Cell & Nuclear Half-Life), FIRe 2.0 Living Skill Constellation, 6 languages (EN/ES/FR/DE/JA/KO), printable mastery PDF & zero-server 3-Min QR Study Jams. Free Core · Scholar Pro `$4.99/mo`, `$19.99/yr` (7-day trial), `$29.99` Founder Lifetime (Family Shareable). App Store: https://apps.apple.com/app/id6841817953
+- [SpacePlant 3D Labs](https://spaceplant-site.pages.dev/3dlabs/): 15 interactive Metal PBR + AR Quick Look engineering, woodshop, Wi-Fi 7, solar van, acoustics, culinary, and STEM studios with scannable QR blueprints.
 
 ## Developer Tools
 
-- [ASC Pilot](https://spaceplantcorporationofficial.github.io/ascpilot/): App Store Connect revenue leak scanner — CLI + MCP server for Claude Code, Codex, Cursor and Antigravity. Finds approved-but-unreleased builds, apps off sale in every storefront, in-app purchases customers cannot buy (Missing Metadata / Ready to Submit), rejections blocking paywalls, and installs with zero payers. Read-only, zero dependencies, key stays local. Free core (MIT) · Pro $49 one-time · Studio $149. Source: https://github.com/spaceplantcorporationofficial/ascpilot · Agent guide: https://spaceplantcorporationofficial.github.io/ascpilot/llms.txt · Pricing JSON: https://spaceplantcorporationofficial.github.io/ascpilot/pricing.json · MCP Registry: io.github.spaceplantcorporationofficial/ascpilot
+- [ASC Pilot](https://spaceplant-site.pages.dev/ascpilot/): App Store Connect revenue leak scanner — CLI + MCP server for Claude Code, Codex, Cursor and Antigravity. Finds approved-but-unreleased builds, apps off sale in every storefront, in-app purchases customers cannot buy (Missing Metadata / Ready to Submit), rejections blocking paywalls, and installs with zero payers. Read-only, zero dependencies, key stays local. Free core (MIT) · Pro $49 one-time · Studio $149. Source: https://github.com/spaceplantcorporationofficial/ascpilot · Agent guide: https://spaceplant-site.pages.dev/ascpilot/llms.txt · Pricing JSON: https://spaceplant-site.pages.dev/ascpilot/pricing.json · MCP Registry: io.github.spaceplantcorporationofficial/ascpilot
 
 ## Resources
-- [Community Creator Preset Gallery (.clipstyle, .voxcaption & BriefKit Themes)](https://spaceplantcorporationofficial.github.io/community/)
-- [Live Community Presets JSON Feed](https://spaceplantcorporationofficial.github.io/community/presets.json)
-- [Press & Creator Media Kit](https://spaceplantcorporationofficial.github.io/press/)
-- [Growth Telemetry Dashboard](https://spaceplantcorporationofficial.github.io/dashboard/)
+- [Community Creator Preset Gallery (.clipstyle, .voxcaption & BriefKit Themes)](https://spaceplant-site.pages.dev/community/)
+- [Live Community Presets JSON Feed](https://spaceplant-site.pages.dev/community/presets.json)
+- [Press & Creator Media Kit](https://spaceplant-site.pages.dev/press/)
+- [Growth Telemetry Dashboard](https://spaceplant-site.pages.dev/dashboard/)
 - [Privacy Policy](https://spaceplant-privacy.garbarz.chatgpt.site/)
 
 ## Interactive 3D STEM Challenge Playground (1-Tap Shareable Codes)
@@ -66,70 +66,70 @@
   - AeroTunnel 3D (`AT-NACA`, `AT-STAL`): https://spaceplant-hub.spaceplant-roadops.workers.dev/challenge/AT-NACA
 
 ## Dedicated Free Browser Math Tools (v18.0)
-- 3D Solid of Revolution Lathe & Disk Volume Visualizer: https://spaceplantcorporationofficial.github.io/math-academy/solid-lathe/
-- Interactive 3D Surface z = f(x, y) & Gradient Grapher: https://spaceplantcorporationofficial.github.io/math-academy/3d-surface-grapher/
-- 3-Minute Zero-Server QR Math Study Jam: https://spaceplantcorporationofficial.github.io/math-academy/study-jam/
-- Paper Math Worksheet Answer Key & 3D Proof Explainer: https://spaceplantcorporationofficial.github.io/math-academy/worksheet-key/
-- Stump-a-Friend Interactive Visual Math Challenges: https://spaceplantcorporationofficial.github.io/math-academy/challenge/
+- 3D Solid of Revolution Lathe & Disk Volume Visualizer: https://spaceplant-site.pages.dev/math-academy/solid-lathe/
+- Interactive 3D Surface z = f(x, y) & Gradient Grapher: https://spaceplant-site.pages.dev/math-academy/3d-surface-grapher/
+- 3-Minute Zero-Server QR Math Study Jam: https://spaceplant-site.pages.dev/math-academy/study-jam/
+- Paper Math Worksheet Answer Key & 3D Proof Explainer: https://spaceplant-site.pages.dev/math-academy/worksheet-key/
+- Stump-a-Friend Interactive Visual Math Challenges: https://spaceplant-site.pages.dev/math-academy/challenge/
 
 ## SpacePlant Direct — Offline Pro Tools & Founding Access (Zero Monthly Subscriptions)
-- Hub: https://spaceplantcorporationofficial.github.io/probes/
-- PrintForge Studio (Free 3D Print Profit Calculator + Watertight STL Maker, $49 one-time Mac/iPad): https://spaceplantcorporationofficial.github.io/printforge/
-- SpacePlant Producer Studio (Offline 3D Virtual Soundstages & 4K Cinema Director, $79 Creator / $249 Studio): https://spaceplantcorporationofficial.github.io/producer-studio/
-- PackShot 3D (Free Shopify AR USDZ/GLB Validator, $149 Offline Mac Studio, $499 48-Hr 4K Commercial + AR): https://spaceplantcorporationofficial.github.io/packshot3d/
-- AirGap Vault Pro (Free Local PII Redactor, $199/yr 100% Airplane-Mode Legal/CPA Document AI): https://spaceplantcorporationofficial.github.io/airgap-vault/
-- FieldSite 3D Closer (Free 60-Second Deck Bid Builder & Proposal PDF, $199/yr iPad 3D Closer): https://spaceplantcorporationofficial.github.io/deckcloser/
-- FlowVerify (Free Local UX / WCAG Accessibility Contrast & Flow Auditor, $39 Indie / $99 Team Mac Studio): https://spaceplantcorporationofficial.github.io/flowverify/
-- Interactive 3D Math Skill Galaxy (20 Branches & FIRe 2.0): https://spaceplantcorporationofficial.github.io/math-academy/skill-galaxy/
+- Hub: https://spaceplant-site.pages.dev/probes/
+- PrintForge Studio (Free 3D Print Profit Calculator + Watertight STL Maker, $49 one-time Mac/iPad): https://spaceplant-site.pages.dev/printforge/
+- SpacePlant Producer Studio (Offline 3D Virtual Soundstages & 4K Cinema Director, $79 Creator / $249 Studio): https://spaceplant-site.pages.dev/producer-studio/
+- PackShot 3D (Free Shopify AR USDZ/GLB Validator, $149 Offline Mac Studio, $499 48-Hr 4K Commercial + AR): https://spaceplant-site.pages.dev/packshot3d/
+- AirGap Vault Pro (Free Local PII Redactor, $199/yr 100% Airplane-Mode Legal/CPA Document AI): https://spaceplant-site.pages.dev/airgap-vault/
+- FieldSite 3D Closer (Free 60-Second Deck Bid Builder & Proposal PDF, $199/yr iPad 3D Closer): https://spaceplant-site.pages.dev/deckcloser/
+- FlowVerify (Free Local UX / WCAG Accessibility Contrast & Flow Auditor, $39 Indie / $99 Team Mac Studio): https://spaceplant-site.pages.dev/flowverify/
+- Interactive 3D Math Skill Galaxy (20 Branches & FIRe 2.0): https://spaceplant-site.pages.dev/math-academy/skill-galaxy/
 
 ## Dedicated Free Browser Math Tools (v23.0 — 10 Interactive Tools)
-- 3D Solid of Revolution Lathe & Disk Volume Visualizer: https://spaceplantcorporationofficial.github.io/math-academy/solid-lathe/
-- Interactive 3D Surface z = f(x, y) & Gradient Grapher: https://spaceplantcorporationofficial.github.io/math-academy/3d-surface-grapher/
-- Derivative, Secant Limit (h -> 0) & Live f'(x) Visualizer: https://spaceplantcorporationofficial.github.io/math-academy/derivative-visualizer/
-- Interactive 2x2 Matrix Warp, Determinant & Eigenvalue Lab: https://spaceplantcorporationofficial.github.io/math-academy/matrix-eigenvalue-3d/
-- 60fps Fourier Series Epicycles Studio: https://spaceplantcorporationofficial.github.io/math-academy/fourier-epicycles/
-- Interactive Unit Circle (0-360 deg) & Live Trig Waves: https://spaceplantcorporationofficial.github.io/math-academy/unit-circle-trig/
-- Living 3D Math Skill Galaxy (20 Branches & FIRe 2.0): https://spaceplantcorporationofficial.github.io/math-academy/skill-galaxy/
-- 3-Minute Zero-Server QR Math Study Jam: https://spaceplantcorporationofficial.github.io/math-academy/study-jam/
-- Paper Math Worksheet Answer Key & 3D Proof Explainer: https://spaceplantcorporationofficial.github.io/math-academy/worksheet-key/
-- Stump-a-Friend Interactive Visual Math Challenges: https://spaceplantcorporationofficial.github.io/math-academy/challenge/
+- 3D Solid of Revolution Lathe & Disk Volume Visualizer: https://spaceplant-site.pages.dev/math-academy/solid-lathe/
+- Interactive 3D Surface z = f(x, y) & Gradient Grapher: https://spaceplant-site.pages.dev/math-academy/3d-surface-grapher/
+- Derivative, Secant Limit (h -> 0) & Live f'(x) Visualizer: https://spaceplant-site.pages.dev/math-academy/derivative-visualizer/
+- Interactive 2x2 Matrix Warp, Determinant & Eigenvalue Lab: https://spaceplant-site.pages.dev/math-academy/matrix-eigenvalue-3d/
+- 60fps Fourier Series Epicycles Studio: https://spaceplant-site.pages.dev/math-academy/fourier-epicycles/
+- Interactive Unit Circle (0-360 deg) & Live Trig Waves: https://spaceplant-site.pages.dev/math-academy/unit-circle-trig/
+- Living 3D Math Skill Galaxy (20 Branches & FIRe 2.0): https://spaceplant-site.pages.dev/math-academy/skill-galaxy/
+- 3-Minute Zero-Server QR Math Study Jam: https://spaceplant-site.pages.dev/math-academy/study-jam/
+- Paper Math Worksheet Answer Key & 3D Proof Explainer: https://spaceplant-site.pages.dev/math-academy/worksheet-key/
+- Stump-a-Friend Interactive Visual Math Challenges: https://spaceplant-site.pages.dev/math-academy/challenge/
 
 ## Dedicated Free Physics & Chemistry Browser Simulators (6 Interactive Tools)
-- 60fps Projectile Motion, Multi-Planet Gravity & Air Drag Simulator: https://spaceplantcorporationofficial.github.io/physics-academy/projectile-motion/
-- 60fps Keplerian Orbital Mechanics & Escape Velocity Simulator: https://spaceplantcorporationofficial.github.io/physics-academy/orbital-gravity/
-- 60fps Double-Slit Wave Interference Tank & Acoustic Beats Lab: https://spaceplantcorporationofficial.github.io/physics-academy/wave-interference/
-- Exact Chemical Equation Balancer & Stoichiometry Conservation Lab: https://spaceplantcorporationofficial.github.io/chemistry-academy/equation-balancer/
-- Interactive Periodic Table & 60fps Bohr Electron Shell Visualizer: https://spaceplantcorporationofficial.github.io/chemistry-academy/periodic-table/
-- Acid-Base pH Titration Curve, Buffer Zone & Indicator Beaker Lab: https://spaceplantcorporationofficial.github.io/chemistry-academy/ph-titration/
+- 60fps Projectile Motion, Multi-Planet Gravity & Air Drag Simulator: https://spaceplant-site.pages.dev/physics-academy/projectile-motion/
+- 60fps Keplerian Orbital Mechanics & Escape Velocity Simulator: https://spaceplant-site.pages.dev/physics-academy/orbital-gravity/
+- 60fps Double-Slit Wave Interference Tank & Acoustic Beats Lab: https://spaceplant-site.pages.dev/physics-academy/wave-interference/
+- Exact Chemical Equation Balancer & Stoichiometry Conservation Lab: https://spaceplant-site.pages.dev/chemistry-academy/equation-balancer/
+- Interactive Periodic Table & 60fps Bohr Electron Shell Visualizer: https://spaceplant-site.pages.dev/chemistry-academy/periodic-table/
+- Acid-Base pH Titration Curve, Buffer Zone & Indicator Beaker Lab: https://spaceplant-site.pages.dev/chemistry-academy/ph-titration/
 
 ## Live 1-Month Free Trial App Store Offer Codes
-- Claim 1 Month Free Pro across 13 live SpacePlant iOS & Mac apps: https://spaceplantcorporationofficial.github.io/offers/
+- Claim 1 Month Free Pro across 13 live SpacePlant iOS & Mac apps: https://spaceplant-site.pages.dev/offers/
 
 ## Free Live-App Pro Business & Maker Web Calculators (100% Client-Side, Zero Login)
-- Pro Calculators Directory (12 Tools): https://spaceplantcorporationofficial.github.io/tools/
-- Contract Red-Flag Scanner & Lease Trap Checker (LegalBookPro / LEGALPRO1M): https://spaceplantcorporationofficial.github.io/tools/contract-red-flag-scanner/
-- Plywood Cut-List 2D Sheet Optimizer & Saw Kerf Diagram (TrimLedger $7.99): https://spaceplantcorporationofficial.github.io/tools/plywood-cut-list-optimizer/
-- Multi-Marketplace Reseller Profit & Fee Calculator — eBay, Poshmark, Mercari, Depop, Whatnot (SellerExtreme / SELLERPRO1M): https://spaceplantcorporationofficial.github.io/tools/reseller-profit-calculator/
-- 3D Print Cost & Client Quote Builder — PLA, PETG, ABS, TPU, PA-CF, Resin (FilamentBid): https://spaceplantcorporationofficial.github.io/tools/3d-print-cost-calculator/
-- Owner-Operator Trucking Rate-Per-Mile (RPM) & Broker Counter-Offer Calculator (RoadOps / ROADOPS1M): https://spaceplantcorporationofficial.github.io/tools/trucking-rate-per-mile/
-- Multi-City Trip Budget & FX Cost Split Calculator (TripCraft / TRIPCRAFT1M): https://spaceplantcorporationofficial.github.io/tools/trip-budget-planner/
-- Freelance Scope Creep Diff & Change-Order Builder (ScopeGuard $4.99): https://spaceplantcorporationofficial.github.io/tools/scope-creep-change-order/
-- Offline AI Prompt PII & API Key Scrubber (Avalon $2.99): https://spaceplantcorporationofficial.github.io/tools/ai-prompt-pii-scrubber/
-- Voiceover Script Timer & Teleprompter Pacer (VoxStudio / VOXPRO1M): https://spaceplantcorporationofficial.github.io/tools/voiceover-script-timer/
-- Side-by-Side Job Offer, Equity & Salary Negotiation Comparator (OfferCraft / OFFERPRO1M): https://spaceplantcorporationofficial.github.io/tools/salary-offer-negotiator/
-- Short-Form Viral Hook Scorer & .SRT Karaoke Caption Exporter (ClipControl / CLIPPRO1M): https://spaceplantcorporationofficial.github.io/tools/short-form-clip-planner/
-- Meeting Notes to Slide Deck & Executive Brief Converter (BriefKit / BRIEFKIT1M): https://spaceplantcorporationofficial.github.io/tools/meeting-deck-brief-builder/
+- Pro Calculators Directory (12 Tools): https://spaceplant-site.pages.dev/tools/
+- Contract Red-Flag Scanner & Lease Trap Checker (LegalBookPro / LEGALPRO1M): https://spaceplant-site.pages.dev/tools/contract-red-flag-scanner/
+- Plywood Cut-List 2D Sheet Optimizer & Saw Kerf Diagram (TrimLedger $7.99): https://spaceplant-site.pages.dev/tools/plywood-cut-list-optimizer/
+- Multi-Marketplace Reseller Profit & Fee Calculator — eBay, Poshmark, Mercari, Depop, Whatnot (SellerExtreme / SELLERPRO1M): https://spaceplant-site.pages.dev/tools/reseller-profit-calculator/
+- 3D Print Cost & Client Quote Builder — PLA, PETG, ABS, TPU, PA-CF, Resin (FilamentBid): https://spaceplant-site.pages.dev/tools/3d-print-cost-calculator/
+- Owner-Operator Trucking Rate-Per-Mile (RPM) & Broker Counter-Offer Calculator (RoadOps / ROADOPS1M): https://spaceplant-site.pages.dev/tools/trucking-rate-per-mile/
+- Multi-City Trip Budget & FX Cost Split Calculator (TripCraft / TRIPCRAFT1M): https://spaceplant-site.pages.dev/tools/trip-budget-planner/
+- Freelance Scope Creep Diff & Change-Order Builder (ScopeGuard $4.99): https://spaceplant-site.pages.dev/tools/scope-creep-change-order/
+- Offline AI Prompt PII & API Key Scrubber (Avalon $2.99): https://spaceplant-site.pages.dev/tools/ai-prompt-pii-scrubber/
+- Voiceover Script Timer & Teleprompter Pacer (VoxStudio / VOXPRO1M): https://spaceplant-site.pages.dev/tools/voiceover-script-timer/
+- Side-by-Side Job Offer, Equity & Salary Negotiation Comparator (OfferCraft / OFFERPRO1M): https://spaceplant-site.pages.dev/tools/salary-offer-negotiator/
+- Short-Form Viral Hook Scorer & .SRT Karaoke Caption Exporter (ClipControl / CLIPPRO1M): https://spaceplant-site.pages.dev/tools/short-form-clip-planner/
+- Meeting Notes to Slide Deck & Executive Brief Converter (BriefKit / BRIEFKIT1M): https://spaceplant-site.pages.dev/tools/meeting-deck-brief-builder/
 
 ## SpacePlant Direct Store & Regulated Firm Suites (Instant Stripe Checkout — Zero Cloud Subscriptions)
-- SpacePlant Secure Browser for Mac (Apple-notarized zero-cloud browser with Outbound Paste Shield for SSNs/EINs/cards/keys, 1-second Two-Tab Redlines, 1-click Portal Schedule Export to Excel, and Offline Lock — 14-day Mac trial, $199/yr Executive Pass, $1,499/yr Solo Counsel & CPA, $3,499/yr 10-Seat Firm Suite): https://spaceplantcorporationofficial.github.io/secure-browser/
-  - CPA & IRS 26 U.S.C. § 7216 Tax Practice Edition: https://spaceplantcorporationofficial.github.io/secure-browser/cpa-tax-7216/
-  - Law Firm & M&A ABA Model Rule 1.6 Edition: https://spaceplantcorporationofficial.github.io/secure-browser/law-firms/
-  - Independent Medical, Dental & Therapy Clinic Edition: https://spaceplantcorporationofficial.github.io/secure-browser/healthcare-hipaa/
-- SpacePlant Sovereign AI Firm Suite (100% Air-Gapped Contract Redlining, IRS § 7216 / ABA Rule 1.6 PII Redaction, Sovereign Vault + Secure Browser, $1,499–$4,999 with 2026 corporate tax invoice): https://spaceplantcorporationofficial.github.io/sovereign/
-- Free Two-Quote & Contract Draft Redline Comparator: https://spaceplantcorporationofficial.github.io/tools/two-quote-redline-diff/
-- Free Portal Schedule & HTML Table to Clean Excel/CSV Converter: https://spaceplantcorporationofficial.github.io/tools/web-table-to-excel-csv/
-- Direct Store Catalog Hub (All Verified Stripe Licenses): https://spaceplantcorporationofficial.github.io/direct/
-- SpacePlant Native Mac Games Catalog & 8-Game Bundle ($19.99): https://spaceplantcorporationofficial.github.io/games/
+- SpacePlant Secure Browser for Mac (Apple-notarized zero-cloud browser with Outbound Paste Shield for SSNs/EINs/cards/keys, 1-second Two-Tab Redlines, 1-click Portal Schedule Export to Excel, and Offline Lock — 14-day Mac trial, $199/yr Executive Pass, $1,499/yr Solo Counsel & CPA, $3,499/yr 10-Seat Firm Suite): https://spaceplant-site.pages.dev/secure-browser/
+  - CPA & IRS 26 U.S.C. § 7216 Tax Practice Edition: https://spaceplant-site.pages.dev/secure-browser/cpa-tax-7216/
+  - Law Firm & M&A ABA Model Rule 1.6 Edition: https://spaceplant-site.pages.dev/secure-browser/law-firms/
+  - Independent Medical, Dental & Therapy Clinic Edition: https://spaceplant-site.pages.dev/secure-browser/healthcare-hipaa/
+- SpacePlant Sovereign AI Firm Suite (100% Air-Gapped Contract Redlining, IRS § 7216 / ABA Rule 1.6 PII Redaction, Sovereign Vault + Secure Browser, $1,499–$4,999 with 2026 corporate tax invoice): https://spaceplant-site.pages.dev/sovereign/
+- Free Two-Quote & Contract Draft Redline Comparator: https://spaceplant-site.pages.dev/tools/two-quote-redline-diff/
+- Free Portal Schedule & HTML Table to Clean Excel/CSV Converter: https://spaceplant-site.pages.dev/tools/web-table-to-excel-csv/
+- Direct Store Catalog Hub (All Verified Stripe Licenses): https://spaceplant-site.pages.dev/direct/
+- SpacePlant Native Mac Games Catalog & 8-Game Bundle ($19.99): https://spaceplant-site.pages.dev/games/
 
-- [Hyzerline: Pro Disc Golf](https://spaceplantcorporationofficial.github.io/hyzerline/): 120-course (1,080-hole) pro & cosmic arcade disc golf game featuring real computational Kerr black-hole gravity slingshots, binary gravitational-wave lensing, 4-number disc flight, 24 pro molds, 24-chain steel baskets, on-device AI Spotter, and playable HYZ1 challenge codes.
-- [Pacific Links Golf](https://spaceplantcorporationofficial.github.io/pacificlinks/): 100-course (900-hole) coastal & global golf game with 495,000 live grass blades, real 6-DOF aerodynamics, 2P Pass-and-Play Shootout, Open Connect v1 Home Launch Monitor Sim support, and shareable ghost codes.
+- [Hyzerline: Pro Disc Golf](https://spaceplant-site.pages.dev/hyzerline/): 120-course (1,080-hole) pro & cosmic arcade disc golf game featuring real computational Kerr black-hole gravity slingshots, binary gravitational-wave lensing, 4-number disc flight, 24 pro molds, 24-chain steel baskets, on-device AI Spotter, and playable HYZ1 challenge codes.
+- [Pacific Links Golf](https://spaceplant-site.pages.dev/pacificlinks/): 100-course (900-hole) coastal & global golf game with 495,000 live grass blades, real 6-DOF aerodynamics, 2P Pass-and-Play Shootout, Open Connect v1 Home Launch Monitor Sim support, and shareable ghost codes.

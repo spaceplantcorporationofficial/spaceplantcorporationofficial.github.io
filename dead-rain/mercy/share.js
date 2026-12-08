@@ -16,7 +16,7 @@ if (source === 'youtube_long') {
 const sent = new Set();
 
 function measure(action) {
-  if (sent.has(action) || location.hostname !== 'spaceplantcorporationofficial.github.io' ||
+  if (sent.has(action) || location.hostname !== 'spaceplant-site.pages.dev' ||
       incoming === 'qa' || params.has('qa') || navigator.globalPrivacyControl ||
       navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
   sent.add(action);

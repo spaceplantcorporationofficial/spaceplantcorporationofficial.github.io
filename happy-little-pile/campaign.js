@@ -11,7 +11,7 @@ const referrals = {
 const referrerHost = document.referrer ? new URL(document.referrer).hostname : '';
 const source = known.includes(raw) ? raw : raw === 'spaceplant-hub' ? 'hub' : referrals[referrerHost] || 'direct';
 function measure(event) {
-  if (source === 'qa' || location.hostname !== 'spaceplantcorporationofficial.github.io' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  if (source === 'qa' || location.hostname !== 'spaceplant-site.pages.dev' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
   const watchCut = document.querySelector('#choose-cut')?.value;
   const measurementPath = watchCut ? location.pathname + '?cut=' + encodeURIComponent(watchCut) : location.pathname;
   const body = JSON.stringify({site:'happy-little-pile',event,path:measurementPath,source:'hlp_dec4_'+source,medium:'organic',campaign:'find_the_trio'});
