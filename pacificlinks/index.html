@@ -1,287 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pacific Links Golf — 100 World Courses · 495,000 Live Grass Blades on iPhone &amp; iPad</title>
-  <meta name="description" content="Tee off across 100 iconic world golf courses and 900 unique holes with 495,000 live grass blades, coastal sunshafts, live Northern Lights, real 6-DOF aerodynamics, 2P Shootout, and Home Launch Monitor Sim Bay. Play 10 courses free." />
-  <meta name="apple-itunes-app" content="app-id=6841866411" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pacific Links Golf — 100 World Courses &amp; Next-Gen Coastal Realism" />
-  <meta property="og:description" content="900 unique holes, 495,000 live 3D grass blades, coastal volumetric lighting, 2P Pass-and-Play Shootout, and Open Connect v1 Home Sim support. Free on App Store." />
-  <meta property="og:image" content="https://spaceplant-site.pages.dev/pacificlinks/assets/og_preview.jpg" />
-  <meta property="og:url" content="https://spaceplant-site.pages.dev/pacificlinks/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pacific Links Golf — 100 World Courses · Monterey Reborn" />
-  <meta name="twitter:description" content="495,000 live grass blades, real 6-DOF ball spin, 10 free courses, and 1-tap ghost challenge codes on iPhone &amp; iPad." />
-  <meta name="twitter:image" content="https://spaceplant-site.pages.dev/pacificlinks/assets/og_preview.jpg" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pacific Links Golf · Read the wind. Shape the shot.</title>
+  <meta name="description" content="A premium golf game for iPhone and iPad. Shape drives in coastal wind, read breaking putts, and play a local two-player shootout.">
+  <link rel="canonical" href="https://spaceplant-site.pages.dev/pacificlinks/">
+  <link rel="preload" as="image" type="image/webp" href="assets/premium-hero.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pacific Links Golf · Read the wind. Shape the shot.">
+  <meta property="og:description" content="A premium golf game for iPhone and iPad. Shape drives in coastal wind, read breaking putts, and play a local two-player shootout.">
+  <meta property="og:image" content="https://spaceplant-site.pages.dev/pacificlinks/assets/og_preview.jpg">
+  <meta property="og:url" content="https://spaceplant-site.pages.dev/pacificlinks/">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
-    :root {
-      --bg: #040b12;
-      --card: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.13);
-      --gold: #ffdc48;
-      --mint: #52fcc4;
-      --cyan: #48eeff;
-      --text: #f3f7fb;
-      --muted: #9eb5c8;
-    }
+    :root { color-scheme: dark; --ink: #0b1517; --panel: #111e21; --text: #fff8ee; --muted: #d6d7ce; --accent: #ecc48b; --line: #ffffff2d; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", sans-serif;
-      background: radial-gradient(circle at 20% 0%, #0a2a38 0%, var(--bg) 52%);
-      color: var(--text);
-      margin: 0;
-      line-height: 1.55;
+    body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.55 system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(72rem, 92%); margin-inline: auto; }
+    nav .wrap { display: flex; min-height: 4.25rem; align-items: center; justify-content: space-between; gap: 1rem; }
+    nav a, .button { text-decoration: none; }
+    .brand { font-weight: 700; }
+    .jump { color: var(--muted); font-size: .9rem; }
+    .hero { min-height: clamp(34rem, 75vh, 54rem); display: grid; align-items: end; border-block: 1px solid var(--line); background:
+      linear-gradient(90deg, #0b1517e8 0%, #0b15176b 62%, #0b151716),
+      linear-gradient(0deg, var(--ink), transparent 54%),
+      url("assets/premium-hero.webp") center 46%/cover; }
+    .hero .wrap { padding: 6rem 0 clamp(3rem, 8vw, 7rem); }
+    .product { margin: 0 0 1rem; font-size: .9rem; color: var(--accent); }
+    h1, h2, h3, p { margin-block-start: 0; }
+    h1 { margin-block-end: 1.2rem; max-width: 12ch; font: 500 clamp(3.1rem, 8vw, 7.5rem)/.94 Georgia, serif; letter-spacing: -.06em; }
+    h2 { margin-block-end: 1.2rem; font: 500 clamp(2.05rem, 4vw, 3.8rem)/1.08 Georgia, serif; letter-spacing: -.04em; }
+    h3 { margin-block-end: .4rem; font-size: 1.14rem; }
+    .lead { font-size: clamp(1.08rem, 1.8vw, 1.28rem); max-width: 37rem; color: var(--muted); }
+    .status { margin: 1.45rem 0 .8rem; color: var(--text); font-size: .95rem; }
+    .button { display: inline-flex; padding: .7rem 1.02rem; border: 1px solid var(--accent); border-radius: .35rem; color: var(--ink); background: var(--accent); font-weight: 680; }
+    section { padding-block: clamp(3rem, 7vw, 6rem); }
+    .film { display: block; width: 100%; max-height: 40rem; background: #08090a; border: 1px solid var(--line); border-radius: .55rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; margin-block-start: 1rem; }
+    .screen { margin: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: .45rem; }
+    .screen img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    figcaption { padding: .95rem; color: var(--muted); }
+    figcaption strong { display: block; margin-block-end: .25rem; color: var(--text); }
+    .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; border-block-start: 1px solid var(--line); }
+    .details p, .related p, footer p { color: var(--muted); }
+    .related { border-block: 1px solid var(--line); background: linear-gradient(135deg, var(--panel), var(--ink)); }
+    .related a { color: #c5d4a5; }
+    footer { padding-block: 2rem; font-size: .9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .65rem 1.25rem; }
+    footer p { margin: 0; }
+    @media (max-width: 720px) {
+      .hero { background-position: center, center, 70% center; }
+      .gallery, .details { grid-template-columns: 1fr; }
     }
-    .nav {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(18px);
-      background: rgba(4, 11, 18, 0.80);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
-    }
-    .nav-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .brand { font-weight: 900; font-size: 16px; letter-spacing: 0.04em; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--mint)); box-shadow: 0 0 12px var(--gold); }
-    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; font-weight: 700; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: #fff; }
-    .hero {
-      position: relative;
-      padding: 58px 24px 66px;
-      background:
-        linear-gradient(180deg, rgba(4,11,18,0.44) 0%, rgba(4,11,18,0.68) 54%, rgba(4,11,18,0.98) 100%),
-        url("assets/hero_monterey_pov.jpg") center 25%/cover no-repeat;
-      border-bottom: 1px solid var(--border);
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, 340px); gap: 44px; align-items: center; }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .cta-row { justify-content: center; } .lead { margin-left: auto; margin-right: auto; } }
-    .eyebrow {
-      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px; font-weight: 800; letter-spacing: 0.12em;
-      color: var(--gold); background: rgba(4,11,18,0.80);
-      border: 1px solid rgba(255,220,72,0.50);
-      padding: 7px 14px; border-radius: 999px; margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(2.5rem, 5.8vw, 4.5rem); font-weight: 900;
-      letter-spacing: -0.025em; line-height: 1.03; margin: 0 0 14px;
-      text-shadow: 0 12px 34px rgba(0,0,0,0.72);
-    }
-    .lead { max-width: 650px; font-size: clamp(1.02rem, 2vw, 1.22rem); color: #dcebf7; margin: 0 0 28px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, #ffeb6e, #f7b529);
-      color: #071018; font-weight: 900; font-size: 16px;
-      padding: 15px 28px; border-radius: 999px; text-decoration: none;
-      box-shadow: 0 12px 34px rgba(255,220,72,0.34);
-    }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.10); backdrop-filter: blur(12px);
-      color: #fff; font-weight: 800; font-size: 15px;
-      padding: 14px 24px; border-radius: 999px; text-decoration: none;
-      border: 1px solid rgba(82,252,196,0.55);
-    }
-    .phone-frame {
-      position: relative; margin: 0 auto; width: 100%; max-width: 320px;
-      border-radius: 34px; padding: 10px;
-      background: linear-gradient(155deg, rgba(255,220,72,0.58), rgba(82,252,196,0.45));
-      box-shadow: 0 32px 84px rgba(0,0,0,0.76);
-    }
-    .phone-frame video { width: 100%; display: block; border-radius: 26px; background: #000; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 36px; }
-    .stat { background: rgba(4,11,18,0.78); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; backdrop-filter: blur(10px); }
-    .stat strong { display: block; font-size: 26px; font-weight: 900; color: var(--mint); }
-    .stat span { font-size: 13.5px; color: var(--muted); }
-    section { padding: 70px 24px; }
-    h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 900; margin: 0 0 10px; }
-    .sub { color: var(--muted); max-width: 740px; margin: 0 0 32px; font-size: 16px; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
-    .shot-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; transition: transform 0.2s; }
-    .shot-card:hover { transform: translateY(-4px); border-color: rgba(255,220,72,0.5); }
-    .shot-card img { width: 100%; display: block; aspect-ratio: 16/10; object-fit: cover; }
-    .shot-card .cap { padding: 18px 20px; }
-    .shot-card h3 { margin: 0 0 6px; font-size: 18px; color: #fff; }
-    .shot-card p { margin: 0; font-size: 14px; color: var(--muted); }
-    .compare-box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px; }
-    .compare-box img { width: 100%; border-radius: 16px; display: block; }
-    .ghost-box {
-      background: linear-gradient(135deg, rgba(72,238,255,0.14), rgba(82,252,196,0.08));
-      border: 1px solid rgba(82,252,196,0.42); border-radius: 24px; padding: 30px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
-    }
-    .code-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .code-pill {
-      font-family: ui-monospace, monospace; font-size: 19px; font-weight: 900;
-      color: var(--gold); background: rgba(4,11,18,0.88);
-      padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(255,220,72,0.5);
-    }
-    .btn-copy {
-      background: linear-gradient(135deg, var(--mint), var(--cyan)); color: #041017;
-      font-weight: 900; font-size: 14px; padding: 13px 20px; border-radius: 14px; border: none; cursor: pointer;
-    }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-    .feat { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
-    .feat .tag { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; margin-bottom: 8px; }
-    .feat h3 { margin: 0 0 8px; font-size: 19px; }
-    .feat p { margin: 0; font-size: 14.5px; color: var(--muted); }
-    .cross-banner {
-      background: linear-gradient(135deg, rgba(255,207,77,0.14), rgba(62,242,255,0.10));
-      border: 1px solid rgba(255,207,77,0.45); border-radius: 26px; padding: 32px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px;
-    }
-    footer { border-top: 1px solid var(--border); padding: 38px 24px; text-align: center; color: var(--muted); font-size: 13.5px; }
-    footer a { color: var(--cyan); text-decoration: none; margin: 0 10px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="/pacificlinks/"><span class="brand-dot"></span>PACIFIC LINKS GOLF</a>
-      <div class="nav-links">
-        <a href="#live-gameplay">Ultra Gallery</a>
-        <a href="#compare">Before &amp; After</a>
-        <a href="#ghost">Ghost Challenge</a>
-        <a href="/hyzerline/">Hyzerline Disc Golf</a>
-      </div>
+  <nav aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="/pacificlinks/">Pacific Links Golf</a>
+      <a class="jump" href="#gameplay">Gameplay</a>
     </div>
   </nav>
-
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">100 WORLD COURSES · 900 UNIQUE HOLES · 495,000 LIVE GRASS BLADES</div>
-          <h1>Pacific Links Golf</h1>
-          <p class="lead">Console-grade coastal golf built around authentic 6-DOF aerodynamics, 495,000 wind-swept grass blades, volumetric coastal sunshafts, live Northern Lights, 2-Player Pass-and-Play Shootout, and Home Launch Monitor Sim support—100% playable offline.</p>
-          <div class="cta-row">
-            <a class="btn-primary" href="https://apps.apple.com/app/id6841866411">Download Free on App Store</a>
-            <a class="btn-secondary" href="#live-gameplay">Explore Ultra Courses</a>
-          </div>
-        </div>
-        <div class="phone-frame">
-          <video autoplay muted loop playsinline controls poster="assets/og_preview.jpg" src="demo.mp4"></video>
-        </div>
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <p class="product">Pacific Links Golf</p>
+        <h1>Read the wind.<br>Shape the shot.</h1>
+        <p class="lead">A golf game built around the shots you remember. Take on windswept coastal links, play under the Northern Lights, and hand the iPad to a friend for closest to the pin.</p>
+        <p class="status">Coming to iPhone and iPad as a $9.99 U.S. paid download.</p>
+        <a class="button" href="#gameplay">Watch gameplay</a>
       </div>
-
-      <div class="stats">
-        <div class="stat"><strong>495K Grass Blades</strong><span>Live bentgrass fairways, bunker silica glitter &amp; volumetric sunshafts</span></div>
-        <div class="stat"><strong>100 Courses</strong><span>900 mathematically unique holes across 10 Global Circuits (10 Free)</span></div>
-        <div class="stat"><strong>4 Shootout Modes</strong><span>Pass-and-Play Skins, CTP Blitz, G-O-L-F Horse &amp; Long Drive</span></div>
-        <div class="stat"><strong>Real Home Sim</strong><span>Open Connect v1 Wi-Fi for Garmin R10, Mevo+, Bushnell &amp; SkyTrak+</span></div>
-      </div>
-    </div>
-  </header>
-
-  <section id="live-gameplay">
-    <div class="wrap">
-      <h2>Real Live Gameplay Gallery — Ultra Visual Edition</h2>
-      <p class="sub">Unedited in-engine Retina captures featuring directional bentgrass fairway speculars, horizon-based ambient shadowing, volumetric sunshafts, living ocean swells, and animated Aurora Borealis.</p>
+    </header>
+    <section class="wrap" id="gameplay">
+      <h2 id="live-gameplay">See the game in play</h2>
+      <video class="film" controls playsinline preload="none" poster="assets/shot_01_monterey.jpg" aria-label="Pacific Links Golf gameplay">
+        <source src="demo.mp4" type="video/mp4">
+        <a href="demo.mp4">Open the gameplay video</a>
+      </video>
       <div class="gallery">
-        <div class="shot-card">
-          <img src="assets/shot_01_monterey.jpg" alt="Monterey Coast live 3D ball tracers and lighthouse" loading="lazy" />
-          <div class="cap"><h3>#1 Pacific Links Championship</h3><p>495,000 live grass blades, carved limestone tee monuments, live broadcast tracers, and crashing Monterey surf.</p></div>
-        </div>
-        <div class="shot-card">
-          <img src="assets/shot_02_lofoten.jpg" alt="Lofoten Arctic Midnight under live Northern Lights" loading="lazy" />
-          <div class="cap"><h3>#81 Lofoten Arctic Midnight</h3><p>Shape curved draws &amp; fades under animated emerald Aurora Borealis above the Norwegian fjord.</p></div>
-        </div>
-        <div class="shot-card">
-          <img src="assets/shot_03_azalea.jpg" alt="Azalea Cathedral National Stimpmeter 12+ putting green" loading="lazy" />
-          <div class="cap"><h3>#21 Azalea Cathedral National</h3><p>Stimpmeter 12+ putting greens, blooming azalea hedges, grandstands, and golden morning sunshafts.</p></div>
-        </div>
-        <div class="shot-card">
-          <img src="assets/shot_04_piton.jpg" alt="Piton Turquoise Lagoon island green" loading="lazy" />
-          <div class="cap"><h3>#41 Piton Turquoise Lagoon</h3><p>Carry turquoise Caribbean swells onto volcanic cliffside greens with live sea-breeze crosswinds.</p></div>
-        </div>
-        <div class="shot-card">
-          <img src="assets/shot_05_mesa.jpg" alt="Red Mesa Arch desert canyon golf course" loading="lazy" />
-          <div class="cap"><h3>#61 Red Mesa Arch Canyon</h3><p>Thread towering red-rock sandstone arches and dry desert washes with high-altitude carry physics.</p></div>
-        </div>
+        <figure class="screen">
+          <img src="assets/shot_01_monterey.jpg" alt="Pacific Links Championship course" loading="lazy" decoding="async">
+          <figcaption><strong>Pacific Links Championship</strong>Shape a shot along the cliffs with the ocean below.</figcaption>
+        </figure>
+        <figure class="screen">
+          <img src="assets/shot_02_lofoten.jpg" alt="Lofoten Arctic Midnight course" loading="lazy" decoding="async">
+          <figcaption><strong>Lofoten Arctic Midnight</strong>Play a fjord course under the Northern Lights.</figcaption>
+        </figure>
+        <figure class="screen">
+          <img src="assets/shot_05_mesa.jpg" alt="Red Mesa Arch Canyon course" loading="lazy" decoding="async">
+          <figcaption><strong>Red Mesa Arch Canyon</strong>Pick a line beneath the red-rock arch.</figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
-
-  <section id="compare" style="padding-top: 12px;">
-    <div class="wrap">
-      <h2>Next-Gen Visual Upgrade — Before vs. After</h2>
-      <p class="sub">Direct side-by-side in-engine frame capture comparing previous shading against our upcoming v3.0 Ultra coastal lighting, bentgrass density, and cinema post-processing.</p>
-      <div class="compare-box">
-        <img src="assets/before_after_ultra.jpg" alt="Pacific Links Golf Before vs After Ultra Visual Overhaul" loading="lazy" />
+    </section>
+    <section class="details wrap" aria-label="Game features">
+      <div>
+        <h3>Shape your shots</h3>
+        <p>Work a draw or fade around trouble, choose where a wedge lands, and read the break on the green.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="ghost" style="padding-top: 12px;">
-    <div class="wrap">
-      <div class="ghost-box">
-        <div>
-          <div class="eyebrow" style="margin-bottom: 10px;">VIRAL 100-COURSE GHOST CHALLENGE</div>
-          <h2 style="margin-bottom: 6px;">Beat a Friend's Live 3D Ball Tracer</h2>
-          <p style="margin: 0; color: #dbe8f3; max-width: 560px;">Every great shot generates a 1-tap Retina Shot Postcard and compact challenge code. Paste any code in-game to drop onto the exact same course and hole and race their live tracer!</p>
-        </div>
-        <div class="code-wrap">
-          <div class="code-pill">PLG1-MONTEREY-EAGLE</div>
-          <button class="btn-copy" onclick="copyCode('PLG1-MONTEREY-EAGLE', this)">Copy Code</button>
-        </div>
+      <div>
+        <h3>Settle it in a shootout</h3>
+        <p>Take turns on one device in local multiplayer, including Skins and closest to the pin.</p>
       </div>
-    </div>
-  </section>
-
-  <section style="padding-top: 12px;">
-    <div class="wrap">
-      <h2>Built For Every Kind of Golfer</h2>
-      <p class="sub">Zero pay-to-win physics on ranked leaderboards, 100% offline play on flights, private on-device AI Tour Caddie, and any in-app purchase removes all ads forever.</p>
-      <div class="features">
-        <div class="feat"><div class="tag">SHOTMAKING</div><h3>Style-Chain Combos</h3><p>Chain Pure Flush drives, Curve Architect draws, Zip-Back spin, and Pin Darts up to 5.0× multipliers and ON FIRE streaks.</p></div>
-        <div class="feat"><div class="tag">PASS &amp; PLAY</div><h3>High-Stakes 2P Shootout</h3><p>Press 2×, Counter-Press 4×, Call-Your-Shot bets, and 180° Tabletop Flip for unforgettable couch &amp; clubhouse rivalries.</p></div>
-        <div class="feat"><div class="tag">MULTIPLAYER</div><h3>Online &amp; Nearby Wi-Fi / BT</h3><p>Play 2–4P Game Center matches, async turn-based club tournaments, or zero-internet nearby LAN matches with live rival tracers.</p></div>
-        <div class="feat"><div class="tag">HOME SIMULATOR</div><h3>Open Connect v1 TCP Port 921</h3><p>Point your Garmin R10, FlightScope Mevo+, Bushnell Launch Pro, SkyTrak+, Rapsodo MLM2PRO, or Square Golf right to your iPad.</p></div>
+      <div id="ghost">
+        <h3>Send a ghost challenge</h3>
+        <p>Share a Shot Postcard with a challenge code for the same course and hole.</p>
       </div>
-    </div>
-  </section>
-
-  <section style="padding-top: 12px;">
-    <div class="wrap">
-      <div class="cross-banner">
-        <div>
-          <div class="eyebrow" style="margin-bottom:10px;">NEW FROM SPACEPLANT SPORTS</div>
-          <h2 style="margin:0 0 6px;font-size:clamp(1.5rem,3vw,2.1rem);">Try Disc Golf Around Spinning Black Holes</h2>
-          <p style="margin:0;color:#dbe8f3;max-width:600px;">Meet our sister game <strong>Hyzerline: Pro Disc Golf</strong> — 120 courses (1,080 holes) blending real 4-number disc flight with computational black-hole slingshots, binary gravitational waves, and wild putt-putt arcade worlds.</p>
-        </div>
-        <a class="btn-primary" href="/hyzerline/">Explore Hyzerline: Pro Disc Golf &rarr;</a>
+    </section>
+    <section class="related">
+      <div class="wrap">
+        <h2>Hyzerline: Pro Disc Golf</h2>
+        <p>Shape a different kind of flight through redwoods, neon windmills, and a black-hole gravity well.</p>
+        <a href="/hyzerline/">Explore Hyzerline: Pro Disc Golf</a>
       </div>
-    </div>
-  </section>
-
+    </section>
+  </main>
   <footer>
     <div class="wrap">
-      <p>© 2026 SpacePlant Corporation · Pacific Links Golf · All Rights Reserved</p>
-      <p>
-        <a href="https://apps.apple.com/app/id6841866411">App Store</a>
-        <a href="/hyzerline/">Hyzerline: Pro Disc Golf</a>
-        <a href="https://sites.google.com/view/spaceplantcorporationapps/home">Privacy Policy &amp; Support</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
-        <a href="/app-ads.txt">app-ads.txt</a>
-      </p>
+      <p>© 2026 SpacePlant Corporation</p>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://sites.google.com/view/spaceplantcorporationapps/home">Support</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
     </div>
   </footer>
-
-  <script>
-    function copyCode(code, btn) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(() => {
-          const orig = btn.textContent;
-          btn.textContent = "Copied!";
-          setTimeout(() => { btn.textContent = orig; }, 1600);
-        });
-      }
-    }
-  </script>
 </body>
 </html>
