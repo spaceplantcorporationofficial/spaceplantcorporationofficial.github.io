@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music Sound Studio 39.0 — Free Online Rap Syllable, Pocket, Rhyme &amp; Split-Sheet Studio + On-Device iOS DAW</title>
-  <meta name="description" content="Free instant rap bar syllable counter, BPM pocket analyzer, rhyme finder, tap-BPM calculator, and official Split Sheet / Spotify .LRC exporter — powered by Music Sound Studio (5.0★ iPhone & iPad offline studio with 48 kits, key-locked Auto-Tune, 4-Stem Splitter & 24-bit WAV mastering)." />
+  <title>Music Sound Studio — Free Online Rap Syllable, Pocket, Rhyme &amp; Split-Sheet Studio + On-Device iOS DAW</title>
+  <meta name="description" content="Free instant rap bar syllable counter, BPM pocket analyzer, rhyme finder, tap-BPM calculator, and official Split Sheet / Spotify .LRC exporter — powered by Music Sound Studio (iPhone &amp; iPad offline studio with 48 kits, key-locked Auto-Tune, 4-Stem Splitter & 24-bit WAV mastering)." />
   <meta name="apple-itunes-app" content="app-id=6739277754" />
-  <meta property="og:title" content="Music Sound Studio 39.0 — Free Bar Pocket, Rhyme &amp; Split-Sheet Studio (iPhone &amp; iPad)" />
-  <meta property="og:description" content="Test your bars, count syllables against BPM, find rhymes, and generate Spotify .LRC & Split Sheets free in your browser — then record with Pro Vocal Booth, 48 Kits & Key-Locked Auto-Tune offline on iPhone & iPad ($2.99 lifetime unlock)." />
+  <meta property="og:title" content="Music Sound Studio — Free Bar Pocket, Rhyme &amp; Split-Sheet Studio (iPhone &amp; iPad)" />
+  <meta property="og:description" content="Test your bars, count syllables against BPM, find rhymes, and generate Spotify .LRC & Split Sheets free in your browser — then record with Pro Vocal Booth, 48 Kits & Key-Locked Auto-Tune offline on iPhone & iPad. Compare free tools, clean exports and Creator Pro." />
   <meta property="og:image" content="https://spaceplant-site.pages.dev/music-sound-studio/assets/hero-og.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,7 +20,6 @@
     "name": "Music Sound Studio",
     "operatingSystem": "iOS, iPadOS",
     "applicationCategory": "MusicApplication",
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "ratingCount": "3" },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "url": "https://apps.apple.com/app/id6739277754",
     "description": "100% on-device music creation studio for iPhone, iPad mini landscape, and iPhone Duo: Pro Vocal Booth with 5 comping lanes, live headphone monitor, key-locked Auto-Tune, 48 studio kits, 4-stem beat splitter, 24-bit True-Peak WAV mastering, synced .LRC, and License/Split Sheet PDFs."
@@ -132,6 +131,48 @@
     .feat-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
     .feat-card p { font-size: 13.5px; color: var(--muted); }
     footer { border-top: 1px solid var(--border); padding: 28px 0 48px; text-align: center; font-size: 13px; color: var(--muted); }
+
+    .finish {--tone:var(--cyan);margin:0 auto 48px;padding:clamp(18px,3.5vw,36px);border:1px solid var(--border);border-radius:22px;background:linear-gradient(118deg,#161d32,#10131e);scroll-margin-top:92px}
+    .finish.clip {--tone:var(--emerald);background:linear-gradient(118deg,#112924,#0f151c)}
+    .finish h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.035em;line-height:1.16;text-align:left;margin:0 0 18px}
+    .finish .choices{display:flex;gap:9px;flex-wrap:wrap}
+    .finish button,.finish a {font:inherit;font-size:14px;font-weight:740;min-height:44px;border:1px solid var(--border);background:#0b0f19;color:var(--text);padding:10px 16px;border-radius:13px;cursor:pointer;text-align:left}
+    .finish button[aria-pressed=true]{border-color:var(--tone);color:var(--tone)}
+    .finish :is(button,a):focus-visible{outline:3px solid white;outline-offset:3px}
+    .finish article {margin-top:20px;padding-top:18px;border-top:1px solid var(--border);text-align:left}
+    .finish article h3{font-size:20px;font-weight:750;letter-spacing:-.02em;color:#fff;margin:0}
+    .finish article p {color:#ced8e4;text-align:left;font-size:15px;max-width:72ch;line-height:1.55;margin:6px 0 16px}
+    .finish article a{display:inline-flex;align-items:center;background:var(--tone);color:#08141d;line-height:1.4;gap:10px}
+    .finish small{display:block;font-size:13px;margin-top:12px;color:#b9c7d9;max-width:78ch;line-height:1.6}
+    .finish-note {font-size:14px;line-height:1.5;color:#bdccdd}
+    .finish-note a,.after-export a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+    .after-export{margin:14px 0 0;font-size:14px;line-height:1.5;text-align:left}
+    .finish [hidden],.after-export[hidden]{display:none!important}
+    .hero>*,.hero-grid>*,.wb-grid>*,.bar-row>*,.brand,.nav-inner>*,.studio-card {min-width:0}
+    .bar-row,.clip-tab,.kit-link-out{overflow-wrap:anywhere}
+    .kit-box>*,.playground-body>*,.controls,.controls>*,.clip-tabs>*,.kit-box input,.kit-box select{min-width:0}
+    .controls{width:100%}
+    @media(max-width:1199px){
+      .nav-inner .nav-links{display:none}
+      .hero-grid{grid-template-columns:minmax(0,1fr)}
+      .hero-grid>.studio-card{max-width:760px;width:100%;margin-inline:auto}
+    }
+    @media(max-width:960px){.kit-box{grid-template-columns:minmax(0,1fr)!important}}
+    @media(max-width:640px){
+      .kit-box{padding:16px;gap:16px}
+      #srt-lab .kit-box>div>div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+      .finish .choices{display:grid;gap:7px}
+      .finish button,.finish article a {width:100%;justify-content:center;text-align:center}
+      .workbench{padding:15px}
+      .wrap,.container{padding-inline:15px}
+      .wrap nav {gap:8px}
+      .wrap nav .cta-grad,.nav-inner a.btn {font-size:12px;padding:9px 12px;text-align:center;line-height:1.3}
+      .brand-badge{display:none}
+      .brand{font-size:14px;line-height:1.25}
+      .nav-inner .brand{flex-shrink:0}
+      .wrap .nav-links,.nav-inner .nav-links{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -143,7 +184,7 @@
     </a>
     <div class="nav-links">
       <a href="#studio-tool">Free Lyric &amp; Pocket Lab</a>
-      <a href="#features">39.0 Cockpit HUD</a>
+      <a href="#features">Studio features</a>
       <a href="/">All SpacePlant Apps</a>
       <a href="/ascpilot/">ASC Pilot</a>
     </div>
@@ -152,14 +193,14 @@
 
   <section class="hero">
     <div>
-      <div class="eyebrow">★ 5.0 Rated · 100% On-Device Apple Silicon · Zero Cloud Subscriptions</div>
-      <h1>Your Complete Pocket <span class="grad-text">Vocal Booth, Beat Console &amp; Release Studio.</span></h1>
-      <p>Write bars with live pocket scoring, record 5-lane vocals with Key-Locked Auto-Tune &amp; Bleed Guard, drop live drums across 48 studio kits, split any MP3 into 4 stems, and export 24-bit WAV masters + Split Sheet PDFs — all offline on iPhone, iPad mini Landscape, and iPhone Duo.</p>
+      <div class="eyebrow">Music Sound Studio · iPhone &amp; iPad</div>
+      <h1>Turn a voice memo into <span class="grad-text">your next song.</span></h1>
+      <p>Try a beat beneath your own voice. Cut the drums before your favorite line, bring them back for the chorus and hear the difference. Start free on iPhone or iPad.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
         <a class="cta-grad" style="padding:14px 24px;font-size:15px" href="https://apps.apple.com/app/id6739277754?ct=mss_web_hero&amp;mt=8" target="_blank">Get Music Sound Studio Free ↗</a>
         <a class="btn-ghost" href="#studio-tool">Use Free Browser Pocket &amp; Split-Sheet Tool ↓</a>
       </div>
-      <div style="font-size:13px;color:var(--muted)">Free core forever · <strong>$2.99</strong> one-time Unlock Everything · Optional Creator / Pro packs · Works in Airplane Mode</div>
+      <div class="finish-note">Free to create. Need a clean demo or a full release kit? <a href="#finish">Compare export options</a></div>
     </div>
     <div class="video-card">
       <video src="/assets/video/mss39_preview.mp4" controls muted playsinline preload="metadata" poster="/music-sound-studio/assets/hero-og.png"></video>
@@ -205,9 +246,9 @@ Mastered ready overnight</textarea>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="cta-grad" style="border-radius:12px" onclick="downloadLRC()">⬇ Download Spotify .LRC</button>
-            <button class="btn-ghost" onclick="downloadSplitSheet()">📄 Download Official Split Sheet</button>
+            <button class="btn-ghost" onclick="downloadSplitSheet()">📄 Download split worksheet</button>
           </div>
-        </div>
+<div class="after-export" role="status" hidden id="afterExport">Ready to record those lines? <a data-goal="1" href="#finish">Compare free and paid options</a></div>        </div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px">
@@ -225,9 +266,24 @@ Mastered ready overnight</textarea>
     </div>
   </section>
 
+<section id="finish" class="finish song" aria-labelledby="finishTitle"><h2 id="finishTitle">What do you want to finish?</h2><div class="choices" role="group" aria-label="Choose a goal"><button type="button" aria-pressed="true" aria-controls="goal-0">Record a hook</button><button type="button" aria-pressed="false" aria-controls="goal-1">Export a clean demo</button><button type="button" aria-pressed="false" aria-controls="goal-2">Build a release kit</button></div><div aria-live="polite" aria-atomic="true"><article id="goal-0"><h3>Start with your own voice · Free</h3><p>Record the strongest line twice. Try one take over piano and the other over drums. Listen for the version where the words come through clearly. Keep creating without a subscription.</p><a rel="noopener noreferrer" href="https://apps.apple.com/app/id6739277754">Get Music Sound Studio <span aria-hidden="true">↗</span></a></article><article id="goal-1"><h3>Five clean exports · $0.99</h3><p>If you only need a few clean files, look for 5 Clean Export Credits in the app. If you own a studio unlock, restore it first. You may already have clean exports.</p><a rel="noopener noreferrer" href="https://apps.apple.com/app/id6739277754">See Music Sound Studio on Apple <span aria-hidden="true">↗</span></a></article><article id="goal-2"><h3>Creator Pro · $14.99 monthly or $119.99 yearly</h3><p>Use the beat arranger to build a verse and chorus, then export your finished track and release files together. The full Release Studio kit requires Creator Pro. The original $2.99 Unlock Everything grants Creator access, which does not include the Pro kit.</p><a rel="noopener noreferrer" href="https://apps.apple.com/app/id6739277754">Explore Creator Pro in the app <span aria-hidden="true">↗</span></a></article></div><small>US prices. Subscriptions renew automatically unless canceled. Apple shows local pricing and terms before you buy. The lyric tool stays free.</small></section>
+<script>
+(() => {
+ const root = document.getElementById("finish");
+ const buttons = [...root.querySelectorAll("button")];
+ const panels = [...root.querySelectorAll("article")];
+ function choose(i) {
+   buttons.forEach((b,j) => b.setAttribute("aria-pressed",String(j===i)));
+   panels.forEach((p,j) => p.hidden = j!==i);
+ }
+ buttons.forEach((b,i) => b.addEventListener("click",()=>choose(i)));
+ document.querySelectorAll("[data-goal]").forEach(link=>link.addEventListener("click",()=>choose(Number(link.dataset.goal))));
+ choose(0);
+})();
+</script>
   <!-- 6 PILLARS + 39.0 COCKPIT HUD -->
   <section id="features">
-    <h2 style="font-size:28px;font-weight:900;letter-spacing:-0.025em;margin-bottom:16px">Why Creators Switch to Music Sound Studio 39.0</h2>
+    <h2 style="font-size:28px;font-weight:900;letter-spacing:-0.025em;margin-bottom:16px">Why Creators Switch to Music Sound Studio</h2>
     <div class="feat-grid">
       <div class="feat-card">
         <h3>🎛 Zero-Popup Adaptive Cockpit HUD</h3>
@@ -257,7 +313,7 @@ Mastered ready overnight</textarea>
 
     <div style="text-align:center;padding:28px;border-radius:22px;background:linear-gradient(135deg,rgba(119,7,239,0.22),rgba(41,245,254,0.12));border:1px solid rgba(41,245,254,0.38);margin-bottom:44px">
       <h2 style="font-size:28px;font-weight:900;margin-bottom:8px">Record Your Next Single Offline Tonight.</h2>
-      <p style="color:#dce4f2;max-width:620px;margin:0 auto 18px">Free to download and create unlimited songs, battles, and takes. Unlock all 48 kits, BPM control, and watermark-free exports forever for <strong>$2.99</strong>.</p>
+      <p style="color:#dce4f2;max-width:620px;margin:0 auto 18px">Record and arrange for free. <a href="#finish" style="text-decoration:underline">Check which exports you need</a> before choosing a plan.</p>
       <a class="cta-grad" style="padding:14px 28px;font-size:15.5px" href="https://apps.apple.com/app/id6739277754?ct=mss_web_footer&amp;mt=8" target="_blank">Download Music Sound Studio on App Store ↗</a>
     </div>
   </section>
@@ -376,6 +432,8 @@ function downloadFile(name, content, mime) {
   a.href = URL.createObjectURL(new Blob([content], { type: mime }));
   a.download = name;
   a.click();
+  document.getElementById("afterExport").hidden = false;
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 
 function downloadLRC() {
@@ -402,7 +460,8 @@ function downloadSplitSheet() {
   const split = document.getElementById("splitPct").value || "50 / 50";
   const bpm = document.getElementById("bpmInput").value || "92";
   const date = new Date().toISOString().slice(0, 10);
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Split Sheet — ${title}</title><style>body{font-family:-apple-system,sans-serif;max-width:740px;margin:40px auto;color:#111;line-height:1.6}table{width:100%;border-collapse:collapse;margin:20px 0}th,td{border:1px solid #ccc;padding:10px;text-align:left}</style></head><body><h1>Official Song Split Sheet</h1><p><strong>Track:</strong> ${title} · <strong>Tempo:</strong> ${bpm} BPM · <strong>Date:</strong> ${date}</p><table><tr><th>Contributor</th><th>Role</th><th>Master &amp; Publishing Split</th><th>Signature</th></tr><tr><td>${artist}</td><td>Primary Artist / Writer</td><td>${split.split("/")[0]?.trim() || "50"}%</td><td>______________________</td></tr><tr><td>${collab}</td><td>Producer / Collaborator</td><td>${split.split("/")[1]?.trim() || "50"}%</td><td>______________________</td></tr></table><p style="font-size:12px;color:#555">Generated free with Music Sound Studio (https://apps.apple.com/app/id6739277754). Export 24-bit WAV masters, stems &amp; PDF release certificates directly on iPhone &amp; iPad.</p></body></html>`;
+  const safe = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Split Sheet — ${safe(title)}</title><style>body{font-family:-apple-system,sans-serif;max-width:740px;margin:40px auto;color:#111;line-height:1.6}table{width:100%;border-collapse:collapse;margin:20px 0}th,td{border:1px solid #ccc;padding:10px;text-align:left}</style></head><body><h1>Song split worksheet</h1><p><strong>Track:</strong> ${safe(title)} · <strong>Tempo:</strong> ${safe(bpm)} BPM · <strong>Date:</strong> ${safe(date)}</p><table><tr><th>Contributor</th><th>Role</th><th>Master &amp; Publishing Split</th><th>Signature</th></tr><tr><td>${safe(artist)}</td><td>Primary Artist / Writer</td><td>${safe(split.split("/")[0]?.trim() || "50")}%</td><td>______________________</td></tr><tr><td>${safe(collab)}</td><td>Producer / Collaborator</td><td>${safe(split.split("/")[1]?.trim() || "50")}%</td><td>______________________</td></tr></table><p style="font-size:12px;color:#555">Generated free with Music Sound Studio (https://apps.apple.com/app/id6739277754). Export 24-bit WAV masters, stems &amp; PDF release certificates directly on iPhone &amp; iPad.</p></body></html>`;
   downloadFile(`${title.toLowerCase().replace(/[^a-z0-9]+/g,"-")}-split-sheet.html`, html, "text/html");
 }
 
