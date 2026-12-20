@@ -1,0 +1,980 @@
+{
+  "engine": "gemini-nano-banana-3",
+  "affiliate_tag": "jacobgarbar0c-20",
+  "combinatorial_formula": "8 stages x 5 displays x 5 audio x 4 surfaces x 4 lighting x 3 tiers",
+  "total_unique_rigs": 9600,
+  "source_nb3_sheets": 5,
+  "extracted_stages": 8,
+  "extracted_rgba_layers": 14,
+  "stages": [
+    {
+      "id": "gaming_dark",
+      "sheet": "stages_dark",
+      "quad": 0,
+      "vertical": "gaming",
+      "name": "Esports OLED Dark Cave",
+      "desk_finish": "Matte Obsidian Standing Desk",
+      "min_desk_in": 48,
+      "recommended_desk_in": 60,
+      "accent": "#22C55E",
+      "cross_sell_app": {
+        "name": "Loadout: Gaming Setup AI",
+        "apple_id": "6824308350",
+        "tagline": "Private on-device setup memory & upgrade planner"
+      },
+      "base_gear": [
+        "flexispot_e7",
+        "hm_embody_alt",
+        "underdesk_tray"
+      ],
+      "prompt": "Front-facing eye-level 35mm architectural studio photograph of an empty matte obsidian black standing desk surface in the lower third against dark charcoal vertical wood acoustic slats with subtle emerald-cyan rear desk rim glow.",
+      "asset_webp": "assets/nb3/stages/gaming_dark.webp",
+      "asset_jpg": "assets/nb3/stages/gaming_dark.jpg"
+    },
+    {
+      "id": "streamer_neon",
+      "sheet": "stages_dark",
+      "quad": 1,
+      "vertical": "streaming",
+      "name": "Broadcast Command Studio",
+      "desk_finish": "Deep Walnut Broadcast Desk",
+      "min_desk_in": 55,
+      "recommended_desk_in": 66,
+      "accent": "#38BDF8",
+      "cross_sell_app": {
+        "name": "ClipControl: AI Stream Clipper",
+        "apple_id": "6761507577",
+        "tagline": "Turn long streams into 9:16 highlights privately on device"
+      },
+      "base_gear": [
+        "flexispot_e7",
+        "hm_embody_alt",
+        "underdesk_tray"
+      ],
+      "prompt": "Front-facing eye-level 35mm architectural studio photograph of an empty deep walnut desk surface in the lower third against dark geometric acoustic hex panels with warm tungsten and magenta-teal edge lighting.",
+      "asset_webp": "assets/nb3/stages/streamer_neon.webp",
+      "asset_jpg": "assets/nb3/stages/streamer_neon.jpg"
+    },
+    {
+      "id": "wfh_walnut",
+      "sheet": "stages_dark",
+      "quad": 2,
+      "vertical": "wfh",
+      "name": "Executive Walnut WFH Office",
+      "desk_finish": "American Walnut Architect Desk",
+      "min_desk_in": 48,
+      "recommended_desk_in": 60,
+      "accent": "#F59E0B",
+      "cross_sell_app": {
+        "name": "RoomCraft: 3D Space Planner",
+        "apple_id": "6839824778",
+        "tagline": "Verify room clearances, daylight & 3D furniture layouts"
+      },
+      "base_gear": [
+        "flexispot_e7",
+        "hm_embody_alt",
+        "underdesk_tray"
+      ],
+      "prompt": "Front-facing eye-level 35mm architectural studio photograph of an empty rich American walnut desk surface in the lower third against warm Venetian plaster wall with natural indirect side daylight.",
+      "asset_webp": "assets/nb3/stages/wfh_walnut.webp",
+      "asset_jpg": "assets/nb3/stages/wfh_walnut.jpg"
+    },
+    {
+      "id": "studio_maker",
+      "sheet": "stages_dark",
+      "quad": 3,
+      "vertical": "studio_maker",
+      "name": "Producer & 3D Maker Workbench",
+      "desk_finish": "Birch & Anodized Aluminum Lab Bench",
+      "min_desk_in": 55,
+      "recommended_desk_in": 72,
+      "accent": "#A855F7",
+      "cross_sell_app": {
+        "name": "FilamentBid & Music Sound Studio",
+        "apple_id": "6832800655",
+        "tagline": "Instant 3D print quotes & multi-track studio production"
+      },
+      "base_gear": [
+        "flexispot_e7",
+        "underdesk_tray"
+      ],
+      "prompt": "Front-facing eye-level 35mm architectural studio photograph of an empty dark brushed birch and black anodized workbench in the lower third against perforated pegboard and warm wood acoustic diffuser panels.",
+      "asset_webp": "assets/nb3/stages/studio_maker.webp",
+      "asset_jpg": "assets/nb3/stages/studio_maker.jpg"
+    },
+    {
+      "id": "gaming_cozy",
+      "sheet": "stages_light",
+      "quad": 0,
+      "vertical": "gaming",
+      "name": "Cozy Daylight Matcha Nook",
+      "desk_finish": "Warm White-Oak Desk",
+      "min_desk_in": 44,
+      "recommended_desk_in": 55,
+      "accent": "#34D399",
+      "cross_sell_app": {
+        "name": "Loadout: Gaming Setup AI",
+        "apple_id": "6824308350",
+        "tagline": "Cozy console & PC desk upgrade checklists"
+      },
+      "base_gear": [
+        "hm_embody_alt",
+        "underdesk_tray"
+      ],
+      "prompt": "Front-facing eye-level 35mm architectural studio photograph of an empty warm light-oak desk surface in the lower third against soft sage-green matte wall with golden morning sunlight.",
+      "asset_webp": "assets/nb3/stages/gaming_cozy.webp",
+      "asset_jpg": "assets/nb3/stages/gaming_cozy.jpg"
+    },
+    {
+      "id": "streamer_clean",
+      "sheet": "stages_light",
+      "quad": 1,
+      "vertical": "streaming",
+      "name": "Minimalist Slate Creator Suite",
+      "desk_finish": "Matte Architectural Slate Desk",
+      "min_desk_in": 48,
+      "recommended_desk_in": 60,
+      "accent": "#60A5FA",
+      "cross_sell_app": {
+        "name": "ClipControl: AI Stream Clipper",
+        "apple_id": "6761507577",
+        "tagline": "Cut & caption creator reels with zero cloud wait"
+      },
+      "base_gear": [
+        "flexispot_e7",
+        "underdesk_tray"
+      ],
+      "prompt": "Front-facing eye-level 35mm architectural studio photograph of an empty matte dark-slate desk surface in the lower third against smooth micro-cement wall with warm LED cove lighting.",
+      "asset_webp": "assets/nb3/stages/streamer_clean.webp",
+      "asset_jpg": "assets/nb3/stages/streamer_clean.jpg"
+    },
+    {
+      "id": "wfh_nordic",
+      "sheet": "stages_light",
+      "quad": 2,
+      "vertical": "wfh",
+      "name": "Nordic Daylight Standing Studio",
+      "desk_finish": "Pale Ash Ergonomic Standing Desk",
+      "min_desk_in": 48,
+      "recommended_desk_in": 60,
+      "accent": "#10B981",
+      "cross_sell_app": {
+        "name": "MindStruct: AI Notes",
+        "apple_id": "6761636919",
+        "tagline": "Local-first Markdown vault & on-device knowledge workspace"
+      },
+      "base_gear": [
+        "flexispot_e7",
+        "hm_embody_alt",
+        "underdesk_tray"
+      ],
+      "prompt": "Front-facing eye-level 35mm architectural studio photograph of an empty pale ash wood desk surface in the lower third against fluted light oak panels in crisp studio daylight.",
+      "asset_webp": "assets/nb3/stages/wfh_nordic.webp",
+      "asset_jpg": "assets/nb3/stages/wfh_nordic.jpg"
+    },
+    {
+      "id": "sim_cockpit",
+      "sheet": "stages_light",
+      "quad": 3,
+      "vertical": "gaming",
+      "name": "Pro Telemetry & Sim Bay",
+      "desk_finish": "Carbon-Weave Cockpit Bay Surface",
+      "min_desk_in": 55,
+      "recommended_desk_in": 66,
+      "accent": "#F97316",
+      "cross_sell_app": {
+        "name": "AeroTunnel 3D: Wind Tunnel",
+        "apple_id": "6839915431",
+        "tagline": "Interactive CFD aerodynamics & downforce lab"
+      },
+      "base_gear": [
+        "ergotronlx",
+        "underdesk_tray"
+      ],
+      "prompt": "Front-facing eye-level 35mm architectural studio photograph of an empty carbon-fiber weave desk surface in the lower third against dark brushed aluminum pit-garage wall.",
+      "asset_webp": "assets/nb3/stages/sim_cockpit.webp",
+      "asset_jpg": "assets/nb3/stages/sim_cockpit.jpg"
+    }
+  ],
+  "displays": [
+    {
+      "id": "disp_27_240",
+      "sheet": "displays",
+      "quad": 0,
+      "name": "27\" High-Refresh IPS/OLED + Arm",
+      "layout": {
+        "cx": 0.5,
+        "bottom_y": 0.7,
+        "width_frac": 0.34
+      },
+      "hotspot": {
+        "x": 0.33,
+        "y": 0.24,
+        "w": 0.34,
+        "h": 0.44
+      },
+      "min_width_in": 42,
+      "eye_distance_in": "24\u201328 in",
+      "gear_by_tier": {
+        "value": [
+          "ex240",
+          "huanuo_dual"
+        ],
+        "balanced": [
+          "ex240",
+          "ergotronlx"
+        ],
+        "endgame": [
+          "lg27gr95qe",
+          "ergotronlx"
+        ]
+      },
+      "prompt": "Front-facing 27-inch frameless dark-bezel 240Hz gaming monitor on a black articulating desk clamp arm, isolated on pure transparent background."
+    },
+    {
+      "id": "disp_34_uw",
+      "sheet": "displays",
+      "quad": 1,
+      "name": "34\" Curved QD-OLED Ultrawide",
+      "layout": {
+        "cx": 0.5,
+        "bottom_y": 0.71,
+        "width_frac": 0.46
+      },
+      "hotspot": {
+        "x": 0.27,
+        "y": 0.25,
+        "w": 0.46,
+        "h": 0.44
+      },
+      "min_width_in": 48,
+      "eye_distance_in": "28\u201333 in",
+      "gear_by_tier": {
+        "value": [
+          "aw3423dwf",
+          "huanuo_dual"
+        ],
+        "balanced": [
+          "aw3423dwf",
+          "ergotronlx"
+        ],
+        "endgame": [
+          "aw3423dwf",
+          "ergotronlx"
+        ]
+      },
+      "prompt": "Front-facing 34-inch curved QD-OLED ultrawide monitor with thin black bezel and dark gunmetal stand, isolated on pure transparent background."
+    },
+    {
+      "id": "disp_dual_code",
+      "sheet": "displays",
+      "quad": 2,
+      "name": "Dual 27\" 4K + Vertical Chat/Code Wing",
+      "layout": {
+        "cx": 0.5,
+        "bottom_y": 0.71,
+        "width_frac": 0.47
+      },
+      "hotspot": {
+        "x": 0.26,
+        "y": 0.2,
+        "w": 0.48,
+        "h": 0.49
+      },
+      "min_width_in": 55,
+      "eye_distance_in": "26\u201332 in",
+      "gear_by_tier": {
+        "value": [
+          "ex240",
+          "huanuo_dual"
+        ],
+        "balanced": [
+          "dellu2723qe",
+          "huanuo_dual"
+        ],
+        "endgame": [
+          "dellu2723qe",
+          "lg27gr95qe",
+          "huanuo_dual"
+        ]
+      },
+      "prompt": "Front-facing dual monitor rig on black dual monitor arm: 27-inch landscape main screen beside a 24-inch vertical portrait screen, isolated on transparent background."
+    },
+    {
+      "id": "disp_42_oled",
+      "sheet": "displays",
+      "quad": 3,
+      "name": "42\" 4K 144Hz OLED Master Display",
+      "layout": {
+        "cx": 0.5,
+        "bottom_y": 0.7,
+        "width_frac": 0.48
+      },
+      "hotspot": {
+        "x": 0.26,
+        "y": 0.19,
+        "w": 0.48,
+        "h": 0.49
+      },
+      "min_width_in": 55,
+      "eye_distance_in": "32\u201338 in (30 in+ desk depth recommended)",
+      "gear_by_tier": {
+        "value": [
+          "lgc442"
+        ],
+        "balanced": [
+          "lgc442",
+          "ergotronlx"
+        ],
+        "endgame": [
+          "lgc442",
+          "caldigit_ts4"
+        ]
+      },
+      "prompt": "Front-facing 42-inch 4K OLED master display with razor-thin dark bezel and low-profile dark metal feet, isolated on transparent background."
+    },
+    {
+      "id": "disp_compact_single",
+      "sheet": "displays",
+      "quad": 0,
+      "scale_override": 0.86,
+      "name": "Compact 24\" Dorm & Console Saver",
+      "layout": {
+        "cx": 0.5,
+        "bottom_y": 0.7,
+        "width_frac": 0.29
+      },
+      "hotspot": {
+        "x": 0.35,
+        "y": 0.28,
+        "w": 0.3,
+        "h": 0.4
+      },
+      "min_width_in": 36,
+      "eye_distance_in": "22\u201326 in",
+      "gear_by_tier": {
+        "value": [
+          "ex240"
+        ],
+        "balanced": [
+          "ex240",
+          "huanuo_dual"
+        ],
+        "endgame": [
+          "dellu2723qe",
+          "ergotronlx"
+        ]
+      },
+      "prompt": "Compact 24-inch 165Hz IPS display on ergonomic clamp arm for small-space dorm or apartment desk."
+    }
+  ],
+  "audio": [
+    {
+      "id": "aud_xlr_boom",
+      "sheet": "audio_stream",
+      "quad": 0,
+      "name": "Low-Profile XLR Podcast Boom + Interface",
+      "layout": {
+        "cx": 0.21,
+        "bottom_y": 0.76,
+        "width_frac": 0.22
+      },
+      "hotspot": {
+        "x": 0.1,
+        "y": 0.48,
+        "w": 0.22,
+        "h": 0.28
+      },
+      "gear_by_tier": {
+        "value": [
+          "waveneo",
+          "wavearm_lp"
+        ],
+        "balanced": [
+          "waveneo",
+          "wavearm_lp",
+          "scarlett2i2"
+        ],
+        "endgame": [
+          "sm7db",
+          "wavearm_lp",
+          "scarlett2i2"
+        ]
+      },
+      "prompt": "Low-profile black broadcast boom arm holding a matte black dynamic XLR podcast microphone with compact black USB audio interface, isolated on transparent background."
+    },
+    {
+      "id": "aud_studio_mons",
+      "sheet": "audio_stream",
+      "quad": 1,
+      "name": "Nearfield Studio Reference Monitors",
+      "split_pair": true,
+      "layout_left": {
+        "cx": 0.18,
+        "bottom_y": 0.72,
+        "width_frac": 0.13
+      },
+      "layout_right": {
+        "cx": 0.82,
+        "bottom_y": 0.72,
+        "width_frac": 0.13
+      },
+      "hotspot": {
+        "x": 0.11,
+        "y": 0.44,
+        "w": 0.15,
+        "h": 0.28
+      },
+      "gear_by_tier": {
+        "value": [
+          "yamahahs5"
+        ],
+        "balanced": [
+          "yamahahs5",
+          "scarlett2i2"
+        ],
+        "endgame": [
+          "yamahahs5",
+          "scarlett2i2",
+          "sm7db"
+        ]
+      },
+      "prompt": "Pair of dark charcoal active nearfield studio reference speaker monitors on black isolation stands, isolated on transparent background."
+    },
+    {
+      "id": "aud_wireless_headset",
+      "sheet": "audio_stream",
+      "quad": 2,
+      "name": "Wireless ANC Headset + Aluminum Stand",
+      "layout": {
+        "cx": 0.81,
+        "bottom_y": 0.75,
+        "width_frac": 0.14
+      },
+      "hotspot": {
+        "x": 0.74,
+        "y": 0.46,
+        "w": 0.14,
+        "h": 0.29
+      },
+      "gear_by_tier": {
+        "value": [
+          "nova1"
+        ],
+        "balanced": [
+          "nova1",
+          "waveneo"
+        ],
+        "endgame": [
+          "novapro"
+        ]
+      },
+      "prompt": "Matte black wireless gaming headset resting on dark anodized aluminum desktop stand, isolated on transparent background."
+    },
+    {
+      "id": "aud_stream_deck_cam",
+      "sheet": "audio_stream",
+      "quad": 3,
+      "name": "15-Key Stream Deck + 4K Broadcast Cam",
+      "layout": {
+        "cx": 0.79,
+        "bottom_y": 0.77,
+        "width_frac": 0.19
+      },
+      "hotspot": {
+        "x": 0.69,
+        "y": 0.52,
+        "w": 0.2,
+        "h": 0.25
+      },
+      "gear_by_tier": {
+        "value": [
+          "streamdeck_mk2"
+        ],
+        "balanced": [
+          "streamdeck_mk2",
+          "camlink4k"
+        ],
+        "endgame": [
+          "streamdeck_mk2",
+          "camlink4k",
+          "sm7db"
+        ]
+      },
+      "prompt": "Compact black 15-key LCD stream controller deck beside a dark 4K broadcast webcam on desktop mount, isolated on transparent background."
+    },
+    {
+      "id": "aud_creator_full",
+      "sheet": "audio_stream",
+      "quad": 0,
+      "secondary_quad": 3,
+      "name": "Dual Broadcast Boom + Stream Deck Suite",
+      "layout": {
+        "cx": 0.2,
+        "bottom_y": 0.76,
+        "width_frac": 0.21
+      },
+      "secondary_layout": {
+        "cx": 0.8,
+        "bottom_y": 0.77,
+        "width_frac": 0.18
+      },
+      "hotspot": {
+        "x": 0.1,
+        "y": 0.48,
+        "w": 0.21,
+        "h": 0.28
+      },
+      "gear_by_tier": {
+        "value": [
+          "waveneo",
+          "streamdeck_mk2"
+        ],
+        "balanced": [
+          "waveneo",
+          "wavearm_lp",
+          "streamdeck_mk2",
+          "camlink4k"
+        ],
+        "endgame": [
+          "sm7db",
+          "wavearm_lp",
+          "scarlett2i2",
+          "streamdeck_mk2",
+          "camlink4k"
+        ]
+      },
+      "prompt": "Complete dual-side broadcast audio boom + stream controller suite."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "surf_esports_65",
+      "sheet": "surface_specialty",
+      "quad": 0,
+      "name": "Rapid-Trigger 65% + Superlight Wireless + XL Mat",
+      "layout": {
+        "cx": 0.5,
+        "bottom_y": 0.88,
+        "width_frac": 0.42
+      },
+      "hotspot": {
+        "x": 0.29,
+        "y": 0.71,
+        "w": 0.42,
+        "h": 0.17
+      },
+      "gear_by_tier": {
+        "value": [
+          "c3pro",
+          "g305",
+          "g240"
+        ],
+        "balanced": [
+          "c3pro",
+          "superlight2",
+          "g240"
+        ],
+        "endgame": [
+          "wooting_he",
+          "superlight2",
+          "g240"
+        ]
+      },
+      "prompt": "Compact 65% dark aluminum mechanical gaming keyboard + matte black superlight wireless mouse on dark stitched XL desk mat, isolated on transparent background."
+    },
+    {
+      "id": "surf_wfh_dock",
+      "sheet": "surface_specialty",
+      "quad": 1,
+      "name": "Tactile Aluminum Keyboard + Ergo Mouse + TB4 Dock",
+      "layout": {
+        "cx": 0.5,
+        "bottom_y": 0.88,
+        "width_frac": 0.44
+      },
+      "hotspot": {
+        "x": 0.28,
+        "y": 0.71,
+        "w": 0.44,
+        "h": 0.17
+      },
+      "gear_by_tier": {
+        "value": [
+          "c3pro",
+          "mxmaster3s"
+        ],
+        "balanced": [
+          "keychron_q1max",
+          "mxmaster3s"
+        ],
+        "endgame": [
+          "keychron_q1max",
+          "mxmaster3s",
+          "caldigit_ts4"
+        ]
+      },
+      "prompt": "Space-gray tactile mechanical keyboard + sculpted graphite ergonomic mouse + brushed dark Thunderbolt dock on felt desk mat, isolated on transparent background."
+    },
+    {
+      "id": "surf_midi_synth",
+      "sheet": "surface_specialty",
+      "quad": 2,
+      "name": "25-Key MIDI Synth + Beat Pad Producer Surface",
+      "layout": {
+        "cx": 0.5,
+        "bottom_y": 0.88,
+        "width_frac": 0.44
+      },
+      "hotspot": {
+        "x": 0.28,
+        "y": 0.7,
+        "w": 0.44,
+        "h": 0.18
+      },
+      "gear_by_tier": {
+        "value": [
+          "akai_mpkmini",
+          "c3pro"
+        ],
+        "balanced": [
+          "akai_mpkmini",
+          "scarlett2i2",
+          "mxmaster3s"
+        ],
+        "endgame": [
+          "akai_mpkmini",
+          "keychron_q1max",
+          "caldigit_ts4"
+        ]
+      },
+      "prompt": "Compact 25-key dark MIDI synthesizer controller with drum pads and rotary knobs next to beat-pad controller, isolated on transparent background."
+    },
+    {
+      "id": "surf_maker_3d",
+      "sheet": "surface_specialty",
+      "quad": 3,
+      "name": "CoreXY High-Speed 3D Printer + Dry-Box Wing",
+      "layout": {
+        "cx": 0.82,
+        "bottom_y": 0.83,
+        "width_frac": 0.24
+      },
+      "secondary_sheet": "surface_specialty",
+      "secondary_quad": 1,
+      "secondary_layout": {
+        "cx": 0.46,
+        "bottom_y": 0.88,
+        "width_frac": 0.36
+      },
+      "hotspot": {
+        "x": 0.7,
+        "y": 0.42,
+        "w": 0.24,
+        "h": 0.41
+      },
+      "gear_by_tier": {
+        "value": [
+          "enclosed_corexy",
+          "c3pro"
+        ],
+        "balanced": [
+          "enclosed_corexy",
+          "mxmaster3s",
+          "underdesk_tray"
+        ],
+        "endgame": [
+          "enclosed_corexy",
+          "keychron_q1max",
+          "mxmaster3s",
+          "caldigit_ts4"
+        ]
+      },
+      "prompt": "Enclosed dark charcoal CoreXY desktop 3D printer with illuminated chamber next to filament spool dry-box, isolated on transparent background."
+    }
+  ],
+  "lighting": [
+    {
+      "id": "light_screenbar",
+      "name": " Precision Asymmetric ScreenBar + Bias Halo",
+      "tint_rgba": [
+        255,
+        236,
+        200,
+        46
+      ],
+      "rim_rgba": [
+        255,
+        214,
+        150,
+        58
+      ],
+      "gear": [
+        "benqscreenbar"
+      ]
+    },
+    {
+      "id": "light_esports_cyan",
+      "name": "Esports Emerald-Cyan RGBIC Wall Wash",
+      "tint_rgba": [
+        34,
+        211,
+        238,
+        52
+      ],
+      "rim_rgba": [
+        16,
+        185,
+        129,
+        72
+      ],
+      "gear": [
+        "goveergbic",
+        "benqscreenbar"
+      ]
+    },
+    {
+      "id": "light_broadcast_dual",
+      "name": "Broadcast Key Glow + Magenta-Teal Edge",
+      "tint_rgba": [
+        232,
+        121,
+        249,
+        46
+      ],
+      "rim_rgba": [
+        56,
+        189,
+        248,
+        68
+      ],
+      "gear": [
+        "goveergbic",
+        "benqscreenbar"
+      ]
+    },
+    {
+      "id": "light_warm_minimal",
+      "name": "2700K Architectural Warm Cove Bias",
+      "tint_rgba": [
+        251,
+        191,
+        36,
+        38
+      ],
+      "rim_rgba": [
+        245,
+        158,
+        11,
+        48
+      ],
+      "gear": [
+        "benqscreenbar"
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "id": "value",
+      "label": "Value Starter",
+      "badge": "SMART VALUE"
+    },
+    {
+      "id": "balanced",
+      "label": "Pro Sweet Spot",
+      "badge": "PRO BALANCED"
+    },
+    {
+      "id": "endgame",
+      "label": "Endgame Flagship",
+      "badge": "ENDGAME TIER"
+    }
+  ],
+  "layers": [
+    {
+      "key": "audio_stream_q0",
+      "png": "assets/nb3/layers/audio_stream_q0.png",
+      "webp": "assets/nb3/layers/audio_stream_q0.webp"
+    },
+    {
+      "key": "audio_stream_q1",
+      "png": "assets/nb3/layers/audio_stream_q1.png",
+      "webp": "assets/nb3/layers/audio_stream_q1.webp"
+    },
+    {
+      "key": "audio_stream_q1_left",
+      "png": "assets/nb3/layers/audio_stream_q1_left.png",
+      "webp": "assets/nb3/layers/audio_stream_q1_left.webp"
+    },
+    {
+      "key": "audio_stream_q1_right",
+      "png": "assets/nb3/layers/audio_stream_q1_right.png",
+      "webp": "assets/nb3/layers/audio_stream_q1_right.webp"
+    },
+    {
+      "key": "audio_stream_q2",
+      "png": "assets/nb3/layers/audio_stream_q2.png",
+      "webp": "assets/nb3/layers/audio_stream_q2.webp"
+    },
+    {
+      "key": "audio_stream_q3",
+      "png": "assets/nb3/layers/audio_stream_q3.png",
+      "webp": "assets/nb3/layers/audio_stream_q3.webp"
+    },
+    {
+      "key": "displays_q0",
+      "png": "assets/nb3/layers/displays_q0.png",
+      "webp": "assets/nb3/layers/displays_q0.webp"
+    },
+    {
+      "key": "displays_q1",
+      "png": "assets/nb3/layers/displays_q1.png",
+      "webp": "assets/nb3/layers/displays_q1.webp"
+    },
+    {
+      "key": "displays_q2",
+      "png": "assets/nb3/layers/displays_q2.png",
+      "webp": "assets/nb3/layers/displays_q2.webp"
+    },
+    {
+      "key": "displays_q3",
+      "png": "assets/nb3/layers/displays_q3.png",
+      "webp": "assets/nb3/layers/displays_q3.webp"
+    },
+    {
+      "key": "surface_specialty_q0",
+      "png": "assets/nb3/layers/surface_specialty_q0.png",
+      "webp": "assets/nb3/layers/surface_specialty_q0.webp"
+    },
+    {
+      "key": "surface_specialty_q1",
+      "png": "assets/nb3/layers/surface_specialty_q1.png",
+      "webp": "assets/nb3/layers/surface_specialty_q1.webp"
+    },
+    {
+      "key": "surface_specialty_q2",
+      "png": "assets/nb3/layers/surface_specialty_q2.png",
+      "webp": "assets/nb3/layers/surface_specialty_q2.webp"
+    },
+    {
+      "key": "surface_specialty_q3",
+      "png": "assets/nb3/layers/surface_specialty_q3.png",
+      "webp": "assets/nb3/layers/surface_specialty_q3.webp"
+    }
+  ],
+  "featured_presets": [
+    {
+      "id": "pro_esports_240",
+      "code": "LO-0FM2",
+      "title": "Valorant / CS2 240Hz Esports Cave",
+      "vertical": "gaming",
+      "stageIndex": 0,
+      "displayIndex": 0,
+      "audioIndex": 2,
+      "surfaceIndex": 0,
+      "lightingIndex": 1,
+      "tierIndex": 2,
+      "previewWebp": "assets/nb3/previews/pro_esports_240.webp",
+      "previewJpg": "assets/nb3/previews/pro_esports_240.jpg"
+    },
+    {
+      "id": "ultrawide_oled_command",
+      "code": "LO-0YPA",
+      "title": "34\" QD-OLED Immersive Command Rig",
+      "vertical": "gaming",
+      "stageIndex": 0,
+      "displayIndex": 1,
+      "audioIndex": 0,
+      "surfaceIndex": 0,
+      "lightingIndex": 1,
+      "tierIndex": 2,
+      "previewWebp": "assets/nb3/previews/ultrawide_oled_command.webp",
+      "previewJpg": "assets/nb3/previews/ultrawide_oled_command.jpg"
+    },
+    {
+      "id": "dual_pc_streamer",
+      "code": "LO-6NFD",
+      "title": "Dual-Screen Broadcast & Podcast Suite",
+      "vertical": "streaming",
+      "stageIndex": 1,
+      "displayIndex": 2,
+      "audioIndex": 4,
+      "surfaceIndex": 0,
+      "lightingIndex": 2,
+      "tierIndex": 2,
+      "previewWebp": "assets/nb3/previews/dual_pc_streamer.webp",
+      "previewJpg": "assets/nb3/previews/dual_pc_streamer.jpg"
+    },
+    {
+      "id": "cozy_console_42",
+      "code": "LO-KPBA",
+      "title": "Cozy 42\" 4K OLED Daylight Lounge",
+      "vertical": "gaming",
+      "stageIndex": 4,
+      "displayIndex": 3,
+      "audioIndex": 2,
+      "surfaceIndex": 0,
+      "lightingIndex": 0,
+      "tierIndex": 1,
+      "previewWebp": "assets/nb3/previews/cozy_console_42.webp",
+      "previewJpg": "assets/nb3/previews/cozy_console_42.jpg"
+    },
+    {
+      "id": "exec_walnut_wfh",
+      "code": "LO-A7PG",
+      "title": "Executive 4K Thunderbolt Walnut Office",
+      "vertical": "wfh",
+      "stageIndex": 2,
+      "displayIndex": 2,
+      "audioIndex": 0,
+      "surfaceIndex": 1,
+      "lightingIndex": 3,
+      "tierIndex": 2,
+      "previewWebp": "assets/nb3/previews/exec_walnut_wfh.webp",
+      "previewJpg": "assets/nb3/previews/exec_walnut_wfh.jpg"
+    },
+    {
+      "id": "music_producer_synth",
+      "code": "LO-DSKG",
+      "title": "Nearfield Synth & Vocal Producer Desk",
+      "vertical": "studio_maker",
+      "stageIndex": 3,
+      "displayIndex": 1,
+      "audioIndex": 1,
+      "surfaceIndex": 2,
+      "lightingIndex": 3,
+      "tierIndex": 2,
+      "previewWebp": "assets/nb3/previews/music_producer_synth.webp",
+      "previewJpg": "assets/nb3/previews/music_producer_synth.jpg"
+    },
+    {
+      "id": "maker_3d_print_lab",
+      "code": "LO-D9VB",
+      "title": "CoreXY 3D-Printing & CAD Maker Bench",
+      "vertical": "studio_maker",
+      "stageIndex": 3,
+      "displayIndex": 0,
+      "audioIndex": 3,
+      "surfaceIndex": 3,
+      "lightingIndex": 0,
+      "tierIndex": 2,
+      "previewWebp": "assets/nb3/previews/maker_3d_print_lab.webp",
+      "previewJpg": "assets/nb3/previews/maker_3d_print_lab.jpg"
+    },
+    {
+      "id": "nordic_standing_focus",
+      "code": "LO-RE5N",
+      "title": "Nordic Daylight Ergonomic Focus Rig",
+      "vertical": "wfh",
+      "stageIndex": 6,
+      "displayIndex": 0,
+      "audioIndex": 1,
+      "surfaceIndex": 1,
+      "lightingIndex": 0,
+      "tierIndex": 1,
+      "previewWebp": "assets/nb3/previews/nordic_standing_focus.webp",
+      "previewJpg": "assets/nb3/previews/nordic_standing_focus.jpg"
+    }
+  ],
+  "audit_sheet": "/Users/jacobgarbarz/.gemini/antigravity/brain/145d1038-6f76-4f7a-9587-4f453f89049b/scratch/nb3_compiled/nb3_combinatorial_contact_audit.png"
+}

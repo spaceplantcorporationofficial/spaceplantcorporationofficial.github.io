@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loadout — Visual Gaming, Streamer, WFH &amp; Studio Desk Configurator | SpacePlant</title>
+  <meta name="description" content="Design and verify 9,600+ visual gaming, streaming, ergonomic WFH, music producer, and 3D-maker desk setups. Check desk width & viewing clearances, mark gear you already own, share LO-XXXX rig codes, and shop matched builds on Amazon." />
+  <meta name="apple-itunes-app" content="app-id=6824308350" />
+  <meta property="og:title" content="Loadout — Interactive Visual Desk &amp; Gaming Rig Configurator" />
+  <meta property="og:description" content="Mix 9,600+ layered studio setups across Esports, Streaming, WFH, Music Production, and 3D Printing. Check real desk clearances & shop complete builds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/loadout/assets/og-loadout.jpg" />
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/loadout/" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/loadout/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Loadout: Gaming Setup AI",
+    "operatingSystem": "iOS 26.0+, Web",
+    "applicationCategory": "UtilitiesApplication",
+    "url": "https://spaceplantcorporationofficial.github.io/loadout/",
+    "downloadUrl": "https://apps.apple.com/us/app/id6824308350",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "SpacePlant Corporation" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: #0f131d;
+      --elevated: #161c2a;
+      --card: #131824;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(52, 211, 153, 0.45);
+      --green: #22c55e;
+      --emerald: #34d399;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% -10%, rgba(34, 197, 94, 0.13), transparent 48%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 9, 14, 0.84);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .brand-sub { font-size: 12px; font-weight: 600; color: var(--muted); padding-left: 8px; border-left: 1px solid var(--border); }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .code-box {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--elevated); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 6px 4px 12px;
+    }
+    .code-box input {
+      background: transparent; border: none; color: var(--emerald);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700; font-size: 13px; width: 78px; text-transform: uppercase; outline: none;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--border); background: var(--elevated); color: var(--text);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #22c55e, #10b981); color: #04130a; border-color: transparent; }
+    .btn-primary:hover { background: linear-gradient(135deg, #34d399, #22c55e); }
+    .btn-amber { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #170d02; border-color: transparent; }
+    .container { max-width: 1380px; margin: 0 auto; padding: 24px 20px 72px; }
+
+    .disclosure-banner {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .disclosure-banner strong { color: #e2e8f0; }
+
+    .hero-header { margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--emerald); margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(26px, 3.3vw, 40px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; }
+    .hero-sub { color: var(--muted); font-size: 15px; max-width: 700px; margin-top: 6px; }
+
+    /* Vertical Filter Bar */
+    .vertical-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .vtab {
+      padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .vtab.active { background: rgba(34, 197, 94, 0.16); color: var(--emerald); border-color: var(--border-hi); }
+
+    /* Preset Strip */
+    .preset-strip {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px; margin-bottom: 22px;
+    }
+    .preset-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; cursor: pointer; text-align: left; transition: border-color 0.15s, transform 0.15s;
+    }
+    .preset-card:hover, .preset-card.active { border-color: var(--emerald); transform: translateY(-2px); }
+    .preset-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #0b0e15; }
+    .preset-meta { padding: 9px 11px; }
+    .preset-code { font-family: ui-monospace, monospace; font-size: 11px; color: var(--emerald); font-weight: 700; }
+    .preset-title { font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Main Two-Column Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 1040px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .stage-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .canvas-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #090c12; }
+    canvas#rigCanvas { width: 100%; height: 100%; display: block; }
+    .hotspot-layer { position: absolute; inset: 0; pointer-events: none; }
+    .hotspot-pin {
+      position: absolute; transform: translate(-50%, -50%);
+      pointer-events: auto; cursor: pointer;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(10, 14, 22, 0.85);
+      border: 2px solid var(--emerald);
+      color: #fff; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.20), 0 4px 12px rgba(0,0,0,0.6);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .hotspot-pin:hover, .hotspot-pin.active {
+      transform: translate(-50%, -50%) scale(1.16);
+      background: var(--green); color: #031209;
+    }
+    .stage-overlay-top {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .pill-badge {
+      pointer-events: auto;
+      background: rgba(8, 12, 19, 0.82); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 999px;
+      padding: 5px 12px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .stage-toolbar {
+      padding: 14px 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .control-group label {
+      display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px;
+    }
+    .control-group select {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      background: var(--elevated); color: var(--text); border: 1px solid var(--border);
+      font-size: 13.5px; font-weight: 600; outline: none;
+    }
+    .tier-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tier-btn {
+      padding: 9px 8px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--elevated); color: var(--muted); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; text-align: center;
+    }
+    .tier-btn.active { background: rgba(34, 197, 94, 0.16); color: var(--emerald); border-color: var(--border-hi); }
+
+    /* Ergonomic Desk Calculator Box */
+    .ergo-card {
+      margin-top: 16px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px;
+    }
+    .ergo-sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+    @media (max-width: 680px) { .ergo-sliders { grid-template-columns: 1fr; } }
+    .ergo-sliders input[type=range] { width: 100%; accent-color: var(--green); margin-top: 4px; }
+    .ergo-verdict {
+      margin-top: 12px; padding: 10px 13px; border-radius: 11px;
+      font-size: 13px; font-weight: 600;
+      background: rgba(34, 197, 94, 0.10); border: 1px solid rgba(34, 197, 94, 0.30); color: #d1fae5;
+    }
+    .ergo-verdict.warn {
+      background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.38); color: #fef3c7;
+    }
+
+    /* Complete Shoppable Build Section */
+    .cart-section { margin-top: 28px; }
+    .cart-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .gear-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px;
+    }
+    .gear-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .gear-card.highlighted { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25); }
+    .gear-card.owned { opacity: 0.56; }
+    .gear-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .gear-badge {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--cyan);
+    }
+    .gear-badge.endgame { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .gear-badge.value { background: rgba(34, 197, 94, 0.16); color: var(--emerald); }
+    .gear-title { font-size: 16px; font-weight: 800; margin-top: 4px; }
+    .gear-note { font-size: 12px; color: var(--emerald); font-weight: 700; }
+    .gear-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .spec-chip {
+      font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      background: rgba(255,255,255,0.05); color: #cbd5e1; font-weight: 600;
+    }
+    .gear-fit { font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+    .gear-fit.mismatch { color: #fbbf24; }
+    .gear-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .amz-btn {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 800;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #170d02;
+    }
+    .amz-btn:hover { filter: brightness(1.06); }
+
+    /* Cross-Sell App Banner */
+    .app-banner {
+      margin-top: 26px; padding: 18px 22px; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(56, 189, 248, 0.10));
+      border: 1px solid var(--border-hi);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    /* 3,200 Long-Tail Discovery Directory */
+    .discovery-box {
+      margin-top: 34px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .disc-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin: 14px 0; }
+    @media (max-width: 760px) { .disc-filters { grid-template-columns: 1fr; } }
+    .disc-filters input, .disc-filters select {
+      padding: 10px 13px; border-radius: 11px; background: var(--elevated);
+      border: 1px solid var(--border); color: var(--text); font-size: 13.5px;
+    }
+    .disc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+    .disc-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    footer {
+      margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 90;
+      background: #10b981; color: #03130a; font-weight: 800; font-size: 13px;
+      padding: 10px 18px; border-radius: 999px; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>loadout ↗</span>
+      <span class="brand-sub">Visual Rig &amp; Studio Configurator · 9,600 Layered Builds</span>
+    </div>
+    <div class="top-actions">
+      <div class="code-box" title="Enter or copy any LO-XXXX Rig Code">
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">RIG</span>
+        <input id="rigCodeInput" value="LO-018H" maxlength="7" aria-label="Rig code" />
+        <button class="btn" id="loadCodeBtn" style="padding:5px 10px;font-size:11.5px;">Load</button>
+      </div>
+      <button class="btn" id="shareRigBtn">Copy Share Link</button>
+      <button class="btn" id="posterBtn">Save 9:16 Setup Card</button>
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/id6824308350" target="_blank" rel="noopener">Get iOS App</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="disclosure-banner">
+      <span><strong>Affiliate Disclosure:</strong> As an Amazon Associate, SpacePlant earns from qualifying purchases. Product details come from curated manufacturer specs — verify live price, Prime eligibility, and exact variant on Amazon.</span>
+      <span id="comboCounter" style="font-family:ui-monospace,monospace;color:var(--emerald);font-weight:700;">Build #1 of 9,600</span>
+    </div>
+
+    <div class="hero-header">
+      <div>
+        <div class="eyebrow">Combinatorial Visual Desk &amp; Studio Architect</div>
+        <h1>See the whole desk. Shop only what’s missing.</h1>
+        <p class="hero-sub">Mix architectural rooms, OLED &amp; dual displays, broadcast audio, keyboards, MIDI synths, and 3D-maker benches in real time. Tap any hotspot on the desk to inspect fit &amp; open the matched kit on Amazon.</p>
+      </div>
+      <button class="btn" id="randomRigBtn">🎲 Surprise Me (Random Build)</button>
+    </div>
+
+    <div class="vertical-tabs" id="verticalTabs">
+      <button class="vtab active" data-vertical="all">All Studios (9,600)</button>
+      <button class="vtab" data-vertical="gaming">Esports &amp; Console Gaming</button>
+      <button class="vtab" data-vertical="streaming">Streamer &amp; Podcast Command</button>
+      <button class="vtab" data-vertical="wfh">Executive &amp; Ergonomic WFH</button>
+      <button class="vtab" data-vertical="studio_maker">Music Producer &amp; 3D Maker</button>
+    </div>
+
+    <div class="preset-strip" id="presetStrip"></div>
+
+    <section class="studio-grid">
+      <div>
+        <div class="stage-box">
+          <div class="canvas-wrap">
+            <canvas id="rigCanvas" width="1280" height="720"></canvas>
+            <div class="hotspot-layer" id="hotspotLayer"></div>
+            <div class="stage-overlay-top">
+              <div class="pill-badge">
+                <span style="width:8px;height:8px;border-radius:50%;background:var(--emerald);"></span>
+                <span id="stageLabel">Esports OLED Dark Cave</span>
+              </div>
+              <div class="pill-badge" style="font-family:ui-monospace,monospace;color:var(--emerald);" id="codePill">LO-0000</div>
+            </div>
+          </div>
+          <div class="stage-toolbar">
+            <span style="font-size:12.5px;color:var(--muted);">Click numbered pins <strong>①–④</strong> on the desk image to jump to that module’s parts.</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn" id="togglePinsBtn" style="padding:6px 12px;font-size:12px;">Hide Pins</button>
+              <button class="btn btn-amber" id="jumpChecklistBtn" style="padding:6px 14px;font-size:12px;">Shop Complete Rig ↓</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ergo-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:14px;">Spatial &amp; Ergonomic Clearance Verifier</strong>
+            <span style="font-size:12px;color:var(--muted);">Private browser calculation · 0 cloud calls</span>
+          </div>
+          <div class="ergo-sliders">
+            <div>
+              <label style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+                <span>Your Desk Width</span><strong id="deskWidthVal" style="color:var(--text);">55 in</strong>
+              </label>
+              <input type="range" id="deskWidthSlider" min="36" max="80" step="1" value="55" />
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+                <span>Your Desk Depth</span><strong id="deskDepthVal" style="color:var(--text);">28 in</strong>
+              </label>
+              <input type="range" id="deskDepthSlider" min="20" max="38" step="1" value="28" />
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+                <span>Primary Platform</span>
+              </label>
+              <select id="platformSelect" style="width:100%;margin-top:3px;padding:6px 9px;border-radius:8px;background:var(--elevated);color:var(--text);border:1px solid var(--border);font-size:12.5px;font-weight:600;">
+                <option value="pc">PC / Windows</option>
+                <option value="mac">Mac / Apple Silicon</option>
+                <option value="ps5">PlayStation 5</option>
+                <option value="xbox">Xbox Series X|S</option>
+                <option value="switch">Nintendo Switch</option>
+              </select>
+            </div>
+          </div>
+          <div class="ergo-verdict" id="ergoVerdict">Checking desk geometry…</div>
+        </div>
+      </div>
+
+      <aside class="controls-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="font-size:18px;font-weight:800;">Customize Modules</h2>
+          <span style="font-size:11.5px;color:var(--emerald);font-weight:700;" id="partCountBadge">7 matched components</span>
+        </div>
+
+        <div class="control-group">
+          <label><span>1. Room &amp; Desk Architecture</span><span>8 Stages</span></label>
+          <select id="stageSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label><span>2. Display &amp; VESA Mount</span><span>① Center Pin</span></label>
+          <select id="displaySelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label><span>3. Audio, Mic &amp; Broadcast Chain</span><span>② Side Pin</span></label>
+          <select id="audioSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label><span>4. Surface Input, Synth or 3D Maker</span><span>③ Front Pin</span></label>
+          <select id="surfaceSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label><span>5. Optical &amp; Bias Lighting</span><span>④ Rim Halo</span></label>
+          <select id="lightingSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label><span>6. Hardware Spec Tier</span><span>Adjusts Checklist Picks</span></label>
+          <div class="tier-pills" id="tierPills">
+            <button class="tier-btn" data-tier="0">Value Starter</button>
+            <button class="tier-btn" data-tier="1">Pro Balanced</button>
+            <button class="tier-btn active" data-tier="2">Endgame</button>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn-amber" id="copyChecklistBtn" style="width:100%;padding:11px;">Copy Full Build List + Amazon Links</button>
+          <p style="font-size:11.5px;color:var(--muted);text-align:center;">Mark items you already own below so your checklist only includes real setup gaps.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Complete Shoppable Build List -->
+    <section class="cart-section" id="checklistSection">
+      <div class="cart-header">
+        <div>
+          <div class="eyebrow">Matched Hardware Bill of Materials</div>
+          <h2 style="font-size:24px;font-weight:800;" id="checklistHeading">Complete Rig Shopping Checklist</h2>
+          <p style="font-size:13.5px;color:var(--muted);">Every link opens Amazon directly. Check <strong>“I own this”</strong> on gear you already have to narrow your upgrade list.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <label style="font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="hideOwnedToggle" style="accent-color:var(--green);" />
+            Hide gear I already own
+          </label>
+        </div>
+      </div>
+      <div class="gear-grid" id="gearGrid"></div>
+    </section>
+
+    <!-- Dynamic SpacePlant App Cross-Sell -->
+    <section class="app-banner" id="crossSellBanner">
+      <div>
+        <div class="eyebrow" id="csEyebrow">Companion iOS &amp; Mac App</div>
+        <h3 style="font-size:20px;font-weight:800;" id="csTitle">Loadout: Gaming Setup AI on the App Store</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:3px;" id="csDesc">Keep private on-device setup memory, ask Apple Intelligence for upgrade steps with zero cloud chat, and compare gear offline.</p>
+      </div>
+      <a class="btn btn-primary" id="csLink" href="https://apps.apple.com/us/app/id6824308350" target="_blank" rel="noopener">Download on the App Store ↗</a>
+    </section>
+
+    <!-- 3,200 Focused 40-Category Search Explorer -->
+    <section class="discovery-box">
+      <div class="eyebrow">40-Category Deep Search Directory</div>
+      <h2 style="font-size:22px;font-weight:800;">Explore 3,200 Focused Setup Searches</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px;">Need a specific adapter, left-handed mouse, sim-racing pedal mount, DisplayPort 2.1 cable, or under-desk headphone hook? Filter 3,200 targeted Amazon search prompts below.</p>
+      <div class="disc-filters">
+        <input type="search" id="discQuery" placeholder="Search 40 categories (e.g. OLED, boom arm, sim racing, Thunderbolt, footrest)…" />
+        <select id="discCat"><option value="all">All 40 categories</option></select>
+        <select id="discStyle">
+          <option value="all">Any budget / footprint</option>
+          <option value="value options">Value options</option>
+          <option value="balanced options">Balanced options</option>
+          <option value="premium options">Premium options</option>
+          <option value="compact setup">Compact setup</option>
+        </select>
+      </div>
+      <div class="disc-list" id="discList"></div>
+      <div style="margin-top:14px;text-align:center;">
+        <button class="btn" id="discMoreBtn">Show 24 More Searches</button>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>SpacePlant Corporation</strong> · Loadout Visual Setup Configurator<br />
+        As an Amazon Associate I earn from qualifying purchases. Product availability, compatibility, and pricing are determined by Amazon at checkout.
+      </div>
+      <div style="display:flex;gap:16px;">
+        <a href="https://apps.apple.com/us/app/id6824308350" target="_blank" rel="noopener">iOS App Store</a>
+        <a href="/loadout/privacy/">Privacy Policy</a>
+        <a href="/loadout/support/">Support</a>
+        <a href="/">SpacePlant Home</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const TAG = "jacobgarbar0c-20";
+    const CODE_ALPHABET = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const DISP_DRAW = [
+      { q: 0, cx: 0.50, by: 0.76, wf: 0.35, ys: 1.0 },
+      { q: 1, cx: 0.50, by: 0.79, wf: 0.45, ys: 1.0 },
+      { q: 2, cx: 0.50, by: 0.76, wf: 0.46, ys: 1.0 },
+      { q: 3, cx: 0.50, by: 0.78, wf: 0.47, ys: 1.0 },
+      { q: 0, cx: 0.50, by: 0.76, wf: 0.30, ys: 1.0 },
+    ];
+    const LIGHT_AURA = [
+      "rgba(255, 235, 194, 0.23)",
+      "rgba(26, 217, 191, 0.27)",
+      "rgba(224, 97, 245, 0.24)",
+      "rgba(250, 191, 61, 0.21)",
+    ];
+
+    let manifest = null;
+    let catalogMap = new Map();
+    let discoveryItems = [];
+    let discLimit = 12;
+    let showPins = true;
+    let activeVertical = "all";
+    let ownedSet = new Set(JSON.parse(localStorage.getItem("loadout_owned_v1") || "[]"));
+
+    let state = { stage: 0, disp: 1, aud: 0, surf: 0, light: 1, tier: 2 };
+    const imgCache = new Map();
+
+    function encodeRigCode(s, d, a, sf, l, t) {
+      const idx = ((((s * 5 + d) * 5 + a) * 4 + sf) * 4 + l) * 3 + t;
+      let mixed = (idx * 137 + 4219) % (34 ** 4);
+      let chars = [];
+      for (let i = 0; i < 4; i++) {
+        chars.push(CODE_ALPHABET[mixed % 34]);
+        mixed = Math.floor(mixed / 34);
+      }
+      return "LO-" + chars.reverse().join("");
+    }
+
+    function decodeRigCode(raw) {
+      const clean = String(raw || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/^LO/, "");
+      if (clean.length !== 4) return null;
+      let target = 0;
+      for (const ch of clean) {
+        const v = CODE_ALPHABET.indexOf(ch);
+        if (v < 0) return null;
+        target = target * 34 + v;
+      }
+      for (let idx = 0; idx < 9600; idx++) {
+        if (((idx * 137 + 4219) % (34 ** 4)) === target) {
+          let rem = idx;
+          const t = rem % 3; rem = Math.floor(rem / 3);
+          const l = rem % 4; rem = Math.floor(rem / 4);
+          const sf = rem % 4; rem = Math.floor(rem / 4);
+          const a = rem % 5; rem = Math.floor(rem / 5);
+          const d = rem % 5; rem = Math.floor(rem / 5);
+          const s = rem;
+          return { stage: s, disp: d, aud: a, surf: sf, light: l, tier: t };
+        }
+      }
+      return null;
+    }
+
+    function amazonURL(gear) {
+      if (gear.asin) {
+        return `https://www.amazon.com/dp/${encodeURIComponent(gear.asin)}?tag=${TAG}`;
+      }
+      const q = encodeURIComponent(gear.query || gear.name);
+      return `https://www.amazon.com/s?k=${q}&tag=${TAG}`;
+    }
+
+    function loadImage(src) {
+      if (imgCache.has(src)) return imgCache.get(src);
+      const p = new Promise((resolve) => {
+        const im = new Image();
+        im.crossOrigin = "anonymous";
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+      imgCache.set(src, p);
+      return p;
+    }
+
+    function drawGrounded(ctx, cw, ch, img, cxFrac, byFrac, wf, ys = 1.0, shadowStrength = 0.68) {
+      if (!img) return;
+      const tw = cw * wf;
+      const scale = tw / Math.max(1, img.width);
+      const th = img.height * scale * ys;
+      const x0 = cw * cxFrac - tw / 2;
+      const y0 = ch * byFrac - th;
+
+      ctx.save();
+      ctx.fillStyle = `rgba(3, 6, 12, ${0.46 * shadowStrength})`;
+      ctx.filter = "blur(14px)";
+      ctx.beginPath();
+      ctx.ellipse(cw * cxFrac, ch * byFrac - 4, tw * 0.44, Math.max(8, ch * 0.016), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.shadowColor = `rgba(3, 6, 14, ${0.62 * shadowStrength})`;
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      ctx.drawImage(img, x0, y0, tw, th);
+      ctx.restore();
+    }
+
+    async function renderCanvas() {
+      if (!manifest) return;
+      const canvas = document.getElementById("rigCanvas");
+      const ctx = canvas.getContext("2d");
+      const cw = canvas.width, ch = canvas.height;
+
+      const st = manifest.stages[state.stage];
+      const dc = DISP_DRAW[state.disp];
+      const stageImg = await loadImage(`assets/nb3/stages/${st.id}.webp`);
+      const dispImg = await loadImage(`assets/nb3/layers/displays_q${dc.q}.webp`);
+
+      let audImgs = {};
+      if (state.aud === 1) {
+        audImgs.left = await loadImage("assets/nb3/layers/audio_stream_q1_left.webp");
+        audImgs.right = await loadImage("assets/nb3/layers/audio_stream_q1_right.webp");
+      } else if (state.aud === 4) {
+        audImgs.main = await loadImage("assets/nb3/layers/audio_stream_q0.webp");
+        audImgs.sec = await loadImage("assets/nb3/layers/audio_stream_q3.webp");
+      } else {
+        const qMap = { 0: 0, 2: 2, 3: 3 };
+        audImgs.main = await loadImage(`assets/nb3/layers/audio_stream_q${qMap[state.aud]}.webp`);
+      }
+
+      let surfMain = await loadImage(`assets/nb3/layers/surface_specialty_q${state.surf}.webp`);
+      let surfSec = state.surf === 3 ? await loadImage("assets/nb3/layers/surface_specialty_q1.webp") : null;
+
+      ctx.clearRect(0, 0, cw, ch);
+      if (stageImg) ctx.drawImage(stageImg, 0, 0, cw, ch);
+
+      const grad = ctx.createRadialGradient(cw * 0.5, ch * 0.46, 12, cw * 0.5, ch * 0.46, cw * 0.40);
+      grad.addColorStop(0, LIGHT_AURA[state.light]);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const rightWingBusy = (state.surf === 3);
+      if (state.aud === 1) {
+        drawGrounded(ctx, cw, ch, audImgs.left, 0.17, 0.79, 0.115);
+        drawGrounded(ctx, cw, ch, audImgs.right, rightWingBusy ? 0.69 : 0.83, rightWingBusy ? 0.76 : 0.79, rightWingBusy ? 0.10 : 0.115);
+      }
+
+      drawGrounded(ctx, cw, ch, dispImg, dc.cx, dc.by, dc.wf, dc.ys);
+
+      if (state.aud === 0) drawGrounded(ctx, cw, ch, audImgs.main, 0.20, 0.80, 0.22);
+      else if (state.aud === 2) drawGrounded(ctx, cw, ch, audImgs.main, rightWingBusy ? 0.17 : 0.82, 0.81, 0.125);
+      else if (state.aud === 3) drawGrounded(ctx, cw, ch, audImgs.main, rightWingBusy ? 0.19 : 0.80, 0.82, 0.185);
+      else if (state.aud === 4) {
+        drawGrounded(ctx, cw, ch, audImgs.main, 0.18, 0.80, 0.20);
+        drawGrounded(ctx, cw, ch, audImgs.sec, rightWingBusy ? 0.65 : 0.81, rightWingBusy ? 0.79 : 0.82, rightWingBusy ? 0.15 : 0.175);
+      }
+
+      if (state.surf === 0) drawGrounded(ctx, cw, ch, surfMain, 0.50, 0.93, 0.42, 0.76, 0.80);
+      else if (state.surf === 1) drawGrounded(ctx, cw, ch, surfMain, 0.50, 0.93, 0.43, 0.76, 0.80);
+      else if (state.surf === 2) drawGrounded(ctx, cw, ch, surfMain, 0.50, 0.93, 0.41, 0.80, 0.80);
+      else if (state.surf === 3) {
+        drawGrounded(ctx, cw, ch, surfSec, 0.42, 0.93, 0.36, 0.76, 0.80);
+        drawGrounded(ctx, cw, ch, surfMain, 0.83, 0.88, 0.23, 1.0, 0.86);
+      }
+
+      renderHotspots();
+    }
+
+    function currentGearRecords() {
+      const tierKey = ["value", "balanced", "endgame"][state.tier];
+      const st = manifest.stages[state.stage];
+      const dm = manifest.displays[state.disp];
+      const am = manifest.audio[state.aud];
+      const sm = manifest.surfaces[state.surf];
+      const lm = manifest.lighting[state.light];
+
+      const ordered = [];
+      const addIds = (ids, slot) => {
+        for (const id of (ids || [])) {
+          if (!ordered.some(x => x.id === id) && catalogMap.has(id)) {
+            ordered.push({ ...catalogMap.get(id), slot });
+          }
+        }
+      };
+      addIds(dm.gear_by_tier[tierKey], "display");
+      addIds(am.gear_by_tier[tierKey], "audio");
+      addIds(sm.gear_by_tier[tierKey], "surface");
+      addIds(lm.gear, "lighting");
+      addIds(st.base_gear, "furniture");
+      return ordered;
+    }
+
+    function renderHotspots() {
+      const layer = document.getElementById("hotspotLayer");
+      layer.innerHTML = "";
+      if (!showPins) return;
+      const audPos = state.aud === 2 || state.aud === 3 ? { x: 81, y: 66 } : { x: 20, y: 66 };
+      const surfPos = state.surf === 3 ? { x: 83, y: 69 } : { x: 50, y: 84 };
+      const pins = [
+        { num: "1", x: 50, y: 44, slot: "display", title: "Display & Mount" },
+        { num: "2", x: audPos.x, y: audPos.y, slot: "audio", title: "Audio & Broadcast" },
+        { num: "3", x: surfPos.x, y: surfPos.y, slot: "surface", title: "Input / Specialty" },
+        { num: "4", x: 65, y: 26, slot: "lighting", title: "Optical & Bias Lighting" },
+      ];
+      for (const p of pins) {
+        const btn = document.createElement("button");
+        btn.className = "hotspot-pin";
+        btn.style.left = p.x + "%";
+        btn.style.top = p.y + "%";
+        btn.textContent = p.num;
+        btn.title = p.title;
+        btn.onclick = () => highlightSlot(p.slot);
+        layer.appendChild(btn);
+      }
+    }
+
+    function highlightSlot(slot) {
+      const cards = document.querySelectorAll(".gear-card");
+      let first = null;
+      cards.forEach(c => {
+        const match = c.dataset.slot === slot;
+        c.classList.toggle("highlighted", match);
+        if (match && !first) first = c;
+      });
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function updateErgoVerdict() {
+      if (!manifest) return;
+      const w = Number(document.getElementById("deskWidthSlider").value);
+      const d = Number(document.getElementById("deskDepthSlider").value);
+      const plat = document.getElementById("platformSelect").value;
+      document.getElementById("deskWidthVal").textContent = w + " in";
+      document.getElementById("deskDepthVal").textContent = d + " in";
+
+      const dm = manifest.displays[state.disp];
+      const needW = Math.max(dm.min_width_in, state.surf === 3 ? 60 : 42, state.aud === 1 ? 52 : 40);
+      const needD = state.disp === 3 ? 30 : 24;
+      const el = document.getElementById("ergoVerdict");
+
+      const warnings = [];
+      if (w < needW) warnings.push(`Width tight: this layout wants ${needW}"+ width (you set ${w}"). Clamp monitors on an arm or switch to Compact 24" / 27".`);
+      if (d < needD) warnings.push(`Depth alert: ${dm.name} recommends ${needD}"+ desk depth for ${dm.eye_distance_in} eye relief (wall/arm mount adds 4–6" viewing distance).`);
+      if ((plat === "ps5" || plat === "xbox" || plat === "switch") && state.disp === 1) {
+        warnings.push("Console ratio note: 21:9 ultrawide displays pillarbox 16:9 console output — 27\" 1440p/4K or 42\" 4K OLED fills 100% of the panel.");
+      }
+
+      if (warnings.length === 0) {
+        el.className = "ergo-verdict";
+        el.textContent = `✓ Verified Spatial Fit: ${w}" × ${d}" desk clears ${dm.name} (${dm.eye_distance_in} viewing zone) with full mouse sweep & rear clamp clearance.`;
+      } else {
+        el.className = "ergo-verdict warn";
+        el.textContent = "⚠ " + warnings.join(" ");
+      }
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      if (!manifest) return;
+      const items = currentGearRecords();
+      const hideOwned = document.getElementById("hideOwnedToggle").checked;
+      const plat = document.getElementById("platformSelect").value;
+      const grid = document.getElementById("gearGrid");
+      grid.innerHTML = "";
+
+      const unownedCount = items.filter(x => !ownedSet.has(x.id)).length;
+      document.getElementById("partCountBadge").textContent = `${unownedCount} upgrade items (${items.length} total in rig)`;
+      document.getElementById("checklistHeading").textContent = `${manifest.stages[state.stage].name} — Matched Build (${encodeRigCode(state.stage, state.disp, state.aud, state.surf, state.light, state.tier)})`;
+
+      for (const item of items) {
+        const isOwned = ownedSet.has(item.id);
+        if (hideOwned && isOwned) continue;
+        const fitsPlat = item.platforms.includes(plat);
+        const card = document.createElement("article");
+        card.className = `gear-card ${isOwned ? "owned" : ""}`;
+        card.dataset.slot = item.slot;
+
+        const tierClass = item.tier === "endgame" ? "endgame" : item.tier === "value" ? "value" : "";
+        const slotLabel = { display: "① Display & Mount", audio: "② Audio & Broadcast", surface: "③ Surface & Specialty", lighting: "④ Optical Lighting", furniture: "⑤ Desk & Ergonomics" }[item.slot] || item.category;
+
+        card.innerHTML = `
+          <div>
+            <div class="gear-top">
+              <span style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">${slotLabel}</span>
+              <span class="gear-badge ${tierClass}">${item.tier.toUpperCase()}</span>
+            </div>
+            <div class="gear-title">${item.name}</div>
+            <div class="gear-note">${item.note}</div>
+            <div class="gear-desc">${item.description}</div>
+            <div class="spec-chips">${item.specs.map(s => `<span class="spec-chip">${s}</span>`).join("")}</div>
+          </div>
+          <div>
+            <div class="gear-fit ${fitsPlat ? "" : "mismatch"}">${fitsPlat ? "✓ Fit check: " : "⚠ Platform check: "}${item.fit}</div>
+            <div class="gear-actions" style="margin-top:10px;">
+              <a class="amz-btn" href="${amazonURL(item)}" target="_blank" rel="sponsored nofollow noopener">
+                ${item.asin ? "View on Amazon ↗" : "Find on Amazon ↗"}
+              </a>
+              <button class="btn" data-own="${item.id}" style="padding:8px 11px;font-size:12px;">
+                ${isOwned ? "✓ Owned" : "I own this"}
+              </button>
+            </div>
+          </div>
+        `;
+        card.querySelector("[data-own]").onclick = () => {
+          if (ownedSet.has(item.id)) ownedSet.delete(item.id);
+          else ownedSet.add(item.id);
+          localStorage.setItem("loadout_owned_v1", JSON.stringify([...ownedSet]));
+          renderChecklist();
+        };
+        grid.appendChild(card);
+      }
+    }
+
+    function syncUI() {
+      if (!manifest) return;
+      document.getElementById("stageSelect").value = String(state.stage);
+      document.getElementById("displaySelect").value = String(state.disp);
+      document.getElementById("audioSelect").value = String(state.aud);
+      document.getElementById("surfaceSelect").value = String(state.surf);
+      document.getElementById("lightingSelect").value = String(state.light);
+
+      document.querySelectorAll(".tier-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.tier) === state.tier);
+      });
+
+      const code = encodeRigCode(state.stage, state.disp, state.aud, state.surf, state.light, state.tier);
+      const comboIdx = ((((state.stage * 5 + state.disp) * 5 + state.aud) * 4 + state.surf) * 4 + state.light) * 3 + state.tier + 1;
+      document.getElementById("rigCodeInput").value = code;
+      document.getElementById("codePill").textContent = code;
+      document.getElementById("stageLabel").textContent = manifest.stages[state.stage].name;
+      document.getElementById("comboCounter").textContent = `Build #${comboIdx.toLocaleString()} of 9,600`;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("rig", code);
+      window.history.replaceState({}, "", url.toString());
+
+      // Dynamic SpacePlant Cross-Sell
+      const cs = manifest.stages[state.stage].cross_sell_app;
+      if (cs) {
+        document.getElementById("csTitle").textContent = `${cs.name} — Free / Pro on the App Store`;
+        document.getElementById("csDesc").textContent = cs.tagline;
+        document.getElementById("csLink").href = `https://apps.apple.com/us/app/id${cs.apple_id}`;
+      }
+
+      document.querySelectorAll(".preset-card").forEach(c => {
+        c.classList.toggle("active", c.dataset.code === code);
+      });
+
+      renderCanvas();
+      updateErgoVerdict();
+    }
+
+    function renderPresets() {
+      const strip = document.getElementById("presetStrip");
+      strip.innerHTML = "";
+      const list = manifest.featured_presets.filter(p => activeVertical === "all" || p.vertical === activeVertical);
+      for (const p of list) {
+        const card = document.createElement("button");
+        card.className = "preset-card";
+        card.dataset.code = p.code;
+        card.innerHTML = `
+          <img src="${p.previewWebp}" alt="${p.title}" loading="lazy" />
+          <div class="preset-meta">
+            <div class="preset-code">${p.code}</div>
+            <div class="preset-title">${p.title}</div>
+          </div>
+        `;
+        card.onclick = () => {
+          state = {
+            stage: p.stageIndex,
+            disp: p.displayIndex,
+            aud: p.audioIndex,
+            surf: p.surfaceIndex,
+            light: p.lightingIndex,
+            tier: p.tierIndex,
+          };
+          syncUI();
+        };
+        strip.appendChild(card);
+      }
+    }
+
+    function renderDiscovery() {
+      const q = document.getElementById("discQuery").value.trim().toLowerCase();
+      const cat = document.getElementById("discCat").value;
+      const st = document.getElementById("discStyle").value;
+      const matches = discoveryItems.filter(it =>
+        (cat === "all" || it.category === cat) &&
+        (st === "all" || it.style === st) &&
+        (!q || (it.query + " " + it.category).toLowerCase().includes(q))
+      );
+      const list = document.getElementById("discList");
+      list.innerHTML = "";
+      for (const it of matches.slice(0, discLimit)) {
+        const div = document.createElement("div");
+        div.className = "disc-item";
+        div.innerHTML = `
+          <div>
+            <div style="font-size:11px;color:var(--emerald);font-weight:700;">${it.category} · ${it.style}</div>
+            <div style="font-size:14.5px;font-weight:700;margin-top:2px;">${it.title}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">${it.check}</div>
+          </div>
+          <a class="btn" href="${it.affiliateURL}" target="_blank" rel="sponsored nofollow noopener" style="width:100%;justify-content:space-between;font-size:12px;">
+            <span>Search Amazon</span><span>↗</span>
+          </a>
+        `;
+        list.appendChild(div);
+      }
+      document.getElementById("discMoreBtn").style.display = matches.length > discLimit ? "inline-flex" : "none";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    async function exportPoster9x16() {
+      await renderCanvas();
+      const src = document.getElementById("rigCanvas");
+      const out = document.createElement("canvas");
+      out.width = 1080; out.height = 1920;
+      const ctx = out.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 0, 1920);
+      bg.addColorStop(0, "#070a10");
+      bg.addColorStop(1, "#0d1320");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.fillStyle = "#34d399";
+      ctx.font = "800 24px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("LOADOUT VISUAL STUDIO BLUEPRINT", 64, 110);
+
+      const st = manifest.stages[state.stage];
+      const code = encodeRigCode(state.stage, state.disp, state.aud, state.surf, state.light, state.tier);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 50px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(st.name, 64, 178);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 26px ui-monospace, SFMono-Regular, monospace";
+      ctx.fillText(`RIG CODE: ${code}  ·  ${["VALUE", "PRO BALANCED", "ENDGAME"][state.tier]}`, 64, 226);
+
+      // Framed 16:9 rendered setup
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(48, 270, 984, 554, 28);
+      ctx.clip();
+      ctx.drawImage(src, 48, 270, 984, 554);
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.45)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(48, 270, 984, 554, 28);
+      ctx.stroke();
+
+      const items = currentGearRecords().slice(0, 7);
+      ctx.fillStyle = "#34d399";
+      ctx.font = "800 22px -apple-system, sans-serif";
+      ctx.fillText("MATCHED HARDWARE BUILD LIST", 64, 892);
+
+      let y = 948;
+      items.forEach((it, i) => {
+        ctx.fillStyle = "rgba(255,255,255,0.05)";
+        ctx.beginPath();
+        ctx.roundRect(60, y - 38, 960, 102, 18);
+        ctx.fill();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 27px -apple-system, sans-serif";
+        ctx.fillText(`${i + 1}. ${it.name}`, 88, y + 4);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 21px -apple-system, sans-serif";
+        ctx.fillText(it.specs.join(" · "), 88, y + 40);
+        y += 118;
+      });
+
+      ctx.fillStyle = "#34d399";
+      ctx.font = "700 24px -apple-system, sans-serif";
+      ctx.fillText(`Rebuild or customize code ${code} on Loadout (iOS & Web)`, 64, 1836);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 18px -apple-system, sans-serif";
+      ctx.fillText("SpacePlant Corporation · App Store ID 6824308350", 64, 1872);
+
+      const link = document.createElement("a");
+      link.download = `Loadout-${code}.png`;
+      link.href = out.toDataURL("image/png");
+      link.click();
+      showToast(`Saved 9:16 card (${code})!`);
+    }
+
+    async function boot() {
+      const [mRes, cRes] = await Promise.all([
+        fetch("assets/nb3-rig-manifest.json"),
+        fetch("assets/catalog.json"),
+      ]);
+      manifest = await mRes.json();
+      const catalog = await cRes.json();
+      catalog.forEach(g => catalogMap.set(g.id, g));
+
+      const fillSelect = (id, arr) => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = arr.map((x, i) => `<option value="${i}">${x.name}</option>`).join("");
+      };
+      fillSelect("stageSelect", manifest.stages);
+      fillSelect("displaySelect", manifest.displays);
+      fillSelect("audioSelect", manifest.audio);
+      fillSelect("surfaceSelect", manifest.surfaces);
+      fillSelect("lightingSelect", manifest.lighting);
+
+      document.getElementById("stageSelect").onchange = e => { state.stage = Number(e.target.value); syncUI(); };
+      document.getElementById("displaySelect").onchange = e => { state.disp = Number(e.target.value); syncUI(); };
+      document.getElementById("audioSelect").onchange = e => { state.aud = Number(e.target.value); syncUI(); };
+      document.getElementById("surfaceSelect").onchange = e => { state.surf = Number(e.target.value); syncUI(); };
+      document.getElementById("lightingSelect").onchange = e => { state.light = Number(e.target.value); syncUI(); };
+
+      document.querySelectorAll(".tier-btn").forEach(btn => {
+        btn.onclick = () => { state.tier = Number(btn.dataset.tier); syncUI(); };
+      });
+
+      document.querySelectorAll(".vtab").forEach(tab => {
+        tab.onclick = () => {
+          document.querySelectorAll(".vtab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeVertical = tab.dataset.vertical;
+          renderPresets();
+          const first = manifest.featured_presets.find(p => activeVertical === "all" || p.vertical === activeVertical);
+          if (first) {
+            state = { stage: first.stageIndex, disp: first.displayIndex, aud: first.audioIndex, surf: first.surfaceIndex, light: first.lightingIndex, tier: first.tierIndex };
+            syncUI();
+          }
+        };
+      });
+
+      document.getElementById("deskWidthSlider").oninput = updateErgoVerdict;
+      document.getElementById("deskDepthSlider").oninput = updateErgoVerdict;
+      document.getElementById("platformSelect").onchange = updateErgoVerdict;
+      document.getElementById("hideOwnedToggle").onchange = renderChecklist;
+
+      document.getElementById("randomRigBtn").onclick = () => {
+        state = {
+          stage: Math.floor(Math.random() * 8),
+          disp: Math.floor(Math.random() * 5),
+          aud: Math.floor(Math.random() * 5),
+          surf: Math.floor(Math.random() * 4),
+          light: Math.floor(Math.random() * 4),
+          tier: Math.floor(Math.random() * 3),
+        };
+        syncUI();
+      };
+
+      document.getElementById("loadCodeBtn").onclick = () => {
+        const decoded = decodeRigCode(document.getElementById("rigCodeInput").value);
+        if (!decoded) { showToast("Invalid LO-XXXX code"); return; }
+        state = decoded;
+        syncUI();
+        showToast("Loaded " + encodeRigCode(state.stage, state.disp, state.aud, state.surf, state.light, state.tier));
+      };
+
+      document.getElementById("shareRigBtn").onclick = async () => {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Shareable Rig URL copied!");
+      };
+
+      document.getElementById("copyChecklistBtn").onclick = async () => {
+        const code = encodeRigCode(state.stage, state.disp, state.aud, state.surf, state.light, state.tier);
+        const items = currentGearRecords().filter(x => !ownedSet.has(x.id));
+        const lines = [
+          `Loadout Visual Rig Blueprint (${code}) — ${manifest.stages[state.stage].name}`,
+          `Interactive Configurator: ${window.location.href}`,
+          `Disclosure: Amazon Associate links (tag=${TAG})`,
+          "",
+          ...items.map((it, idx) => `${idx + 1}. ${it.name} (${it.specs.join(", ")})\n   ${amazonURL(it)}`),
+        ];
+        await navigator.clipboard.writeText(lines.join("\n"));
+        showToast("Full Amazon Build List copied!");
+      };
+
+      document.getElementById("posterBtn").onclick = exportPoster9x16;
+      document.getElementById("togglePinsBtn").onclick = (e) => {
+        showPins = !showPins;
+        e.target.textContent = showPins ? "Hide Pins" : "Show Pins";
+        renderHotspots();
+      };
+      document.getElementById("jumpChecklistBtn").onclick = () => {
+        document.getElementById("checklistSection").scrollIntoView({ behavior: "smooth" });
+      };
+
+      const urlRig = new URLSearchParams(window.location.search).get("rig");
+      const decoded = urlRig ? decodeRigCode(urlRig) : null;
+      if (decoded) state = decoded;
+
+      renderPresets();
+      syncUI();
+
+      // Lazy-load 3,200 long-tail searches
+      fetch("assets/discovery-searches.json").then(r => r.json()).then(arr => {
+        discoveryItems = arr;
+        const cats = [...new Set(arr.map(x => x.category))].sort();
+        const catSel = document.getElementById("discCat");
+        catSel.innerHTML = `<option value="all">All 40 categories (${arr.length.toLocaleString()})</option>` +
+          cats.map(c => `<option value="${c}">${c}</option>`).join("");
+        document.getElementById("discQuery").oninput = () => { discLimit = 12; renderDiscovery(); };
+        catSel.onchange = () => { discLimit = 12; renderDiscovery(); };
+        document.getElementById("discStyle").onchange = () => { discLimit = 12; renderDiscovery(); };
+        document.getElementById("discMoreBtn").onclick = () => { discLimit += 24; renderDiscovery(); };
+        renderDiscovery();
+      });
+    }
+    boot();
+  </script>
+</body>
+</html>

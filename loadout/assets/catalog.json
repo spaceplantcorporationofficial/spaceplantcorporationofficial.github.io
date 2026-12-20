@@ -1,0 +1,1041 @@
+[
+  {
+    "id": "g305",
+    "name": "Logitech G305 LIGHTSPEED",
+    "category": "mouse",
+    "verticals": [
+      "gaming",
+      "wfh"
+    ],
+    "tier": "value",
+    "commissionBand": "pc_peripherals",
+    "asin": "B07CMS5Q6P",
+    "brand": "Logitech G",
+    "note": "Everyday wireless precision",
+    "description": "A reliable wireless gaming mouse with long AA battery life for a cable-free desk.",
+    "specs": [
+      "LIGHTSPEED USB receiver",
+      "250-hr AA battery",
+      "99g wireless"
+    ],
+    "fit": "PC / Mac with USB-A port or hub; not Bluetooth. Console game support varies.",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "competitive",
+      "balanced"
+    ],
+    "featuredRank": 2,
+    "source": "https://www.logitechg.com/en-us/products/gaming-mice/g305-lightspeed-wireless-gaming-mouse.html"
+  },
+  {
+    "id": "c3pro",
+    "name": "Keychron C3 Pro QMK/VIA",
+    "category": "keyboard",
+    "verticals": [
+      "gaming",
+      "wfh",
+      "studio_maker"
+    ],
+    "tier": "value",
+    "commissionBand": "pc_peripherals",
+    "asin": "B0CBWJ9SKX",
+    "brand": "Keychron",
+    "note": "Desk space, reclaimed",
+    "description": "A gasket-mount tenkeyless mechanical keyboard with QMK/VIA key remapping that frees mouse sweep room.",
+    "specs": [
+      "Wired USB-C",
+      "Tenkeyless 87-key",
+      "QMK/VIA programmable"
+    ],
+    "fit": "PC / Mac switchable keycaps & firmware. Mechanical switches are audible; check switch variant.",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "balanced",
+      "competitive",
+      "wfh"
+    ],
+    "featuredRank": 2,
+    "source": "https://www.keychron.com/products/keychron-c3-pro-qmk-via-wired-mechanical-keyboard"
+  },
+  {
+    "id": "nova1",
+    "name": "SteelSeries Arctis Nova 1",
+    "category": "audio",
+    "verticals": [
+      "gaming"
+    ],
+    "tier": "value",
+    "commissionBand": "headphones_audio",
+    "query": "SteelSeries Arctis Nova 1 black wired gaming headset",
+    "brand": "SteelSeries",
+    "note": "Plug in across any console",
+    "description": "Lightweight wired over-ear headset with retractable ClearCast mic for game audio and party chat.",
+    "specs": [
+      "3.5 mm universal",
+      "236g ultralight",
+      "Retractable boom mic"
+    ],
+    "fit": "Plugs into DualSense, Xbox controller, Switch handheld, or PC 3.5 mm jack (check splitter needs).",
+    "platforms": [
+      "pc",
+      "ps5",
+      "xbox",
+      "switch"
+    ],
+    "goals": [
+      "balanced",
+      "cozy",
+      "competitive"
+    ],
+    "featuredRank": 2,
+    "source": "https://steelseries.com/gaming-headsets/arctis-nova-1"
+  },
+  {
+    "id": "ex240",
+    "name": "BenQ MOBIUZ EX240 165Hz IPS",
+    "category": "monitor",
+    "verticals": [
+      "gaming",
+      "wfh"
+    ],
+    "tier": "balanced",
+    "commissionBand": "monitors",
+    "query": "BenQ MOBIUZ EX240 24 inch IPS 165Hz gaming monitor",
+    "brand": "BenQ",
+    "note": "Compact high-refresh clarity",
+    "description": "23.8-inch Fast IPS Full HD monitor with height-adjustable stand and built-in treVolo speakers.",
+    "specs": [
+      "23.8-inch IPS",
+      "1080p up to 165 Hz",
+      "Height adjustable"
+    ],
+    "fit": "PC DisplayPort/HDMI; PS5/Xbox support 120 Hz modes; Switch outputs up to 60 Hz.",
+    "platforms": [
+      "pc",
+      "ps5",
+      "xbox",
+      "switch",
+      "mac"
+    ],
+    "goals": [
+      "balanced",
+      "competitive"
+    ],
+    "featuredRank": 2,
+    "source": "https://www.benq.com/en-us/monitor/gaming/ex240.html"
+  },
+  {
+    "id": "waveneo",
+    "name": "Elgato Wave Neo USB Microphone",
+    "category": "audio",
+    "verticals": [
+      "streaming",
+      "wfh",
+      "studio_maker"
+    ],
+    "tier": "balanced",
+    "commissionBand": "streaming_audio",
+    "query": "Elgato Wave Neo USB condenser microphone",
+    "brand": "Elgato",
+    "note": "Your voice, front and center",
+    "description": "Tap-to-mute USB condenser microphone with an elevated desktop riser stand and Wave Link software mixing.",
+    "specs": [
+      "USB-C condenser",
+      "High-rise stand",
+      "Tap-to-mute LED"
+    ],
+    "fit": "PC / Mac / iPad USB-C. Separate headphones required; not supported on Xbox.",
+    "platforms": [
+      "pc",
+      "mac",
+      "ps5"
+    ],
+    "goals": [
+      "streaming",
+      "wfh"
+    ],
+    "featuredRank": 10,
+    "source": "https://www.elgato.com/ww/en/p/wave-neo"
+  },
+  {
+    "id": "g240",
+    "name": "Logitech G240 Cloth Gaming Mat",
+    "category": "desk",
+    "verticals": [
+      "gaming",
+      "wfh"
+    ],
+    "tier": "value",
+    "commissionBand": "desk_accessories",
+    "query": "Logitech G240 cloth gaming mouse pad",
+    "brand": "Logitech G",
+    "note": "Consistent sensor tracking",
+    "description": "Low-profile 1 mm cloth tracking surface with non-slip rubber base tuned for optical gaming sensors.",
+    "specs": [
+      "340 x 280 mm cloth",
+      "1 mm low profile",
+      "Rubber base"
+    ],
+    "fit": "Fits compact and full desks; measure alongside your keyboard footprint.",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "competitive",
+      "balanced",
+      "cozy"
+    ],
+    "featuredRank": 1,
+    "source": "https://www.logitechg.com/en-us/shop/p/g240-cloth-gaming-mouse-pad.943-000783"
+  },
+  {
+    "id": "lg27gr95qe",
+    "name": "LG UltraGear 27\" 240Hz OLED Monitor",
+    "category": "monitor",
+    "verticals": [
+      "gaming",
+      "streaming"
+    ],
+    "tier": "endgame",
+    "commissionBand": "monitors",
+    "query": "LG UltraGear 27 inch OLED 240Hz QHD 0.03ms gaming monitor",
+    "brand": "LG",
+    "note": "Instant 0.03ms OLED response",
+    "description": "27-inch QHD 240Hz OLED panel with near-instantaneous pixel transitions, anti-glare coating, and HDMI 2.1.",
+    "specs": [
+      "27\" 1440p OLED",
+      "240 Hz / 0.03 ms",
+      "HDMI 2.1 + DP 1.4"
+    ],
+    "fit": "PC high-FPS GPU + PS5/Xbox 120Hz VRR via HDMI 2.1. Verify room ambient light control.",
+    "platforms": [
+      "pc",
+      "ps5",
+      "xbox"
+    ],
+    "goals": [
+      "competitive",
+      "streaming"
+    ],
+    "featuredRank": 5,
+    "source": "https://www.lg.com/us/monitors"
+  },
+  {
+    "id": "aw3423dwf",
+    "name": "Alienware 34\" Curved QD-OLED Ultrawide",
+    "category": "monitor",
+    "verticals": [
+      "gaming",
+      "studio_maker",
+      "wfh"
+    ],
+    "tier": "endgame",
+    "commissionBand": "monitors",
+    "query": "Alienware AW3423DWF 34 inch Curved QD-OLED 165Hz Ultrawide monitor",
+    "brand": "Alienware",
+    "note": "21:9 panoramic HDR immersion",
+    "description": "1800R curved 3440x1440 Quantum-Dot OLED display for immersive sims, timeline editing, and ultrawide gaming.",
+    "specs": [
+      "34\" 3440x1440 QD-OLED",
+      "165 Hz FreeSync Pro",
+      "99.3% DCI-P3"
+    ],
+    "fit": "Best on 48\"+ wide desks for PC & Mac timelines. Consoles pillarbox 16:9 output.",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "balanced",
+      "cozy",
+      "streaming",
+      "studio"
+    ],
+    "featuredRank": 5,
+    "source": "https://www.dell.com/en-us/gaming/alienware-monitors"
+  },
+  {
+    "id": "dellu2723qe",
+    "name": "Dell UltraSharp 27\" 4K USB-C Hub Monitor",
+    "category": "monitor",
+    "verticals": [
+      "wfh",
+      "studio_maker",
+      "streaming"
+    ],
+    "tier": "endgame",
+    "commissionBand": "monitors",
+    "query": "Dell UltraSharp U2723QE 27 4K USB-C Hub IPS Black Monitor",
+    "brand": "Dell",
+    "note": "Single-cable 4K IPS Black clarity",
+    "description": "4K IPS Black workstation monitor with built-in 90W USB-C power delivery, RJ45 Ethernet, and KVM switch.",
+    "specs": [
+      "27\" 4K IPS Black",
+      "90W USB-C Hub + KVM",
+      "98% DCI-P3"
+    ],
+    "fit": "60 Hz refresh tuned for Mac/PC coding, CAD, design, or vertical chat/code wing display.",
+    "platforms": [
+      "mac",
+      "pc"
+    ],
+    "goals": [
+      "balanced",
+      "wfh",
+      "studio"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.dell.com/en-us/shop/monitors-monitor-accessories/sc/monitors"
+  },
+  {
+    "id": "lgc442",
+    "name": "LG C4 42-Inch 4K 144Hz evo OLED Display",
+    "category": "monitor",
+    "verticals": [
+      "gaming",
+      "streaming",
+      "studio_maker"
+    ],
+    "tier": "endgame",
+    "commissionBand": "monitors",
+    "query": "LG C4 42 inch 4K OLED evo 144Hz gaming TV monitor",
+    "brand": "LG",
+    "note": "42-inch 4K HDR master canvas",
+    "description": "Four full-bandwidth HDMI 2.1 ports with 4K 120Hz console VRR and 144Hz PC G-Sync/FreeSync mode.",
+    "specs": [
+      "42\" 4K OLED evo",
+      "4x HDMI 2.1 (144Hz)",
+      "Dolby Vision Gaming"
+    ],
+    "fit": "Requires 30\"+ deep desk (or wall/arm mount) for comfortable 32\u201338 inch viewing distance.",
+    "platforms": [
+      "ps5",
+      "xbox",
+      "pc",
+      "switch",
+      "mac"
+    ],
+    "goals": [
+      "cozy",
+      "balanced",
+      "streaming"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.lg.com/us/tvs"
+  },
+  {
+    "id": "ergotronlx",
+    "name": "Ergotron LX Matte Black Monitor Arm",
+    "category": "desk",
+    "verticals": [
+      "gaming",
+      "streaming",
+      "wfh",
+      "studio_maker"
+    ],
+    "tier": "endgame",
+    "commissionBand": "office_furniture",
+    "query": "Ergotron LX Desk Mount Monitor Arm Matte Black",
+    "brand": "Ergotron",
+    "note": "Reclaim 100% of under-screen desk space",
+    "description": "Constant-Force mechanical spring aluminum arm supporting displays up to 34 inches and 7\u201325 lbs.",
+    "specs": [
+      "100x100 / 75x75 VESA",
+      "7\u201325 lb capacity",
+      "Clamp + grommet"
+    ],
+    "fit": "Requires sturdy solid-core desk edge (0.4\"\u20132.4\" thick); avoid hollow honeycomb particleboard without reinforcement plate.",
+    "platforms": [
+      "pc",
+      "mac",
+      "ps5",
+      "xbox",
+      "switch"
+    ],
+    "goals": [
+      "competitive",
+      "balanced",
+      "streaming",
+      "cozy",
+      "wfh"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.ergotron.com/en-us/products/product-details/45-241"
+  },
+  {
+    "id": "huanuo_dual",
+    "name": "Dual Gas-Spring VESA Monitor Mount Arm",
+    "category": "desk",
+    "verticals": [
+      "streaming",
+      "wfh",
+      "gaming",
+      "studio_maker"
+    ],
+    "tier": "value",
+    "commissionBand": "office_furniture",
+    "query": "HUANUO Dual Monitor Stand Gas Spring Monitor Mount VESA",
+    "brand": "HUANUO",
+    "note": "Dual landscape + vertical portrait wing",
+    "description": "Dual articulating gas-spring VESA arms ideal for pairing a 27-inch main display with a 24-inch vertical chat/code wing.",
+    "specs": [
+      "Fits two 13\"\u201332\" screens",
+      "360-deg portrait rotation",
+      "Integrated cable channels"
+    ],
+    "fit": "Verify VESA 75x75 or 100x100 holes on both monitors and rear desk overhang clearance (>= 3 inches).",
+    "platforms": [
+      "pc",
+      "mac",
+      "ps5",
+      "xbox"
+    ],
+    "goals": [
+      "streaming",
+      "balanced",
+      "wfh"
+    ],
+    "featuredRank": 3,
+    "source": "https://www.amazon.com/s?k=HUANUO+Dual+Monitor+Stand"
+  },
+  {
+    "id": "benqscreenbar",
+    "name": "BenQ ScreenBar Halo LED Monitor Light",
+    "category": "lighting",
+    "verticals": [
+      "wfh",
+      "gaming",
+      "streaming",
+      "studio_maker"
+    ],
+    "tier": "endgame",
+    "commissionBand": "home_lighting",
+    "query": "BenQ ScreenBar Halo LED Monitor Light Bar Wireless Controller",
+    "brand": "BenQ",
+    "note": "Zero-glare desk illumination + bias backlight",
+    "description": "Asymmetric optical desk light bar with rear ambient bias glow and wireless rotary dimming puck.",
+    "specs": [
+      "Front + rear bias LED",
+      "2700K\u20136500K stepless",
+      "Curved/flat clip"
+    ],
+    "fit": "USB-A powered (5V/1.3A+ recommended). Fits flat and curved bezels 0.28\"\u20132.36\" thick.",
+    "platforms": [
+      "pc",
+      "mac",
+      "ps5",
+      "xbox",
+      "switch"
+    ],
+    "goals": [
+      "cozy",
+      "balanced",
+      "wfh",
+      "studio"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.benq.com/en-us/lighting/monitor-light/screenbar-halo.html"
+  },
+  {
+    "id": "goveergbic",
+    "name": "Govee RGBIC LED Neon Rope Desk & Wall Light",
+    "category": "lighting",
+    "verticals": [
+      "gaming",
+      "streaming"
+    ],
+    "tier": "balanced",
+    "commissionBand": "home_lighting",
+    "query": "Govee RGBIC LED Neon Rope Light for Desks Matter",
+    "brand": "Govee",
+    "note": "Diffused hotspot-free desk edge glow",
+    "description": "Cuttable silicone-diffused RGBIC desk-edge LED strip with Matter/HomeKit support and game-sync lighting zones.",
+    "specs": [
+      "42+ controllable zones",
+      "Matter / Wi-Fi",
+      "Soft silicone diffuser"
+    ],
+    "fit": "Measure desk perimeter (6.5 ft or 10 ft roll) and wipe rear edge with alcohol before adhering.",
+    "platforms": [
+      "pc",
+      "mac",
+      "ps5",
+      "xbox",
+      "switch"
+    ],
+    "goals": [
+      "competitive",
+      "streaming",
+      "cozy"
+    ],
+    "featuredRank": 3,
+    "source": "https://us.govee.com"
+  },
+  {
+    "id": "flexispot_e7",
+    "name": "Dual-Motor Electric Standing Desk (55\"\u201360\")",
+    "category": "furniture",
+    "verticals": [
+      "wfh",
+      "gaming",
+      "streaming",
+      "studio_maker"
+    ],
+    "tier": "endgame",
+    "commissionBand": "furniture",
+    "query": "FlexiSpot Dual Motor Electric Standing Desk 55x28",
+    "brand": "FlexiSpot",
+    "note": "Sit-stand stability for heavy multi-monitor rigs",
+    "description": "Dual-motor steel standing frame with 4 programmable height presets and solid 28\"+ deep desktop clearance.",
+    "specs": [
+      "Dual-motor lift",
+      "4 memory presets",
+      "55\" or 60\" x 28\" top"
+    ],
+    "fit": "Measure room wall width plus 3 inches side clearance and leave cable slack for max standing height.",
+    "platforms": [
+      "pc",
+      "mac",
+      "ps5",
+      "xbox",
+      "switch"
+    ],
+    "goals": [
+      "balanced",
+      "wfh",
+      "streaming",
+      "cozy"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.flexispot.com"
+  },
+  {
+    "id": "hm_embody_alt",
+    "name": "Steelcase Series 1 Ergonomic Mesh Task Chair",
+    "category": "furniture",
+    "verticals": [
+      "wfh",
+      "gaming",
+      "streaming",
+      "studio_maker"
+    ],
+    "tier": "endgame",
+    "commissionBand": "furniture",
+    "query": "Steelcase Series 1 Ergonomic Office Desk Chair Black",
+    "brand": "Steelcase",
+    "note": "8-hour breathable lumbar & 4D armrest posture",
+    "description": "Weight-activated LiveBack flexor lumbar support and 4D adjustable armrests built for long gaming or studio sessions.",
+    "specs": [
+      "LiveBack lumbar",
+      "4D adjustable arms",
+      "Breathable knit back"
+    ],
+    "fit": "Check seat height range and caster wheel type (hardwood/carpet) for your floor.",
+    "platforms": [
+      "pc",
+      "mac",
+      "ps5",
+      "xbox",
+      "switch"
+    ],
+    "goals": [
+      "balanced",
+      "cozy",
+      "wfh",
+      "competitive"
+    ],
+    "featuredRank": 3,
+    "source": "https://store.steelcase.com"
+  },
+  {
+    "id": "underdesk_tray",
+    "name": "No-Drill Steel Under-Desk Cable Management Tray",
+    "category": "desk",
+    "verticals": [
+      "gaming",
+      "streaming",
+      "wfh",
+      "studio_maker"
+    ],
+    "tier": "value",
+    "commissionBand": "office_furniture",
+    "query": "No Drill Under Desk Cable Management Tray Steel Clamp",
+    "brand": "Workspace Gear",
+    "note": "Zero hanging power bricks",
+    "description": "Padded C-clamp steel raceway basket that hides surge protectors, display bricks, and dock cables without drilling.",
+    "specs": [
+      "Tool-free desk clamp",
+      "Ventilated steel mesh",
+      "Holds surge strip + bricks"
+    ],
+    "fit": "Requires 2 inches of rear desk lip overhang and clearance from monitor arm clamp.",
+    "platforms": [
+      "pc",
+      "mac",
+      "ps5",
+      "xbox",
+      "switch"
+    ],
+    "goals": [
+      "balanced",
+      "cozy",
+      "wfh",
+      "streaming"
+    ],
+    "featuredRank": 2,
+    "source": "https://www.amazon.com/s?k=No+Drill+Under+Desk+Cable+Management+Tray"
+  },
+  {
+    "id": "novapro",
+    "name": "SteelSeries Arctis Nova Pro Wireless ANC",
+    "category": "audio",
+    "verticals": [
+      "gaming",
+      "streaming"
+    ],
+    "tier": "endgame",
+    "commissionBand": "headphones_audio",
+    "query": "SteelSeries Arctis Nova Pro Wireless Multi-System Gaming Headset",
+    "brand": "SteelSeries",
+    "note": "Hot-swap dual batteries + dual USB base station",
+    "description": "Active noise cancellation, simultaneous 2.4 GHz + Bluetooth mixing, and dual hot-swappable batteries.",
+    "specs": [
+      "Dual USB multi-system",
+      "Active Noise Cancelling",
+      "2x hot-swap batteries"
+    ],
+    "fit": "Note: Xbox version supports Xbox + PC + PS5; standard PC/PS5 version does not authenticate on Xbox.",
+    "platforms": [
+      "pc",
+      "ps5",
+      "xbox",
+      "switch",
+      "mac"
+    ],
+    "goals": [
+      "competitive",
+      "streaming",
+      "cozy"
+    ],
+    "featuredRank": 4,
+    "source": "https://steelseries.com/gaming-headsets/arctis-nova-pro-wireless"
+  },
+  {
+    "id": "sm7db",
+    "name": "Shure SM7dB Active Dynamic Vocal Microphone",
+    "category": "audio",
+    "verticals": [
+      "streaming",
+      "studio_maker"
+    ],
+    "tier": "endgame",
+    "commissionBand": "musical_instruments",
+    "query": "Shure SM7dB Dynamic Vocal Microphone Built-in Preamp",
+    "brand": "Shure",
+    "note": "Broadcast vocal isolation without room echo",
+    "description": "Iconic cardioid broadcast dynamic microphone updated with a built-in +18/+28 dB phantom-powered preamp.",
+    "specs": [
+      "XLR dynamic cardioid",
+      "Built-in +28 dB preamp",
+      "Rejects keyboard clack"
+    ],
+    "fit": "Requires an XLR audio interface supplying 48V phantom power and an XLR cable + sturdy boom arm.",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "streaming",
+      "studio"
+    ],
+    "featuredRank": 5,
+    "source": "https://www.shure.com/en-US/products/microphones/sm7db"
+  },
+  {
+    "id": "wavearm_lp",
+    "name": "Elgato Wave Mic Arm LP (Low-Profile Boom)",
+    "category": "desk",
+    "verticals": [
+      "streaming",
+      "wfh",
+      "studio_maker"
+    ],
+    "tier": "balanced",
+    "commissionBand": "streaming_audio",
+    "query": "Elgato Wave Mic Arm LP Low Profile Swivel Boom",
+    "brand": "Elgato",
+    "note": "Sweeps below shoulder line \u2014 never blocks camera",
+    "description": "All-metal low-profile horizontal boom arm with magnetic cable channels that stays below monitor sightlines.",
+    "specs": [
+      "Below-shoulder profile",
+      "Magnetic cable covers",
+      "1/4, 3/8 & 5/8 adapters"
+    ],
+    "fit": "Padded clamp fits desks up to 2.4\" thick. Supports mics up to 4.4 lbs (including SM7dB).",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "streaming",
+      "wfh",
+      "studio"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.elgato.com/ww/en/p/wave-mic-arm-lp"
+  },
+  {
+    "id": "scarlett2i2",
+    "name": "Focusrite Scarlett 2i2 4th Gen USB-C Interface",
+    "category": "audio",
+    "verticals": [
+      "studio_maker",
+      "streaming"
+    ],
+    "tier": "balanced",
+    "commissionBand": "musical_instruments",
+    "query": "Focusrite Scarlett 2i2 4th Gen USB Audio Interface",
+    "brand": "Focusrite",
+    "note": "69 dB ultra-low-noise XLR preamps + Auto Gain",
+    "description": "Studio-grade 2-in/2-out 24-bit/192kHz USB-C interface for XLR microphones, guitars, synths, and balanced monitors.",
+    "specs": [
+      "2x XLR + Hi-Z inputs",
+      "69 dB gain + 48V",
+      "Balanced TRS monitor outs"
+    ],
+    "fit": "Mac / PC / iPad Pro USB-C class-compliant. Not supported directly on gaming consoles.",
+    "platforms": [
+      "mac",
+      "pc"
+    ],
+    "goals": [
+      "streaming",
+      "studio"
+    ],
+    "featuredRank": 4,
+    "source": "https://focusrite.com/products/scarlett-2i2"
+  },
+  {
+    "id": "yamahahs5",
+    "name": "Yamaha HS5 Powered Studio Monitors (Pair)",
+    "category": "audio",
+    "verticals": [
+      "studio_maker",
+      "wfh"
+    ],
+    "tier": "endgame",
+    "commissionBand": "musical_instruments",
+    "query": "Yamaha HS5 Powered Studio Monitor Pair Black",
+    "brand": "Yamaha",
+    "note": "Flat, honest nearfield reference mixing",
+    "description": "Bi-amplified 70W 5-inch cone woofer and 1-inch dome tweeter studio monitors with room-control EQ trim.",
+    "specs": [
+      "5\" woofer + 1\" tweeter",
+      "XLR & 1/4\" TRS balanced",
+      "Room-control trim"
+    ],
+    "fit": "Connect via balanced TRS/XLR cables to an audio interface and angle 30 degrees inward at ear height.",
+    "platforms": [
+      "mac",
+      "pc"
+    ],
+    "goals": [
+      "studio",
+      "balanced"
+    ],
+    "featuredRank": 4,
+    "source": "https://usa.yamaha.com/products/proaudio/speakers/hs_series/"
+  },
+  {
+    "id": "streamdeck_mk2",
+    "name": "Elgato Stream Deck MK.2 (15-Key LCD Studio Deck)",
+    "category": "streaming",
+    "verticals": [
+      "streaming",
+      "wfh",
+      "studio_maker"
+    ],
+    "tier": "balanced",
+    "commissionBand": "pc_peripherals",
+    "query": "Elgato Stream Deck MK.2 15 Macro LCD Keys Black",
+    "brand": "Elgato",
+    "note": "One-tap scene, mute, DAW & macro control",
+    "description": "15 customizable LCD keys for OBS scenes, Zoom mute, Logic/Ableton transport, and multi-step shortcuts.",
+    "specs": [
+      "15 custom LCD keys",
+      "Detachable USB-C",
+      "45-deg desktop stand"
+    ],
+    "fit": "Requires macOS or Windows host software; plug directly into powered hub or host port.",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "streaming",
+      "wfh",
+      "studio"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.elgato.com/ww/en/p/stream-deck-mk2-black"
+  },
+  {
+    "id": "camlink4k",
+    "name": "Elgato Facecam MK.2 / 4K60 HDR Capture",
+    "category": "streaming",
+    "verticals": [
+      "streaming",
+      "wfh"
+    ],
+    "tier": "balanced",
+    "commissionBand": "pc_peripherals",
+    "query": "Elgato Facecam MK.2 1080p60 HDR Webcam Streaming",
+    "brand": "Elgato",
+    "note": "Uncompressed 60fps HDR facecam with DSLR controls",
+    "description": "Low-latency uncompressed 60fps HDR studio camera with built-in privacy shutter and onboard flash ISP memory.",
+    "specs": [
+      "1080p60 HDR Sony sensor",
+      "USB 3.0 uncompressed",
+      "Built-in privacy shutter"
+    ],
+    "fit": "Requires USB 3.0 (5 Gbps) port on PC or Mac; pair with key lighting for noise-free skin tones.",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "streaming",
+      "wfh"
+    ],
+    "featuredRank": 3,
+    "source": "https://www.elgato.com/ww/en/p/facecam-mk2"
+  },
+  {
+    "id": "superlight2",
+    "name": "Logitech G PRO X SUPERLIGHT 2 Wireless",
+    "category": "mouse",
+    "verticals": [
+      "gaming",
+      "streaming"
+    ],
+    "tier": "endgame",
+    "commissionBand": "pc_peripherals",
+    "query": "Logitech G PRO X SUPERLIGHT 2 Wireless Gaming Mouse Black",
+    "brand": "Logitech G",
+    "note": "60g tournament-grade optical-mechanical switches",
+    "description": "60-gram wireless esports mouse with LIGHTFORCE hybrid optical switches, USB-C charging, and high-polling sensor.",
+    "specs": [
+      "60g ultralight",
+      "USB-C 95-hr battery",
+      "HERO 2 sensor"
+    ],
+    "fit": "PC / Mac symmetrical shape suited for claw and fingertip grip styles.",
+    "platforms": [
+      "pc",
+      "mac"
+    ],
+    "goals": [
+      "competitive",
+      "streaming"
+    ],
+    "featuredRank": 5,
+    "source": "https://www.logitechg.com/en-us/products/gaming-mice/pro-x2-superlight-wireless-mouse.html"
+  },
+  {
+    "id": "mxmaster3s",
+    "name": "Logitech MX Master 3S Quiet Ergonomic Mouse",
+    "category": "mouse",
+    "verticals": [
+      "wfh",
+      "studio_maker"
+    ],
+    "tier": "balanced",
+    "commissionBand": "pc_peripherals",
+    "query": "Logitech MX Master 3S Wireless Performance Mouse Graphite",
+    "brand": "Logitech",
+    "note": "MagSpeed 1,000-line/sec scroll + horizontal thumb wheel",
+    "description": "90% quieter clicks, electromagnetic MagSpeed wheel, and horizontal timeline/CAD thumb scroll across 3 paired devices.",
+    "specs": [
+      "8K DPI tracks on glass",
+      "MagSpeed + thumb wheel",
+      "Bluetooth + Logi Bolt"
+    ],
+    "fit": "Right-handed sculpted ergonomic profile for WFH, timeline editing, and CAD; 125Hz polling is not for twitch FPS.",
+    "platforms": [
+      "mac",
+      "pc"
+    ],
+    "goals": [
+      "balanced",
+      "wfh",
+      "studio"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.logitech.com/en-us/products/mice/mx-master-3s.html"
+  },
+  {
+    "id": "wooting_he",
+    "name": "SteelSeries Apex Pro Mini / Rapid-Trigger 60% HE",
+    "category": "keyboard",
+    "verticals": [
+      "gaming"
+    ],
+    "tier": "endgame",
+    "commissionBand": "pc_peripherals",
+    "query": "SteelSeries Apex Pro Mini Hall Effect Rapid Trigger 60% Gaming Keyboard",
+    "brand": "SteelSeries",
+    "note": "0.1 mm adjustable magnetic Rapid-Trigger actuation",
+    "description": "OmniPoint 2.0 Hall-Effect magnetic switches allow instant counter-strafing reset without fixed mechanical debounce.",
+    "specs": [
+      "Hall-Effect Rapid Trigger",
+      "60% aluminum plate",
+      "0.1\u20134.0 mm actuation"
+    ],
+    "fit": "Compact 60% layout omits dedicated arrow and function row (accessed via Fn layer); ideal for low-DPI FPS sweep room.",
+    "platforms": [
+      "pc",
+      "ps5",
+      "xbox"
+    ],
+    "goals": [
+      "competitive"
+    ],
+    "featuredRank": 5,
+    "source": "https://steelseries.com/gaming-keyboards/apex-pro-mini"
+  },
+  {
+    "id": "keychron_q1max",
+    "name": "Keychron Q1 Max CNC Aluminum Wireless 75%",
+    "category": "keyboard",
+    "verticals": [
+      "wfh",
+      "studio_maker",
+      "gaming"
+    ],
+    "tier": "endgame",
+    "commissionBand": "pc_peripherals",
+    "query": "Keychron Q1 Max QMK Wireless Custom Mechanical Keyboard",
+    "brand": "Keychron",
+    "note": "6063 CNC aluminum + 2.4 GHz / Bluetooth / QMK",
+    "description": "Heavy double-gasket CNC machined aluminum 75% keyboard with rotary volume encoder, 1000Hz 2.4GHz wireless, and hot-swap sockets.",
+    "specs": [
+      "CNC 6063 aluminum",
+      "2.4 GHz + BT 5.1 + USB-C",
+      "Hot-swap QMK/VIA"
+    ],
+    "fit": "Mac & Windows physical toggle switch + matching keycaps included. Weighs ~3.8 lbs on desk.",
+    "platforms": [
+      "mac",
+      "pc"
+    ],
+    "goals": [
+      "balanced",
+      "wfh",
+      "studio",
+      "cozy"
+    ],
+    "featuredRank": 5,
+    "source": "https://www.keychron.com/products/keychron-q1-max-qmk-via-wireless-custom-mechanical-keyboard"
+  },
+  {
+    "id": "caldigit_ts4",
+    "name": "CalDigit TS4 18-Port Thunderbolt 4 Dock",
+    "category": "desk",
+    "verticals": [
+      "wfh",
+      "studio_maker",
+      "streaming"
+    ],
+    "tier": "endgame",
+    "commissionBand": "pc_peripherals",
+    "query": "CalDigit TS4 Thunderbolt 4 Dock 18 Ports 98W Charging",
+    "brand": "CalDigit",
+    "note": "One cable for dual 6K/4K displays, 2.5GbE & audio",
+    "description": "18-port Thunderbolt 4 powerhouse delivering 98W host charging, 2.5 Gigabit Ethernet, UHS-II SD, and 3x TB4 downstream ports.",
+    "specs": [
+      "18 total ports",
+      "98W continuous PD",
+      "2.5GbE + UHS-II SD"
+    ],
+    "fit": "Verify Thunderbolt 4 / USB4 host support (check Apple Silicon base vs Pro/Max external display limits).",
+    "platforms": [
+      "mac",
+      "pc"
+    ],
+    "goals": [
+      "wfh",
+      "studio",
+      "streaming",
+      "balanced"
+    ],
+    "featuredRank": 5,
+    "source": "https://www.caldigit.com/thunderbolt-station-4/"
+  },
+  {
+    "id": "akai_mpkmini",
+    "name": "Akai Professional MPK Mini MK3 25-Key MIDI",
+    "category": "specialty",
+    "verticals": [
+      "studio_maker"
+    ],
+    "tier": "value",
+    "commissionBand": "musical_instruments",
+    "query": "Akai Professional MPK Mini MK3 25 Key USB MIDI Keyboard Controller",
+    "brand": "Akai Professional",
+    "note": "Instant synth leads, 8 MPC drum pads & 8 endless knobs",
+    "description": "Compact USB-powered 25-key velocity-sensitive synth controller with 4-way pitch/mod thumbstick and backlit MPC pads.",
+    "specs": [
+      "25 Gen-2 synth keys",
+      "8 backlit MPC pads",
+      "8 assignable rotary knobs"
+    ],
+    "fit": "Class-compliant USB MIDI for Mac, PC, and iPad (with USB-C adapter). Produces MIDI notes for DAWs/apps, not standalone speaker audio.",
+    "platforms": [
+      "mac",
+      "pc"
+    ],
+    "goals": [
+      "studio",
+      "cozy"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.akaipro.com/mpk-mini-mk3"
+  },
+  {
+    "id": "enclosed_corexy",
+    "name": "Flashforge / Bambu-Class Enclosed CoreXY 3D Printer",
+    "category": "specialty",
+    "verticals": [
+      "studio_maker"
+    ],
+    "tier": "endgame",
+    "commissionBand": "industrial_maker",
+    "query": "Enclosed CoreXY High Speed 3D Printer Auto Leveling",
+    "brand": "CoreXY Lab",
+    "note": "600 mm/s enclosed prototyping right on your workbench",
+    "description": "Fully enclosed high-speed CoreXY desktop 3D printer with automatic bed leveling, vibration compensation, and chamber filtration.",
+    "specs": [
+      "Enclosed CoreXY frame",
+      "Auto Z-offset & input shaping",
+      "PLA / PETG / ASA ready"
+    ],
+    "fit": "Requires rigid low-wobble workbench surface (18\" x 18\" footprint) and room ventilation when printing engineering filaments.",
+    "platforms": [
+      "mac",
+      "pc"
+    ],
+    "goals": [
+      "studio",
+      "balanced"
+    ],
+    "featuredRank": 4,
+    "source": "https://www.amazon.com/s?k=Enclosed+CoreXY+High+Speed+3D+Printer"
+  }
+]
