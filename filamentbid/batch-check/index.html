@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Would you quote the same price again? · FilamentBid</title>
+<style>
+:root{--paper:#f8f4eb;--ink:#152e32;--accent:#b64317;--line:#dcd9cd;--muted:#526564;--warm:#ffaf76;--card:#fffdf7;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(1112px,92%);margin:auto}
+header,footer,.row,nav,.brand,.field-head,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{min-height:78px;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:750;letter-spacing:-1px;gap:9px}
+.brand svg{width:35px;height:35px;display:block}
+.tag,.eyebrow{font:600 11px/1.45 var(--mono);text-transform:uppercase;letter-spacing:1.4px}
+.tag{color:var(--muted);margin-left:8px;padding-left:17px;border-left:1px solid #b9bdae}
+.eyebrow{display:block;color:var(--accent)}
+p,h1,h2,h3{margin:0}
+button,.btn,a,select,input{font:inherit;color:inherit}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;padding:11px 15px;font-weight:650;font-size:14px;line-height:1.35;border-radius:8px}
+.btn{background:var(--accent);color:#fff}
+.btn:hover{background:#97320c}
+button:hover{background:#eee8dc}
+button svg,.btn svg{width:17px;height:17px;flex:none}
+:focus-visible{outline:3px solid #237c96;outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 30%;align-items:center;gap:24px;margin:38px 0 32px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.042em;text-wrap:balance}
+h1{font-size:clamp(44px,5.8vw,75px);margin:11px 0 16px}
+h1 em{font-weight:400;color:var(--accent)}
+.hero p{max-width:630px;color:var(--muted);font-size:17px;line-height:1.55}
+.illustration{width:100%;height:auto;max-height:218px}
+.calculator{display:grid;grid-template-columns:1.27fr 1fr;gap:22px;align-items:start}
+.card,.result{padding:clamp(19px,2.5vw,32px);border-radius:18px}
+.card{background:var(--card);border:1px solid var(--line)}
+h2{font-size:34px}
+h3,.field-head{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.row{align-items:flex-start}
+.row button{color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:7px 0}
+.row button:hover{background:none;color:#7e2800}
+#mode{color:var(--muted);font-size:13px;margin:7px 0 20px}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.rates{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:11px}
+.fields label,.worksheet th{font-size:13px;font-weight:600;line-height:1.4}
+input,select{width:100%;min-width:0;border:1px solid #c5c9bc;border-radius:7px;background:white;padding:10px;font-variant-numeric:tabular-nums;font-size:16px;font-weight:550;color:var(--ink)}
+input{display:block;appearance:textfield;-moz-appearance:textfield;height:44px;margin-top:7px;text-align:right}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[aria-invalid=true]{border-color:#ba3010;background:#fff1e9}
+.group{border-top:1px solid var(--line);padding-top:20px;margin-top:21px}
+.note{font-size:13px;line-height:1.5;color:var(--muted);margin-top:9px}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+th,td{font-weight:inherit;text-align:right}
+th:first-child{text-align:left}
+.worksheet{margin-top:14px}
+.worksheet th:first-child{width:31%}
+.worksheet thead th{font-size:12px;color:var(--muted)}
+.worksheet thead th:last-child{color:var(--accent)}
+.worksheet td{padding:6px 0 3px 9px}
+.worksheet input{margin:0;padding:8px}
+.worksheet td:last-child input{background:#fff7ef;border-color:#e4c8b2}
+.worksheet label span{font-weight:400;color:var(--muted);display:inline-block}
+.result{color:#fffdf7;background:var(--ink);font-variant-numeric:tabular-nums;position:sticky;top:12px}
+.result .eyebrow{color:var(--warm);letter-spacing:1.2px}
+#price{font:400 clamp(44px,5.2vw,68px)/1.12 Georgia,serif;display:block;letter-spacing:-.038em;overflow-wrap:anywhere;margin:6px 0}
+#delta{font-size:16px;font-weight:600;color:var(--warm);overflow-wrap:anywhere}
+#unit,.result .note{color:#c4d6d1;font-size:13px}
+#unit{margin-top:4px}
+#price.long{font-size:32px}
+.choices{display:flex;background:#092328;padding:4px;border-radius:9px;margin:17px 0;gap:4px}
+.choices label{position:relative;display:flex;align-items:center;justify-content:center;flex:1;text-align:center}
+.choices input{position:absolute;opacity:0;inset:0;height:100%;margin:0;cursor:pointer;border-radius:6px}
+.choices span{display:flex;align-items:center;justify-content:center;width:100%;min-height:39px;height:100%;font-size:13px;font-weight:600;line-height:1.3;padding:6px;border-radius:6px;color:#c5d7d2}
+.choices input:checked+span{background:#f9f3e5;color:var(--ink)}
+.choices input:focus-visible+span{outline:3px solid var(--warm);outline-offset:1px}
+.outcomes{font-size:14px}
+.outcomes th,.outcomes td{padding:4px 0;overflow-wrap:anywhere}
+.outcomes th:first-child{width:37%}
+.outcomes thead th{font-size:12px;color:#bccecb;font-weight:600;border-bottom:1px solid #415659;padding-bottom:9px}
+.outcomes th{color:#d2dfdc}
+.outcomes tbody tr:first-child>*{padding-top:12px}
+.outcomes .line>*{border-bottom:1px solid #415659;padding-bottom:11px}
+.outcomes .strong>*{font-size:16px;font-weight:650;padding-top:11px}
+.outcomes .strong td:last-child,.outcomes .margin td:last-child{color:var(--warm)}
+.outcomes .margin>*{font-weight:650;padding-top:0}
+.impact{border-top:1px solid #415659;padding-top:15px;margin-top:13px;font-size:14px;line-height:1.55}
+#warning{color:#ffd0ac;font-size:15px;padding-top:8px}
+#warning:empty{display:none}
+details{margin-top:17px;font-size:13px;color:var(--muted)}
+summary{cursor:pointer;font-weight:650;color:var(--ink)}
+details p{margin-top:8px}
+.next{display:grid;grid-template-columns:.9fr 1.18fr;gap:44px;border-top:1px solid #c8c9b9;margin-top:42px;padding:36px 0}
+.next h2{font-size:clamp(32px,3.3vw,44px);margin:9px 0 14px}
+.next p{font-size:15px;color:var(--muted);max-width:435px}
+.next .btn{margin-top:20px;padding:14px 19px;font-size:16px}
+ol{margin:0;padding:0;list-style:none;counter-reset:steps}
+li{position:relative;padding-left:45px;counter-increment:steps;font-size:15px;color:var(--muted);margin-bottom:17px}
+li:before{content:counter(steps,decimal-leading-zero);position:absolute;left:0;top:0;font:600 13px/31px var(--mono);color:var(--accent);width:32px;height:32px;text-align:center;border:1px solid #d8ac90;border-radius:50%}
+li b{display:block;font-size:16px;color:var(--ink)}
+.feedback{border:1px solid var(--line);border-radius:14px;padding:19px 23px;background:#f1ede2}
+.feedback p{font-size:14px;color:var(--muted);margin-top:4px}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:12px}
+.actions select{width:auto;max-width:100%;font-size:16px}
+.actions button{background:var(--ink);color:white}
+.actions button:hover{background:#274a4f}
+#reply{display:block;padding:11px 15px;color:var(--ink);font-size:14px;border-left:2px solid var(--accent);margin:13px 0 0;user-select:all}
+#copied{font-size:13px;font-weight:600}
+footer{font-size:12px;padding:25px 0 40px;color:var(--muted)}
+.mobile-result-link{display:none}
+[hidden]{display:none!important}
+@media(max-width:960px){.rates{grid-template-columns:1fr 1fr}.card,.result{padding:21px}.calculator{gap:14px;grid-template-columns:1.15fr 1fr}.worksheet th:first-child{width:29%}.worksheet td{padding-left:6px}.worksheet input{padding:6px}.outcomes .strong>*{font-size:14px}.outcomes,.worksheet th{font-size:13px}.hero{margin:30px 0}.choices span{font-size:12px}.tag{display:none}}
+@media(max-width:780px){.calculator,.next{display:block}.result{margin-top:14px;position:static}.hero{grid-template-columns:1fr 25%;gap:7px}.hero p{font-size:15px}h1{font-size:clamp(38px,6vw,48px)}.next{padding:28px 0;margin-top:27px}.next p{max-width:none}ol{margin-top:25px}.mobile-result-link{display:inline-block;color:var(--accent);font-size:14px;font-weight:650;margin-top:10px}.outcomes{font-size:15px}.outcomes .strong>*{font-size:16px}.rates{grid-template-columns:repeat(4,minmax(0,1fr))}.feedback{padding:17px}.outcomes th:first-child{width:35%}.result #price{font-size:49px}.result #price.long{font-size:30px}footer{align-items:start;flex-wrap:wrap}}
+@media(max-width:560px){header{min-height:64px}.brand{font-size:19px;gap:6px}.brand svg{width:29px;height:29px}nav{gap:8px}nav button{padding:9px 6px}nav button span{display:none}.hero{position:relative;display:block;margin:24px 0 20px}.illustration{position:absolute;right:0;top:-4px;width:23%;max-width:90px;pointer-events:none}.hero h1{font-size:clamp(32px,8.5vw,43px);max-width:85%;text-wrap:initial}.hero p{font-size:15px}.tag,.eyebrow{font-size:10px}.btn{padding:10px;font-size:13px}.rates{grid-template-columns:1fr 1fr}.card,.result{padding:18px}.fields{gap:9px}.fields label,.worksheet th{font-size:12px}.worksheet thead th{font-size:11px}.worksheet input{padding:5px}.worksheet th:first-child{width:29%}.worksheet td{padding-left:4px}.outcomes{font-size:14px}.outcomes .strong>*{font-size:15px}.row h2{font-size:29px}.row button{font-size:12px}.row{gap:6px}input{padding:7px}.actions{gap:9px}.actions select{width:100%}}
+@media(max-width:380px){.illustration{display:none}.hero h1{max-width:none}.card,.result{padding:13px}.row h2{font-size:26px}.brand{font-size:17px}.fields label,.worksheet th{font-size:11px}.worksheet td{padding-left:3px}.outcomes .strong>*{font-size:13px}}
+@media print{
+ @page{margin:11mm}
+ body{background:white;font-size:10pt;color:#152e32}
+ header,main,footer{width:100%}header{min-height:12mm}.brand{font-size:15px}
+ nav,.illustration,button,.btn,details,.feedback,.mobile-result-link,.actions,footer,.next,.row button{display:none!important}
+ .hero{display:block;margin:14px 0}.hero h1{font-size:30px;max-width:none;margin:7px 0}.hero p{font-size:11px}
+ .calculator{display:grid;grid-template-columns:1.22fr 1fr;gap:9px;break-inside:avoid}
+ .card,.result{padding:13px;margin:0;border:1px solid #bbb;border-radius:9px;position:static;background:#fff}
+ .result *{color:#122!important}.result #price{font-size:36px}.result #price.long{font-size:23px}
+ .outcomes th,.outcomes td,.outcomes .strong>*,.outcomes thead th,.impact,#mode,.note,.result .note,#delta,#unit{font-size:11px}
+ .outcomes th,.outcomes td{padding:3px 0}.choices{padding:0;background:none;margin:9px 0}.choices label:has(input:not(:checked)){display:none}.choices span{font-size:11px;min-height:auto;justify-content:start;padding:0}
+ .rates{grid-template-columns:1fr 1fr}input{padding:3px;height:26px;font-size:12px;margin-top:3px}.fields{gap:6px}
+ h2{font-size:23px}h3{font-size:13px}.fields label,.worksheet th,.worksheet thead th{font-size:10px}
+ .worksheet td{padding:3px 0 2px 4px}.worksheet input{padding:3px}.group{margin-top:10px;padding-top:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#152e32"/><path d="M6 23l12 6 12-6M6 18l12 6 12-6" stroke="#f8f4eb" stroke-width="2.1" stroke-linejoin="round"/><path d="M5 13l13-6.5L31 13l-13 6.5z" fill="#ff9c5a"/><path d="M13 13l5-2.5 5 2.5-5 2.5z" fill="#152e32"/></svg>FilamentBid <span class="tag">Batch worksheet</span></div>
+  <nav aria-label="Worksheet actions">
+    <button type="button" id="print" aria-label="Print worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h2"/></svg><span>Print</span></button>
+    <a class="btn" href="https://apps.apple.com/us/app/filamentbid-3d-print-quotes/id6832800655?pt=118994077&amp;ct=spfb5pilot&amp;mt=8" target="_blank" rel="noopener noreferrer">View on App Store <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+ <div><span class="eyebrow">FDM shop worksheet &nbsp; / &nbsp; USD</span>
+  <h1>Would you quote the <em>same price</em> again?</h1>
+  <p>Pick one finished batch. Compare what you expected to spend with what it actually cost, then price the next run. Your numbers stay on this page.</p>
+  <a class="mobile-result-link" href="#result">See the price comparison ↓</a>
+ </div>
+ <svg class="illustration" aria-hidden="true" viewBox="0 0 320 214" fill="none" stroke="#163338" stroke-width="1.45" stroke-linejoin="round">
+  <defs>
+   <pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M0 8L16 0l16 8-16 8z" stroke="#b5b9aa" stroke-width=".8"/></pattern>
+   <g id="part">
+    <path d="M0 0l36-18L72 0v12L36 30 0 12z" fill="#ce5824"/>
+    <path d="M0 0l36 18v12L0 12z" fill="#f48b50"/>
+    <path d="M0 4l36 18L72 4M0 8l36 18L72 8" opacity=".45" stroke-width=".9"/>
+    <path d="M0 0l36-18L72 0 36 18z" fill="#ffb07c"/>
+    <ellipse cx="36" cy="0" rx="15" ry="7.5" fill="#9a3613"/>
+    <path d="M23 4q13-8 26 0q-13 7-26 0z" fill="#f8f4eb"/>
+    <path d="M7 0l29-14L65 0 36 14z" stroke-width=".8"/>
+   </g>
+  </defs>
+  <path d="M17 126L166 52l136 68v7l-149 74L17 133z" fill="#bac4b6"/>
+  <path d="M17 126L166 52l136 68-149 74z" fill="#f2efdf"/><path d="M17 126L166 52l136 68-149 74z" fill="url(#grid)"/>
+  <path d="M153 194v7M17 113V92M302 107V86M17 99l80-40m205 34l-43-22" stroke-width="1"/>
+  <path d="M12 96l10 6M297 96l10-6"/>
+  <use href="#part" x="126" y="76"/><use href="#part" x="66" y="106"/><use href="#part" x="186" y="106"/><use href="#part" x="126" y="136"/>
+  <path d="M222 8v13" stroke-width="4" stroke="#c24917"/>
+  <path d="M192 21l30-15 30 15v24l-30 15-30-15z" fill="#163338"/>
+  <path d="M192 21l30 15 30-15-30-15z" fill="#f8f4eb"/><path d="M222 36v24l30-15V21z" fill="#526564"/>
+  <path d="M197 29l19 9m-19-4l19 9m-19-4l19 9" stroke="#f8f4eb"/>
+  <path d="M209 54v9l9 11h8l9-11v-9l-13 6z" fill="#ed884c"/><path d="M209 63l13 6 13-6"/>
+  <path d="M222 74v16" stroke="#b64317" stroke-width="2.5"/><path d="M222 90v12" stroke-dasharray="3 3" stroke="#b64317"/>
+  <path d="M196 181l93-46m-90 38l-7 10 13 1m74-51l13 1-7 10" stroke-width="1"/>
+ </svg>
+</section>
+<noscript>This worksheet needs JavaScript for calculations. No figures are sent anywhere.</noscript>
+<section class="calculator" aria-label="Batch comparison">
+ <div class="card">
+   <div class="row"><h2>One finished batch</h2><button type="button" id="reset">Reset example</button></div>
+   <p id="mode">Editable example · Replace the sample numbers with your own.</p>
+   <div class="fields">
+    <label>Parts delivered<input id="qty" type="number" min="1" max="1000000" step="1" required value="24"></label>
+    <label>Batch price ($)<input id="sale" type="number" min="0.01" max="100000000" step="0.01" required value="180"></label>
+    <label>Target margin (%)<input id="target" type="number" min="0" max="99.99" step="0.01" required value="35"></label>
+   </div>
+   <p class="note">Use the full customer quote before sales tax. Include shipping you charged and enter its cost below.</p>
+   <div class="group">
+    <h3>Shop rates</h3>
+    <div class="fields rates">
+     <label>Filament ($/kg)<input id="filament" type="number" min="0" max="100000" step="0.01" required value="24"></label>
+     <label>Machine ($/h)<input id="machine" type="number" min="0" max="100000" step="0.01" required value="2"></label>
+     <label>Labor ($/h)<input id="labor" type="number" min="0" max="100000" step="0.01" required value="30"></label>
+     <label>Selling fee (%)<input id="fee" type="number" min="0" max="99.99" step="0.01" required value="6.5"></label>
+    </div>
+    <p class="note">Allow for power, wear and depreciation in the machine rate. Keep filament and labor separate.</p>
+   </div>
+   <div class="group">
+    <h3>Batch totals</h3>
+    <p class="note" id="legend">Enter the entire original plan, including any waste allowance. Under <b>Good work</b>, count setup and all successful parts, including replacements. Under <b>Failures</b>, count only the extra work and material lost to failed attempts.</p>
+    <table class="worksheet" aria-label="Resources for the whole batch" aria-describedby="legend">
+     <thead><tr><th scope="col">Resource</th><th scope="col">Plan</th><th scope="col">Good work</th><th scope="col">+ Failures</th></tr></thead>
+     <tbody>
+      <tr><th scope="row"><label for="p0">Filament <span>(g)</span></label></th>
+       <td><input aria-label="Planned filament in grams" id="p0" type="number" min="0" max="10000000" step="0.01" required value="720"></td>
+       <td><input aria-label="Successful filament in grams" id="g0" type="number" min="0" max="10000000" step="0.01" required value="745"></td>
+       <td><input aria-label="Failed filament in grams" id="w0" type="number" min="0" max="10000000" step="0.01" required value="155"></td></tr>
+      <tr><th scope="row"><label for="p1">Machine <span>(h)</span></label></th>
+       <td><input aria-label="Planned machine hours" id="p1" type="number" min="0" max="100000" step="0.01" required value="18"></td>
+       <td><input aria-label="Successful machine hours" id="g1" type="number" min="0" max="100000" step="0.01" required value="19"></td>
+       <td><input aria-label="Failed machine hours" id="w1" type="number" min="0" max="100000" step="0.01" required value="4"></td></tr>
+      <tr><th scope="row"><label for="p2">Hands-on <span>(min)</span></label></th>
+       <td><input aria-label="Planned hands-on minutes" id="p2" type="number" min="0" max="1000000" step="0.01" required value="42"></td>
+       <td><input aria-label="Successful hands-on minutes" id="g2" type="number" min="0" max="1000000" step="0.01" required value="65"></td>
+       <td><input aria-label="Failed hands-on minutes" id="w2" type="number" min="0" max="1000000" step="0.01" required value="15"></td></tr>
+      <tr><th scope="row"><label for="p3">Other <span>($)</span></label></th>
+       <td><input aria-label="Planned other costs in dollars" id="p3" type="number" min="0" max="10000000" step="0.01" required value="8"></td>
+       <td><input aria-label="Successful other costs in dollars" id="g3" type="number" min="0" max="10000000" step="0.01" required value="9"></td>
+       <td><input aria-label="Failed other costs in dollars" id="w3" type="number" min="0" max="10000000" step="0.01" required value="0"></td></tr>
+     </tbody>
+    </table>
+    <p class="note">Include packaging, shipping, hardware and fixed fees in Other. Enter zero where a cost does not apply.</p>
+   </div>
+   <details><summary>How the price is calculated</summary>
+    <p>For each column, add material weight in kilograms times its rate, printer hours times the machine rate, labor hours times the labor rate, and other costs. Actual cost combines good work and failures.</p>
+    <p>At the original price, job profit equals the batch price less costs and the selling fee. Divide by the batch price for job margin. This excludes any overhead you left out and any taxes.</p>
+    <p>For the next run, divide the selected costs before fees by 1 minus the selling fee rate minus the target margin rate. Both rates are fractions of price. Batch and per-piece minimums round up separately to whole cents. Displayed components may differ from totals by a cent.</p>
+   </details>
+ </div>
+ <aside class="result" id="result" aria-label="Calculated figures" tabindex="-1">
+  <div aria-live="polite" aria-atomic="true">
+   <span class="eyebrow" id="heading">Next batch price</span>
+   <output id="price">—</output>
+   <p id="delta"></p>
+   <p id="unit"></p>
+   <p id="warning" role="alert"></p>
+  </div>
+  <div class="choices" role="group" aria-label="Failure assumptions for the next batch">
+   <label><input type="radio" id="repeat" name="scenario" checked><span>Same failures</span></label>
+   <label><input type="radio" id="clean" name="scenario"><span>No failures</span></label>
+  </div>
+  <p id="assumption" class="note"></p>
+  <div id="comparison" class="group" hidden>
+   <table class="outcomes" aria-label="Expected and actual costs at the original price">
+    <thead><tr><th scope="col" id="at">At your quote</th><th scope="col">Planned</th><th scope="col">Actual</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Filament</th><td id="pc0"></td><td id="ac0"></td></tr>
+     <tr><th scope="row">Machine</th><td id="pc1"></td><td id="ac1"></td></tr>
+     <tr><th scope="row">Labor</th><td id="pc2"></td><td id="ac2"></td></tr>
+     <tr><th scope="row">Other</th><td id="pc3"></td><td id="ac3"></td></tr>
+     <tr><th scope="row">Selling fee</th><td id="pc4"></td><td id="ac4"></td></tr>
+     <tr class="line"><th scope="row">Total cost</th><td id="pc5"></td><td id="ac5"></td></tr>
+     <tr class="strong"><th scope="row">Job profit</th><td id="pc6"></td><td id="ac6"></td></tr>
+     <tr class="margin"><th scope="row">Job margin</th><td id="pc7"></td><td id="ac7"></td></tr>
+    </tbody>
+   </table>
+   <p class="impact" id="loss"></p>
+   <p class="note">This compares the completed job at the original price. The failure choice above affects only the next batch.</p>
+  </div>
+ </aside>
+</section>
+<section class="next">
+ <div><span class="eyebrow">Try it on a real quote</span>
+  <h2>Price your next order in FilamentBid.</h2>
+  <p>This worksheet runs separately from the app. It never transfers your entries. FilamentBid is a free download with optional purchases on iPhone, iPad and Mac.</p>
+  <a class="btn" href="https://apps.apple.com/us/app/filamentbid-3d-print-quotes/id6832800655?pt=118994077&amp;ct=spfb5pilot&amp;mt=8" target="_blank" rel="noopener noreferrer">Get FilamentBid on the App Store <span aria-hidden="true">↗</span></a>
+ </div>
+ <ol>
+  <li><b>Choose the next customer request.</b>Pick a part you already make. Note the new quantity, slicer weight and printer time. Keep the customer’s files with you.</li>
+  <li><b>Build the quote in the app.</b>Enter the job details and your shop rates. Check the quantity and setup costs against your usual method before quoting the customer.</li>
+  <li><b>Check the result after delivery.</b>Compare the finished run with the quote here. On the next order, see whether you choose FilamentBid again and which paid tool, if any, would earn its cost.</li>
+ </ol>
+</section>
+<section class="feedback">
+ <h3>What was hardest to price?</h3>
+ <p>If someone invited you, copy a reply for them. It contains only the sentence below. Nothing is sent automatically.</p>
+ <div class="actions">
+  <select id="hard" aria-label="Hardest cost to price">
+   <option value="">Choose a cost</option><option>Failed attempts</option><option>Material use</option><option>Printer hours</option><option>Hands-on time</option><option>Fees and shipping</option><option>Setup and finishing</option>
+  </select>
+  <button type="button" id="copy" hidden>Copy feedback</button>
+  <span id="copied" role="status"></span>
+ </div>
+ <p id="reply" hidden></p>
+</section>
+</main>
+<footer><span>FilamentBid · SpacePlant</span><span>No uploads, tracking or saved entries. Print to keep a copy.</span></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), put=(id,v)=>{el(id).textContent=v};
+const nums=Array.from(document.querySelectorAll('input[type=number]'));
+const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const percent=new Intl.NumberFormat('en-US',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:2});
+const money=cents=>dollars.format(Number(cents)/100);
+const total=arr=>arr.reduce((sum,x)=>sum+x,0n);
+const ceiling=(n,d)=>(n+d-1n)/d;
+// Use 300,000 subunits per cent so rates per kg, hour and minute and percentage fees stay exact.
+const SCALE=300000n;
+const displayed=n=>money((n<0n?-1n:1n)*(((n<0n?-n:n)+SCALE/2n)/SCALE));
+function update(){
+ const sample=nums.every(x=>x.defaultValue===x.value);
+ put('mode',sample?'Editable example · Replace the sample numbers with your own.':'Edited worksheet · Check all fields for remaining sample values.');
+ put('warning','');put('price','—');put('delta','');put('unit','');put('assumption','');put('heading','Next batch price');
+ el('comparison').hidden=true;
+ let error='';
+ const v={};
+ for(const input of nums){
+  const n=input.valueAsNumber;
+  const key=input.id;
+  const valid=Number.isFinite(n)&&input.validity.valid&&Math.abs(n*100-Math.round(n*100))<0.00001;
+  input.setAttribute('aria-invalid',String(!valid));
+  if(!valid){
+   const name=input.getAttribute('aria-label')||input.parentElement.textContent.trim();
+   if(!error)error=name+' needs '+(key==='qty'?'a whole number':'a number with up to two decimal places')+' from '+input.min+' to '+input.max+'.';
+  }else v[key]=BigInt(Math.round(n*(key==='qty'?1:100)));
+ }
+ if(error){put('warning',error);return}
+ const cost=c=>[v[c+0]*v.filament*3n,v[c+1]*v.machine*3000n,v[c+2]*v.labor*50n,v[c+3]*SCALE];
+ const plan=cost('p'),good=cost('g'),waste=cost('w'),actual=good.map((x,i)=>x+waste[i]);
+ const fees=v.sale*v.fee*30n;
+ const quoted=v.sale*SCALE;
+ for(const [prefix,list] of [['pc',plan],['ac',actual]]){
+  const sum=total(list)+fees,profit=quoted-sum;
+  [...list,fees,sum,profit].forEach((n,i)=>put(prefix+i,displayed(n)));
+  put(prefix+'7',percent.format(Number(profit)/Number(quoted)));
+ }
+ const over=total(actual)-total(plan);
+ put('loss','Failed attempts cost '+displayed(total(waste))+'. '+(over===0n?'Total cost matched the plan.':'The batch cost '+displayed(over<0n?-over:over)+(over>0n?' more':' less')+' than planned.'));
+ put('at','At '+money(v.sale));el('comparison').hidden=false;
+ const clean=el('clean').checked;
+ const base=total(clean?good:actual);
+ const remaining=10000n-v.fee-v.target;
+ if(remaining<=0n){put('warning','The target margin and selling fee must add up to less than 100%.');return}
+ if(base===0n){put('warning','Enter a positive cost for the next run to calculate a meaningful margin.');return}
+ const denom=SCALE*remaining;
+ const batch=ceiling(base*10000n,denom),unit=ceiling(base*10000n,denom*v.qty);
+ const gap=batch-v.sale,price=money(batch);
+ el('price').classList.toggle('long',price.length>10);
+ put('heading','Minimum for '+v.qty.toLocaleString('en-US')+(v.qty===1n?' part':' parts')+' at '+Number(v.target)/100+'% margin');
+ put('price',price);
+ put('delta',gap>0n?'Add '+money(gap)+' to the original quote.':gap===0n?'Your quote meets the target.':'Your quote is '+money(-gap)+' above the minimum.');
+ put('unit','If billed by piece, charge at least '+money(unit)+' each.');
+ put('assumption',clean?'Optimistic case. Successful work stays the same and all failed attempts are avoided.':'The next run uses the same material, time and other costs, including the same losses from failed attempts.');
+}
+for(const input of nums){
+ input.inputMode=input.id==='qty'?'numeric':'decimal';
+ input.setAttribute('autocomplete','off');
+ input.addEventListener('input',update);
+}
+for(const choice of document.querySelectorAll('input[type=radio]'))choice.addEventListener('change',update);
+el('reset').addEventListener('click',()=>{
+ if(nums.some(x=>x.value!==x.defaultValue)&&!window.confirm('Replace this batch with the original example?'))return;
+ for(const field of nums)field.value=field.defaultValue;
+ el('repeat').checked=true;update();
+});
+el('print').addEventListener('click',()=>window.print());
+el('hard').addEventListener('change',()=>{
+ const cost=el('hard').value;put('copied','');
+ el('copy').hidden=el('reply').hidden=!cost;
+ put('reply',cost?'On the FilamentBid worksheet, the hardest part of pricing a batch was estimating '+cost.toLowerCase()+'.':'');
+});
+el('copy').addEventListener('click',async()=>{
+ const sentence=el('reply').textContent;
+ try{await navigator.clipboard.writeText(sentence);put('copied','Copied. Paste it into your own reply.')}
+ catch(e){
+  const range=document.createRange();range.selectNodeContents(el('reply'));
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  put('copied','Copy the selected sentence and paste it into your reply.');
+ }
+});
+update();
+</script>
+</body>
+</html>
