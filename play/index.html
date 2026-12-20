@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://spaceplant-hub.spaceplant-roadops.workers.dev; form-action 'none'; base-uri 'none'">
+<title>SpacePlant • Pocket Arcade</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d2a;--paper:#fff7df;--sun:#ffdb4d;--blue:#87e2ff;--orange:#ff7854;--felt:#086755;--dark:#073e38}
+body{margin:0;color:var(--ink);font-family:"Avenir Next",Avenir,"Trebuchet MS",Arial,sans-serif;background:var(--paper);background-image:radial-gradient(#916b3013 .8px,transparent 1px);background-size:6px 6px;min-height:100vh}
+body.physics{--felt:#123866;--dark:#0b2342}
+button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:none;padding:0;background:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #cd3d16;outline-offset:5px}
+.board :focus-visible{outline-color:white}
+a{text-underline-offset:3px}
+svg{display:block}
+button,a{transition:transform .14s}
+button:active:not(:disabled),a:active{transform:translateY(2px)}
+.frame{width:min(946px,92%);margin:auto}
+header,.logo,.lang,.meta,.status,.promo,.cta,.other,.eyebrow,.round,.reset,.next,.copy{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:2.5px solid var(--ink);padding:17px 0}
+.logo{gap:9px;line-height:1;font-weight:900;font-size:clamp(20px,3.8vw,27px);letter-spacing:-.065em}
+.logo svg{width:40px}
+.imprint,.eyebrow,.round,.lang,.tag,.boardlabel{font:700 13px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase}
+.imprint{border-left:2px solid;padding:4px 0 4px 16px;margin-left:8px;letter-spacing:.09em}
+.lang{letter-spacing:0;border:1.8px solid;border-radius:30px;padding:2px}
+.lang button{border-radius:30px;width:42px;height:31px}
+.lang [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.meta{justify-content:space-between;margin:clamp(20px,4vh,44px) 0 10px;gap:10px}
+.eyebrow,.round{gap:10px}
+.eyebrow:before{content:"";display:block;flex:none;width:12px;height:12px;background:var(--orange);border:2px solid;border-radius:50%}
+.round{white-space:nowrap;letter-spacing:.03em}
+#meter{display:flex;gap:4px}
+#meter i{display:block;border:1.5px solid var(--ink);width:22px;height:10px;border-radius:9px}
+#meter .on{background:var(--ink)}
+h1,p{margin:0}
+h1{font:bold clamp(39px,6.9vw,74px)/1.03 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em;text-wrap:balance}
+#lead{font-size:clamp(16px,2vw,20px);line-height:1.36;font-weight:500;letter-spacing:-.02em;margin:10px 0 20px}
+.board{position:relative;overflow:hidden;color:#fffdfa;background-color:var(--felt);border:2px solid var(--ink);border-radius:24px;box-shadow:0 5px var(--ink);isolation:isolate}
+#play{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;min-height:clamp(265px,35vw,340px)}
+#play:before,#play:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#play:before{background:radial-gradient(ellipse at 45% 52%,#98ffd719 5%,transparent 68%),radial-gradient(#00332133 .9px,transparent 1px);background-size:auto,4px 4px}
+#play:after{background:radial-gradient(#acffcc36 1.5px,transparent 1.9px);background-size:9px 9px;mask-image:linear-gradient(118deg,#000 2%,transparent 22%, transparent 76%,#000)}
+.physics #play:before{background:linear-gradient(#a7deff16 1px,transparent 1px),linear-gradient(to right,#a7deff16 1px,transparent 1px);background-size:24px 24px}
+.rail{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.chain,.hand{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.2vw,13px)}
+.chain{width:100%;padding:21px 0;--w:min(21.2vw,161px)}
+.hand{padding:7px 0 16px;gap:clamp(9px,2.8vw,30px);--w:min(24.8vw,151px)}
+.boardlabel{font-size:12px;letter-spacing:.13em;color:#f3ffe8;text-shadow:0 1px #10382c}
+.tile,.slot,.seed{position:relative;display:flex;align-items:center;justify-content:center;width:var(--w);aspect-ratio:2;border-radius:clamp(6px,1vw,12px)}
+.slot{border:2px dashed #c6f9e25c;color:#c6f9e2ad;font:bold 17px ui-monospace,monospace}
+.slot.active{border-color:var(--sun);color:var(--sun);background:#ffe23d0e}
+.seed{width:calc(var(--w) / 2);aspect-ratio:1;background:var(--sun);box-shadow:0 4px #dca02a,0 7px #00342c88}
+.tile{color:var(--ink);background:linear-gradient(#fffef4,#fff5d9);box-shadow:inset 0 -1px 1px #fff,0 4px #d4c6a6,0 6px #072e28,0 11px 10px #092d243d;user-select:none;-webkit-user-select:none}
+.tile:before{content:"";position:absolute;left:50%;height:78%;width:1.6%;background:#d2be94;box-shadow:1px 0 #fff}
+.tile:after{content:"";position:absolute;left:48.8%;width:4%;aspect-ratio:1;border-radius:50%;background:#a6864f;box-shadow:0 1px white}
+.tile svg,.seed svg{width:50%;height:100%;pointer-events:none}
+.seed svg{width:100%;color:var(--ink)}
+.placed{animation:land .25s ease-out}
+.hand .tile{touch-action:none;cursor:grab}
+.empty{box-shadow:inset 0 3px 4px #003b3366;border-radius:10px;background:#003b332a;width:var(--w);aspect-ratio:2;overflow:hidden}
+.empty svg{width:32%;margin:4% auto;color:#a3ffe24a}
+.ghost{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-50%) rotate(-5deg);opacity:.95}
+.shake{animation:shake .28s linear}
+.status{background:var(--dark);min-height:72px;padding:12px clamp(14px,3vw,29px);gap:15px;justify-content:space-between}
+#hint{font-size:clamp(15px,2vw,18px);line-height:1.32;font-weight:600;letter-spacing:-.015em;text-wrap:pretty}
+#hint.success{color:var(--sun)}
+.reset,.next{flex:none;gap:8px;font-weight:700;font-size:15px;border-radius:28px;min-height:44px;padding:0 14px;border:1px solid #fffa}
+.next{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.reset svg,.next svg{width:19px;flex:none}
+.promo{gap:15px;margin-top:27px;padding:0 0 22px;border-bottom:1.5px solid #142d2a66}
+.badge{width:59px;flex:none;transform:rotate(-5deg)}
+.copy{flex:1;flex-direction:column;align-items:flex-start;gap:3px}
+.copy strong{font:bold clamp(20px,3vw,28px)/1.08 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em}
+.tag{font-size:12px;letter-spacing:.035em}
+.cta{display:flex;justify-content:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:14px;padding:17px 21px;font-size:17px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+.cta svg{width:20px}
+.other{gap:12px;justify-content:center;font-weight:700;letter-spacing:-.02em;font-size:16px;padding:20px 0 10px}
+.other svg{width:19px}
+footer{text-align:center;font-size:13px;color:#405751;padding:0 0 20px}
+.chart{width:min(100%,670px);height:auto;overflow:visible}
+.choices{display:flex;gap:12px;justify-content:center;width:100%;padding:8px 16px 24px}
+.pick{background:#fff7df;color:var(--ink);min-width:19%;font-size:clamp(18px,2.4vw,23px);font-weight:800;letter-spacing:-.04em;border-radius:14px;padding:12px 19px;box-shadow:0 4px #081b35}
+.pick:first-child{background:var(--sun)}
+.pick:nth-child(2){background:var(--blue)}
+.pick:disabled{opacity:.43;color:var(--ink);cursor:auto}
+.pick.win:disabled{opacity:1;outline:2px solid #fff;outline-offset:4px}
+.pick.miss:disabled{text-decoration:line-through;opacity:.8}
+@keyframes land{from{transform:translateY(12px) rotate(3deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@media(hover:hover){.hand button:hover,.pick:hover:not(:disabled),.next:hover,.cta:hover{transform:translateY(-3px)}.reset:hover{background:#ffffff16}}
+@media(max-width:620px){
+ header{padding:11px 0}.logo{gap:5px}.logo svg{width:32px}.imprint{display:none}
+ .meta{margin-bottom:9px}.eyebrow,.round{font-size:11px;gap:6px}#meter i{width:14px;height:8px}
+ #lead{margin:8px 0 15px}.board{border-radius:17px}#play{min-height:235px;padding:9px 0}
+ .chain{padding:15px 0 24px}.hand{padding:13px 0 11px}.boardlabel{font-size:11px}
+ .status{min-height:71px;gap:10px}.next,.reset{font-size:14px;padding:0 12px}
+ .physics .status{flex-wrap:wrap}.physics .status:has(.next) #hint{flex:1 1 195px}
+ .promo{display:grid;grid-template-columns:auto 1fr;margin-top:23px;gap:12px;padding-bottom:17px}.badge{width:46px}.cta{grid-column:1/-1;padding:14px}.other{padding-top:16px}
+ .choices{padding:6px 8px 16px;gap:10px}.pick{min-width:24%;padding:13px}
+ .chart{margin-top:2px}.tag{font-size:11px}
+}
+@media(max-width:365px){.status{flex-wrap:wrap}.status #hint{flex:1 1 120px}h1{font-size:36px}.round #meter{display:none}.eyebrow,.round{font-size:10px}.pick{font-size:16px;padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+ <div class="logo">
+  <svg aria-hidden="true" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.8">
+   <circle cx="25" cy="29" r="17" fill="#ffdb4d"/><path d="M9 26C-10 46 45 25 49 15c2-6-5-5-8-5m-17 9C20 7 31 1 45 3c-1 11-9 17-21 16Z" fill="#71cb8d"/><path d="M20 24Q25 16 36 10"/>
+   <path d="M7 3v10M2 8h10M42 37v11m-5.5-5.5h11"/>
+  </svg>
+  SpacePlant <span class="imprint">Pocket Arcade</span>
+ </div>
+ <div class="lang" role="group" aria-label="Language / Idioma">
+  <button type="button" id="en" lang="en" aria-label="English">EN</button><button type="button" id="es" lang="es" aria-label="Español">ES</button>
+ </div>
+</header>
+<main>
+ <div class="meta"><div class="eyebrow" id="topic"></div><div class="round"><span id="round"></span><span id="meter" aria-hidden="true"></span></div></div>
+ <h1 id="question"></h1>
+ <p id="lead"></p>
+ <section class="board" aria-labelledby="question">
+  <div id="play"></div>
+  <div class="status"><p id="hint" role="status" aria-live="polite"></p><div id="actions"></div></div>
+ </section>
+ <div class="promo">
+  <div id="badge" class="badge" aria-hidden="true"></div>
+  <div class="copy"><div id="tag" class="tag"></div><strong id="app"></strong></div>
+  <a class="cta" id="store" rel="noopener noreferrer"><span id="cta"></span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+ </div>
+</main>
+<a class="other" id="other"><span id="cross"></span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M0 10h18M10 2l8 8-8 8"/></svg></a>
+<div id="sharing" hidden style="text-align:center;margin:12px auto 18px"><button type="button" id="share" style="padding:11px 18px;border:1.8px solid;border-radius:42px;font:inherit;font-weight:700;background:transparent"></button><div id="message" aria-live="polite" style="overflow-wrap:anywhere;font-size:14px"></div></div>
+<footer id="note"></footer>
+</div>
+<noscript>Enable JavaScript to play. Activa JavaScript para jugar.</noscript>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+const game=query.get("game")==="physics"?"physics":"tren", physics=game==="physics";
+const source=["ig","yt","share"].includes(query.get("from"))?query.get("from"):"web";
+let es=query.get("lang")==="es",round=0,chain=[],choice=-1,wrong=false,motion=0;
+const tr=(en,spanish)=>es?spanish:en;
+const appID=physics?"6841817371":"6745135215";
+const published=location.origin==="https://spaceplantcorporationofficial.github.io" && ["/play/","/play/index.html"].includes(location.pathname);
+const countable=published&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=="1"&&query.get("from")!=="qa";
+const seen=new Set();
+function signal(action){
+ if(!countable||seen.has(action))return;
+ seen.add(action);
+ const event="sp26"+game+"_"+source+"_"+action;
+ const body=JSON.stringify({site:"pocket-arcade",event,path:"/play/"+game,source:"sp_"+game+"_"+source,medium:"challenge",campaign:"sp26"+game});
+ fetch("https://spaceplant-hub.spaceplant-roadops.workers.dev/api/t",{method:"POST",body,keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",redirect:"error"}).catch(()=>{});
+}
+$("share").onclick=async()=>{
+ if(!published)return;
+ const url=location.origin+"/play/?game="+game+"&from=share"+(es?"&lang=es":"");
+ try{
+  if(navigator.share)await navigator.share({title:document.title,text:$("question").textContent,url});
+  else{await navigator.clipboard.writeText(url);$("message").textContent=tr("Challenge link copied.","Enlace del reto copiado.");}
+  signal("shareaction");
+ }catch(e){if(e.name!=="AbortError")$("message").textContent=url}
+};
+const hands=[{start:6,tiles:[[2,4],[4,1],[6,2]]},{start:3,tiles:[[5,6],[1,3],[1,5]]}];
+const openEnd=()=>chain.length?chain[chain.length-1].b:hands[round].start;
+const done=()=>physics?choice!==-1:chain.length===3;
+const correct=()=>round===0?2:1;
+const pips=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+const dots=n=>'<svg aria-hidden="true" viewBox="0 0 100 100" fill="currentColor">'+pips[n].map(j=>'<circle cx="'+(21+29*(j%3))+'" cy="'+(21+29*Math.floor(j/3))+'" r="9.6"/>').join("")+'</svg>';
+const tick='<svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="4"><path d="m5 15 8 8L28 7"/></svg>';
+const turn='<svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9a8 8 0 1 1 1 7M3 2v7h7"/></svg>';
+const arrow='<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M0 10h18M10 2l8 8-8 8"/></svg>';
+const art='<svg class="rail" aria-hidden="true" viewBox="0 0 820 300" preserveAspectRatio="xMidYMid slice" fill="none"><defs><path id="track" d="M-50 278Q110 256 17 127T196 -50 M676 370Q875 291 794 148T915 -15"/></defs><g stroke="#9cd7ad" opacity=".29"><use href="#track" stroke-width="31" stroke-dasharray="4 9"/><use href="#track" stroke-width="21"/><use href="#track" stroke="#086755" stroke-width="16"/></g><path fill="#ffe778" d="m105 49 4 12 12 4-12 4-4 12-4-12-12-4 12-4zm601 145 4 15 15 4-15 4-4 15-4-15-15-4 15-4z"/><circle cx="720" cy="69" r="6" fill="#98cead"/><circle cx="79" cy="185" r="7" fill="#98cead"/></svg>';
+function status(message,success=false){
+ $("hint").className=success?"success":"";
+ $("hint").textContent=message;
+}
+function actions(){
+ const end=done(),advance=end&&round===0;
+ if(end&&round===1)signal("finish");
+ $("sharing").hidden=!(published&&end);
+ $("share").textContent=tr("Challenge a friend","Reta a un amigo");
+ $("message").textContent="";
+ const label=end?(advance?tr("Round 2","Ronda 2"):tr("Play again","Otra vez")):tr("Reset","Reiniciar");
+ $("actions").innerHTML=physics&&!end?"":'<button id="action" type="button" class="'+(end?"next":"reset")+'">'+(advance?label+arrow:turn+label)+'</button>';
+ if($("action"))$("action").onclick=()=>{
+  if(end)round=advance?1:0;
+  choice=-1;chain=[];wrong=false;draw();
+  $("play").querySelector("button").focus({preventScroll:true});
+ };
+}
+function drawTrain(){
+ const h=hands[round],end=openEnd();
+ let row='<div class="seed">'+dots(h.start)+'</div>';
+ for(let j=0;j<3;j++){
+  const t=chain[j];
+  row+=t?'<div class="tile placed">'+dots(t.a)+dots(t.b)+'</div>':'<div class="slot '+(chain.length===j?"active":"")+'">'+(j+1)+'</div>';
+ }
+ const cards=h.tiles.map(([a,b],i)=>chain.some(t=>t.i===i)?'<div class="empty" aria-hidden="true">'+tick+'</div>':'<button type="button" data-index="'+i+'" class="tile" aria-label="'+tr("Play "+a+" and "+b,"Jugar "+a+" y "+b)+'">'+dots(a)+dots(b)+'</button>').join("");
+ const sequence=[h.start,...chain.map(t=>t.b)].join(", ");
+ $("play").innerHTML=art+'<div class="boardlabel">'+tr("Your train","Tu tren")+'</div><div class="chain" role="img" aria-label="'+tr("Train ","Tren ")+sequence+'">'+row+'</div><div class="boardlabel">'+(done()?tr("Hand cleared","Sin fichas"):tr("Your hand","Tus fichas"))+'</div><div class="hand">'+cards+'</div>';
+ if(done())status(round?tr("Two clear hands. Nicely played!","¡Completaste los dos trenes!"):tr("A perfect line from six to one.","Un tren completo del seis al uno."),true);
+ else status(wrong?tr("Try again. Find a tile with a "+end+".","Inténtalo de nuevo. Busca un "+end+"."):tr("Match the "+end+". Tiles turn automatically.","Busca el "+end+". Las fichas giran solas."));
+ actions();
+ for(const tile of $("play").querySelectorAll("button")){
+  const index=Number(tile.dataset.index);
+  tile.onclick=e=>playTile(index,tile,e.detail===0);
+  dragTile(tile,index);
+ }
+}
+function playTile(i,tile,byKeyboard){
+ if(done()||!tile.isConnected||chain.some(t=>t.i===i))return;
+ const [a,b]=hands[round].tiles[i],n=openEnd();
+ if(a!==n&&b!==n){
+  wrong=true;status(tr("Try again. Find a tile with a "+n+".","Inténtalo de nuevo. Busca un "+n+"."));
+  tile.classList.remove("shake");void tile.offsetWidth;tile.classList.add("shake");return;
+ }
+ wrong=false;chain.push({i,a:n,b:a===n?b:a});drawTrain();
+ if(byKeyboard)($("play").querySelector("button")||$("action")).focus({preventScroll:true});
+}
+function dragTile(tile,i){
+ tile.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  const {pointerId:id,clientX:x,clientY:y}=e;
+  const draw=tile.getBoundingClientRect();let ghost;
+  tile.setPointerCapture(id);
+  tile.onpointermove=p=>{
+   if(p.pointerId!==id||(!ghost&&Math.hypot(p.clientX-x,p.clientY-y)<8))return;
+   if(!ghost){
+    ghost=document.createElement("div");ghost.className="tile ghost";ghost.innerHTML=tile.innerHTML;
+    ghost.setAttribute("aria-hidden","true");ghost.style.width=draw.width+"px";
+    document.body.appendChild(ghost);tile.style.opacity=".35";
+   }
+   ghost.style.left=p.clientX+"px";ghost.style.top=p.clientY+"px";
+  };
+  tile.onpointerup=tile.onpointercancel=tile.onlostpointercapture=p=>{
+   if(p.pointerId!==id)return;
+   tile.onpointermove=tile.onpointerup=tile.onpointercancel=tile.onlostpointercapture=null;
+   if(!ghost)return;
+   ghost.remove();tile.style.opacity="";
+   const handler=tile.onclick;tile.onclick=()=>{};setTimeout(()=>{tile.onclick=handler},0);
+   if(p.type!=="pointerup")return;
+   const r=$("play").querySelector(".chain").getBoundingClientRect();
+   if(p.clientX>=r.left&&p.clientX<=r.right&&p.clientY>=r.top-12&&p.clientY<=r.bottom+12)playTile(i,tile,false);
+  };
+ };
+}
+function drawPhysics(animate){
+ const angles=[30,round?45:60],colors=["#ffdb4d","#87e2ff"],start=58,base=219;
+ let scene='<svg class="chart" aria-hidden="true" viewBox="0 0 640 255" fill="none"><path d="M30 219H610" stroke="#d6f2ff" stroke-width="3"/><path d="M30 231H610" stroke="#76a7c9" stroke-width="7" stroke-dasharray="2 10"/>';
+ scene+='<path fill="#fff7df" d="M43 217l7-17h16l7 17z"/>';
+ const paths=angles.map((a,i)=>{
+  const theta=a*Math.PI/180,w=490*Math.sin(2*theta),h=w*Math.tan(theta)/4,color=colors[i];
+  const point=t=>[start+w*t,base-4*h*t*(1-t)];
+  const limit=done()?1:.21,[x,y]=point(limit);
+  const labelX=done()?(i?210:354):(i?x+7:x+35);
+  const labelY=done()?(i?point(.39)[1]-14:point(.70)[1]-13):(i?y-15:y+5);
+  scene+='<path d="M58 219 Q'+(start+w*limit/2)+' '+(base-2*h*limit)+' '+x+' '+y+'" stroke="'+color+'" stroke-width="5" stroke-linecap="round" '+(i?'stroke-dasharray="9 9"':'')+'/>';
+  scene+='<text x="'+labelX+'" y="'+labelY+'" font-size="29" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" fill="'+color+'">'+a+'°</text>';
+  if(done())scene+='<path d="M'+x+' 209v20" stroke="'+color+'" stroke-width="5"/>';
+  scene+='<circle id="ball'+i+'" cx="'+x+'" cy="'+y+'" r="'+(i&&round===0&&done()?6:10)+'" fill="'+color+'" stroke="#102b4a" stroke-width="2"/>';
+  return {point,time:Math.sin(theta)*1620};
+ });
+ if(!done())scene+='<path d="M515 216V84" stroke="#fff7df" stroke-width="5"/><path d="M516 82h81l-17 23 17 23h-81z" fill="#ff7854"/><path stroke="#fff7df" stroke-width="3" d="M285 218h168" stroke-dasharray="6 10"/><g fill="#fff7df" font-weight="bold" font-family="Arial,sans-serif"><text x="535" y="117" font-size="34">?</text><text x="385" y="142" text-anchor="middle" font-size="76" opacity=".26">?</text></g>';
+ scene+='<circle cx="58" cy="219" r="9" stroke="#fff7df" fill="#123866" stroke-width="4"/></svg>';
+ const options=[angles[0]+"°",angles[1]+"°",tr("They tie","Empate")];
+ const picks=options.map((label,i)=>'<button type="button" data-choice="'+i+'" class="pick'+(done()&&i===correct()?" win":choice===i?" miss":"")+'" '+(done()?"disabled":"")+'>'+label+'</button>').join("");
+ $("play").innerHTML=scene+'<div class="choices">'+picks+'</div>';
+ for(const b of $("play").querySelectorAll("button"))b.onclick=e=>{
+  choice=Number(b.dataset.choice);drawPhysics(true);
+  if(e.detail===0)$("action").focus({preventScroll:true});
+ };
+ actions();
+ if(!done())status(tr("Pick the angle with the longest range.","Elige el ángulo de mayor alcance."));
+ else{
+  const result=choice===correct()?tr("Correct! ","¡Acertaste! "):"";
+  status(result+(round?tr("45° reaches farthest. It balances upward and forward speed.","45° llega más lejos. Equilibra las velocidades vertical y horizontal."):tr("They tie. The 60° shot peaks three times as high.","Empate. El tiro de 60° alcanza el triple de altura.")),true);
+  if(animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+   const begun=performance.now();
+   const update=now=>{
+    for(const [i,p] of paths.entries()){
+     const [x,y]=p.point(Math.min(1,(now-begun)/p.time)),ball=$("ball"+i);
+     ball.setAttribute("cx",x);ball.setAttribute("cy",y);
+    }
+    if(now-begun<paths[1].time)motion=requestAnimationFrame(update);
+   };
+   update(begun);
+  }
+ }
+}
+function draw(){
+ cancelAnimationFrame(motion);
+ document.body.className=game;document.documentElement.lang=es?"es":"en";
+ $("en").setAttribute("aria-pressed",String(!es));$("es").setAttribute("aria-pressed",String(es));
+ $("topic").textContent=physics?tr("Projectile motion","Tiro parabólico"):tr("Mexican Train","Tren mexicano");
+ $("round").textContent=tr("Round ","Ronda ")+(round+1)+tr(" of 2"," de 2");
+ $("meter").innerHTML='<i class="on"></i><i class="'+(round?"on":"")+'"></i>';
+ $("question").textContent=physics?tr("Which shot goes farther?","¿Qué tiro llega más lejos?"):tr("Can you clear the hand?","¿Puedes jugar las tres?");
+ document.title=$("question").textContent+" • SpacePlant";
+ $("lead").textContent=physics?tr("Same launch speed and landing height. Constant gravity. No air resistance.","Misma rapidez inicial y misma altura de salida y llegada. Gravedad constante, sin resistencia del aire."):tr("Start at "+hands[round].start+". Tap or drag all three tiles to build a matching chain.","Empieza con el "+hands[round].start+". Toca o arrastra las tres fichas para unir los extremos iguales.");
+ $("app").textContent=physics?"SpacePlant Physics Academy":"Tren Mexicano";
+ $("tag").textContent=physics?tr("Paid app","App de pago"):tr("Paid game","Juego de pago");
+ $("cta").textContent=tr("View on the App Store","Ver en App Store");
+ $("store").href="https://spaceplant-hub.spaceplant-roadops.workers.dev/go/"+appID+"?pt=118994077&ct=sp26"+game+"&mt=8&utm_source=sp_"+game+"_"+source+"&utm_medium=challenge&utm_campaign=sp26"+game;
+ if(!countable)$("store").href="https://apps.apple.com/app/id"+appID;
+ $("other").href="?game="+(physics?"tren":"physics")+"&from="+(query.get("from")==="qa"?"qa":source)+(es?"&lang=es":"");
+ $("cross").textContent=physics?tr("Try the domino challenge","Prueba el reto de dominó"):tr("Try the physics challenge","Prueba el reto de física");
+ $("note").textContent=tr("An original SpacePlant puzzle inspired by the app.","Un reto original de SpacePlant inspirado en la app.");
+ if(countable)$("note").textContent+=tr(" We count visits, completed games and share actions without cookies."," Contamos visitas, partidas terminadas y acciones de compartir sin cookies.");
+ $("badge").innerHTML='<svg viewBox="0 0 64 64" fill="none" stroke="#142d2a" stroke-width="3"><rect x="2" y="2" width="60" height="60" rx="15" fill="'+(physics?"#87e2ff":"#ff7854")+'"/>'+(physics?'<path d="M11 48Q27 -16 52 48M9 50H55"/><circle cx="37" cy="19" r="7" fill="#ffdb4d"/>':'<rect x="19" y="9" width="26" height="46" rx="5" fill="#fff7df"/><path d="M19 32H45"/><g fill="#142d2a"><circle cx="26" cy="16" r="2"/><circle cx="38" cy="25" r="2"/><circle cx="32" cy="43" r="2"/></g>')+'</svg>';
+ if(physics)drawPhysics(false);else drawTrain();
+}
+$("en").onclick=()=>{es=false;draw()};$("es").onclick=()=>{es=true;draw()};draw();
+if(document.visibilityState==="visible")signal("visit");
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")signal("visit")});
+</script>
+</body></html>
