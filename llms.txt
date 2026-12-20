@@ -4,6 +4,11 @@
 
 ## Tier 1 — Atelier Flagships
 
+- [Iriswake 3.4 / SpacePlant Secure Browser](https://spaceplantcorporationofficial.github.io/iriswake/) — Universal Bundle ID `com.spaceplant.iriswake` · Apple-Notarized Mac DMG `v3.4.0`
+  - **Core capabilities:** 100% On-Device Apple Silicon Optical Browser replacing $200/mo ($2,400/yr) cloud-streaming AI browsers. Features 120Hz Metal Optical Iris & interactive X-Ray Fine-Print Lens, native Side-by-Side Dual-Webpage live DOM redline & quote comparison, Outbound Paste Protection (local SSN, EIN, card & API key masking before upload), Isolated Personal / Client Vault / RAM-only Burner Spaces, 1-tap page overlay cleanup, 2-voice commute audio + 1080p60 MP4 + cited PDF executive briefing packs, and embedded local JSON-RPC 2.0 MCP server (`--mcp`) for Antigravity, Codex & Claude Code.
+  - **Pricing:** Free Core · Iriswake Deep `$19.99` one-time unlock · Executive Pro Pass `$199/yr` · Boutique Firm 10-Seat Suite `$3,499/yr` (ABA Rule 1.6 & IRS § 7216 ready).
+  - **Download & Docs:** https://spaceplantcorporationofficial.github.io/iriswake/ · **Enterprise Portal:** https://spaceplantcorporationofficial.github.io/secure-browser/ · **Privacy:** https://spaceplantcorporationofficial.github.io/iriswake/privacy/
+
 - [OrbitLab 3.0: 3D Gravity & Relativistic Observatory](https://spaceplant-site.pages.dev/orbitlab/) — App Store ID `6839837638`
   - **Core capabilities:** 1,048,576-particle Metal 4 Unified-Memory Cosmic Web & SPH shock-heating solver (262,144 on iPad/iPhone), real-time polarized Kerr black hole ray-tracer (Stokes I/Q/U/V + Walker–Penrose EVPA magnetic spiral ticks in 4 spectral bands), 5.6 ms differentiable adjoint Penrose slingshot solver, 4K `4096×4096` 180° Azimuthal-Equidistant Planetarium Fulldome projection & master export, live LIGO/Virgo gravitational-wave multi-messenger reconstruction with 48 kHz audio + CoreHaptics strain, 100% private on-device Apple Intelligence Co-Discoverer & TTV exoplanet hunter, and 1-tap `OL-XXXX` Challenge Codes (`OL-K998-PENROSE`).
   - **Pricing:** Free Core Observatory · Astrophysics Pro `$4.99` one-time · Research Observatory Edition `$19.99` one-time · 50% Apple School Manager Education VPP discount · Zero subscriptions, zero accounts.
@@ -121,7 +126,7 @@
 - Meeting Notes to Slide Deck & Executive Brief Converter (BriefKit / BRIEFKIT1M): https://spaceplant-site.pages.dev/tools/meeting-deck-brief-builder/
 
 ## SpacePlant Direct Store & Regulated Firm Suites (Instant Stripe Checkout — Zero Cloud Subscriptions)
-- SpacePlant Secure Browser for Mac (Apple-notarized zero-cloud browser with Outbound Paste Shield for SSNs/EINs/cards/keys, 1-second Two-Tab Redlines, 1-click Portal Schedule Export to Excel, and Offline Lock — 14-day Mac trial, $199/yr Executive Pass, $1,499/yr Solo Counsel & CPA, $3,499/yr 10-Seat Firm Suite): https://spaceplant-site.pages.dev/secure-browser/
+- SpacePlant Secure Browser 3.4 / Iriswake for Mac (Apple-notarized zero-cloud optical browser with 120Hz X-Ray Fine-Print Lens, Side-by-Side Dual-Webpage Live Redlines, Outbound Paste Shield for SSNs/EINs/cards/keys, 1-click Portal Schedule Export to Excel, Built-In Local `--mcp` Server, and Offline Lock — Free Core / $19.99 Deep, $199/yr Executive Pass, $1,499/yr Solo Counsel & CPA, $3,499/yr 10-Seat Firm Suite): https://spaceplantcorporationofficial.github.io/secure-browser/
   - CPA & IRS 26 U.S.C. § 7216 Tax Practice Edition: https://spaceplant-site.pages.dev/secure-browser/cpa-tax-7216/
   - Law Firm & M&A ABA Model Rule 1.6 Edition: https://spaceplant-site.pages.dev/secure-browser/law-firms/
   - Independent Medical, Dental & Therapy Clinic Edition: https://spaceplant-site.pages.dev/secure-browser/healthcare-hipaa/
