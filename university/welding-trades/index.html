@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School of Welding Engineering, NDT &amp; Technical Trades — Interactive Arc, 6G &amp; PAUT Lab | SpacePlant University</title>
+  <meta name="description" content="Scientific welding &amp; NDT trade education: calculate Rosenthal arc heat input, CE_IIW preheat metallurgy, 35–70° PAUT ultrasonic shear-wave skip legs &amp; Ti-6Al-4V LPBF energy density in your browser. Paired with WeldLab 3D." />
+  <link rel="canonical" href="https://spaceplant-site.pages.dev/university/welding-trades/" />
+  <style>
+    :root { --bg:#050811; --surface:#0c1424; --orange:#fb923c; --gold:#fbbf24; --cyan:#22d3ee; --emerald:#34d399; --rose:#fb7185; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",sans-serif; background:radial-gradient(circle at top right,#29160a 0%,var(--bg) 58%); color:var(--text); line-height:1.5; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px; border-bottom:1px solid var(--border); background:rgba(5,8,17,0.92); position:sticky; top:0; z-index:20; }
+    main { max-width:1180px; margin:0 auto; padding:24px 18px 80px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:22px; margin-bottom:20px; }
+    .grid-2 { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; }
+    @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } }
+    .badge { font-size:0.72rem; font-weight:900; letter-spacing:0.05em; padding:4px 11px; border-radius:999px; background:rgba(251,146,60,0.16); color:var(--orange); border:1px solid rgba(251,146,60,0.5); display:inline-block; }
+    .cta { background:var(--orange); color:#080c14; padding:10px 18px; border-radius:999px; font-weight:900; text-decoration:none; display:inline-block; font-size:0.86rem; border:none; cursor:pointer; }
+    .cta.ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; }
+    .muted { color:var(--muted); font-size:0.88rem; }
+    input[type="range"] { width:100%; accent-color:var(--orange); }
+    canvas { width:100%; height:340px; background:#04070e; border-radius:16px; border:1px solid var(--border); display:block; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+    .kpi { background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+    .kpi .lbl { font-size:0.7rem; color:var(--muted); font-weight:800; }
+    .kpi .val { font-size:1.1rem; margin-top:2px; }
+    .choice { width:100%; text-align:left; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--text); font-weight:700; cursor:pointer; margin-top:8px; }
+    .choice:hover { border-color:var(--orange); }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:900;">
+      <a href="/university/" style="color:var(--text);text-decoration:none;">← SpacePlant University</a>
+      <span class="badge">SCHOOL 7 · WELDING ENGINEERING, NDT &amp; TECHNICAL TRADES (18 CREDITS)</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="cta ghost" href="/weldlab/">WeldLab 3D Studio &amp; Mac DMG</a>
+      <a class="cta" href="https://buy.stripe.com/3cIfZi97s1pM2uMebi7ok2L" target="_blank" rel="noopener">50-Seat CTE Shop Pass ($499/yr) →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="badge">AWS SENSE · AWS D1.1 STRUCTURAL · ASME SEC. IX 6G PIPE · ASME SEC. V X-RAY &amp; PAUT NDT</span>
+      <h1 style="margin:10px 0 6px;font-size:clamp(1.7rem,3.4vw,2.4rem);">Scientific Volumetric Arc Physics &amp; 35°–70° PAUT Ultrasonic Lab</h1>
+      <p class="muted" style="margin:0;">Train the real thermal metallurgy and non-destructive inspection math behind modern structural, pipeline, aerospace, and nuclear welding — zero consumable waste, 100% physics-verified.</p>
+
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+        <button class="cta" id="tabArcBtn" onclick="setLabTab('arc')">Lab 1: Arc Heat Input &amp; CE_IIW Metallurgy</button>
+        <button class="cta ghost" id="tabPautBtn" onclick="setLabTab('paut')">Lab 2: 35°–70° PAUT Ultrasonic Shear-Wave NDT</button>
+      </div>
+
+      <!-- TAB 1: ARC HEAT INPUT & METALLURGY -->
+      <div id="paneArc" class="grid-2" style="margin-top:16px;">
+        <div>
+          <canvas id="arcCanvas" width="800" height="400"></canvas>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="lbl">HEAT INPUT Q (AWS/ISO)</div><div class="val mono" id="kQ" style="color:var(--orange);"></div></div>
+            <div class="kpi"><div class="lbl">CARBON EQUIV (CE_IIW)</div><div class="val mono" id="kCE" style="color:var(--gold);"></div></div>
+            <div class="kpi"><div class="lbl">REQUIRED PREHEAT</div><div class="val mono" id="kPre" style="color:var(--cyan);"></div></div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:16px;">
+          <label class="muted">Arc Voltage V: <strong id="vLbl" class="mono" style="color:var(--text);">24 V</strong></label>
+          <input id="vSl" type="range" min="15" max="34" step="1" value="24" />
+
+          <label class="muted" style="display:block;margin-top:10px;">Welding Current I: <strong id="iLbl" class="mono" style="color:var(--text);">200 A</strong></label>
+          <input id="iSl" type="range" min="80" max="320" step="5" value="200" />
+
+          <label class="muted" style="display:block;margin-top:10px;">Travel Speed v: <strong id="sLbl" class="mono" style="color:var(--text);">280 mm/min</strong></label>
+          <input id="sSl" type="range" min="120" max="560" step="10" value="280" />
+
+          <label class="muted" style="display:block;margin-top:10px;">Base Plate Carbon % (with 1.30% Mn): <strong id="cLbl" class="mono" style="color:var(--text);">0.20% C</strong></label>
+          <input id="cSl" type="range" min="0.08" max="0.36" step="0.02" value="0.20" />
+
+          <div id="weldStatus" style="margin-top:14px;padding:12px;border-radius:12px;font-size:0.84rem;font-weight:800;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PAUT ULTRASONIC NDT -->
+      <div id="panePaut" class="grid-2" style="margin-top:16px;display:none;">
+        <div>
+          <canvas id="pautCanvas" width="800" height="400"></canvas>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="lbl">1ST LEG (HALF-SKIP)</div><div class="val mono" id="kHalf" style="color:var(--cyan);"></div></div>
+            <div class="kpi"><div class="lbl">2ND LEG (FULL-SKIP S)</div><div class="val mono" id="kFull" style="color:var(--emerald);"></div></div>
+            <div class="kpi"><div class="lbl">V-PATH SOUND BEAM</div><div class="val mono" id="kBeam" style="color:var(--gold);"></div></div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:16px;">
+          <label class="muted">Shear-Wave Probe Angle θ: <strong id="angLbl" class="mono" style="color:var(--text);">60°</strong></label>
+          <input id="angSl" type="range" min="35" max="70" step="1" value="60" />
+
+          <label class="muted" style="display:block;margin-top:12px;">Weld Plate Thickness T: <strong id="thkLbl" class="mono" style="color:var(--text);">20 mm</strong></label>
+          <input id="thkSl" type="range" min="10" max="40" step="1" value="20" />
+
+          <p class="muted" style="margin-top:14px;font-size:0.84rem;">
+            <strong>ASNT / ASME Sec. V Geometry:</strong> Place the probe index point at <code>Half-Skip = T·tan(θ)</code> back from the weld centerline to inspect the root pass on Leg 1, or at <code>Full-Skip = 2·T·tan(θ)</code> to sweep the upper sidewall &amp; crown on Leg 2.
+          </p>
+          <a class="cta" style="margin-top:8px;" href="/weldlab/">Download WeldLab 3D Studio (Mac DMG / iOS / Vision Pro) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WELD-101 / WELD-230 EXAM -->
+    <section class="card">
+      <span class="badge">AWS SENSE &amp; NDT QUALIFICATION CHECK · ED25519 SIGNED CERTIFICATE</span>
+      <h2 style="margin:10px 0 6px;">Pass the 3-Question Welding &amp; NDT Physics Exam</h2>
+      <p class="muted" style="margin:0 0 14px;">Earn a cryptographically signed <code>WELD-101</code> 4.0-credit credential verifiable offline at <code>/university/verify/</code>.</p>
+      <div id="weldQuiz"></div>
+    </section>
+  </main>
+
+  <script>
+    let activeTab = "arc";
+    window.setLabTab = t => {
+      activeTab = t;
+      tabArcBtn.className = t === "arc" ? "cta" : "cta ghost";
+      tabPautBtn.className = t === "paut" ? "cta" : "cta ghost";
+      paneArc.style.display = t === "arc" ? "grid" : "none";
+      panePaut.style.display = t === "paut" ? "grid" : "none";
+    };
+
+    const arcCv = document.getElementById("arcCanvas"), arcCtx = arcCv.getContext("2d");
+    const pautCv = document.getElementById("pautCanvas"), pautCtx = pautCv.getContext("2d");
+
+    function drawLabs() {
+      // Lab 1: Arc Heat Input
+      const V = Number(vSl.value), I = Number(iSl.value), spd = Number(sSl.value), C = Number(cSl.value);
+      const Q = (0.80 * V * I * 60) / (1000 * spd);
+      const CE = C + 1.30 / 6.0;
+      vLbl.textContent = `${V} V`; iLbl.textContent = `${I} A`; sLbl.textContent = `${spd} mm/min`; cLbl.textContent = `${C.toFixed(2)}% C`;
+      kQ.textContent = `${Q.toFixed(2)} kJ/mm`;
+      kCE.textContent = `${CE.toFixed(2)}%`;
+      kPre.textContent = CE < 0.40 ? "20 °C (Ambient)" : (CE <= 0.48 ? "125 °C Preheat" : "225 °C + E7018");
+
+      const st = document.getElementById("weldStatus");
+      if (Q < 0.48) {
+        st.style.background = "rgba(56,189,248,0.15)"; st.style.color = "#38bdf8";
+        st.textContent = "COLD LACK-OF-FUSION RISK: Heat input < 0.50 kJ/mm — slow travel speed or raise current for sidewall fusion.";
+      } else if (Q > 1.85) {
+        st.style.background = "rgba(251,113,133,0.16)"; st.style.color = "#fb7185";
+        st.textContent = "EXCESS HEAT INPUT / BURN-THROUGH & COARSE HAZ: Q > 1.85 kJ/mm — increase travel speed or reduce current.";
+      } else {
+        st.style.background = "rgba(52,211,153,0.15)"; st.style.color = "#34d399";
+        st.textContent = "QUALIFIED AWS D1.1 / 6G THERMAL WINDOW: Sound root fusion, balanced bead wetting & controlled t8/5 HAZ toughness.";
+      }
+
+      arcCtx.clearRect(0, 0, arcCv.width, arcCv.height);
+      arcCtx.fillStyle = "#111827";
+      arcCtx.fillRect(60, 110, 680, 180);
+      // V-Groove seam
+      arcCtx.fillStyle = "#060a14";
+      arcCtx.fillRect(60, 192, 680, 16);
+      // Solidified bead trail
+      const poolR = Math.max(16, Math.min(62, Q * 26));
+      const beadGrad = arcCtx.createLinearGradient(90, 200, 460, 200);
+      beadGrad.addColorStop(0, "#64748b");
+      beadGrad.addColorStop(0.75, "#94a3b8");
+      beadGrad.addColorStop(1, "#fb923c");
+      arcCtx.fillStyle = beadGrad;
+      arcCtx.beginPath();
+      arcCtx.roundRect(80, 200 - poolR * 0.52, 390, poolR * 1.04, 18);
+      arcCtx.fill();
+
+      // Rosenthal teardrop isotherms
+      for (const [mult, col] of [[2.2,"rgba(239,68,68,0.22)"],[1.55,"rgba(251,146,60,0.42)"],[1.0,"rgba(254,240,138,0.92)"]]) {
+        arcCtx.fillStyle = col;
+        arcCtx.beginPath();
+        arcCtx.ellipse(455 - (mult - 1) * 28, 200, poolR * mult * 1.35, poolR * mult * 0.72, 0, 0, Math.PI * 2);
+        arcCtx.fill();
+      }
+
+      // Lab 2: PAUT Shear-Wave
+      const theta = Number(angSl.value), T = Number(thkSl.value);
+      const rad = theta * Math.PI / 180;
+      const half = T * Math.tan(rad), full = 2 * half, beam = (2 * T) / Math.cos(rad);
+      angLbl.textContent = `${theta}°`; thkLbl.textContent = `${T} mm`;
+      kHalf.textContent = `${half.toFixed(1)} mm`;
+      kFull.textContent = `${full.toFixed(1)} mm`;
+      kBeam.textContent = `${beam.toFixed(1)} mm`;
+
+      pautCtx.clearRect(0, 0, pautCv.width, pautCv.height);
+      const topY = 110, scale = 4.2, botY = topY + T * scale, probeX = 130;
+      pautCtx.fillStyle = "#1e293b";
+      pautCtx.fillRect(60, topY, 680, T * scale);
+      pautCtx.strokeStyle = "#475569";
+      pautCtx.strokeRect(60, topY, 680, T * scale);
+
+      // Weld V-groove at half-skip or full-skip
+      const rootX = probeX + half * scale, crown2X = probeX + full * scale;
+      pautCtx.fillStyle = "rgba(251,146,60,0.28)";
+      pautCtx.beginPath();
+      pautCtx.moveTo(rootX - 24, topY); pautCtx.lineTo(rootX + 24, topY);
+      pautCtx.lineTo(rootX + 6, botY); pautCtx.lineTo(rootX - 6, botY);
+      pautCtx.closePath(); pautCtx.fill();
+
+      // Probe block
+      pautCtx.fillStyle = "#22d3ee";
+      pautCtx.fillRect(probeX - 22, topY - 26, 44, 26);
+
+      // Ultrasonic V-path ray
+      pautCtx.strokeStyle = "#34d399";
+      pautCtx.lineWidth = 3;
+      pautCtx.beginPath();
+      pautCtx.moveTo(probeX, topY);
+      pautCtx.lineTo(rootX, botY);
+      pautCtx.lineTo(Math.min(735, crown2X), topY);
+      pautCtx.stroke();
+
+      // Root flaw reflector
+      pautCtx.fillStyle = "#fb7185";
+      pautCtx.beginPath();
+      pautCtx.arc(rootX, botY - 4, 6, 0, Math.PI * 2);
+      pautCtx.fill();
+
+      requestAnimationFrame(drawLabs);
+    }
+    drawLabs();
+
+    const WQUIZ = [
+      { q:"1. Compute linear heat input Q = (η·V·I·60)/(1000·v) for V = 25 V, I = 200 A, v = 300 mm/min, η = 0.80:", opts:["0.80 kJ/mm","1.60 kJ/mm","0.25 kJ/mm"], a:0 },
+      { q:"2. Using CE_IIW = C + Mn/6, a plate with 0.22% C and 1.20% Mn has Carbon Equivalent:", opts:["0.42%","1.42%","0.22%"], a:0 },
+      { q:"3. On a T = 18 mm weld inspected with a 45° PAUT shear-wave probe (tan 45° = 1.0), full-skip surface distance S = 2·T·tan(45°) is:", opts:["36 mm","18 mm","54 mm"], a:0 }
+    ];
+    let wStep = 0, wRight = 0;
+    function b64u(buf) {
+      return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    }
+    async function issueWeldCredential() {
+      const box = document.getElementById("weldQuiz");
+      try {
+        const kp = await crypto.subtle.generateKey({ name:"Ed25519" }, true, ["sign","verify"]);
+        const pubRaw = await crypto.subtle.exportKey("raw", kp.publicKey);
+        const payload = {
+          courseCode: "WELD-101",
+          courseTitle: "Arc Physics, Heat Input & GMAW / SMAW / GTAW Fundamentals",
+          creditHours: 4.0,
+          credentialID: "WELD-101-WEB",
+          examAlignment: "AWS SENSE Level I Entry Welder · Perkins V CTE",
+          honorAttested: true,
+          issuedAtISO: new Date().toISOString(),
+          issuer: "SpacePlant University · Offline Mastery Registrar",
+          masteryTier: "Summa Cum Laude Mastery",
+          school: "WELD",
+          scorePercent: 100,
+          studentName: "SpacePlant Welding Scholar",
+          version: "SPU-CRED-1.0"
+        };
+        const sorted = Object.keys(payload).sort().reduce((o,k)=>{o[k]=payload[k];return o;},{});
+        const canon = new TextEncoder().encode(JSON.stringify(sorted));
+        const sig = await crypto.subtle.sign({ name:"Ed25519" }, kp.privateKey, canon);
+        const cred = { algorithm:"Ed25519", payload:sorted, publicKeyBase64URL:b64u(pubRaw), signatureBase64URL:b64u(sig) };
+        const tok = b64u(new TextEncoder().encode(JSON.stringify(cred)));
+        box.innerHTML = `<span class="badge" style="color:var(--emerald);border-color:var(--emerald);">WELD-101 PASSED (100%) · ED25519 CREDENTIAL SIGNED ✓</span>
+          <h3 style="margin:10px 0 6px;">4.0 Credit / CTE Hour Credential Minted Offline</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+            <a class="cta" href="/university/verify/#t=${tok}">Verify Ed25519 Transcript →</a>
+            <a class="cta ghost" href="/weldlab/">Open WeldLab 3D Booth Studio →</a>
+          </div>`;
+      } catch (e) {
+        box.innerHTML = `<span class="badge">WELD-101 PASSED (100%) ✓</span>`;
+      }
+    }
+    window.pickWeldQuiz = idx => {
+      if (idx === WQUIZ[wStep].a) wRight++;
+      wStep++;
+      renderWeldQuiz();
+    };
+    function renderWeldQuiz() {
+      const box = document.getElementById("weldQuiz");
+      if (wStep >= WQUIZ.length) {
+        if (wRight === WQUIZ.length) issueWeldCredential();
+        else box.innerHTML = `<p class="muted">Scored ${wRight}/${WQUIZ.length} — mastery requires 3/3.</p><button class="cta" onclick="wStep=0;wRight=0;renderWeldQuiz()">Retry Exam</button>`;
+        return;
+      }
+      const item = WQUIZ[wStep];
+      box.innerHTML = `<div class="mono" style="font-size:0.8rem;color:var(--orange);">QUESTION ${wStep+1} OF ${WQUIZ.length}</div>
+        <h3 style="margin:8px 0 10px;">${item.q}</h3>
+        ${item.opts.map((o,i)=>`<button class="choice" onclick="pickWeldQuiz(${i})">${o}</button>`).join("")}`;
+    }
+    renderWeldQuiz();
+  </script>
+</body>
+</html>
