@@ -1,292 +1,416 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MindStruct 2.0 — Real .md Vault, 60fps Graph &amp; 100% Offline Apple Silicon AI</title>
-  <meta name="description" content="Own real UTF-8 Markdown (.md) files in iCloud Drive or your Obsidian folder with a 60fps Knowledge Graph, Universal PDF/CSV/OCR import, and unlimited 105–instant offline offline Apple Silicon AI + native Mac MCP server." />
-  <meta name="apple-itunes-app" content="app-id=6761636919" />
-  <meta property="og:title" content="MindStruct 2.0 — Sovereign Markdown Vault + Instant Offline On-Device SI" />
-  <meta property="og:description" content="Zero cloud lock-in. Real .md files, 60fps Knowledge Graph, Airplane Mode AI with [[wikilink]] citations, and native Mac MCP server for Claude, Codex, Cursor & Antigravity." />
-  <meta property="og:type" content="website" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindStruct — Private Apple Silicon Thinking System, Local Mac Autopilot &amp; AI Vault</title>
+  <meta name="description" content="Own your thinking in plain Markdown (.md) on Apple Silicon. 30-second 3-Action Decision Briefs, 1-click Claude/Cursor/Codex bridge, and 100% local Sky-Pilot Mac autopilot with zero cloud uploads.">
+  <meta name="apple-itunes-app" content="app-id=6761636919">
+  <link rel="canonical" href="https://spaceplant-site.pages.dev/mindstruct/">
+  <meta property="og:title" content="MindStruct — Private Apple Silicon Thinking System &amp; Local Mac Autopilot">
+  <meta property="og:description" content="30-second executive briefs, cited offline Q&amp;A, 1-click Desktop AI bridge, and private Apple Silicon Mac automation—stored as plain-text Markdown files you own forever.">
+  <meta property="og:image" content="https://spaceplant-site.pages.dev/mindstruct/media/01-hero.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
-      --bg: #06080f;
-      --surface: #0f1422;
-      --elevated: #161d31;
-      --border: rgba(255,255,255,0.10);
-      --emerald: #29db8f;
-      --cyan: #2eccf0;
-      --violet: #a78bfa;
-      --amber: #f59e0b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #060911;
+      --surface: rgba(15, 22, 36, 0.86);
+      --elev: #111a2c;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f6f8fc;
+      --muted: #9aa7be;
+      --mint: #5eead4;
+      --sky: #60a5fa;
+      --gold: #fbbf24;
+      --green: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
       background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(46,204,240,0.16), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 85% 20%, rgba(167,139,250,0.12), transparent 55%),
+        radial-gradient(ellipse 75% 42% at 50% -5%, rgba(94, 234, 212, 0.14), transparent 62%),
+        radial-gradient(ellipse 55% 38% at 90% 18%, rgba(96, 165, 250, 0.11), transparent 58%),
         var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.56;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    nav {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 18px 0; border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; backdrop-filter: blur(18px); background: rgba(6,8,15,0.84); z-index: 40;
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(6, 9, 17, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
-    .logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--cyan), var(--emerald));
-      display: grid; place-items: center; color: #041016; font-weight: 900;
+    .topbar-inner {
+      max-width: 1160px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .nav-links { display: flex; gap: 20px; font-size: 14px; font-weight: 700; color: var(--muted); }
-    .nav-links a:hover { color: #fff; }
-    @media (max-width: 760px) { .nav-links { display: none; } }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer; border: none;
-    }
-    .btn-primary { background: linear-gradient(95deg, var(--emerald), var(--cyan)); color: #041016; }
-    .btn-ghost { background: var(--elevated); border: 1px solid var(--border); color: var(--text); }
-
-    .hero { padding: 68px 0 44px; text-align: center; }
+    .brand { font-weight: 850; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    .nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; color: var(--muted); }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--text); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 48px 24px 96px; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px; border-radius: 999px;
-      background: rgba(46,204,240,0.12); border: 1px solid rgba(46,204,240,0.38);
-      color: var(--cyan); font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--mint); border: 1px solid rgba(94, 234, 212, 0.34);
+      background: rgba(94, 234, 212, 0.08); padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
     }
-    h1 { font-size: clamp(36px, 5.6vw, 64px); font-weight: 900; letter-spacing: -0.038em; line-height: 1.05; max-width: 940px; margin: 0 auto 18px; }
-    .grad { background: linear-gradient(92deg, #fff 10%, var(--cyan) 50%, var(--emerald) 92%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { font-size: 18.5px; color: var(--muted); max-width: 740px; margin: 0 auto 28px; }
-    .hero-ctas { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
-    .bench-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
-      max-width: 940px; margin: 0 auto 52px;
+    h1 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.05; letter-spacing: -0.035em; max-width: 920px; margin-bottom: 20px; font-weight: 860; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--mint), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { font-size: clamp(17px, 2vw, 21px); color: var(--muted); max-width: 780px; margin-bottom: 30px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 38px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      background: linear-gradient(135deg, #7eead8, #38bdf8); color: #051017;
+      font-weight: 800; font-size: 15px; text-decoration: none;
+      padding: 14px 24px; border-radius: 999px; border: none; cursor: pointer;
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.22);
     }
-    .bench-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; text-align: center; }
-    .bench-card strong { display: block; font-size: 24px; font-weight: 900; color: var(--emerald); }
-    .bench-card span { font-size: 12.5px; color: var(--muted); }
-
-    /* Interactive Vault Playground */
-    .cockpit {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-      overflow: hidden; box-shadow: 0 28px 80px rgba(0,0,0,0.55); margin-bottom: 64px;
+    .btn-gold {
+      background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #0b0e14;
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.22);
     }
-    .cockpit-bar {
-      display: flex; justify-content: space-between; align-items: center; padding: 12px 18px;
-      background: #0a0e18; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700;
+    .btn-ghost {
+      display: inline-flex; align-items: center; color: var(--text); text-decoration: none;
+      font-weight: 650; font-size: 15px; padding: 13px 20px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); cursor: pointer;
     }
-    .airplane-pill {
-      padding: 4px 10px; border-radius: 999px; background: rgba(245,158,11,0.16); color: var(--amber);
-      border: 1px solid rgba(245,158,11,0.4); font-size: 11px; font-weight: 800;
+    .proof-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-bottom: 42px;
     }
-    .cockpit-grid { display: grid; grid-template-columns: 240px 1.2fr 1fr; min-height: 410px; }
-    @media (max-width: 920px) { .cockpit-grid { grid-template-columns: 1fr; } }
-    .pane { padding: 18px; border-right: 1px solid var(--border); }
-    .pane:last-child { border-right: none; }
-    .note-btn {
-      display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
-      background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 13px; font-weight: 700;
-      cursor: pointer; margin-bottom: 6px;
+    .proof-pill {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px;
     }
-    .note-btn.active, .note-btn:hover { background: var(--elevated); border-color: rgba(46,204,240,0.38); color: #fff; }
-    .md-preview {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: #dbeafe;
-      background: #090d16; border: 1px solid var(--border); border-radius: 14px; padding: 16px; white-space: pre-wrap; min-height: 290px;
+    .proof-pill strong { display: block; font-size: 1.05rem; margin-bottom: 3px; }
+    .proof-pill span { font-size: 0.84rem; color: var(--muted); }
+    .stage {
+      border-radius: 26px; overflow: hidden; border: 1px solid var(--border);
+      background: #0b1019; box-shadow: 0 32px 90px rgba(0, 0, 0, 0.62); margin-bottom: 48px;
     }
-    .wikilink { color: var(--cyan); font-weight: 700; }
-    .ask-box { background: #090d16; border: 1px solid rgba(41,219,143,0.35); border-radius: 14px; padding: 14px; margin-top: 10px; font-size: 13px; }
-    .ask-q { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .q-chip {
-      font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
-      background: var(--elevated); border: 1px solid var(--border); color: var(--text); cursor: pointer;
+    .stage video { width: 100%; display: block; }
+    .section { margin-bottom: 64px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -0.025em; margin-bottom: 8px; font-weight: 830; }
+    .sec-head p { color: var(--muted); max-width: 740px; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 26px; backdrop-filter: blur(18px); display: flex; flex-direction: column; gap: 10px;
     }
-    .q-chip:hover { border-color: var(--emerald); color: var(--emerald); }
-
-    /* MCP & Pricing */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 64px; }
-    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px; }
-    .code {
-      background: #080b13; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
-      font-family: ui-monospace, monospace; font-size: 12px; color: #a7f3d0; overflow-x: auto; margin-top: 12px;
+    .card.highlight {
+      border-color: rgba(94, 234, 212, 0.42);
+      background: linear-gradient(160deg, rgba(94, 234, 212, 0.09), var(--surface) 58%);
     }
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 68px; }
-    @media (max-width: 880px) { .pricing-grid { grid-template-columns: 1fr; } }
-    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; }
-    .price-card.featured { border-color: var(--emerald); box-shadow: 0 0 0 1px rgba(41,219,143,0.3), 0 20px 50px rgba(0,0,0,0.45); }
-    .price { font-size: 38px; font-weight: 900; margin: 10px 0 4px; }
-    .feat { list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: #dce4f2; margin: 16px 0 22px; }
-    .feat li::before { content: "✓ "; color: var(--emerald); font-weight: 900; }
-    footer { border-top: 1px solid var(--border); padding: 32px 0 54px; text-align: center; font-size: 13px; color: var(--muted); }
+    .card.gold {
+      border-color: rgba(251, 191, 36, 0.46);
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.1), var(--surface) 58%);
+    }
+    .tag {
+      align-self: flex-start; font-size: 11px; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; color: var(--mint);
+      background: rgba(94, 234, 212, 0.12); border: 1px solid rgba(94, 234, 212, 0.32);
+    }
+    .tag.gold { color: var(--gold); background: rgba(251, 191, 36, 0.13); border-color: rgba(251, 191, 36, 0.38); }
+    .card h3 { font-size: 20px; letter-spacing: -0.015em; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: #dbe5f4; margin: 6px 0 12px; }
+    .list li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .gallery img { width: 100%; border-radius: 18px; border: 1px solid var(--border); display: block; }
+    .panel {
+      background: linear-gradient(165deg, rgba(17, 26, 44, 0.94), rgba(9, 14, 24, 0.98));
+      border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 24px; padding: 28px;
+    }
+    .split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start; }
+    .code-box {
+      background: #05080f; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; color: #c7f9ee; overflow-x: auto; line-height: 1.5; white-space: pre;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab {
+      background: rgba(255, 255, 255, 0.05); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 750; cursor: pointer; font-family: inherit;
+    }
+    .tab.active { background: rgba(94, 234, 212, 0.16); color: var(--text); border-color: var(--mint); }
+    .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+    .range-row { margin-bottom: 16px; }
+    .range-row label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--mint); }
+    .roi-out {
+      background: rgba(5, 10, 18, 0.85); border: 1px solid rgba(52, 211, 153, 0.38);
+      border-radius: 18px; padding: 22px;
+    }
+    .roi-big { font-size: clamp(30px, 4vw, 44px); font-weight: 900; color: var(--green); letter-spacing: -0.03em; }
+    .price-val { font-size: 32px; font-weight: 900; letter-spacing: -0.03em; }
+    .price-val small { font-size: 14px; font-weight: 600; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+    @media (max-width: 860px) { .split, .roi-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-<div style="background:linear-gradient(90deg,#064e3b,#0f2942);border-bottom:1px solid rgba(52,211,153,0.45);padding:9px 16px;text-align:center;font-family:-apple-system,system-ui,sans-serif;font-size:13px;font-weight:700;color:#ecfdf5;">Limited Launch Offer: Try <strong>MindStruct 2.0 Pro FREE for 1 Month</strong> (Code: <code style="color:#fbbf24;">MINDPRO1M</code>) — <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6761636919&amp;code=MINDPRO1M" target="_blank" rel="noopener" style="color:#041019;background:#34d399;padding:4px 12px;border-radius:999px;text-decoration:none;font-weight:900;margin-left:6px;">Redeem in App Store →</a></div>
-<div class="wrap">
-  <nav>
-    <a href="/" class="brand"><div class="logo">M</div> MindStruct 2.0</a>
-    <div class="nav-links">
-      <a href="/">← All SpacePlant Studios</a>
-      <a href="#playground">Airplane Mode Demo</a>
-      <a href="#mcp">Mac MCP Server</a>
-      <a href="#pricing">Pricing</a>
-      <a href="/3dlabs/">3D Labs</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/mindstruct/"><span class="brand-dot"></span> MindStruct</a>
+      <nav class="nav">
+        <a href="#preview">Overview</a>
+        <a href="#skypilot">Sky-Pilot Autopilot</a>
+        <a href="#bridge">Desktop AI Bridge</a>
+        <a href="#roi">ROI Calculator</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/sovereign/">Law &amp; CPA Firms</a>
+      </nav>
     </div>
-    <a class="btn btn-primary" href="https://apps.apple.com/app/id6761636919?ct=mindstruct_web&amp;mt=8" target="_blank">Download Free on App Store ↗</a>
-  </nav>
+  </header>
 
-  <section class="hero">
-    <div class="eyebrow">iPhone · iPad · iPhone Duo · Mac · 100% On-Device Private SI</div>
-    <h1>Own Your <span class="grad">Real .md Files.</span><br/>Query Everything Offline Instantly.</h1>
-    <p>Point MindStruct 2.0 directly at an existing Obsidian folder or iCloud Drive vault. Get a 60fps Knowledge Graph, Universal PDF/CSV/OCR ingestion, grounded <code>[[wikilink]]</code> citations in Airplane Mode, and a native Mac MCP server — with zero cloud servers reading your thoughts.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://apps.apple.com/app/id6761636919?ct=mindstruct_hero&amp;mt=8" target="_blank">Get MindStruct Free on App Store</a>
-      <a class="btn btn-ghost" href="#playground">Try Interactive Vault Below ↓</a>
-    </div>
-    <div class="bench-strip">
-      <div class="bench-card"><strong>Instant</strong><span>Verified on Apple Silicon Mac</span></div>
-      <div class="bench-card"><strong>Airplane Mode</strong><span>Verified on iPhone &amp; iPad</span></div>
-      <div class="bench-card"><strong>100% UTF-8 .md</strong><span>Zero Proprietary DB Lock-In</span></div>
-      <div class="bench-card"><strong>$0 Cloud Burn</strong><span>Unlimited Offline Queries</span></div>
-    </div>
-  </section>
+  <main class="wrap">
+    <span class="eyebrow">MindStruct · Private Apple Silicon Thinking System</span>
+    <h1>Your private second brain, <em>now with local Mac autopilot.</em></h1>
+    <p class="sub">
+      Turn scattered notes, PDFs, spreadsheets, and voice memos into plain-text Markdown (<code>.md</code>) you own forever—with 30-second 3-Action Decision Briefs, 1-click Claude/Cursor/Codex vault connection, and 100% on-device Apple Silicon Mac automation that never uploads your screen.
+    </p>
 
-  <section id="playground" class="cockpit">
-    <div class="cockpit-bar">
-      <span>MindStruct 2.0 Studio · Local Vault: <code>~/Documents/Vault/FounderOS</code></span>
-      <span class="airplane-pill">✈ AIRPLANE MODE ON · 0 BYTES SENT TO CLOUD</span>
+    <div class="cta-row">
+      <a class="btn" href="https://apps.apple.com/app/id6761636919?pt=119069648&ct=mindstruct207_skypilot_hero&mt=8">Download on the App Store</a>
+      <a class="btn btn-gold" href="#pricing">Direct Firm &amp; Workstation Licensing &rarr;</a>
+      <a class="btn-ghost" href="#preview">Explore Visual Overview</a>
     </div>
-    <div class="cockpit-grid">
-      <div class="pane">
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px">UTF-8 Markdown Files</div>
-        <button class="note-btn active" onclick="selectNote(0, this)">📄 Q4 Board Strategy.md</button>
-        <button class="note-btn" onclick="selectNote(1, this)">📄 Pricing &amp; Unit Economics.md</button>
-        <button class="note-btn" onclick="selectNote(2, this)">📄 Customer Interview — Acme.md</button>
-        <button class="note-btn" onclick="selectNote(3, this)">🕸 Synthesis / Ghost Links.md</button>
+
+    <section class="proof-strip">
+      <div class="proof-pill">
+        <strong>0 Cloud Bytes Required</strong>
+        <span>Works in Airplane Mode on your own Apple Silicon Mac, iPad &amp; iPhone.</span>
       </div>
-      <div class="pane">
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px">Live Plain-Text Editor (Zero Lock-In)</div>
-        <div id="md-view" class="md-preview"></div>
+      <div class="proof-pill">
+        <strong>30-Second Decision Briefs</strong>
+        <span>Extracts verified facts, dates, dollar deltas &amp; 3 ranked actions from your notes.</span>
       </div>
-      <div class="pane">
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--emerald);text-transform:uppercase;margin-bottom:10px">Ask Vault · Grounded On-Device AI</div>
-        <div class="ask-q">
-          <button class="q-chip" onclick="askVault(0)">Why did we raise Annual Pro?</button>
-          <button class="q-chip" onclick="askVault(1)">What blocked the Acme deal?</button>
-          <button class="q-chip" onclick="askVault(2)">Show unlinked Ghost Links</button>
+      <div class="proof-pill">
+        <strong>1-Click Desktop AI Bridge</strong>
+        <span>Connects your local Markdown vault directly to Claude, Cursor, Codex &amp; Antigravity.</span>
+      </div>
+      <div class="proof-pill">
+        <strong>Instant Human Takeover</strong>
+        <span>Sky-Pilot local Mac autopilot yields in a single mouse move or Esc key.</span>
+      </div>
+    </section>
+
+    <section id="preview" class="stage">
+      <img src="media/01-hero.png" alt="MindStruct private Apple Silicon thinking workstation and connected knowledge graph" style="width:100%;display:block;">
+    </section>
+
+    <section class="gallery">
+      <img src="media/02-drop.png" alt="Drop PDFs, spreadsheets, and voice memos into plain Markdown">
+      <img src="media/03-private.png" alt="100% private on-device Markdown workspace across Apple devices">
+    </section>
+
+    <section id="skypilot" class="section">
+      <div class="sec-head">
+        <span class="tag">MindStruct Sky-Pilot · Direct Mac Distribution</span>
+        <h2 style="margin-top:10px;">Local Mac computer-use that never sends your screen to the cloud.</h2>
+        <p>Cloud desktop agents upload screenshots of your contracts, inbox, and finances to remote servers and bill you per step. Sky-Pilot runs locally on your Apple Silicon Mac, uses MindStruct as persistent memory, and is engineered around strict verification and instant human control.</p>
+      </div>
+      <div class="grid">
+        <article class="card highlight">
+          <h3>Native Accessibility First</h3>
+          <p>Reads live macOS UI structure and invokes native controls cleanly—so routine workflows execute without hijacking your physical mouse cursor unless you want the visual guided overlay on.</p>
+        </article>
+        <article class="card highlight">
+          <h3>2-Pass Anti-Hallucination Proof</h3>
+          <p>Before taking a live UI action, Sky-Pilot verifies the target across two shuffled observation passes and blocks high-stakes clicks (payments, deletes, outbound sends) behind a hard confirmation gate.</p>
+        </article>
+        <article class="card highlight">
+          <h3>Live HUD &amp; Instant Takeover</h3>
+          <p>A calm top-center status pill shows every step as it runs. Move your mouse or tap <code>Esc</code> and autopilot stops immediately—handing control back to you cleanly.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="bridge" class="section">
+      <div class="panel split">
+        <div>
+          <span class="tag">Built Into MindStruct</span>
+          <h2 style="font-size:clamp(24px,3vw,34px);margin:12px 0 10px;letter-spacing:-0.025em;">Give your AI tools instant, cited memory in 1 click.</h2>
+          <p style="color:var(--muted);margin-bottom:16px;">
+            Stop re-explaining your projects, clients, and decisions in every chat window. MindStruct generates ready-to-paste local bridge configs for your desktop assistants—with an optional <strong>Read-Only Vault Protection</strong> switch so assistants can cite your notes without editing a single file.
+          </p>
+          <ul class="list">
+            <li>Plain-text <code>.md</code> files &amp; standard <code>[[WikiLinks]]</code>—zero lock-in</li>
+            <li>Compatible with existing Obsidian folders &amp; iCloud Drive</li>
+            <li>Interactive 30-second starter playbooks for daily briefs, client plans &amp; research</li>
+            <li>Visual multi-lens knowledge graph across Mac, iPad &amp; iPhone</li>
+          </ul>
+          <a class="btn" href="https://apps.apple.com/app/id6761636919?pt=119069648&ct=mindstruct207_bridge_cta&mt=8">Get MindStruct on the App Store</a>
         </div>
-        <div id="ai-answer" class="ask-box"></div>
+        <div>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-client="claude" type="button">Claude Desktop</button>
+            <button class="tab" data-client="cursor" type="button">Cursor</button>
+            <button class="tab" data-client="codex" type="button">Codex</button>
+          </div>
+          <pre id="bridge-code" class="code-box"></pre>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-size:12.5px;color:var(--muted);">100% local loopback · No external server required</span>
+            <button id="copy-bridge" class="btn-ghost" style="padding:8px 14px;font-size:13px;" type="button">Copy Sample Config</button>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="mcp" class="two-col">
-    <div class="card">
-      <div class="eyebrow" style="margin-bottom:12px">Built for AI-Native Builders</div>
-      <h2 style="font-size:26px;font-weight:900;margin-bottom:10px">Native Mac MCP Server Included</h2>
-      <p style="color:var(--muted);font-size:14.5px">Connect Claude Code, Codex, Cursor, or Antigravity directly to your local Markdown vault over JSON-RPC stdio — with folder-diverse retrieval and an append-only <code>.mindstruct/agent-audit.jsonl</code> receipt log visible right inside the app.</p>
-      <pre class="code">{
-  "mcpServers": {
-    "mindstruct": {
-      "command": "mindstruct-mcp",
-      "args": ["--vault", "~/Documents/MyVault"]
-    }
-  }
-}</pre>
-    </div>
-    <div class="card">
-      <div class="eyebrow" style="margin-bottom:12px">Universal Offline Ingestion</div>
-      <h2 style="font-size:26px;font-weight:900;margin-bottom:10px">Drop Any File → Clean Markdown</h2>
-      <p style="color:var(--muted);font-size:14.5px;margin-bottom:14px">Import existing Obsidian vaults, Apple Notes exports, Notion zips, 50-page PDFs, CSV financial tables, JSON logs, or handwritten whiteboard photos via Apple on-device document scanning — structured locally on Apple Silicon.</p>
-      <ul class="feat" style="margin:0">
-        <li>60fps Metal-accelerated Knowledge Graph &amp; automatic Ghost Link discovery</li>
-        <li>Apple Pencil sketching + diagram-to-Markdown synthesis on iPad</li>
-        <li>Seamless iCloud Drive sync across iPhone, iPad, iPhone Duo &amp; Mac</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="pricing">
-    <div style="text-align:center;margin-bottom:28px">
-      <div class="eyebrow">Simple Sovereign Pricing</div>
-      <h2 style="font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-0.03em">Free Core + Unlimited Offline AI Forever.</h2>
-    </div>
-    <div class="pricing-grid">
-      <div class="price-card">
-        <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase">Core Studio</div>
-        <div class="price">$0</div>
-        <div style="font-size:13px;color:var(--muted)">Free forever · Zero account required</div>
-        <ul class="feat">
-          <li>Real local <code>.md</code> files &amp; Obsidian folder compatibility</li>
-          <li>60fps interactive Knowledge Graph</li>
-          <li>Unlimited on-device Apple Silicon Ask Vault</li>
-          <li>Universal PDF, CSV, JSON &amp; OCR import</li>
-        </ul>
-        <a class="btn btn-ghost" style="margin-top:auto" href="https://apps.apple.com/app/id6761636919?ct=mindstruct_free&amp;mt=8" target="_blank">Download Free</a>
+    <section id="roi" class="section">
+      <div class="panel">
+        <div class="sec-head" style="margin-bottom:20px;">
+          <span class="tag gold">Private Compute Economics</span>
+          <h2 style="margin-top:10px;">Estimate your annual cloud-seat &amp; token savings.</h2>
+          <p>Move confidential research, document briefings, and local workflows onto the Apple Silicon hardware your team already owns.</p>
+        </div>
+        <div class="roi-grid">
+          <div>
+            <div class="range-row">
+              <label for="seats"><span>Team size (Mac / iPad seats)</span><strong id="seats-val">5 seats</strong></label>
+              <input id="seats" type="range" min="1" max="25" value="5">
+            </div>
+            <div class="range-row">
+              <label for="spend"><span>Current cloud AI spend / seat / mo</span><strong id="spend-val">$120 / mo</strong></label>
+              <input id="spend" type="range" min="20" max="400" step="10" value="120">
+            </div>
+            <p style="font-size:13px;color:var(--muted);">Calculated 100% locally in your browser. Compares recurring per-seat cloud spend against our one-time 10-Seat Sovereign Firm Suite ($3,499) or Solo License ($1,499).</p>
+          </div>
+          <div class="roi-out">
+            <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--mint);margin-bottom:6px;">Estimated Year-1 Net Savings</div>
+            <div id="roi-savings" class="roi-big">$3,701</div>
+            <p id="roi-detail" style="color:var(--muted);font-size:14px;margin-top:8px;"></p>
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-gold" href="https://buy.stripe.com/7sY9AUgzUb0m7P6d7e7ok2D" target="_blank" rel="noopener">Deploy 10-Seat Firm Suite — $3,499 &rarr;</a>
+              <a class="btn-ghost" href="/sovereign/">Test Zero-Network Sandbox</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="price-card featured">
-        <div style="font-size:12px;font-weight:800;color:var(--emerald);text-transform:uppercase">MindStruct Pro · Most Popular</div>
-        <div class="price">$99.99<span style="font-size:16px;color:var(--muted)">/yr</span></div>
-        <div style="font-size:13px;color:var(--muted)">7-day free trial · or $12.99/mo</div>
-        <ul class="feat">
-          <li>Unlimited multi-vault switching (Work, Research, Personal)</li>
-          <li>Background Compounding Digest &amp; Ghost Link synthesis</li>
-          <li>Apple Pencil Canvas-to-Markdown AI on iPad</li>
-          <li>Full iOS + iPadOS + macOS Universal unlock</li>
-        </ul>
-        <a class="btn btn-primary" style="margin-top:auto" href="https://apps.apple.com/app/id6761636919?ct=mindstruct_pro&amp;mt=8" target="_blank">Start Free Trial on App Store</a>
-      </div>
-      <div class="price-card">
-        <div style="font-size:12px;font-weight:800;color:var(--cyan);text-transform:uppercase">Sovereign Lifetime</div>
-        <div class="price">$249.99</div>
-        <div style="font-size:13px;color:var(--muted)">Pay once · Own forever · $0 subscriptions</div>
-        <ul class="feat">
-          <li>Every MindStruct Pro feature unlocked permanently</li>
-          <li>Native Mac MCP Server &amp; Agent Audit Ledger</li>
-          <li>Zero cloud AI token meters or recurring bills</li>
-          <li>Family &amp; multi-device Apple Account support</li>
-        </ul>
-        <a class="btn btn-ghost" style="margin-top:auto" href="https://apps.apple.com/app/id6761636919?ct=mindstruct_lifetime&amp;mt=8" target="_blank">Own MindStruct Forever ↗</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    SpacePlant Corporation · <a href="/" style="text-decoration:underline">All SpacePlant Apps</a> · <a href="/3dlabs/" style="text-decoration:underline">3D Labs</a> · <a href="/pro/" style="text-decoration:underline">Pro &amp; B2B Tools</a> · <a href="/press/" style="text-decoration:underline">Press Kit</a>
-  </footer>
-</div>
+    <section id="pricing" class="section">
+      <div class="sec-head">
+        <h2>Choose App Store convenience or Direct Sovereign ownership.</h2>
+        <p>Every tier runs privately on Apple Silicon. App Store subscriptions cover individual Mac, iPad &amp; iPhone workflows; Direct Stripe licenses include Developer-ID signed Mac distribution, corporate tax invoices, and full Sovereign / Sky-Pilot desktop capabilities.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">App Store · Mac, iPad &amp; iPhone</span>
+          <h3>MindStruct Pro &amp; Workstation</h3>
+          <div class="price-val">$79.99<small> / mo Pro</small></div>
+          <p>Start free with full plain-text Markdown vaults, 30-second Decision Briefs, and 1-click Desktop AI Bridge. Upgrade in-app to Pro (8,000 credits/mo) or Workstation ($199.99/mo · 30,000 credits) plus $12.99 / $39.99 fill-ups.</p>
+          <ul class="list">
+            <li>Mac, iPad &amp; iPhone synced privately via iCloud Drive</li>
+            <li>Cited offline Ask Your Vault + multi-lens graph</li>
+            <li>Sandboxed App Store delivery &amp; one-tap Apple billing</li>
+          </ul>
+          <a class="btn" style="margin-top:auto;" href="https://apps.apple.com/app/id6761636919?pt=119069648&ct=mindstruct207_pricing_pro&mt=8">Download Free on App Store</a>
+        </article>
 
-<script>
-const NOTES = [
-`# Q4 Board Strategy\nUpdated: 2026-11-26 · Tags: #strategy #fcf\n\n- Consolidate engineering focus onto sovereign on-device AI studios.\n- Zero cloud LLM COGS preserves **85%+ net margin** across every seat.\n- Linked analysis: [[Pricing & Unit Economics]] and [[Customer Interview — Acme]].`,
-`# Pricing & Unit Economics\nTags: #pricing #unit-economics\n\n- Cloud wrapper competitors burn $4–$11/user/mo in API inference.\n- MindStruct runs 100% on Apple M-series & A20 Pro Neural Engines ($0 server burn).\n- Annual Pro ($99.99/yr) + Sovereign Lifetime ($249.99) maximize immediate Free Cash Flow.`,
-`# Customer Interview — Acme Legal\nTags: #enterprise #privacy\n\n- Security team **blocked all cloud AI note takers** due to client NDA clauses.\n- Requirement: plain UTF-8 Markdown on encrypted local disk + zero external network calls.\n- Approved MindStruct 2.0 pilot after verifying Airplane Mode at instant offline.`,
-`# Ghost Links & Compounding Digest\nGenerated locally on Apple M6 (0 frontier tokens)\n\n- Connected [[Customer Interview — Acme]] ↔ [[Q4 Board Strategy]]:\n  Zero-cloud NDA compliance is the #1 wedge for legal, medical & founder teams.`
-];
-const ANSWERS = [
-  `<strong>Grounded Answer (Private On-Device SI):</strong><br/>Per <code>[[Pricing &amp; Unit Economics]]</code>, running 100% on-device eliminates $4–$11/mo in cloud API burn, letting Annual Pro ($99.99/yr) and Lifetime ($249.99) compound directly into Free Cash Flow.`,
-  `<strong>Grounded Answer (Private On-Device SI):</strong><br/>Per <code>[[Customer Interview — Acme]]</code>, Acme Legal's security team blocked cloud AI note apps under client NDAs and required plain UTF-8 <code>.md</code> files running 100% offline in Airplane Mode.`,
-  `<strong>Ghost Link Discovered Locally:</strong><br/><code>[[Customer Interview — Acme]]</code> ↔ <code>[[Q4 Board Strategy]]</code> share high semantic overlap around <em>zero-cloud NDA compliance</em> (confidence 0.94).`
-];
-function selectNote(i, btn) {
-  document.querySelectorAll('.note-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('md-view').textContent = NOTES[i];
-}
-function askVault(i) {
-  document.getElementById('ai-answer').innerHTML = ANSWERS[i];
-}
-document.getElementById('md-view').textContent = NOTES[0];
-askVault(0);
-</script>
+        <article class="card highlight">
+          <span class="tag">Direct Stripe · Solo Counsel, CPA &amp; Executive</span>
+          <h3>Sovereign Solo License</h3>
+          <div class="price-val">$1,499<small> one-time</small></div>
+          <p>Own a perpetual air-gapped Apple Silicon installation with zero recurring cloud bills, PII redaction, and Developer-ID signed Mac distribution.</p>
+          <ul class="list">
+            <li>100% offline Airplane-Mode verification</li>
+            <li>Developer-ID signed Mac installer + corporate receipt</li>
+            <li>Direct local workstation automation &amp; matter vault</li>
+          </ul>
+          <a class="btn" style="margin-top:auto;" href="https://buy.stripe.com/7sY28sbfAb0m9Xe0ks7ok2C" target="_blank" rel="noopener">Buy Solo License — $1,499 &rarr;</a>
+        </article>
+
+        <article class="card gold">
+          <span class="tag gold">Direct Stripe · Best Value for Teams</span>
+          <h3>Sovereign 10-Seat Firm Suite</h3>
+          <div class="price-val">$3,499<small> one-time</small></div>
+          <p>Deploy across up to 10 Macs &amp; iPads for law firms, CPA practices, M&amp;A teams, and studios that require zero cloud egress and instant corporate invoicing.</p>
+          <ul class="list">
+            <li>Up to 10 Apple Silicon workstations (or $4,999 Perpetual)</li>
+            <li>IRS &sect; 7216 &amp; ABA Rule 1.6 privacy workflow ready</li>
+            <li>Zero per-token fees forever · Instant Stripe invoice</li>
+          </ul>
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
+            <a class="btn btn-gold" href="https://buy.stripe.com/7sY9AUgzUb0m7P6d7e7ok2D" target="_blank" rel="noopener">Deploy 10-Seat Firm — $3,499 &rarr;</a>
+            <a class="btn-ghost" style="justify-content:center;font-size:13.5px;padding:10px 14px;" href="https://buy.stripe.com/9B65kEbfA5G2glC7MU7ok2E" target="_blank" rel="noopener">Or Lock Founding Perpetual ($4,999)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 SpacePlant Corporation. All rights reserved.</span>
+      <div>
+        <a href="/direct/">Direct Store</a>
+        <a href="/sovereign/">Sovereign AI Sandbox</a>
+        <a href="https://sites.google.com/view/spaceplantcorporationapps/home">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var configs = {
+        claude: '{\n  "mcpServers": {\n    "mindstruct": {\n      "command": "mindstruct-mcp",\n      "args": ["--vault", "~/Documents/MyVault", "--read-only"]\n    }\n  }\n}',
+        cursor: '{\n  "mcpServers": {\n    "mindstruct": {\n      "command": "mindstruct-mcp",\n      "args": ["--vault", "~/Documents/MyVault"]\n    }\n  }\n}',
+        codex: '[mcp_servers.mindstruct]\ncommand = "mindstruct-mcp"\nargs = ["--vault", "~/Documents/MyVault", "--read-only"]'
+      };
+      var codeEl = document.getElementById("bridge-code");
+      var tabs = document.querySelectorAll(".tab");
+      var current = "claude";
+      function renderCode(k) {
+        current = k;
+        codeEl.textContent = configs[k];
+        tabs.forEach(function (t) { t.classList.toggle("active", t.dataset.client === k); });
+      }
+      tabs.forEach(function (t) { t.addEventListener("click", function () { renderCode(t.dataset.client); }); });
+      renderCode("claude");
+
+      var copyBtn = document.getElementById("copy-bridge");
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(configs[current]).then(function () {
+            copyBtn.textContent = "Copied!";
+            setTimeout(function () { copyBtn.textContent = "Copy Sample Config"; }, 1800);
+          });
+        }
+      });
+
+      var seatsEl = document.getElementById("seats");
+      var spendEl = document.getElementById("spend");
+      var seatsVal = document.getElementById("seats-val");
+      var spendVal = document.getElementById("spend-val");
+      var roiSav = document.getElementById("roi-savings");
+      var roiDet = document.getElementById("roi-detail");
+
+      function updateRoi() {
+        var seats = parseInt(seatsEl.value, 10);
+        var spend = parseInt(spendEl.value, 10);
+        seatsVal.textContent = seats + (seats === 1 ? " seat" : " seats");
+        spendVal.textContent = "$" + spend + " / mo";
+        var annualCloud = seats * spend * 12;
+        var licenseCost = seats <= 1 ? 1499 : (seats <= 10 ? 3499 : 4999);
+        var tierName = seats <= 1 ? "Solo License ($1,499)" : (seats <= 10 ? "10-Seat Firm Suite ($3,499)" : "Founding Perpetual ($4,999)");
+        var net = annualCloud - licenseCost;
+        roiSav.textContent = net >= 0 ? ("$" + net.toLocaleString()) : ("Pays back in " + Math.ceil(licenseCost / (seats * spend)) + " mo");
+        roiDet.textContent = "Current cloud spend: $" + annualCloud.toLocaleString() + "/yr vs. one-time " + tierName + " — plus $0 cloud uploads and zero year-2 renewal bills.";
+      }
+      seatsEl.addEventListener("input", updateRoi);
+      spendEl.addEventListener("input", updateRoi);
+      updateRoi();
+    })();
+  </script>
 </body>
 </html>
