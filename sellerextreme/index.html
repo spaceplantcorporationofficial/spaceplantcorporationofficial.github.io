@@ -1,425 +1,343 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SellerExtreme — Lowest-Cost Stockroom, Shopify Fulfillment &amp; Profit Calculator for Small Sellers</title>
-  <meta name="description" content="Turn any garage, spare room, or stockroom into an instant Find & Pick fulfillment center for $0–$9.99/mo. Free up to 25 SKUs, zero per-order fees, fact-checked private on-device SI listing drafts, Shopify Admin GraphQL sync, and a free multi-channel profit & WMS savings calculator." />
-  <meta name="apple-itunes-app" content="app-id=6744349758" />
-  <meta property="og:title" content="SellerExtreme — Lowest-Cost Stockroom &amp; Shopify Fulfillment for Small Sellers" />
-  <meta property="og:description" content="Free up to 25 SKUs · $9.99/mo unlimited. Scan once, lock every SKU's exact shelf, pick & fulfill Shopify orders in 1 tap, and calculate net profit across 7 channels." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://spaceplant-site.pages.dev/sellerextreme/" />
-  <link rel="canonical" href="https://spaceplant-site.pages.dev/sellerextreme/" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SellerExtreme | Inventory, shelf locations and seller profit</title>
+  <meta name="description" content="Track inventory by shelf and bin on iPhone and iPad. Try a free profit calculator in your browser and see what’s coming in SellerExtreme 3.0.">
+  <meta name="apple-itunes-app" content="app-id=6744349758">
+  <meta name="theme-color" content="#090b12">
+  <meta property="og:title" content="SellerExtreme · Find the item you just sold">
+  <meta property="og:description" content="Organize stock by shelf and bin. SellerExtreme 3.0 will open every seller tool without a subscription.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/sellerextreme/">
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/sellerextreme/">
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "SellerExtreme",
-    "operatingSystem": "iOS 26.0+",
-    "applicationCategory": "BusinessApplication",
-    "url": "https://spaceplant-site.pages.dev/sellerextreme/",
-    "downloadUrl": "https://apps.apple.com/app/id6744349758",
-    "offers": [
-      { "@type": "Offer", "name": "Starter Shelf (up to 25 SKUs)", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "SellerExtreme Pro (Unlimited)", "price": "9.99", "priceCurrency": "USD" }
-    ],
-    "publisher": { "@type": "Organization", "name": "SpacePlant Corporation" }
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"SellerExtreme",
+    "operatingSystem":"iOS 26.0+, iPadOS 26.0+",
+    "applicationCategory":"BusinessApplication",
+    "url":"https://spaceplantcorporationofficial.github.io/sellerextreme/",
+    "downloadUrl":"https://apps.apple.com/app/id6744349758",
+    "offers":{"@type":"Offer","name":"App download","price":"0","priceCurrency":"USD"},
+    "publisher":{"@type":"Organization","name":"SpacePlant Corporation"}
   }
   </script>
   <style>
-    :root {
-      --bg: #07090f;
-      --surface: #111521;
-      --elevated: #181e2f;
-      --border: rgba(255,255,255,0.10);
-      --emerald: #29db8f;
-      --cyan: #2eccf0;
-      --gold: #faad2e;
-      --coral: #fa7057;
-      --text: #f6f8fc;
-      --muted: #98a4bc;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
-      background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(41,219,143,0.18), transparent 60%),
-        radial-gradient(ellipse 50% 40% at 88% 15%, rgba(46,204,240,0.12), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    nav {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 18px 0; border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; backdrop-filter: blur(18px); background: rgba(7,9,15,0.86); z-index: 40;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 17px; letter-spacing: -0.02em; }
-    .logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--emerald), var(--cyan));
-      display: grid; place-items: center; color: #05130e; font-weight: 900; font-size: 16px;
-    }
-    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 13.5px; font-weight: 700; color: var(--muted); }
-    .nav-links a:hover { color: #fff; }
-    @media (max-width: 780px) { .nav-links { display: none; } }
-    .pill-cta {
-      padding: 9px 17px; border-radius: 999px; font-size: 13px; font-weight: 800;
-      background: linear-gradient(95deg, var(--emerald), var(--cyan)); color: #051116;
-    }
-    .hero { text-align: center; padding: 60px 0 38px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px; border-radius: 999px;
-      background: rgba(41,219,143,0.12); border: 1px solid rgba(41,219,143,0.38);
-      color: var(--emerald); font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(34px, 5.4vw, 60px); font-weight: 900; letter-spacing: -0.036em; line-height: 1.05;
-      max-width: 920px; margin: 0 auto 16px;
-    }
-    .grad {
-      background: linear-gradient(92deg, #ffffff 10%, var(--emerald) 55%, var(--cyan) 92%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p { font-size: 18px; color: var(--muted); max-width: 740px; margin: 0 auto 24px; }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-block; padding: 13px 22px; border-radius: 13px; font-weight: 800; font-size: 14.5px;
-      background: linear-gradient(95deg, var(--emerald), var(--cyan)); color: #051116;
-    }
-    .btn-secondary {
-      display: inline-block; padding: 12px 20px; border-radius: 13px; font-weight: 700; font-size: 14px;
-      background: var(--elevated); border: 1px solid var(--border); color: #fff;
-    }
-    .stats {
-      display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-top: 24px;
-      font-size: 13.5px; color: var(--muted); font-weight: 600;
-    }
-    .stats strong { color: #fff; }
-    section.block { margin: 44px 0; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px;
-      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
-    }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
-    .grid-2 { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 22px; align-items: start; }
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
-    h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 10px; }
-    h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-    .muted { color: var(--muted); font-size: 14.5px; }
-    .tabs { display: inline-flex; gap: 8px; background: #0a0e17; padding: 6px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 20px; }
-    .tab-btn {
-      border: 0; background: transparent; color: var(--muted); padding: 9px 16px; border-radius: 10px;
-      font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
-    }
-    .tab-btn.active { background: linear-gradient(95deg, var(--emerald), var(--cyan)); color: #051116; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
-    .field input, .field select {
-      width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border);
-      background: #0a0e17; color: #fff; font: inherit; font-size: 15px; font-weight: 700;
-    }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
-    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    tr.highlight { background: rgba(41,219,143,0.10); }
-    .pos { color: var(--emerald); font-weight: 800; }
-    .neg { color: var(--coral); font-weight: 800; }
-    .big-kpi {
-      background: #0a0e17; border: 1px solid rgba(41,219,143,0.35); border-radius: 18px;
-      padding: 20px; text-align: center; margin-bottom: 16px;
-    }
-    .big-kpi .num { font-size: 46px; font-weight: 900; letter-spacing: -0.04em; color: var(--emerald); line-height: 1.06; }
-    .pill {
-      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      background: rgba(41,219,143,0.14); color: var(--emerald); border: 1px solid rgba(41,219,143,0.35);
-    }
-    .hidden { display: none; }
-    footer {
-      border-top: 1px solid var(--border); padding: 32px 0 50px; text-align: center;
-      font-size: 13px; color: var(--muted);
-    }
-    footer a { text-decoration: underline; }
+    :root{color-scheme:dark;--bg:#090b12;--ink:#f8fafc;--mint:#79ddb8;--muted:#b1b9cd;--line:#2a3142;--card:#121723;--cyan:#70d6fc}
+    *{box-sizing:border-box}
+    body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 80% 10%,#10292d,transparent 38rem),var(--bg);color:var(--ink)}
+    .wrap{width:min(1090px,91%);margin:auto}
+    nav,.links,.brand,.actions,footer,.summary{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+    nav,footer,.summary{justify-content:space-between}
+    nav{padding:22px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+    .brand{gap:10px;font-size:1.24rem;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+    .brand svg{width:32px;color:var(--mint)}
+    a{color:var(--mint);text-underline-offset:4px}
+    nav a,.actions a{text-decoration:none}
+    .links a,footer a{color:var(--muted)}
+    a:hover{text-decoration:underline}
+    :focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    .hero,.two{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+    .hero{padding:clamp(2.5rem,7vw,5.5rem) 0}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(3.2rem,6.6vw,5.25rem);line-height:1;letter-spacing:-.065em;margin:.3em 0}
+    h1 span,.eyebrow{color:var(--mint)}
+    h2{font-size:clamp(1.65rem,3.5vw,2.5rem);line-height:1.14;letter-spacing:-.04em;margin:12px 0}
+    h3{font-size:1.22rem;letter-spacing:-.025em;margin:8px 0}
+    p,footer,.note{color:var(--muted)}
+    p+p{margin-top:1em}
+    .eyebrow,.ticket small,.kicker{font:700 .76rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+    .actions{margin:26px 0 14px;font-size:.95rem;gap:16px}
+    .cta{background:var(--mint);color:#071e18;border-radius:13px;font-weight:750;padding:14px 21px}
+    .note{font-size:.88rem}
+    .ticket{background:#ecf5ef;color:#0b2621;border-radius:22px;overflow:hidden;box-shadow:0 22px 70px #0005;
+      transform:rotate(1.5deg);margin:0}
+    .ticket figcaption{display:flex;justify-content:space-between;align-items:center;background:#173f39;color:#b1f7de;padding:17px 25px}
+    .barcode{width:78px;height:24px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px,currentColor 4px 7px,transparent 7px 10px,currentColor 10px 12px,transparent 12px 14px)}
+    .ticket-content{padding:24px 28px}
+    .ticket strong{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.045em;line-height:1.15}
+    .ticket .sku{font:600 .87rem ui-monospace,monospace;color:#425e58;display:block;margin-top:8px}
+    .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:24px 0 2px}
+    .shelf span{padding:10px 0;border-radius:8px;background:#dce9e2;text-align:center;color:#49665f;font:600 .88rem ui-monospace,monospace}
+    .shelf span.selected{background:#093c33;color:#87f6cc;box-shadow:0 0 0 2px #50be96}
+    .location{padding:18px 28px;border-top:2px dashed #aac3b8;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .location b{display:block;font-size:1.35rem;line-height:1.35}
+    .release{padding:clamp(22px,4vw,42px);background:linear-gradient(140deg,#14273a,#101722);border:1px solid #2e4659;border-radius:24px;scroll-margin-top:12px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+    .features div{border-top:2px solid var(--cyan);padding-top:10px}
+    .features div:nth-child(2){border-color:#a398ea}.features div:last-child{border-color:var(--mint)}
+    .features p{font-size:.96rem}
+    .legacy{padding:28px 0;margin:0 0 25px;border-bottom:1px solid var(--line)}
+    .legacy strong{color:var(--ink)}
+    #calculator{scroll-margin-top:25px;padding:22px 0 40px}
+    .two{align-items:start;gap:28px;margin-top:22px}
+    .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    label{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:6px;font-size:.88rem;color:var(--muted)}
+    input,select{background:var(--card);border:1px solid #3d4659;border-radius:10px;padding:11px 12px;font-weight:600;line-height:1.4;font-family:inherit;font-size:1rem;color:var(--ink);width:100%;min-height:44px}
+    .result{background:var(--card);border:1px solid var(--line);padding:24px;border-radius:18px;overflow-wrap:anywhere}
+    #profit{font-size:clamp(2rem,5vw,3.75rem);font-weight:800;line-height:1.2;letter-spacing:-.045em;color:var(--mint);margin-bottom:12px}
+    .summary{border-top:1px solid var(--line);padding:12px 0;gap:6px;font-size:.98rem}
+    .summary span{color:var(--muted)}
+    .summary b{font-variant-numeric:tabular-nums}
+    .negative{color:#ffad93!important}
+    .wide{grid-column:1/-1}
+    .compare{margin:26px 0 16px}
+    .compare h3{font-size:1.4rem;letter-spacing:-.03em}
+    .matrix{overflow-x:auto;border:1px solid var(--line);border-radius:15px;scrollbar-color:var(--muted) var(--bg)}
+    table{border-collapse:separate;border-spacing:0;width:100%;font-size:.93rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+    th,td{padding:11px 8px;text-align:right;background:var(--card);border-bottom:1px solid var(--line)}
+    thead th{font-size:.83rem;color:var(--muted);font-weight:600}
+    td:first-child,th:first-child{text-align:left;position:sticky;left:0;border-right:1px solid var(--line);z-index:1}
+    tr:last-child td{border-bottom:0}
+    tr.best td{background:#13312a}
+    tr.best td:first-child{box-shadow:inset 3px 0 var(--mint)}
+    td input,td select{background:var(--bg);padding:9px 8px}
+    td input[type=text]{width:clamp(108px,16vw,160px)}
+    td input[type=number]{width:88px}
+    td select{min-width:140px}
+    td.profit-cell{font-weight:700;color:var(--mint)}
+    .controls{display:flex;gap:10px;margin:14px 0;align-items:center;flex-wrap:wrap}
+    button{border:1px solid #35485e;border-radius:12px;color:var(--mint);background:var(--card);font:inherit;font-size:.93rem;font-weight:650;padding:10px 14px;cursor:pointer}
+    button:hover{border-color:var(--mint)}
+    button:disabled{opacity:.5;cursor:default}
+    #winner{margin-bottom:10px;color:var(--muted);font-size:.96rem}
+    details{border:1px solid var(--line);background:var(--card);padding:20px 24px;border-radius:18px;margin-top:28px}
+    summary{cursor:pointer;font-weight:700}
+    details .fields{margin:14px 0}
+    footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:.9rem}
+    @media(max-width:800px){.hero,.features,.two{grid-template-columns:minmax(0,1fr)}.ticket{transform:none;max-width:480px;width:100%;justify-self:center}.links{gap:16px}.hero{gap:28px}.features{gap:19px}.links a:first-child{display:none}}
+    @media(max-width:480px){nav{gap:10px}.brand{font-size:1.05rem}.links{font-size:.85rem;gap:12px}.ticket-content,.location{padding:18px}.fields{gap:12px}label{font-size:.8rem}.result{padding:18px}}
   </style>
 </head>
 <body>
-<div style="background:linear-gradient(90deg,#064e3b,#0f2942);border-bottom:1px solid rgba(52,211,153,0.45);padding:9px 16px;text-align:center;font-family:-apple-system,system-ui,sans-serif;font-size:13px;font-weight:700;color:#ecfdf5;">Limited Launch Offer: Try <strong>SellerExtreme Pro FREE for 1 Month</strong> (Code: <code style="color:#fbbf24;">SELLERPRO1M</code>) — <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6744349758&amp;code=SELLERPRO1M" target="_blank" rel="noopener" style="color:#041019;background:#34d399;padding:4px 12px;border-radius:999px;text-decoration:none;font-weight:900;margin-left:6px;">Redeem in App Store →</a></div>
 <div class="wrap">
-  <nav>
-    <a class="brand" href="/"><div class="logo">SE</div> SellerExtreme <span style="color:var(--muted);font-weight:600;font-size:13px">by SpacePlant</span></a>
-    <div class="nav-links">
-      <a href="#calculator">Free Profit Calculator</a>
-      <a href="#why-cheapest">Why $9.99/mo</a>
-      <a href="#shopify">Shopify Sync</a>
+  <nav aria-label="Primary">
+    <a class="brand" href="/sellerextreme/">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9 16 2l13 7v14l-13 7-13-7Z M3 9l13 7 13-7 M16 16v14 M10 5.3l13 7v6"/>
+      </svg>
+      SellerExtreme
+    </a>
+    <div class="links">
+      <a href="#release">What’s next</a>
+      <a href="#calculator">Profit calculator</a>
       <a href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/support">Support</a>
-      <a href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/privacy">Privacy</a>
     </div>
-    <a class="pill-cta" href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/shopify">Connect Shopify →</a>
   </nav>
-
-  <section class="hero">
-    <div class="eyebrow">Free up to 25 SKUs · $9.99/mo Pro · $0 Per-Order Fees</div>
-    <h1>The <span class="grad">Lowest-Cost</span> Stockroom &amp; Fulfillment App for Small Sellers.</h1>
-    <p>Built for Shopify merchants, vintage &amp; collectibles shops, and multi-channel resellers packing out of garages, spare rooms, and stockrooms. Scan once on iPhone, lock the exact bin, draft fact-checked listings on-device, and fulfill Shopify orders without paying $79–$449/mo for enterprise WMS bloat.</p>
-    <div class="cta-row">
-      <a class="btn-primary" href="https://apps.apple.com/app/id6744349758?ct=sellerextreme_web&amp;mt=8" target="_blank">Download Free on App Store ↗</a>
-      <a class="btn-secondary" href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/shopify">Shopify Store Setup →</a>
-      <a class="btn-secondary" href="#calculator">Use Free Profit &amp; WMS Calculator ↓</a>
-    </div>
-    <div class="stats">
-      <span><strong>$0</strong> Starter Shelf (25 SKUs)</span>
-      <span><strong>$9.99/mo</strong> Unlimited Pro</span>
-      <span><strong>$0</strong> Cloud AI Markup (On-Device)</span>
-      <span><strong>10,000 SKUs</strong> Per Edge Sync</span>
-    </div>
-  </section>
-
-  <!-- FREE INTERACTIVE SMALL-SELLER PROFIT & WMS SAVINGS CALCULATOR -->
-  <section id="calculator" class="block">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
-        <div>
-          <span class="pill">Free Tool · Zero Signup · Runs Locally in Your Browser</span>
-          <h2 style="margin-top:8px">Small-Seller Net Profit &amp; WMS Savings Calculator</h2>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Inventory for iPhone and iPad</div>
+        <h1>Sold it?<br><span>Find it.</span></h1>
+        <p>Save a shelf and bin when you add an item. When it sells, search by name, SKU or barcode and go straight to its spot.</p>
+        <div class="actions">
+          <a class="cta" href="https://apps.apple.com/app/id6744349758?ct=sellerextreme_web&amp;mt=8">View on the App Store ↗</a>
+          <a href="#release">3.0 is coming soon ↓</a>
         </div>
-        <div class="tabs" role="tablist">
-          <button class="tab-btn active" id="tabProfit" onclick="switchTab('profit')">Channel Profit &amp; Fees</button>
-          <button class="tab-btn" id="tabWms" onclick="switchTab('wms')">WMS Software Savings</button>
+        <p class="note">Version 2.4 is free to download. Its free plan covers one storage space and up to 25 unique items.</p>
+      </div>
+      <figure class="ticket">
+        <figcaption><small>Example stockroom</small><span class="barcode" aria-hidden="true"></span></figcaption>
+        <div class="ticket-content">
+          <strong>Vintage denim jacket</strong>
+          <span class="sku">SKU DJ-042 · Medium</span>
+          <div class="shelf" aria-hidden="true">
+            <span>A1</span><span>A2</span><span>A3</span><span>A4</span>
+            <span>B1</span><span>B2</span><span class="selected">B3</span><span>B4</span>
+            <span>C1</span><span>C2</span><span>C3</span><span>C4</span>
+          </div>
+        </div>
+        <div class="location">
+          <div><small>Space</small><b>Garage</b></div>
+          <div><small>Shelf</small><b>B</b></div>
+          <div><small>Bin</small><b>B3</b></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="release" id="release">
+      <div class="eyebrow">Coming soon · SellerExtreme 3.0</div>
+      <h2>Room for every item, free.</h2>
+      <p>The next update will remove the item and space limits. You’ll be able to scan, import, organize and pick inventory without buying a plan.</p>
+      <div class="features">
+        <div><h3>Search every space</h3><p>Find a single jacket in the garage or look up a SKU across a stockroom full of bins.</p></div>
+        <div><h3>Catch low stock</h3><p>Choose a stock threshold and see which items need replenishing before you place your next order.</p></div>
+        <div><h3>Check your margin</h3><p>Enter costs and fees to compare your profit with the price you need to break even.</p></div>
+      </div>
+    </section>
+
+    <aside class="legacy" aria-label="Notice for subscribers">
+      <p><strong>Already subscribed?</strong> We’re retiring paid plans. Your paid benefits continue through your current term. Check your renewal date and cancel any active subscription you no longer want in <a href="https://apps.apple.com/account/subscriptions">Apple Subscriptions</a>. Updating or deleting the app alone doesn’t cancel a subscription.</p>
+    </aside>
+
+    <section id="calculator">
+      <div class="eyebrow">Free browser tool · USD</div>
+      <h2>How much will you keep?</h2>
+      <p>Compare up to seven fee schedules for the same order. Your numbers stay in this browser.</p>
+      <noscript><p>Turn on JavaScript to calculate the estimate.</p></noscript>
+      <div class="two">
+        <div class="fields" id="inputs">
+          <label>Sale price ($)<input id="sale" type="number" inputmode="decimal" step=".01" min="0" max="99999999" value="48.00"></label>
+          <label>Item cost ($)<input id="cost" type="number" inputmode="decimal" step=".01" min="0" max="99999999" value="14.00"></label>
+          <label>Shipping collected ($)<input id="paid" type="number" inputmode="decimal" step=".01" min="0" max="99999999" value="6.00"></label>
+          <label>Postage and packing ($)<input id="shipping" type="number" inputmode="decimal" step=".01" min="0" max="99999999" value="5.75"></label>
+          <label class="wide">Similar orders per month<input id="orders" type="number" inputmode="numeric" min="1" step="1" max="1000000" value="20"></label>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <div class="kicker">Highest estimated profit per order</div>
+          <div id="profit">—</div>
+          <div id="winner"></div>
+          <div class="summary"><span>Total fees</span><b id="fees">—</b></div>
+          <div class="summary"><span>Margin on receipts</span><b id="margin">—</b></div>
+          <div class="summary"><span>Monthly estimate</span><b id="monthly">—</b></div>
+          <p class="note" id="hint"></p>
         </div>
       </div>
-
-      <!-- TAB 1: CHANNEL PROFIT -->
-      <div id="panelProfit" class="grid-2">
-        <div>
-          <div class="field-row">
-            <div class="field">
-              <label for="salePrice">Item Sale Price ($)</label>
-              <input id="salePrice" type="number" min="0" step="0.50" value="48.00" oninput="calcProfit()" />
-            </div>
-            <div class="field">
-              <label for="itemCost">Item Cost / COGS ($)</label>
-              <input id="itemCost" type="number" min="0" step="0.50" value="14.00" oninput="calcProfit()" />
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="shipCharged">Shipping Charged Buyer ($)</label>
-              <input id="shipCharged" type="number" min="0" step="0.50" value="6.00" oninput="calcProfit()" />
-            </div>
-            <div class="field">
-              <label for="shipPaid">Actual Label + Packaging ($)</label>
-              <input id="shipPaid" type="number" min="0" step="0.50" value="5.75" oninput="calcProfit()" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="monthlyOrders">Monthly Orders</label>
-            <input id="monthlyOrders" type="number" min="1" step="10" value="120" oninput="calcProfit()" />
-          </div>
-          <p class="muted" style="font-size:12.5px">Uses standard US baseline rates: Shopify Payments Basic (2.9% + $0.30), Square POS (2.6% + $0.15), Whatnot (8% + 2.9% + $0.30), Mercari (10%), eBay standard (13.25% + $0.40), Amazon FBM (15%), Poshmark (20% over $15 / $2.95 flat under $15).</p>
-        </div>
-        <div>
-          <div class="big-kpi">
-            <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase">Highest-Margin Channel Net Profit / Month</div>
-            <div class="num" id="bestMonthlyProfit">$0</div>
-            <div class="muted" id="bestChannelNote" style="margin-top:6px"></div>
-          </div>
-          <div style="overflow-x:auto">
-            <table>
-              <thead>
-                <tr><th>Channel</th><th>Platform Fee</th><th>Net / Order</th><th>Margin</th><th>Monthly Net</th></tr>
-              </thead>
-              <tbody id="profitRows"></tbody>
-            </table>
-          </div>
-        </div>
+      <div class="compare">
+        <h3>Compare seller fees</h3>
+        <p class="note" id="fee-note">The two examples use fictional rates. Enter your own channel names, fees and whether the percentage also applies to shipping collected. Each row uses the order details above.</p>
       </div>
-
-      <!-- TAB 2: WMS SAVINGS -->
-      <div id="panelWms" class="grid-2 hidden">
-        <div>
-          <div class="field">
-            <label for="currentTool">Compare Against</label>
-            <select id="currentTool" onchange="calcWms()">
-              <option value="49">Sortly Advanced ($49/mo)</option>
-              <option value="80">BoxHero Growth ($80/mo)</option>
-              <option value="149" selected>Sortly Ultra / Small WMS ($149/mo)</option>
-              <option value="349">Cin7 Core Standard ($349/mo)</option>
-              <option value="449">SkuVault Core ($449/mo)</option>
-              <option value="1995">ShipHero Brand WMS ($1,995/mo)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="skuCount">Active Unique SKUs</label>
-            <input id="skuCount" type="number" min="1" step="10" value="350" oninput="calcWms()" />
-          </div>
-          <div class="field">
-            <label for="cloudAiTool">Extra Cloud AI Listing Tool ($/mo)</label>
-            <input id="cloudAiTool" type="number" min="0" step="5" value="29" oninput="calcWms()" />
-          </div>
-          <p class="muted" style="font-size:12.5px">SellerExtreme is <strong>$0/mo</strong> up to 25 SKUs and <strong>$9.99/mo</strong> unlimited—with private on-device SI listing drafts included at zero extra token cost.</p>
+      <div class="matrix" tabindex="0" role="region" aria-label="Fee comparison. Scroll horizontally for all results.">
+        <table aria-label="Seller fees and estimated profit" aria-describedby="fee-note">
+          <thead>
+            <tr>
+              <th scope="col">Channel</th><th scope="col">Fee (%)</th><th scope="col">Fixed ($)</th>
+              <th scope="col">Percentage on</th><th scope="col">Fees</th><th scope="col">Profit / order</th>
+              <th scope="col">Margin</th><th scope="col">Monthly profit</th>
+            </tr>
+          </thead>
+          <tbody id="scenarios"></tbody>
+        </table>
+      </div>
+      <div class="controls">
+        <button type="button" id="add">+ Add channel</button>
+        <button type="button" id="remove">Remove last</button>
+        <span class="note" id="count" aria-live="polite"></span>
+      </div>
+      <details>
+        <summary>Compare monthly software costs</summary>
+        <div class="fields" id="software">
+          <label>Current tools ($/month)<input type="number" id="current" inputmode="decimal" step=".01" min="0" max="99999999" value="40"></label>
+          <label>Tools you’d keep with 3.0 ($/month)<input type="number" id="keep" inputmode="decimal" step=".01" min="0" max="99999999" value="15"></label>
         </div>
-        <div>
-          <div class="big-kpi">
-            <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase">Annual Cash Kept With SellerExtreme</div>
-            <div class="num" id="wmsSavings">$0/yr</div>
-            <div class="muted" id="wmsBreakdown" style="margin-top:6px"></div>
-          </div>
-          <table>
-            <thead>
-              <tr><th>Cost Line</th><th>Legacy Stack</th><th>SellerExtreme</th></tr>
-            </thead>
-            <tbody id="wmsRows"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY LOWEST COST -->
-  <section id="why-cheapest" class="block">
-    <div style="text-align:center;margin-bottom:24px">
-      <h2>How SellerExtreme Delivers 10× Value at $9.99/mo</h2>
-      <p class="muted" style="max-width:720px;margin:0 auto">Most inventory apps charge $79–$449/mo because they rent expensive cloud databases and pay OpenAI per API call. SellerExtreme flips the architecture.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="pill">Architecture #1</span>
-        <h3 style="margin-top:10px">On-Device AI = $0 Token Markup</h3>
-        <p class="muted">Private on-device SI &amp; document scanning run privately on your iPhone. Every draft passes a strict 11-check Grounded Copy Validator so AI never invents brands, fake "like-new" conditions, or bogus prices from model numbers.</p>
-      </div>
-      <div class="card">
-        <span class="pill">Architecture #2</span>
-        <h3 style="margin-top:10px">Exact Bin &amp; Shelf Find-and-Pick</h3>
-        <p class="muted">Barcode-free or UPC-scanned. Log any tote, rack, closet, or garage shelf once. When an order arrives, tap Find to jump straight to the exact shelf—never hunt through 40 bins or oversell a missing SKU again.</p>
-      </div>
-      <div class="card">
-        <span class="pill">Architecture #3</span>
-        <h3 style="margin-top:10px">Cloudflare Edge Commerce Broker</h3>
-        <p class="muted">Instead of bloated SaaS middleware, SellerExtreme uses a lightweight Cloudflare Worker + SQLite Durable Objects for AES-GCM token encryption, compare-and-set Shopify inventory updates, and idempotent 1-tap fulfillment.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SHOPIFY & MULTI-CHANNEL -->
-  <section id="shopify" class="block">
-    <div class="card" style="background:linear-gradient(135deg, rgba(41,219,143,0.10), rgba(46,204,240,0.06));border-color:rgba(41,219,143,0.35)">
-      <div class="grid-2" style="align-items:center">
-        <div>
-          <span class="pill">Built for Shopify Black Friday &amp; Cyber Monday Velocity</span>
-          <h2 style="margin-top:10px">Shopify Admin GraphQL 2026-10 Sync, Without Enterprise Pricing.</h2>
-          <p class="muted" style="margin-bottom:16px">SellerExtreme's commerce broker supports up to 10,000 SKUs and 4,000 open unfulfilled orders per sync, automatic rate-limit backoff during holiday rushes, compare-and-set <code>inventorySetQuantities</code> protection against overselling, seller-reviewed <code>productUpdate</code> publishing, and mandatory GDPR/uninstall webhooks with 90-day bounded retention.</p>
-          <div class="cta-row" style="justify-content:flex-start">
-            <a class="btn-primary" href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/shopify">Open Shopify Onboarding →</a>
-            <a class="btn-secondary" href="https://testflight.apple.com/join/4HvtGbXS" target="_blank">Join iOS TestFlight ↗</a>
-          </div>
-        </div>
-        <div style="background:#080c16;border:1px solid var(--border);border-radius:16px;padding:18px;font-family:ui-monospace,monospace;font-size:13px;color:#cbd5e1">
-          <div style="color:var(--emerald);font-weight:800;margin-bottom:8px">SELLEREXTREME EDGE BROKER · LIVE SPEC</div>
-          <div>✓ OAuth + HMAC-SHA256 verification</div>
-          <div>✓ AES-GCM encrypted server-side tokens</div>
-          <div>✓ Durable Object compare-and-set inventory</div>
-          <div>✓ Idempotent 1-tap Shopify fulfillmentCreate</div>
-          <div>✓ Automatic purge on app/uninstalled &amp; shop/redact</div>
-          <div>✓ 11/11 Grounded Listing Copy checks passed</div>
-          <div style="margin-top:10px"><a href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/v1/commerce/readiness" style="color:var(--cyan);text-decoration:underline">Inspect live /v1/commerce/readiness JSON ↗</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+        <p class="note">Example only. Include any services you’ll still need after the planned free update.</p>
+        <div class="summary" aria-live="polite"><span>Estimated annual difference</span><b id="annual">—</b></div>
+      </details>
+    </section>
+  </main>
   <footer>
-    SellerExtreme · SpacePlant Corporation ·
-    <a href="/">All SpacePlant Apps</a> ·
-    <a href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/shopify">Shopify Setup</a> ·
-    <a href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/support">Support</a> ·
-    <a href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/privacy">Privacy &amp; Server Retention</a>
+    <span>SellerExtreme · <a href="/">SpacePlant Corporation</a></span>
+    <div class="links">
+      <a href="#release">Version 3.0</a>
+      <a href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/support">Support</a>
+      <a href="https://sellerextreme-commerce-broker.spaceplant-roadops.workers.dev/privacy">Privacy policy</a>
+    </div>
   </footer>
 </div>
-
 <script>
-function switchTab(tab) {
-  const isProfit = tab === 'profit';
-  document.getElementById('panelProfit').classList.toggle('hidden', !isProfit);
-  document.getElementById('panelWms').classList.toggle('hidden', isProfit);
-  document.getElementById('tabProfit').classList.toggle('active', isProfit);
-  document.getElementById('tabWms').classList.toggle('active', !isProfit);
-}
-
-function fmt(n) {
-  const sign = n < 0 ? '-' : '';
-  return sign + '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function calcProfit() {
-  const sale = Math.max(0, Number(document.getElementById('salePrice').value) || 0);
-  const cost = Math.max(0, Number(document.getElementById('itemCost').value) || 0);
-  const shipIn = Math.max(0, Number(document.getElementById('shipCharged').value) || 0);
-  const shipOut = Math.max(0, Number(document.getElementById('shipPaid').value) || 0);
-  const qty = Math.max(1, Number(document.getElementById('monthlyOrders').value) || 1);
-  const gross = sale + shipIn;
-
-  const channels = [
-    { name: 'Shopify (Basic Payments)', fee: gross > 0 ? gross * 0.029 + 0.30 : 0, star: true },
-    { name: 'Square POS', fee: gross > 0 ? gross * 0.026 + 0.15 : 0 },
-    { name: 'Mercari (10% seller fee)', fee: sale * 0.10 },
-    { name: 'Whatnot (8% + 2.9% + $0.30)', fee: gross > 0 ? sale * 0.08 + gross * 0.029 + 0.30 : 0 },
-    { name: 'eBay (13.25% + $0.40)', fee: gross > 0 ? gross * 0.1325 + 0.40 : 0 },
-    { name: 'Amazon FBM (15% referral)', fee: gross * 0.15 },
-    { name: 'Poshmark (20% / $2.95 <$15)', fee: sale <= 0 ? 0 : (sale < 15 ? 2.95 : sale * 0.20) }
-  ];
-
-  const results = channels.map(ch => {
-    const net = gross - cost - shipOut - ch.fee;
-    const margin = gross > 0 ? (net / gross) * 100 : 0;
-    return { ...ch, net, margin, monthly: net * qty };
-  }).sort((a, b) => b.net - a.net);
-
-  const best = results[0];
-  document.getElementById('bestMonthlyProfit').textContent = fmt(best.monthly);
-  document.getElementById('bestChannelNote').textContent =
-    `${best.name} keeps ${fmt(best.net)}/order (${best.margin.toFixed(1)}% margin) — ${fmt((best.net - results[results.length - 1].net) * qty)}/mo more than ${results[results.length - 1].name}.`;
-
-  document.getElementById('profitRows').innerHTML = results.map((r, i) => `
-    <tr class="${i === 0 ? 'highlight' : ''}">
-      <td><strong>${r.name}</strong></td>
-      <td>${fmt(r.fee)}</td>
-      <td class="${r.net >= 0 ? 'pos' : 'neg'}">${fmt(r.net)}</td>
-      <td>${r.margin.toFixed(1)}%</td>
-      <td class="${r.monthly >= 0 ? 'pos' : 'neg'}">${fmt(r.monthly)}</td>
-    </tr>
-  `).join('');
-}
-
-function calcWms() {
-  const legacyMonthly = Math.max(0, Number(document.getElementById('currentTool').value) || 0);
-  const skus = Math.max(1, Number(document.getElementById('skuCount').value) || 1);
-  const aiMonthly = Math.max(0, Number(document.getElementById('cloudAiTool').value) || 0);
-  const seMonthly = skus <= 25 ? 0 : 9.99;
-  const legacyAnnual = (legacyMonthly + aiMonthly) * 12;
-  const seAnnual = seMonthly * 12;
-  const saved = Math.max(0, legacyAnnual - seAnnual);
-
-  document.getElementById('wmsSavings').textContent = fmt(saved) + '/yr';
-  document.getElementById('wmsBreakdown').textContent = skus <= 25
-    ? 'Under 25 SKUs: SellerExtreme Starter Shelf is 100% free forever.'
-    : `You pay ${fmt(seAnnual)}/yr for SellerExtreme Pro vs ${fmt(legacyAnnual)}/yr on a legacy cloud stack.`;
-
-  document.getElementById('wmsRows').innerHTML = `
-    <tr><td>Inventory &amp; Bin Tracking</td><td>${fmt(legacyMonthly)}/mo</td><td class="pos">${fmt(seMonthly)}/mo</td></tr>
-    <tr><td>AI Listing Drafts</td><td>${fmt(aiMonthly)}/mo</td><td class="pos">$0.00/mo (On-Device)</td></tr>
-    <tr class="highlight"><td><strong>Annual Total</strong></td><td><strong>${fmt(legacyAnnual)}/yr</strong></td><td class="pos"><strong>${fmt(seAnnual)}/yr</strong></td></tr>
-  `;
-}
-
-calcProfit();
-calcWms();
+  const byId = id => document.getElementById(id);
+  const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+  const cents = id => Math.round(byId(id).valueAsNumber * 100);
+  function valid(id) {
+    return [...byId(id).querySelectorAll('input[type=number]')].every(input =>
+      Number.isFinite(input.valueAsNumber) && input.validity.valid);
+  }
+  function money(id, value) {
+    const element = byId(id);
+    element.textContent = Number.isSafeInteger(value) ? usd.format(value / 100) : '—';
+    element.classList.toggle('negative', value < 0);
+  }
+  let count = 2;
+  const maxChannels = 7;
+  const scenarios = byId('scenarios');
+  function setupRows() {
+    for (let i=1; i<=maxChannels; i++) {
+      const row = scenarios.insertRow();
+      row.id = 'row' + i;
+      // Only fixed examples and numeric indices enter markup. User values are always plain text.
+      const name = i === 1 ? 'Example A' : i === 2 ? 'Example B' : '';
+      const rate = i === 1 ? '10' : i === 2 ? '8' : '';
+      const fixed = i === 1 ? '0.30' : i === 2 ? '1.50' : '';
+      row.innerHTML = `
+        <td><input type="text" aria-label="Channel ${i} name" id="name${i}" maxlength="50" value="${name}" placeholder="Channel ${i}"></td>
+        <td><input type="number" aria-label="Channel ${i} percentage fee" id="rate${i}" inputmode="decimal" min="0" max="99.99" step=".01" value="${rate}" placeholder="0.00"></td>
+        <td><input type="number" aria-label="Channel ${i} fixed fee" id="fixed${i}" inputmode="decimal" min="0" max="99999999" step=".01" value="${fixed}" placeholder="0.00"></td>
+        <td><select id="basis${i}" aria-label="Channel ${i} fee basis">
+          <option value="gross">Sale + shipping</option><option value="item">Sale only</option>
+        </select></td>
+        <td id="fees${i}">—</td><td id="profit${i}" class="profit-cell">—</td>
+        <td id="margin${i}">—</td><td id="monthly${i}">—</td>`;
+    }
+  }
+  function channel(i) {
+    const price = cents('sale');
+    const gross = price + cents('paid');
+    const rate = cents('rate'+i);
+    const basis = byId('basis'+i).value === 'item' ? price : gross;
+    const fee = Math.round(basis * rate / 10000) + cents('fixed'+i);
+    const net = gross - cents('cost') - cents('shipping') - fee;
+    const monthly = net * byId('orders').valueAsNumber;
+    return {
+      i, fee, net, monthly, name: byId('name'+i).value.trim() || 'Channel '+i,
+      margin: gross > 0 ? (100 * net / gross).toFixed(1) + '%' : '—'
+    };
+  }
+  function display(suffix, row) {
+    money('fees'+suffix, row ? row.fee : NaN);
+    money('profit'+suffix, row ? row.net : NaN);
+    money('monthly'+suffix, row ? row.monthly : NaN);
+    byId('margin'+suffix).textContent = row ? row.margin : '—';
+  }
+  function calculate() {
+    const orderOK = valid('inputs');
+    const results = [];
+    for (let i=1; i<=maxChannels; i++) {
+      const tr = byId('row'+i);
+      tr.hidden = i > count;
+      tr.classList.toggle('best',false);
+      if (tr.hidden) continue;
+      const result = orderOK && valid('row'+i) ? channel(i) : null;
+      if (result) results.push(result);
+      display(i,result);
+    }
+    results.sort((a,b) => b.net-a.net);
+    const best = results[0];
+    display('',best);
+    const winners = results.filter(row=>row.net===best.net);
+    for(const row of winners) byId('row'+row.i).classList.toggle('best',true);
+    byId('winner').textContent = (winners.length>1 ? 'Tie · ' : '') + winners.map(row=>row.name).join(' · ');
+    byId('hint').textContent = !orderOK ? 'Fill in the order details with nonnegative amounts and a whole number of orders.'
+      : results.length < count ? 'Incomplete rows are excluded. Enter both fees, using zero if needed. Percentages must be below 100%.'
+      : results.some(r=>!Number.isSafeInteger(r.monthly)) ? 'Reduce the order count to see all monthly estimates.'
+      : 'Estimates exclude tax, returns, overhead and labor. Margin is based on the sale plus shipping collected.';
+    byId('count').textContent = count + ' of ' + maxChannels + ' channels';
+    byId('add').disabled = count >= maxChannels;
+    byId('remove').disabled = count <= 1;
+  }
+  function softwareCosts() {
+    money('annual', valid('software') ? (cents('current') - cents('keep')) * 12 : NaN);
+  }
+  setupRows();
+  scenarios.addEventListener('input',calculate);
+  scenarios.addEventListener('change',calculate);
+  byId('add').addEventListener('click', () => {
+    if (count >= maxChannels) return;
+    count++;
+    calculate();
+    byId('name'+count).focus();
+  });
+  byId('remove').addEventListener('click', () => {
+    if (count <= 1) return;
+    count--;
+    calculate();
+  });
+  byId('inputs').addEventListener('input', calculate);
+  byId('software').addEventListener('input', softwareCosts);
+  calculate();
+  softwareCosts();
 </script>
 </body>
 </html>

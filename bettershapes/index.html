@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetterShapes — Interactive 3D Everyday Physics &amp; Viral Design Fixer</title>
+  <meta name="description" content="Why do toilets still splash back and coffee mugs spill on step 7 to your desk? Simulate everyday design flaws in 3D fluid physics, export watertight 3D-printable .STL fixes, and own the native Mac, iPhone &amp; iPad studio." />
+  <style>
+    :root {
+      --bg: #050a14;
+      --card: #0c1626;
+      --border: rgba(255,255,255,0.12);
+      --gold: #f7c74c;
+      --cyan: #28ebdc;
+      --coral: #ff5d47;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+      background: radial-gradient(circle at 75% 0%, #102a3f 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      padding: 16px 24px; border-bottom: 1px solid var(--border);
+      background: rgba(5,10,20,0.9); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px);
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
+    .pill {
+      font-size: 0.73rem; font-weight: 900; padding: 5px 11px; border-radius: 999px;
+      background: rgba(40,235,220,0.15); color: var(--cyan); border: 1px solid rgba(40,235,220,0.38);
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .pill.gold { background: rgba(247,199,76,0.16); color: var(--gold); border-color: rgba(247,199,76,0.45); }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 22px; align-items: start; margin-top: 18px; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 20px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.42);
+    }
+    canvas {
+      width: 100%; height: 420px; border-radius: 16px; display: block;
+      background: linear-gradient(180deg, #0b182b 0%, #050a13 100%);
+      border: 1px solid rgba(255,255,255,0.14); cursor: grab;
+    }
+    .labs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .lab-btn {
+      background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+    }
+    .lab-btn.active { background: var(--cyan); color: #041018; border-color: var(--cyan); }
+    .hud-row { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; }
+    .metric-box {
+      flex: 1; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+    }
+    .cta {
+      display: inline-block; background: var(--gold); color: #061019; font-weight: 900;
+      text-decoration: none; padding: 12px 18px; border-radius: 999px; font-size: 0.9rem; border: none; cursor: pointer;
+    }
+    .cta.cyan { background: var(--cyan); }
+    .bundle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 26px; }
+    input[type=range] { width: 100%; accent-color: #28ebdc; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <strong style="font-size:1.15rem;">BetterShapes</strong>
+      <span class="pill">Interactive 3D Physics Proof</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="pill gold">Mac · iPhone · iPad · 3D-Print STL Bundle</span>
+      <a class="cta" href="#bundle">Get Inventor Bundle ($14.99) →</a>
+    </div>
+  </header>
+
+  <main>
+    <div>
+      <span class="pill gold">FOLLOWING VIRAL EVERYDAY DESIGN RANTS · SOLVED WITH FLUID MECHANICS</span>
+      <h1 style="font-size:clamp(28px,4.2vw,46px);margin:10px 0 8px;">Why Wasn’t It Shaped Like This?</h1>
+      <p style="color:var(--muted);max-width:780px;margin:0 0 18px;line-height:1.5;">
+        Test the viral complaints everyone posts about — from toilet splashback to step-7 coffee spills and dribbling carafes. Drag the live 3D cutaway slider below to morph standard shapes into inverse-solved laminar geometries.
+      </p>
+    </div>
+
+    <div class="labs" id="labStrip"></div>
+
+    <div class="hero-grid">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong id="viralHandle" style="color:var(--gold);font-size:0.84rem;"></strong>
+          <code id="codeBadge" style="color:var(--cyan);font-weight:900;"></code>
+        </div>
+        <p id="viralQuote" style="margin:0 0 12px;font-size:0.95rem;color:#e2e8f0;"></p>
+        <canvas id="stage" width="880" height="520"></canvas>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-family:ui-monospace,monospace;font-size:0.76rem;color:var(--cyan);">
+          <span id="eqText"></span>
+          <span>Drag canvas to orbit 3D cutaway</span>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;font-size:1.2rem;" id="labTitle">Zero-Splash Toilet Basin</h2>
+          <button class="cta cyan" id="solveBtn" style="padding:8px 14px;font-size:0.8rem;">1-Tap Fix Shape</button>
+        </div>
+
+        <div class="hud-row">
+          <div class="metric-box">
+            <div style="font-size:0.7rem;font-weight:900;color:var(--coral);">BROKEN TODAY (0%)</div>
+            <div id="brokenVal" style="font-size:1.35rem;font-weight:950;margin-top:3px;">48.4% splash</div>
+          </div>
+          <div class="metric-box">
+            <div style="font-size:0.7rem;font-weight:900;color:var(--cyan);">ACTIVE SHAPE (<span id="optPct">100</span>%)</div>
+            <div id="currentVal" style="font-size:1.35rem;font-weight:950;margin-top:3px;color:var(--cyan);">0.0% splash</div>
+          </div>
+        </div>
+
+        <div style="margin:14px 0;">
+          <label style="font-size:0.82rem;font-weight:700;display:flex;justify-content:space-between;">
+            <span>Geometry Morph: Standard → Physics Redesign</span>
+            <strong id="morphReadout" style="color:var(--cyan);">100%</strong>
+          </label>
+          <input type="range" id="morphSlider" min="0" max="100" value="100" />
+        </div>
+
+        <div style="margin:14px 0;">
+          <label style="font-size:0.82rem;font-weight:700;display:flex;justify-content:space-between;">
+            <span id="loadLabel">Drop Height (m)</span>
+            <strong id="loadReadout" style="color:var(--gold);">0.56</strong>
+          </label>
+          <input type="range" id="loadSlider" min="30" max="85" value="56" />
+        </div>
+
+        <p id="mechText" style="font-size:0.86rem;color:var(--muted);line-height:1.5;margin:14px 0;"></p>
+
+        <div style="padding:14px;border-radius:16px;background:rgba(247,199,76,0.09);border:1px solid rgba(247,199,76,0.35);">
+          <div style="font-size:0.75rem;font-weight:900;color:var(--gold);">INCLUDED IN COMMERCIAL BUNDLE</div>
+          <div style="font-size:0.88rem;margin:5px 0 10px;">Native 120 Hz Metal App (Mac, iPhone &amp; iPad) + Paste-Any-X-Post Private AI Forge + All 6 Watertight 3D-Print <code>.STL</code> &amp; <code>.OBJ</code> CAD Files.</div>
+          <a class="cta" style="width:100%;text-align:center;" href="#bundle">Unlock Complete Inventor Bundle — $14.99</a>
+        </div>
+      </aside>
+    </div>
+
+    <section id="bundle" style="margin-top:42px;">
+      <h2 style="margin:0 0 8px;font-size:1.6rem;">Bundle &amp; Own BetterShapes</h2>
+      <p style="color:var(--muted);margin:0;">100% private offline Apple Silicon execution. Zero cloud token bills. Includes ready-to-slice watertight 3D-printable STL meshes.</p>
+      <div class="bundle-grid">
+        <div class="card" style="border-color:rgba(247,199,76,0.55);">
+          <span class="pill gold">Best Value · One-Time Ownership</span>
+          <h3 style="margin:12px 0 6px;">BetterShapes Inventor Bundle (Lifetime)</h3>
+          <div style="font-size:2rem;font-weight:950;color:var(--cyan);margin-bottom:8px;">$14.99</div>
+          <p style="color:var(--muted);font-size:0.88rem;line-height:1.48;">
+            Unlocks all 6+ Viral Physics Labs, unlimited Paste-Any-Post 3D Redesign Forging, all 6 watertight 3D-printable <code>.STL</code> &amp; <code>.OBJ</code> models (Anti-Spill Desk Mug, Zero-Dribble Pour Lip, Venturi Ketchup Cap, Logarithmic Basin Scale Model), and 1080×1920 60fps social clip minting.
+          </p>
+          <a class="cta" style="width:100%;text-align:center;" href="bettershapes://challenge/BS-TOIL">Open in BetterShapes App</a>
+        </div>
+        <div class="card">
+          <span class="pill">7-Day Free Trial · Weekly Drops</span>
+          <h3 style="margin:12px 0 6px;">Viral Drop Club (Annual · Save 44%)</h3>
+          <div style="font-size:2rem;font-weight:950;color:var(--gold);margin-bottom:8px;">$19.99<span style="font-size:0.9rem;color:var(--muted);">/yr</span></div>
+          <p style="color:var(--muted);font-size:0.88rem;line-height:1.48;">
+            Every week’s top viral everyday design complaint simulated in 3D fluid dynamics with downloadable 3D-print <code>.STL</code> fixes and 1-tap 60fps reply videos.
+          </p>
+          <a class="cta cyan" style="width:100%;text-align:center;" href="bettershapes://challenge/BS-COFF">Start 7-Day Free Trial in App</a>
+        </div>
+        <div class="card">
+          <span class="pill">Makers &amp; 3D Print Farms</span>
+          <h3 style="margin:12px 0 6px;">6-Model Watertight 3D-Print STL Pack</h3>
+          <div style="font-size:2rem;font-weight:950;color:var(--text);margin-bottom:8px;">$4.99</div>
+          <p style="color:var(--muted);font-size:0.88rem;line-height:1.48;">
+            Verified 2-manifold watertight millimeter <code>.STL</code> + <code>.OBJ</code> CAD files ready for Bambu Studio, PrusaSlicer, or food-safe PETG / ceramic slip casting.
+          </p>
+          <a class="cta" style="width:100%;text-align:center;background:rgba(255,255,255,0.12);color:#fff;" href="bettershapes://challenge/BS-POUR">Preview 3D Solid Meshes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const LABS = [
+      {
+        code: "BS-TOIL", kind: 0, title: "Zero-Splash Toilet Basin",
+        handle: "@EverydayGripe · 4.2M views",
+        quote: "“We can land rocket boosters on chopsticks, yet toilets are still shaped like flat water targets that splash back every single time.”",
+        eq: "We_n = (ρ v² d sin²θ)/σ < 54  (18° Logarithmic Grazing Wall)",
+        loadLabel: "Drop Height (m)", min: 0.30, max: 0.85, def: 0.56, unit: "% splash",
+        mech: "Sweeping the porcelain wall to an 18° logarithmic grazing curve drops normal impact Weber number below We_crit = 54, converting vertical drop energy into a silent laminar film."
+      },
+      {
+        code: "BS-COFF", kind: 1, title: "Anti-Spill Walking Coffee Mug",
+        handle: "@DeskPhysics · 3.8M views",
+        quote: "“Why is every coffee mug tuned to the exact resonant frequency of human walking so it guaranteed-spills on step 7 to your desk?!”",
+        eq: "f₁₁ = (1/2π)√((1.841 g/R) tanh(1.841 H/R)) ≠ 2.0 Hz Gait",
+        loadLabel: "Walking Cadence (Hz)", min: 1.20, max: 2.60, def: 2.00, unit: "mL spilled",
+        mech: "Tapering the upper neck shifts slosh frequency away from 2.0 Hz human walking cadence while the inward toroidal lip curls rising crests into self-canceling counter-vortices."
+      },
+      {
+        code: "BS-POUR", kind: 4, title: "Zero-Dribble Pour Carafe",
+        handle: "@MorningPour · 1.7M views",
+        quote: "“Why does every teapot and carafe pour 80% into your cup and dribble 20% backward down its own chin onto the table?”",
+        eq: "We_lip · (R_lip / h) < 1  (135° Knife-Edge Capillary Break)",
+        loadLabel: "Pour Flow (mL/s)", min: 15, max: 85, def: 36, unit: "% dribbled",
+        mech: "Shrinking lip radius to 0.32 mm with a 135° undercut breaks Coanda hydrodynamic underside adhesion cleanly at the spout tip."
+      },
+      {
+        code: "BS-KTCH", kind: 2, title: "Zero-Splatter Ketchup Nozzle",
+        handle: "@KitchenRants · 2.1M views",
+        quote: "“Squeeze a ketchup bottle: nothing, nothing, watery red juice, then a supersonic explosion across your entire plate.”",
+        eq: "τ = τ₀ + K·γ̇ⁿ  (Hyperbolic Venturi Shear-Inducer)",
+        loadLabel: "Squeeze Force (N)", min: 8, max: 42, def: 26, unit: "% blowout",
+        mech: "A smooth hyperbolic Venturi cone eliminates dead-zone serum pockets and shears yield-stress condiment evenly above τ₀ without sudden plug-slip."
+      }
+    ];
+
+    let activeIdx = 0, morph = 1.0, loadVal = 0.56, yaw = 0.35, dragging = false, lastX = 0, t = 0;
+    const strip = document.getElementById("labStrip");
+    LABS.forEach((l, idx) => {
+      const b = document.createElement("button");
+      b.className = "lab-btn" + (idx === 0 ? " active" : "");
+      b.textContent = `${l.code} · ${l.title}`;
+      b.onclick = () => selectLab(idx);
+      strip.appendChild(b);
+    });
+
+    function evalFailure(lab, s, load) {
+      if (lab.kind === 0) {
+        const v = Math.sqrt(2 * 9.81 * load);
+        const deg = 82 * (1 - s) + 11.2 * s;
+        const we = (998 * Math.pow(v * Math.sin(deg * Math.PI / 180), 2) * 0.0072) / 0.0728;
+        return we <= 54 ? 0 : Math.min(95, (we - 54) * 0.042 * (1.15 - 0.50 * s));
+      } else if (lab.kind === 1) {
+        const R = 0.054 * (1 - 0.42 * s);
+        const f11 = (1 / (2 * Math.PI)) * Math.sqrt((9.81 * 1.8412 / R) * Math.tanh(1.8412 * 0.052 / R));
+        const z = 0.038 + 0.38 * Math.pow(s, 1.10);
+        const r1 = load / f11, r2 = (1.415 * load) / f11;
+        const mag1 = 1 / Math.sqrt(Math.pow(1 - r1 * r1, 2) + Math.pow(2 * z * r1, 2));
+        const mag2 = 0.38 / Math.sqrt(Math.pow(1 - r2 * r2, 2) + Math.pow(2 * z * r2, 2));
+        const mag = Math.hypot(mag1, mag2);
+        const crest = R * 1000 * 0.145 * Math.pow(load / 2, 1.35) * mag * (1 - 0.48 * s);
+        const over = Math.max(0, crest - (15.5 + 10.5 * s));
+        return over <= 0 ? 0 : Math.min(95, Math.pow(over, 1.10) * 0.95);
+      } else if (lab.kind === 4) {
+        const lipR = 4.6 * (1 - s) + 0.32 * s;
+        const we = (load / 36) * (1.8 / lipR);
+        return we >= 2.35 ? 0 : Math.max(0, (2.35 - we) * 14.8 * (1 - 0.92 * s));
+      } else {
+        const dz = 1 - 0.94 * s;
+        const spike = 1 + 2.85 * dz * (load / 26);
+        return Math.max(0, (spike - 1.22) * 24.5 * dz);
+      }
+    }
+
+    function updateUI() {
+      const lab = LABS[activeIdx];
+      [...strip.children].forEach((c, i) => c.className = "lab-btn" + (i === activeIdx ? " active" : ""));
+      document.getElementById("viralHandle").textContent = lab.handle;
+      document.getElementById("codeBadge").textContent = "CODE: " + lab.code;
+      document.getElementById("viralQuote").textContent = lab.quote;
+      document.getElementById("eqText").textContent = lab.eq;
+      document.getElementById("labTitle").textContent = lab.title;
+      document.getElementById("loadLabel").textContent = lab.loadLabel;
+      document.getElementById("mechText").textContent = lab.mech;
+
+      const broken = evalFailure(lab, 0, loadVal);
+      const curr = evalFailure(lab, morph, loadVal);
+      document.getElementById("brokenVal").textContent = `${broken.toFixed(1)} ${lab.unit}`;
+      document.getElementById("currentVal").textContent = `${curr.toFixed(1)} ${lab.unit}`;
+      document.getElementById("currentVal").style.color = curr < 0.5 ? "#28ebdc" : "#ff5d47";
+      document.getElementById("optPct").textContent = Math.round(morph * 100);
+      document.getElementById("morphReadout").textContent = Math.round(morph * 100) + "%";
+      document.getElementById("loadReadout").textContent = loadVal.toFixed(2);
+    }
+
+    function selectLab(i) {
+      activeIdx = i;
+      const lab = LABS[i];
+      loadVal = lab.def;
+      const ls = document.getElementById("loadSlider");
+      ls.min = Math.round(lab.min * 100);
+      ls.max = Math.round(lab.max * 100);
+      ls.value = Math.round(lab.def * 100);
+      updateUI();
+    }
+
+    document.getElementById("morphSlider").oninput = e => { morph = e.target.value / 100; updateUI(); };
+    document.getElementById("loadSlider").oninput = e => { loadVal = e.target.value / 100; updateUI(); };
+    document.getElementById("solveBtn").onclick = () => {
+      morph = 1.0; document.getElementById("morphSlider").value = 100; updateUI();
+    };
+
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    canvas.onpointerdown = e => { dragging = true; lastX = e.clientX; };
+    window.onpointerup = () => dragging = false;
+    window.onpointermove = e => { if (dragging) { yaw += (e.clientX - lastX) * 0.008; lastX = e.clientX; } };
+
+    function renderFrame() {
+      t += 0.016;
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const lab = LABS[activeIdx];
+      const curr = evalFailure(lab, morph, loadVal);
+
+      // Studio radial floor glow
+      const g = ctx.createRadialGradient(w * 0.5, h * 0.76, 10, w * 0.5, h * 0.76, 320);
+      g.addColorStop(0, curr < 0.5 ? "rgba(40,235,220,0.22)" : "rgba(255,93,71,0.22)");
+      g.addColorStop(1, "rgba(5,10,20,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // 3D Cutaway Lathe Wire-Shaded Rings
+      const cx = w * 0.5 + (lab.kind === 1 ? Math.sin(t * loadVal * Math.PI * 2) * 14 : 0);
+      const baseY = h * 0.80;
+      const rings = 22;
+      for (let i = 0; i <= rings; i++) {
+        const u = i / rings;
+        let rPx, yPx;
+        if (lab.kind === 0) {
+          const rB = u < 0.3 ? 135 * (u / 0.3) : 135 + 32 * (u - 0.3);
+          const rG = 46 + 150 * Math.log(1 + 2.6 * u) / Math.log(3.6) - (u > 0.86 ? (u - 0.86) * 160 : 0);
+          rPx = rB * (1 - morph) + rG * morph;
+          yPx = baseY - u * 235;
+        } else {
+          const rB = 128;
+          const curl = u > 0.82 ? Math.sin(((u - 0.82) / 0.18) * Math.PI) * 24 : 0;
+          const rG = 136 - 42 * Math.pow(u, 1.2) - curl;
+          rPx = (u < 0.08 ? (u / 0.08) : 1) * (rB * (1 - morph) + rG * morph);
+          yPx = baseY - u * 260;
+        }
+        ctx.beginPath();
+        ctx.ellipse(cx, yPx, Math.max(2, rPx), Math.max(1, rPx * 0.27), 0, yaw, yaw + Math.PI * 1.38);
+        ctx.strokeStyle = i === rings ? "#f7c74c" : "rgba(235,244,255,0.42)";
+        ctx.lineWidth = i === rings ? 4 : 2;
+        ctx.stroke();
+      }
+
+      // Liquid slosh / laminar stream particles
+      if (curr > 0.5) {
+        const drops = Math.min(20, Math.ceil(curr * 0.45));
+        for (let d = 0; d < drops; d++) {
+          const cyc = (d / drops + t * 0.85) % 1;
+          const ang = d * 2.399 + yaw;
+          const rad = 35 + cyc * 190;
+          const px = cx + Math.cos(ang) * rad;
+          const py = (baseY - 220) - (4 * cyc * (1 - cyc)) * 135 + cyc * cyc * 185;
+          ctx.beginPath();
+          ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#ff5d47";
+          ctx.fill();
+        }
+      } else {
+        for (let k = 0; k < 12; k++) {
+          const u = (k / 12 + t * 0.9) % 1;
+          const px = cx - 125 * (1 - u) + 18 * Math.sin(u * 6);
+          const py = (baseY - 225) + u * 195;
+          ctx.beginPath();
+          ctx.arc(px, py, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#28ebdc";
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(renderFrame);
+    }
+    selectLab(0);
+    renderFrame();
+  </script>
+</body>
+</html>
