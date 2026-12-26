@@ -10,8 +10,39 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="RoadOps · What does this load really pay?">
   <meta property="og:description" content="A $1,500 offer pays $3 a loaded mile. See how 100 empty miles change the math, then try your own numbers.">
-  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/roadops/assets/icon.png">
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/roadops/assets/roadops-share.jpg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="567">
+  <meta property="og:image:alt" content="Would you take $1,500 for 500 loaded miles plus 100 empty miles? RoadOps 3.0 preview.">
+  <meta name="twitter:image" content="https://spaceplantcorporationofficial.github.io/roadops/assets/roadops-share.jpg">
+  <meta name="twitter:image:alt" content="Would you take $1,500 for 500 loaded miles plus 100 empty miles? RoadOps 3.0 preview.">
   <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/roadops/">
+  <meta property="og:video" content="https://spaceplantcorporationofficial.github.io/roadops/assets/roadops-preview.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:height" content="1920">
+  <meta property="og:video:width" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Would you take this $1,500 load?">
+  <meta name="twitter:description" content="See what 100 empty miles change. Run your own numbers in a free trucking calculator.">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Would you take this $1,500 load? | RoadOps 3.0 preview",
+  "description": "See how 100 empty miles change the gross rate on a 500-mile load from $3 to $2.50 per mile before costs. A RoadOps example for owner-operators.",
+  "thumbnailUrl": [
+    "https://spaceplantcorporationofficial.github.io/roadops/assets/roadops-preview.jpg"
+  ],
+  "uploadDate": "2026-12-26",
+  "contentUrl": "https://spaceplantcorporationofficial.github.io/roadops/assets/roadops-preview.mp4",
+  "duration": "PT20S",
+  "publisher": {
+    "@type": "Organization",
+    "name": "SpacePlant Corporation"
+  },
+  "inLanguage": "en-US"
+}
+  </script>
   <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/roadops/">
   <link rel="icon" href="assets/icon.png">
   <style>
@@ -107,6 +138,20 @@
       .top { flex-wrap: wrap; gap: 0; }
       .brand img { width: 40px; height: 40px; }
     }
+    .video-example {display:grid; grid-template-columns:minmax(260px,340px) minmax(0,1fr); align-items:center; gap:clamp(24px,6vw,92px); }
+    .video-example video {width:100%;height:auto;aspect-ratio:9/16;background:#071d27;border-radius:24px;box-shadow:0 10px 48px #0006;outline:1px solid var(--line);}
+    .video-example summary {cursor:pointer; color:var(--mist);font-weight:600;}
+    .video-example details {margin-top:1.5rem;}
+    .video-example .intro {max-width:49ch;}
+    .video-tools {margin-top:1.45rem; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+    .video-tools button {font:inherit;font-weight:700;color:var(--mint);background:none;border:1px solid #84eac85a;border-radius:12px;min-height:48px;padding:9px 16px;cursor:pointer;}
+    .video-tools a {font-weight:600;display:inline-flex;min-height:44px;align-items:center;}
+    .video-tools button:hover {background:#84eac815;}
+    #share-status:empty {display:none;}
+    @media(max-width:740px) {
+      .video-example {grid-template-columns:minmax(0,1fr);}
+      .video-example video {width:min(100%,318px);justify-self:center;}
+    }
   </style>
 </head>
 <body>
@@ -118,7 +163,7 @@
       </div>
       <nav aria-label="On this page">
         <a href="#calculator">Rate calculator</a>
-        <a href="#next">Version 3.0 ↓</a>
+        <a href="#watch">Watch 20s ↓</a>
       </nav>
     </header>
     <main>
@@ -159,6 +204,33 @@
           <p class="fine"><a href="/tools/trucking-rate-per-mile/">Break down fuel, fees and overhead in the full calculator →</a></p>
           <noscript><p class="fine">Enable JavaScript to use your own numbers.</p></noscript>
         </section>
+      </section>
+      <section class="chapter video-example" id="watch" aria-labelledby="watch-title">
+        <video width="1080" height="1920" controls playsinline preload="none" poster="assets/roadops-preview.jpg" aria-label="RoadOps 3.0 preview with on-screen text and instrumental music">
+          <source src="assets/roadops-preview.mp4" type="video/mp4">
+          <track kind="subtitles" srclang="es" label="Español" src="assets/roadops-es.vtt">
+          <a href="assets/roadops-preview.mp4">Watch the 20-second preview</a>
+        </video>
+        <div>
+          <span class="eyebrow">20 seconds · RoadOps 3.0 preview</span>
+          <h2 id="watch-title">Take it or counter?</h2>
+          <p class="intro">A broker offers $1,500. Pickup is 100 miles away, then you drive 500 loaded miles. What would you ask for all 600 miles?</p>
+          <div class="video-tools">
+            <button type="button" id="share-example" hidden>Share the example</button>
+            <a href="#calculator">Check your own rate ↑</a>
+          </div>
+          <p id="share-status" class="fine" role="status"></p>
+          <p class="fine">Only the example link is shared. Your calculator entries stay in this browser.</p>
+          <details>
+            <summary>Read the example</summary>
+            <p class="fine">At $1,500 for 500 loaded miles, the offer pays $3 per loaded mile. Including the 100 miles to pickup brings it to $2.50 per mile before costs. With the sample truck costs shown in the video, RoadOps estimates $525.97 before tax. The example books show $2,380 outstanding, including $1,100 overdue. Use your own costs and terms to decide what to quote.</p>
+          </details>
+          <details lang="es">
+            <summary>Ver el ejemplo en español</summary>
+            <p class="fine">¿Aceptarías $1,500 por 500 millas con carga? Son $3 por milla. Si recorres otras 100 millas en vacío para recoger la carga, la tarifa baja a $2.50 por milla antes de gastos. Con los costos del ejemplo, quedarían unos $525.97 antes de impuestos. De los $2,380 por cobrar en las facturas de muestra, $1,100 ya están vencidos.</p>
+            <p class="fine">Este video es un adelanto de RoadOps 3.0. Activa los subtítulos en español desde el reproductor o <a href="#calculator">calcula tu tarifa</a> con tus propias cifras.</p>
+          </details>
+        </div>
       </section>
       <section class="chapter" aria-labelledby="app-title">
         <span class="eyebrow">Inside RoadOps 3.0</span>
@@ -243,6 +315,27 @@
         recalculate();
       });
       recalculate();
+    })();
+  </script>
+  <script>
+    (() => {
+      const button = document.getElementById('share-example');
+      const status = document.getElementById('share-status');
+      const url = 'https://spaceplantcorporationofficial.github.io/roadops/#watch';
+      const data = { title: 'Take it or counter? | RoadOps', text: 'Would you haul 500 loaded miles for $1,500 with a 100-mile deadhead?', url };
+      button.hidden = false;
+      if (!navigator.share) button.textContent = 'Copy example link';
+      button.addEventListener('click', async () => {
+        status.textContent = '';
+        if (navigator.share) {
+          try { await navigator.share(data); return; }
+          catch (e) { if (e.name === 'AbortError') return; }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Example link copied.';
+        } catch { status.textContent = url; }
+      });
     })();
   </script>
 </body>
