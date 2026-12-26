@@ -58,7 +58,7 @@
 - [Studio Producer SI · Game Audio MCP](https://studio-producer-si.spaceplant-roadops.workers.dev/game-audio/) — Preview game SFX, tune individual cues and download 48 kHz mono WAV packs with JSON event maps. Free for evaluation and prototyping.
   - Connect over Streamable HTTP at `https://studio-producer-si.spaceplant-roadops.workers.dev/game-audio/mcp`. No API key. List packs with `game_audio_bank` and preview a WAV with `game_audio_cue`.
   - [Sound design MCP setup and WAV comparison](https://spaceplant-site.pages.dev/studio-producer-si/) · [Agent quickstart](https://spaceplant-site.pages.dev/studio-producer-si/quickstart.md)
-  - [Sound Lab](https://studio-producer-si.spaceplant-roadops.workers.dev/) · [Game audio tool schemas](https://studio-producer-si.spaceplant-roadops.workers.dev/game-audio/tools.json)
+  - [Sound Lab](https://studio-producer-si.spaceplant-roadops.workers.dev/) · [Game audio tool schemas](https://studio-producer-si.spaceplant-roadops.workers.dev/game-audio/tools.json) · [Event IDs, parameter ranges and WAV links](https://spaceplantcorporationofficial.github.io/sound-design-mcp/)
 
 ## Resources
 - [Community Creator Preset Gallery (.clipstyle, .voxcaption & BriefKit Themes)](https://spaceplant-site.pages.dev/community/)
