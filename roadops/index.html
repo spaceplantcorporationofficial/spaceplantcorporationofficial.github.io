@@ -1,59 +1,249 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoadOps: Freight & Rate AI — SpacePlant</title>
-  <meta name="description" content="Calculate true net profit per mile after diesel, deadhead, lumper fees, and detention — plus instant broker counter-offer scripts offline." />
-  <meta name="apple-itunes-app" content="app-id=6765711326" />
-  <meta property="og:title" content="RoadOps: Freight & Rate AI" />
-  <meta property="og:description" content="Calculate true net profit per mile after diesel, deadhead, lumper fees, and detention — plus instant broker counter-offer scripts offline." />
-  <meta property="og:image" content="https://spaceplant-site.pages.dev/roadops/assets/icon.png" />
-  <meta property="og:url" content="https://spaceplant-site.pages.dev/roadops/" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadOps | Trucking Rate per Mile &amp; Load Profit Calculator</title>
+  <meta name="description" content="Check a freight offer with a free rate-per-mile calculator. Count empty miles, estimate what’s left after costs and explore RoadOps for iPhone and iPad.">
+  <meta name="apple-itunes-app" content="app-id=6765711326">
+  <meta name="theme-color" content="#120f0a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RoadOps · What does this load really pay?">
+  <meta property="og:description" content="A $1,500 offer pays $3 a loaded mile. See how 100 empty miles change the math, then try your own numbers.">
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/roadops/assets/icon.png">
+  <meta property="og:url" content="https://spaceplantcorporationofficial.github.io/roadops/">
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/roadops/">
+  <link rel="icon" href="assets/icon.png">
   <style>
-    :root { --accent: #F59E0B; --bg: #120F0A; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; background: radial-gradient(circle at 82% 0%, color-mix(in srgb, var(--accent) 22%, var(--bg)), var(--bg) 56%); color: #f4f7fb; min-height: 100vh; line-height: 1.6; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
-    .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-bottom: 36px; }
-    .app-icon { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.14); flex-shrink: 0; }
-    .pill { display: inline-block; padding: 5px 13px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); margin-bottom: 10px; }
-    h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 10px; }
-    .lead { font-size: 1.12rem; color: #b6c4d4; max-width: 720px; margin-bottom: 24px; }
-    .cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #071018; font-weight: 800; padding: 14px 26px; border-radius: 14px; text-decoration: none; font-size: 1rem; box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 30%, transparent); }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 40px; }
-    .shot { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 10px; overflow: hidden; }
-    .shot img { width: 100%; height: auto; display: block; border-radius: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 38px; }
-    .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 22px; backdrop-filter: blur(14px); }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; }
-    .card p { font-size: 0.94rem; color: #a7b6c7; }
-    footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.86rem; color: #8c9db0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    footer a { color: var(--accent); text-decoration: none; }
+    :root {
+      color-scheme: dark;
+      --bg: #120f0a;
+      --line: #fff2d625;
+      --gold: #ffb642;
+      --mist: #c9c6bd;
+      --mint: #84eac8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse 820px 680px at 82% 0, #4c310e, transparent), var(--bg);
+      color: #fffaf0;
+      font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--gold); text-underline-offset: .25em; }
+    a:hover, button:hover { color: white; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1, h2, h3 { text-wrap: balance; line-height: 1.06; }
+    h1 { max-width: 12ch; font-size: clamp(3.15rem, 6vw, 5.6rem); letter-spacing: -.065em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.046em; }
+    h3 { font-size: 1.23rem; letter-spacing: -.02em; }
+    p { color: var(--mist); text-wrap: pretty; }
+    .wrap { max-width: 1180px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 52px); }
+    header, .brand, nav, .top, footer, .close { display: flex; align-items: center; gap: 1rem; }
+    header, .top, footer, .close { justify-content: space-between; }
+    header { padding-block: 24px; border-bottom: 1px solid var(--line); }
+    .brand { gap: .7rem; line-height: 1.1; }
+    .brand img { width: 50px; height: 50px; border-radius: 12px; }
+    .brand strong { font-size: 1.45rem; letter-spacing: -.04em; }
+    .brand small { display: block; color: var(--mist); font-size: .8rem; margin-top: 3px; }
+    nav { gap: clamp(16px, 3vw, 38px); }
+    nav a { color: #f9ead7; font-size: .94rem; font-weight: 600; text-decoration: none; }
+    nav a:last-child { color: var(--gold); }
+    .hero { display: grid; grid-template-columns: 1fr minmax(388px, .95fr); gap: 6%; align-items: center; padding-block: clamp(48px, 7vw, 96px); }
+    .eyebrow { display: inline-block; margin-bottom: 1rem; color: var(--gold); font-weight: 750; font-size: .75rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .1em; }
+    .lead { font-size: clamp(1.08rem, 1.65vw, 1.26rem); margin: 1.3rem 0 1.75rem; max-width: 45ch; }
+    .cta { display: inline-flex; justify-content: center; align-items: center; background: var(--gold); color: #171008; padding: .95rem 1.38rem; font-weight: 750; border-radius: 13px; text-decoration: none; }
+    .cta:hover { background: #ffcb70; color: #100b02; }
+    .fine { font-size: .85rem; margin-top: .85rem; line-height: 1.5; }
+    .calc { min-width: 0; border: 1px solid #ffcb7a44; border-radius: 26px; padding: clamp(19px, 3vw, 32px); background: linear-gradient(130deg, #302719, #191713 60%); box-shadow: 0 28px 50px #05040144; }
+    .calc h2 { font-size: 1.47rem; letter-spacing: -.028em; }
+    .calc button { min-height: 44px; background: transparent; border: 0; font: inherit; font-weight: 600; font-size: .89rem; color: var(--gold); padding: 0; cursor: pointer; }
+    .fields, dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .fields { margin: 1rem 0 1.3rem; }
+    label, dt { color: #e2dcd1; font-size: .9rem; }
+    input { display: block; width: 100%; min-width: 0; min-height: 48px; margin-top: 5px; border: 1px solid #ffffff30; border-radius: 10px; padding: .6rem .7rem; background: #110e09; color: #fff; font: inherit; font-size: 1.14rem; font-weight: 650; }
+    input:user-invalid { border-color: #ff9977; }
+    input, dd { font-variant-numeric: tabular-nums; }
+    .line { display: flex; height: 7px; border-radius: 12px; overflow: hidden; background: #f8f2df42; }
+    .line span { width: 16.66667%; background: var(--gold); }
+    .legend { display: flex; justify-content: space-between; gap: 10px; font-size: .81rem; margin: .45rem 0 1.15rem; }
+    .legend span:first-child { color: var(--gold); }
+    dd { font-size: 1.45rem; font-weight: 700; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    .total { grid-column: 1/-1; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .total dd { color: var(--mint); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin-top: .25rem; }
+    .total dd.loss { color: #ffac91; }
+    .chapter { padding-block: clamp(45px, 6vw, 76px); border-top: 1px solid var(--line); }
+    .intro { max-width: 68ch; margin-top: 1.05rem; font-size: 1.1rem; }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(9px, 1.6vw, 18px); margin-top: 1.7rem; }
+    .gallery img { display: block; width: 100%; height: auto; border-radius: 15px; border: 1px solid var(--line); }
+    .roadmap .eyebrow { color: var(--mint); }
+    .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 5%; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: auto 1fr; column-gap: 1.15rem; align-content: start; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+    .steps li::before { counter-increment: step; content: "0" counter(step); color: var(--mint); font: 600 1rem/1.25 ui-monospace, monospace; }
+    .steps p { grid-column: 2; margin-top: .65rem; }
+    .close { flex-wrap: wrap; padding: 2.1rem 0; border-top: 1px solid var(--line); }
+    .close h2 { font-size: clamp(1.65rem, 3.1vw, 2.2rem); }
+    footer { gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.65rem; font-size: .88rem; color: var(--mist); border-top: 1px solid var(--line); }
+    footer a + a { margin-left: 1rem; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; }
+      h1 { max-width: 15ch; }
+      .lead { max-width: 58ch; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      nav a:first-child { display: none; }
+      nav a { font-size: .86rem; }
+      .hero { padding-top: 38px; }
+      .calc { border-radius: 19px; }
+      label, dt { font-size: .84rem; }
+      .cta { width: 100%; }
+      .close > div { width: 100%; }
+    }
+    @media (max-width: 365px) {
+      .fields, dl { grid-template-columns: 1fr; }
+      .top { flex-wrap: wrap; gap: 0; }
+      .brand img { width: 40px; height: 40px; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hero">
-      <img class="app-icon" src="assets/icon.png" alt="RoadOps: Freight & Rate AI App Icon" />
-      <div>
-        <span class="pill">Owner-Operator Profit Studio · iPhone & iPad</span>
-        <h1>RoadOps: Freight & Rate AI</h1>
+    <header>
+      <div class="brand">
+        <img src="assets/icon.png" alt="" width="50" height="50">
+        <div><strong>RoadOps</strong><small>by SpacePlant</small></div>
       </div>
-    </div>
-    <p class="lead">Calculate true net profit per mile after diesel, deadhead, lumper fees, and detention — plus instant broker counter-offer scripts offline.</p>
-    <a class="cta" href="https://apps.apple.com/app/id6765711326">Download Free on the App Store &rarr;</a>
-    <section class="gallery"><div class="shot"><img src="assets/shot-1.jpg" alt="RoadOps: Freight & Rate AI Screenshot" loading="lazy" /></div>
-<div class="shot"><img src="assets/shot-2.jpg" alt="RoadOps: Freight & Rate AI Screenshot" loading="lazy" /></div>
-<div class="shot"><img src="assets/shot-3.jpg" alt="RoadOps: Freight & Rate AI Screenshot" loading="lazy" /></div>
-<div class="shot"><img src="assets/shot-4.jpg" alt="RoadOps: Freight & Rate AI Screenshot" loading="lazy" /></div></section>
-    <section class="grid"><div class="card"><h3>True Rate-Per-Mile Math</h3><p>Factor fuel MPG, deadhead miles, factoring %, and fixed truck overhead before accepting any load.</p></div>
-<div class="card"><h3>On-Device Broker Scripts</h3><p>Generate crisp, firm rate-counter responses for dispatchers and freight brokers privately in the cab.</p></div>
-<div class="card"><h3>Zero Account Tracking</h3><p>Keep your lane rates, CPM floor, and broker notes 100% private on your iPhone and iPad.</p></div></section>
+      <nav aria-label="On this page">
+        <a href="#calculator">Rate calculator</a>
+        <a href="#next">Version 3.0 ↓</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div>
+          <span class="eyebrow">For owner-operators and small fleets</span>
+          <h1 id="headline">What does this load really pay?</h1>
+          <p class="lead">A $1,500 offer for 500 loaded miles looks like $3 a mile. Drive 100 empty miles to pick it up and you’re at $2.50 before you buy fuel.</p>
+          <p class="lead">Run the numbers in RoadOps and go into the broker call with a rate you can defend.</p>
+          <a class="cta" href="https://apps.apple.com/app/id6765711326">Get RoadOps on the App Store <span aria-hidden="true">&nbsp;↗</span></a>
+          <p class="fine">Available now for iPhone and iPad<br>Free download with optional in-app purchases.</p>
+        </div>
+        <section class="calc" id="calculator" aria-labelledby="calc-title">
+          <div class="top">
+            <h2 id="calc-title">Try a load</h2>
+            <button type="button" id="reset" hidden>Reset example</button>
+          </div>
+          <div class="fields">
+            <label>Offer (USD)<input id="pay" type="number" inputmode="decimal" value="1500" min="0.01" max="10000000" step="0.01" required disabled></label>
+            <label>Cost per mile ($)<input id="cost" type="number" inputmode="decimal" value="1.90" min="0" max="1000" step="0.001" required disabled></label>
+            <label>Loaded miles<input id="loaded" type="number" inputmode="decimal" value="500" min="0.01" max="100000" step="0.01" required disabled></label>
+            <label>Empty miles<input id="empty" type="number" inputmode="decimal" value="100" min="0" max="100000" step="0.01" required disabled></label>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="error" hidden>Check all four entries. Use a positive offer and loaded distance. Enter 0 if there are no empty miles.</p>
+            <div id="results">
+              <div class="line" aria-hidden="true"><span id="bar"></span></div>
+              <p class="legend"><span id="empty-label">100 mi empty</span><span id="loaded-label">500 mi loaded</span></p>
+              <dl>
+                <div><dt>Per loaded mile</dt><dd id="gross">$3.00</dd></div>
+                <div><dt>Per total mile</dt><dd id="all">$2.50</dd></div>
+                <div class="total"><dt>Estimated remainder before tax</dt><dd id="left">$360.00</dd></div>
+              </dl>
+              <p class="fine" id="math">$1,500.00 − $1,140.00 in costs over 600 miles.</p>
+            </div>
+          </div>
+          <p class="fine">Use your average cost per total mile, including diesel, driver pay, fees and overhead. The example is illustrative. Your entries stay in this browser.</p>
+          <p class="fine"><a href="/tools/trucking-rate-per-mile/">Break down fuel, fees and overhead in the full calculator →</a></p>
+          <noscript><p class="fine">Enable JavaScript to use your own numbers.</p></noscript>
+        </section>
+      </section>
+      <section class="chapter" aria-labelledby="app-title">
+        <span class="eyebrow">Inside RoadOps</span>
+        <h2 id="app-title">A better starting point for the broker call.</h2>
+        <p class="intro">Paste a broker’s offer, check the miles and compare the rate with your truck’s costs. See how diesel, maintenance and factoring affect the offer before you decide what to ask for.</p>
+        <div class="gallery">
+          <img src="assets/shot-1.jpg" width="506" height="1100" alt="Broker text and per-mile estimate for an example freight offer" loading="lazy">
+          <img src="assets/shot-3.jpg" width="506" height="1100" alt="Truck cost settings for diesel, fuel economy, maintenance and factoring" loading="lazy">
+          <img src="assets/shot-4.jpg" width="506" height="1100" alt="Negotiator showing an example broker reply" loading="lazy">
+          <img src="assets/shot-2.jpg" width="506" height="1100" alt="Dispatch board showing sample loads and payment status" loading="lazy">
+        </div>
+        <p class="fine">Earlier RoadOps screens with sample loads. Layout and available features vary by version, device and purchase.</p>
+      </section>
+      <section class="chapter roadmap" id="next" aria-labelledby="next-title">
+        <span class="eyebrow">Inside the RoadOps 3.0 update</span>
+        <h2 id="next-title">Follow a load all the way to payday.</h2>
+        <p class="intro">Version 3.0 brings dispatch, fleet records and a private business ledger together on one iPhone or iPad. Check the App Store version before downloading. These features require 3.0 or later.</p>
+        <ol class="steps">
+          <li>
+            <h3>Quote for the right truck</h3>
+            <p>Estimate each load with that truck’s costs. Include empty miles, tolls, driver pay, insurance and truck payments before you set a counteroffer.</p>
+          </li>
+          <li>
+            <h3>Keep the pickup covered</h3>
+            <p>Assign the truck, driver and dispatcher. Check for active assignments, save the dispatch sheet and track service by date or odometer.</p>
+          </li>
+          <li>
+            <h3>See who still owes you</h3>
+            <p>Record the delivery and create a PDF invoice. Log a $400 payment on a $1,500 invoice and see the remaining $1,100. Track overdue balances alongside expenses and receipts in USD.</p>
+          </li>
+          <li>
+            <h3>Keep your books with you</h3>
+            <p>Export cash and mileage reports. Save an encrypted ledger backup and keep the recovery code separately. Copy the file to a separate drive to protect against device loss. There’s no automatic fleet sync.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="close" aria-labelledby="download-title">
+        <div>
+          <h2 id="download-title">Check your next offer.</h2>
+          <p class="fine">Download the current version for iPhone and iPad.</p>
+        </div>
+        <a class="cta" href="https://apps.apple.com/app/id6765711326">View RoadOps on the App Store <span aria-hidden="true">&nbsp;↗</span></a>
+      </section>
+    </main>
     <footer>
-      <div>&copy; 2026 SpacePlant Corporation</div>
-      <div><a href="https://sites.google.com/view/spaceplantcorporationapps/home">Privacy &amp; Support</a> &middot; <a href="https://spaceplant-site.pages.dev/">All SpacePlant Apps</a></div>
+      <div>© 2026 SpacePlant Corporation</div>
+      <div><a href="https://sites.google.com/view/spaceplantcorporationapps/home">Privacy &amp; Support</a><a href="/">All SpacePlant Apps</a></div>
     </footer>
   </div>
+  <script>
+    (() => {
+      const el = id => document.getElementById(id);
+      const inputs = ['pay', 'cost', 'loaded', 'empty'].map(el);
+      const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+      const mi = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
+      function recalculate() {
+        const valid = inputs.every(node => node.validity.valid && Number.isFinite(node.valueAsNumber));
+        el('error').hidden = valid;
+        el('results').hidden = !valid;
+        if (!valid) return;
+        const [offer, cost, loaded, empty] = inputs.map(node => node.valueAsNumber);
+        const miles = loaded + empty;
+        const cents = Math.round(offer * 100);
+        const tripCost = Math.round(Math.round(cost * 1000) * Math.round(miles * 100) / 1000);
+        const remaining = (cents - tripCost) / 100;
+        el('bar').style.width = (100 * empty / miles) + '%';
+        el('empty-label').textContent = mi.format(empty) + ' mi empty';
+        el('loaded-label').textContent = mi.format(loaded) + ' mi loaded';
+        el('gross').textContent = usd.format(offer / loaded);
+        el('all').textContent = usd.format(offer / miles);
+        el('left').textContent = usd.format(remaining);
+        el('left').classList.toggle('loss', remaining < 0);
+        el('math').textContent = usd.format(offer) + ' − ' + usd.format(tripCost / 100) + ' in costs over ' + mi.format(miles) + ' miles.';
+      }
+      for (const input of inputs) {
+        input.disabled = false;
+        input.addEventListener('input', recalculate);
+      }
+      el('reset').hidden = false;
+      el('reset').addEventListener('click', () => {
+        inputs.forEach(node => { node.value = node.defaultValue; });
+        recalculate();
+      });
+      recalculate();
+    })();
+  </script>
 </body>
 </html>
