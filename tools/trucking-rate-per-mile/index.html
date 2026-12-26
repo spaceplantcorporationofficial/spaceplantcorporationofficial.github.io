@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6765711326" />
   <title>Free Owner-Operator Trucking Rate-Per-Mile &amp; Load Profit Calculator — RoadOps</title>
-  <meta name="description" content="Calculate true trucking all-in rate per mile (RPM), deadhead drag, diesel cost, factoring &amp; dispatch fees, cost per mile (CPM), net profit, and exact broker counter-offer rate — zero login." />
+  <meta name="description" content="Calculate trucking all-in rate per mile (RPM), deadhead drag, diesel cost, factoring &amp; dispatch fees, cost per mile (CPM), net profit, and a suggested counteroffer — zero login." />
   <meta property="og:title" content="Free Owner-Operator Rate-Per-Mile &amp; Broker Counter-Offer Calculator" />
-  <meta property="og:description" content="Know your real net profit before saying yes to a broker: factors deadhead miles, diesel MPG, factoring, maintenance, and fixed truck overhead." />
-  <meta property="og:image" content="https://spaceplant-site.pages.dev/tools/og/og-trucking-rpm.png" />
+  <meta property="og:description" content="Count the empty miles. Estimate what a load could leave you after fuel, fees, maintenance and truck overhead." />
+  <meta property="og:image" content="https://spaceplantcorporationofficial.github.io/tools/og/og-trucking-rpm.png" />
   <meta property="og:type" content="website" />
-  <link rel="canonical" href="https://spaceplant-site.pages.dev/tools/trucking-rate-per-mile/" />
+  <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/tools/trucking-rate-per-mile/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Free Owner-Operator Trucking Rate-Per-Mile Calculator — RoadOps",
-    "description": "Calculates true all-in RPM, deadhead drag, fuel, factoring, maintenance, cost-per-mile, net load profit, and exact broker counter-offer rate.",
+    "description": "Calculates all-in RPM, deadhead drag, fuel, factoring, maintenance, cost-per-mile, net load profit, and a suggested counteroffer.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web, iOS, iPadOS",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "url": "https://spaceplant-site.pages.dev/tools/trucking-rate-per-mile/",
-    "image": "https://spaceplant-site.pages.dev/tools/og/og-trucking-rpm.png",
-    "downloadUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6765711326&code=ROADOPS1M"
+    "url": "https://spaceplantcorporationofficial.github.io/tools/trucking-rate-per-mile/",
+    "image": "https://spaceplantcorporationofficial.github.io/tools/og/og-trucking-rpm.png",
+    "downloadUrl": "https://apps.apple.com/us/app/id6765711326"
   }
   </script>
   <style>
@@ -70,7 +70,7 @@
       "name": "How does the broker counter-offer calculator work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enter your target net profit per all-in mile and the tool solves the exact gross linehaul rate needed to clear all variable and fixed trip costs, plus generates a copy-ready reply."
+        "text": "Enter your target net profit per all-in mile and the calculator estimates a rate using the trip costs you entered and drafts a reply for you to check."
       }
     },
     {
@@ -78,7 +78,7 @@
       "name": "Is there a cab-friendly offline dispatch app for owner-operators?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. RoadOps: Freight & Rate AI turns broker texts into deadhead-adjusted RPM, detention timers, and settlement logs offline \u2014 redeem 1 month free Pro with code ROADOPS1M."
+        "text": "Yes. Paste a broker offer into RoadOps, check the loaded and empty miles and use your truck costs to estimate what you could keep. Review the terms and numbers before you agree to the load."
       }
     }
   ]
@@ -92,17 +92,17 @@
       <span class="badge">OWNER-OPERATOR RPM ANALYZER</span>
     </div>
     <nav class="row">
-      <a class="cta ghost" href="/tools/">All 6 Free Pro Tools</a>
-      <a class="cta ghost" href="/offers/">13 Free Trial Codes</a>
-      <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765711326&code=ROADOPS1M" target="_blank" rel="noopener">Redeem 1 Month Free (ROADOPS1M) →</a>
+      <a class="cta ghost" href="/tools/">More free tools</a>
+      <a class="cta ghost" href="/offers/">SpacePlant offers</a>
+      <a class="cta gold" href="https://apps.apple.com/us/app/id6765711326" target="_blank" rel="noopener">Get RoadOps for iPhone &amp; iPad →</a>
     </nav>
   </header>
 
   <main>
     <section class="card">
       <span class="badge">TRUE ALL-IN RPM · DEADHEAD DRAG · BROKER COUNTER-OFFER SCRIPT</span>
-      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Trucking Rate-Per-Mile (RPM) &amp; True Net Load Profit Calculator</h1>
-      <p class="muted" style="margin:0 0 14px;">Stop accepting cheap freight by accident. Plug in loaded miles, deadhead miles, broker rate, diesel MPG, factoring, maintenance, and daily fixed overhead to see your real profit and exact counter-offer number.</p>
+      <h1 style="margin:8px 0 6px;font-size:clamp(24px,3.6vw,34px);">Trucking Rate-Per-Mile (RPM) &amp; Load Profit Estimator</h1>
+      <p class="muted" style="margin:0 0 14px;">A $1,500 offer for 500 loaded miles looks like $3 a mile. Add 100 empty miles and you’re at $2.50 per mile before fuel. Enter your own offer, fees and costs below to estimate your margin and a counteroffer.</p>
 
       <div class="row" style="margin-bottom:14px;">
         <span class="muted" style="font-weight:700;">Freight Lanes:</span>
@@ -133,10 +133,10 @@
 
         <div>
           <div class="kpis">
-            <div class="kpi"><span class="muted">Net Load Profit</span><div class="v" id="kNet" style="color:var(--emerald);">$0</div></div>
+            <div class="kpi"><span class="muted">Est. Load Profit</span><div class="v" id="kNet" style="color:var(--emerald);">$0</div></div>
             <div class="kpi"><span class="muted">All-In Gross RPM</span><div class="v" id="kAllIn" style="color:var(--sky);">$0.00</div></div>
-            <div class="kpi"><span class="muted">True Cost / Mile</span><div class="v" id="kCpm" style="color:var(--coral);">$0.00</div></div>
-            <div class="kpi"><span class="muted">Net Profit / Day</span><div class="v" id="kDay" style="color:var(--gold);">$0</div></div>
+            <div class="kpi"><span class="muted">Est. Cost / Mile</span><div class="v" id="kCpm" style="color:var(--coral);">$0.00</div></div>
+            <div class="kpi"><span class="muted">Est. Profit / Day</span><div class="v" id="kDay" style="color:var(--gold);">$0</div></div>
           </div>
           <canvas id="truckCanvas" width="620" height="235"></canvas>
           <div class="counter-box" id="counterBox"></div>
@@ -146,12 +146,12 @@
       <div class="offer-bar">
         <div style="max-width:650px;">
           <strong style="font-size:1.05rem;">Paste Broker Texts Into Instant Load-to-Cash Dispatch &amp; Detention Logs</strong>
-          <div class="muted" style="margin-top:4px;"><strong>RoadOps 2.3: Freight &amp; Rate AI</strong> runs hands-free in the cab on iPhone &amp; iPad — tracks deadhead, detention timers, BOL receipts, and 1-tap settlement PDFs offline. Claim <strong>1 Month Free Pro</strong> with code <code>ROADOPS1M</code>.</div>
+          <div class="muted" style="margin-top:4px;"><strong>Take your rate check on the road.</strong> Paste the next broker offer into RoadOps on iPhone or iPad. Include empty miles, estimate your margin and prepare a counteroffer using your own costs. Free to download with optional in-app purchases.</div>
         </div>
         <div class="row">
-          <a class="cta gold" href="https://apps.apple.com/redeem?ctx=offercodes&id=6765711326&code=ROADOPS1M" target="_blank" rel="noopener">Redeem 1 Month Free →</a>
-          <a class="cta ghost" href="/roadops/">RoadOps 2.3 Overview</a>
-          <a class="cta ghost" href="https://apps.apple.com/us/app/roadops-freight-rate-ai/id6765711326?ppid=a37365ff-47f5-4210-881b-0c70ab0f4f91" target="_blank" rel="noopener">App Store</a>
+          <a class="cta gold" href="https://apps.apple.com/us/app/id6765711326" target="_blank" rel="noopener">Get RoadOps on the App Store →</a>
+          <a class="cta ghost" href="/roadops/">Explore RoadOps</a>
+
         </div>
       </div>
     </section>
@@ -174,8 +174,8 @@
 <section style="margin:20px auto 0;max-width:1120px;background:#0c1928;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:18px 20px;">
   <h2 style="margin:0 0 10px;font-size:1.08rem;color:#f8fafc;">Frequently Asked Questions</h2>
   <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">How do you calculate true all-in rate per mile (RPM) with deadhead?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Divide total gross revenue (linehaul + fuel surcharge + accessorials) by total miles (loaded miles + deadhead miles), then subtract fuel, factoring, dispatch, maintenance, tolls, and daily fixed truck overhead.</p></details>
-  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">How does the broker counter-offer calculator work?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Enter your target net profit per all-in mile and the tool solves the exact gross linehaul rate needed to clear all variable and fixed trip costs, plus generates a copy-ready reply.</p></details>
-  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">Is there a cab-friendly offline dispatch app for owner-operators?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Yes. RoadOps: Freight & Rate AI turns broker texts into deadhead-adjusted RPM, detention timers, and settlement logs offline — redeem 1 month free Pro with code ROADOPS1M.</p></details>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">How does the broker counter-offer calculator work?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Enter your target net profit per all-in mile and the calculator estimates a rate using the trip costs you entered and drafts a reply for you to check.</p></details>
+  <details style="border-top:1px solid rgba(255,255,255,0.10);padding:10px 0;"><summary style="cursor:pointer;font-weight:800;color:#e2e8f0;font-size:0.9rem;">Is there a cab-friendly offline dispatch app for owner-operators?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">Yes. Paste a broker offer into RoadOps, check the loaded and empty miles and use your truck costs to estimate what you could keep. Review the terms and numbers before you agree to the load.</p></details>
 </section>
   </main>
 
@@ -206,7 +206,7 @@
         { label: "Fixed Overhead", val: res.fixedCost, color: "#f97316" },
         { label: "Maint & Tolls", val: res.maintCost + res.tollsAndScale, color: "#fbbf24" },
         { label: "Factor + Dispatch", val: res.factoringCost + res.dispatchCost, color: "#c084fc" },
-        { label: "Net Take-Home", val: Math.max(0, res.netProfit), color: res.netProfit >= 0 ? "#34d399" : "#fb7185" }
+        { label: "Est. margin", val: Math.max(0, res.netProfit), color: res.netProfit >= 0 ? "#34d399" : "#fb7185" }
       ];
       const maxV = Math.max(100, ...rows.map(r => Math.abs(r.val)));
       const padL = 135, padR = 88, barH = 22, gap = 13;
