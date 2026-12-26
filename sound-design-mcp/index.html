@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound Design MCP for Games | Studio Producer SI Tool Reference</title>
-<meta name="description" content="Find a game event, audition its WAVs and call Studio Producer SI over MCP. Includes two public tools, six event IDs, twelve previews and the exact input ranges.">
+<meta name="description" content="Compare two game sound effects over MCP. Preview, edit and export 48 kHz WAVs, a reusable recipe and a game event map. Free for prototypes with no key.">
 <link rel="canonical" href="https://spaceplantcorporationofficial.github.io/sound-design-mcp/">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#132320">
 <meta property="og:title" content="Studio Producer SI · Sound design MCP tool reference">
 <meta property="og:type" content="article"><meta property="og:url" content="https://spaceplantcorporationofficial.github.io/sound-design-mcp/">
 <link rel="icon" href="data:,">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Studio Producer SI sound design MCP tool reference","url":"https://spaceplantcorporationofficial.github.io/sound-design-mcp/","mainEntityOfPage":"https://spaceplantcorporationofficial.github.io/sound-design-mcp/","author":{"@type":"Organization","name":"SpacePlant Corporation","url":"https://spaceplantcorporationofficial.github.io/"},"datePublished":"2026-12-26","description":"A complete reference to the public game audio MCP event IDs, cue options, WAV previews and event map fields."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Studio Producer SI sound design MCP tool reference","url":"https://spaceplantcorporationofficial.github.io/sound-design-mcp/","mainEntityOfPage":"https://spaceplantcorporationofficial.github.io/sound-design-mcp/","author":{"@type":"Organization","name":"SpacePlant Corporation","url":"https://spaceplantcorporationofficial.github.io/"},"datePublished":"2026-12-26","description":"Three game audio MCP tools for editing, previewing and exporting sound effects with recipes and event maps."}</script>
 <style>
 *{box-sizing:border-box}html{scroll-padding:1.5rem}body{margin:0;background:#eff0e9;color:#12211d;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:inherit;text-underline-offset:4px}a:hover{color:#087652}a:focus-visible{outline:3px solid #fa7342;outline-offset:4px}nav,main,footer{width:min(1060px,91%);margin:auto}nav,footer,.spread{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}nav{min-height:74px;border-bottom:1px solid #becac1;font-size:14px}nav strong{font-size:19px;letter-spacing:-.045em}nav strong:before{content:"";display:inline-block;width:13px;height:13px;background:#f86b39;border-radius:3px;margin-right:9px}header{margin:52px 0 35px}h1,h2,h3,p,pre{margin:0}h1,h2,h3{letter-spacing:-.055em;line-height:1.07;text-wrap:balance}h1{font-size:clamp(40px,5.8vw,74px);max-width:18ch;margin:12px 0 20px}h2{font-size:clamp(28px,3vw,40px);margin:10px 0 15px}p{max-width:68ch;color:#3a4b44}header p{font-size:19px}small,code,pre,.tag{font:550 13px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}small,.tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em}.panel{margin-top:24px;padding:20px 24px;background:#132320;color:#caff72;border-radius:16px}.panel code{font-size:15px}.panel small{display:block;color:#d3ddd8;margin-bottom:6px}.panel a{font-size:14px}.panel a:hover{color:white}.rows{margin:30px 0 46px}.table{margin:21px 0}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid #c2ccc3}thead th{font-size:13px;color:#435b52;background:#dde3da}tbody th{font-weight:600}tbody a{display:inline-block;min-height:42px;line-height:42px}tbody code{display:block;color:#315e53}td:last-child,th:last-child{text-align:right}article{min-width:0}article h2 code{font-size:clamp(22px,3vw,29px);letter-spacing:-.06em}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;border-top:1px solid #b7c3bb;padding:36px 0}pre{padding:17px;white-space:pre-wrap;background:#dce3d8;border-radius:12px;margin:20px 0}ul{padding-left:20px}li{margin:7px 0}footer{border-top:1px solid #b7c3bb;padding:24px 0 54px;font-size:14px}footer p{max-width:65ch}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}header{margin:30px 0}nav{gap:8px;font-size:13px}nav strong{font-size:16px}.panel{padding:17px}.panel code{font-size:13px}td,th{font-size:14px;padding:9px 5px}th code{font-size:12px}}
@@ -19,11 +19,29 @@
 <nav><strong>Studio Producer SI</strong><a href="https://spaceplant-site.pages.dev/studio-producer-si/">Setup guide ↗</a></nav>
 <main>
 <header>
-<div class="tag">SpacePlant · Game audio · 0.3.0</div>
+<div class="tag">SpacePlant · Game audio · 0.4.0</div>
 <h1>Sound design MCP tool reference</h1>
-<p>Studio Producer SI is a remote Model Context Protocol server for game sound effects. Pick an event below, listen to either take and use its ID to tune a 48 kHz mono WAV. No sign-in or API key is required.</p>
+<p>Studio Producer SI is a remote Model Context Protocol server for game sound effects. Choose from six sci-fi events. Edit two takes and export them together as 48 kHz mono PCM16 WAVs. This preset-based service costs $0 for prototypes and requires no account, API key or credits. AI client fees may apply. Production use requires a separate license.</p>
 <div class="panel spread"><div><small>Streamable HTTP endpoint</small><code>https://studio-producer-si.spaceplant-roadops.workers.dev/game-audio/mcp</code></div><a href="https://studio-producer-si.spaceplant-roadops.workers.dev/game-audio/tools.json">JSON tool schemas ↗</a></div>
 </header>
+<section class="cols" aria-label="Editable sound effects">
+<article><div class="tag">Tool 01 · Compare and export</div>
+<h2><code>game_audio_compare</code></h2>
+<p>Give a ship’s hull a short tap and a heavier strike. Start with this request in a connected agent.</p>
+<pre>Make two hull hits for a game prototype.
+Use −2 semitones for 0.38 seconds and
+−7 semitones for 0.60 seconds.
+Give me the editor link and both WAVs.</pre>
+<a href="https://studio-producer-si.spaceplant-roadops.workers.dev/game-audio/#event=hull.hit&amp;a=-2,0.38,0.38&amp;b=-7,0.6,0.28">Hear and edit this pair ↗</a> · <a href="https://studio-producer-si.spaceplant-roadops.workers.dev/game-audio/pair.zip?event=hull.hit&amp;a=-2,0.38,0.38&amp;b=-7,0.6,0.28">Download the pair ZIP ↓</a></article>
+<article><div class="tag">Tool arguments</div>
+<pre>{
+  "event": "hull.hit",
+  "a": {"pitch": -2, "duration": 0.38},
+  "b": {"pitch": -7, "duration": 0.6}
+}</pre>
+<p>The result includes <code>editor</code>, <code>takes</code> and <code>download</code>. Add <code>"listen": true</code> for inline audio. A starts from take 1 and B from take 2. Both accept the pitch, duration and drive ranges below.</p>
+<p>Unzip the pair to get both WAVs, <code>events.json</code> and <code>recipe.json</code>. Reuse the recipe as tool arguments or paste it into the editor. Lower B’s pitch by one semitone and export again to hear the difference.</p>
+</article></section>
 <section class="rows"><h2>Game events and WAV previews</h2>
 <p>Each preview link opens the actual WAV. The cooldown is a suggested minimum gap between triggers on the same object. Your game controls playback.</p>
 <div class="table">
@@ -37,7 +55,7 @@
 </tbody></table>
 </div><p>For repeated shots, alternate the two <code>weapon.fire</code> takes. When several projectiles hit one ship, use the 125 ms gap for <code>hull.hit</code> independently of the weapon timer.</p></section>
 <div class="cols">
-<article><div class="tag">Tool 01 · Preview</div>
+<article><div class="tag">Tool 02 · Preview</div>
 <h2><code>game_audio_cue</code></h2>
 <p>Supply an <code>event</code> from the table. The optional <code>variant</code> selects take 1 or 2. Omit it to use take 1. Try this short pulse.</p>
 <pre>{
@@ -51,11 +69,11 @@
 <li><code>drive</code> accepts 0 to 1. Omit overrides to keep the selected take’s settings.</li></ul>
 <a href="https://spaceplant-site.pages.dev/studio-producer-si/">Hear a pitch and duration comparison ↗</a>
 </article>
-<article><div class="tag">Tool 02 · Pack export</div>
+<article><div class="tag">Tool 03 · Pack export</div>
 <h2><code>game_audio_bank</code></h2>
 <p>Pass <code>{}</code> to list the packs. Choose <code>combat</code> or <code>navigation</code> to get the ZIP link, the JSON manifest and all three event definitions for that pack.</p>
 <pre>{"pack": "navigation"}</pre>
-<p>The ZIP contains six default WAVs and <code>events.json</code>. Save customized cue previews separately.</p>
+<p>The ZIP contains six default WAVs and <code>events.json</code>. Use <code>game_audio_compare</code> for a custom ZIP.</p>
 <ul><li><code>download</code> links to the ZIP.</li>
 <li><code>events[].cooldownMs</code> gives the suggested gap in milliseconds.</li>
 <li><code>events[].variants</code> maps each take to its file, settings, frame count and preview URL.</li></ul>
